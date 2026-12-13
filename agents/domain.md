@@ -13,3 +13,5 @@ When changing behavior, keep repository and use-case contracts aligned with pres
 ## Before extending task behavior
 
 Read the task entity and repository contract first, then the affected data source and BLoC flow. Do not infer validation rules, ordering guarantees, or offline behavior from folder names alone.
+
+TASK-014: Analytics consumes TaskSuccess through BlocBuilder and the pure CalculateTaskAnalytics use case. Counts include completed, pending, overdue (pending scheduled strictly before now), priorities, and Uncategorized. The task schema has no category or completion timestamp; daily 7/30-day bars and streak use scheduled local dates of currently completed tasks. Streak may end yesterday. Empty and loading states are provided. Calculator tests cover empty data and a year boundary / exact due instant. Flutter SDK checks remain unverified.
