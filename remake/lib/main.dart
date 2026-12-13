@@ -1,3 +1,8 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:remake/data/datasource/messaging_service.dart';
+import 'package:remake/data/datasource/notifications.dart';
+import 'package:remake/domain/repository/tasks_repository.dart';
+import 'dart:async';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,6 +18,7 @@ void main(List<String> args) async {
   Bloc.observer = MyBlocObserver();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  if (mobileMessaging) FirebaseMessaging.onBackgroundMessage(messagingBackgroundHandler);
   await injectionInit(); 
 
   runApp(const MyApp());
@@ -28,8 +34,43 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   final _router = goRouter();
 
+  MessagingService? _messaging;
+  StreamSubscription<dynamic>? _tasks;
+  final _reminders = LocalReminderService();
+  final Set<String> _scheduled = {};
+
+  @override
+  void initState() {
+    super.initState();
+    if (mobileMessaging) WidgetsBinding.instance.addPostFrameCallback((_) { _initializeMessaging(); });
+  }
+
+  Future<void> _initializeMessaging() async {
+    void open(String location) { if (mounted) _router.go(location); }
+    try {
+      await _reminders.initialize(open: open);
+      _messaging = MessagingService(_reminders, open);
+      await _messaging!.initialize();
+      if (!mounted) return;
+      _tasks = ls<TaskRepository>().getTasks().asyncMap((tasks) async {
+        final active = tasks.where((task) => !task.complete && task.id != null).toList();
+        final ids = active.map((task) => task.id!).toSet();
+        for (final id in _scheduled.difference(ids)) { await _reminders.cancel(id); }
+        // Also remove schedules retained across a previous process launch.
+        final pending = await _reminders.plugin.pendingNotificationRequests();
+        for (final request in pending) {
+          if (request.payload != null && !ids.contains(request.payload)) await _reminders.cancel(request.payload!);
+        }
+        for (final task in active) { await _reminders.schedule(task.id!, task.task.dateTime); }
+        _scheduled..clear()..addAll(ids);
+      }).listen((_) {}, onError: (Object _) {});
+    } catch (_) { /* Notifications must not prevent task access. */ }
+  }
+
   @override
   void dispose() {
+    _tasks?.cancel();
+    _messaging?.dispose();
     _router.dispose();
     super.dispose();
   }
