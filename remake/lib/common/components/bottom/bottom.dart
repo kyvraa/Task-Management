@@ -27,13 +27,15 @@ Scaffold(
         child: SizedBox(
           height: 60,
           child: BottomNavigationBar(
+            currentIndex: shellBranch.currentIndex,
+            onTap: (index) => shellBranch.goBranch(index),
             selectedItemColor: ColorsApp.kPrimary,
             type: BottomNavigationBarType.fixed,
             items: const [
               BottomNavigationBarItem(
                   icon: Icon(LucideIcons.home), label: 'Home'),
               BottomNavigationBarItem(
-                  icon: Icon(LucideIcons.barChart2), label: 'Test'),
+                  icon: Icon(LucideIcons.barChart2), label: 'Analytics'),
               BottomNavigationBarItem(
                   icon: Icon(LucideIcons.calendar), label: 'Calendar'),
               BottomNavigationBarItem(

@@ -18,3 +18,5 @@
 | `remake/android/`, `ios/`, `linux/`, `macos/`, `web/`, `windows/` | Platform host projects |
 
 This map is intentionally concise. Check the live tree before relying on files beyond the listed entry points.
+
+Task presentation resides in remake/lib/presentation/task/ (pages and bloc). Analytics, calendar and profile each own a named page folder; centralized routes remain in presentation/config/route.dart.

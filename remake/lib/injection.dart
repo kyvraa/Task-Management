@@ -6,7 +6,7 @@ import 'package:remake/domain/usecase/add_usecase.dart';
 import 'package:remake/domain/usecase/delete_usecase.dart';
 import 'package:remake/domain/usecase/get_usecase.dart';
 import 'package:remake/domain/usecase/update_usecase.dart';
-import 'package:remake/presentation/bloc/export.dart';
+import 'package:remake/presentation/task/bloc/export.dart';
 
 final ls = GetIt.instance;
 
