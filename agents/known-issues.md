@@ -10,14 +10,16 @@ one with the corresponding slice in `agents/refactor-plan.md`.
   `remake/README.md` describe different levels of the project. The package
   README is still generated starter content and the root README setup is
   incomplete.
-- `remake/pubspec.yaml` still declares package name `remake` and description
-  `A new Flutter project.`. Confirm the intended product/package identity
-  before changing it because imports and host/generated configuration may be
-  affected.
-- `remake/pubspec.yaml` declares both `lib/assets/icons/` and
-  `lib/assets/image/`. `lib/assets/icons/empty.png` exists, but the image
-  directory does not. `view.dart` references the icon using a package asset
-  path; asset declarations and references need one verified convention.
+- Package metadata is partially resolved by TASK-003: `remake/pubspec.yaml`
+  now describes the task app and real-time Firebase Firestore synchronization.
+  The package name remains `remake`; confirm the intended product/package
+  identity in a separate slice because imports and host/generated configuration
+  may be affected.
+- The missing asset declaration is resolved by TASK-003: the unused
+  `lib/assets/image/` entry was removed after confirming no code references.
+  `lib/assets/icons/` remains declared and `empty.png` exists. `view.dart`
+  references the icon directly; a consistent asset-reference convention remains
+  follow-up work in R01.
 - `main.dart` imports `remake/firebase_options.dart`, but that generated file
   is absent from this checkout and is ignored by `remake/.gitignore`. Local
   Firebase configuration must be supplied by its documented generation/setup

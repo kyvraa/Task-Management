@@ -31,8 +31,7 @@ A cross-platform task management application developed using **Flutter** integra
 
 1. Clone the repository  
    ```bash
-   git clone https://github.com/kyvraa/task-management
-
+   git clone https://github.com/kyvraa/Task-Management
 
 
 

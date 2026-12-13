@@ -34,7 +34,7 @@ tightened during the slices below:
 - Routing is centralized in `presentation/config/route.dart`, and the router
   uses `StatefulShellRoute` as a reasonable basis for persistent tab state.
 - The declared Lexend font file and `lib/assets/icons/empty.png` are present in
-  the checkout. The separate missing asset directory is recorded below.
+  the checkout. TASK-003 removed the unused missing asset directory declaration.
 - The package uses `const` constructors in several entities and widgets and
   already has a small shared component and styling vocabulary.
 
@@ -86,12 +86,20 @@ until the tests in TASK-R10 exist.
 
 ### TASK-R01 — Establish package identity, root structure, and assets
 
+- **Status (TASK-003, 2026-12-13):** Partially complete. Removed the unused
+  missing image asset declaration, replaced the template package description
+  with the task app's Firebase Firestore sync description, and corrected the
+  root README clone URL capitalization. The package remains under `remake/`
+  with name `remake`; package identity, broader README/setup documentation, and
+  asset-reference conventions remain for later slices. Flutter verification is
+  pending because the SDK is unavailable.
 - **Paths:** `README.md`, `remake/README.md`, `remake/pubspec.yaml`,
   `remake/lib/assets/`, repository root layout.
-- **Evidence:** The Flutter package is nested in `remake/`; its manifest says
-  `name: remake` and `description: A new Flutter project.`; the root README
-  describes a task app but ends after a clone command; the package README is
-  still the generated Flutter starter text. `pubspec.yaml` declares
+- **Evidence (TASK-002 audit, before TASK-003):** The Flutter package is nested
+  in `remake/`; its manifest said `name: remake` and
+  `description: A new Flutter project.`; the root README described a task app
+  but ended after a clone command; the package README was generated starter
+  text. `pubspec.yaml` declared
   `lib/assets/icons/` and `lib/assets/image/`; the icons directory and
   `empty.png` exist, but `lib/assets/image/` does not. The app currently refers
   to `lib/assets/icons/empty.png` directly from a widget.
