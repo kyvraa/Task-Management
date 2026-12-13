@@ -158,18 +158,26 @@ until the tests in TASK-R10 exist.
 
 ### TASK-R03 — Restore domain/data boundaries and mapping direction
 
+- **Status (TASK-004, 2026-12-13):** Partially complete. The task repository
+  contract and get use case now return `TaskEntities`; Firestore DTOs compose
+  domain values and map explicitly to/from them in the data layer. Removed
+  persistence serialization and the Flutter material import from the domain
+  entity. The Firestore field layout is preserved. Mapping tests and validation
+  of malformed stored values and ID behavior remain open; Flutter verification
+  is pending because the SDK is unavailable.
 - **Paths:** `remake/lib/domain/entities/task_entities.dart`,
   `remake/lib/domain/repository/tasks_repository.dart`,
   `remake/lib/domain/usecase/get_usecase.dart`,
   `remake/lib/data/models/task_models.dart`,
   `remake/lib/data/repository/tasks_repo_impl.dart`,
   `remake/lib/core/`.
-- **Evidence:** The domain repository imports `data/models/task_models.dart`
-  and returns `Stream<List<TaskModels>>`; the get use case also returns
-  `TaskModels`. `TaskModels` subclasses the domain entity. `TaskEntities.toMap`
-  contains persistence serialization and an `id` field is written into a new
-  Firestore document. The entity imports `flutter/material.dart` although it
-  only needs domain/value semantics.
+- **Evidence (TASK-002 audit, before TASK-004):** The domain repository
+  imported `data/models/task_models.dart` and returned `Stream<List<TaskModels>>`;
+  the get use case also returned `TaskModels`. `TaskModels` subclassed the
+  domain entity. `TaskEntities.toMap` contained persistence serialization and
+  the entity imported `flutter/material.dart` although it only needed
+  domain/value semantics. TASK-004 removed these boundary violations and
+  retained the existing Firestore field layout through data-model mapping.
 - **Target pattern:** Domain owns `Task`, `TaskDetails`, `Priority`, and
   repository contracts expressed only in domain types. Data owns Firestore DTOs
   and explicit `toDomain`/`fromDocument` mapping. Prefer composition over a
@@ -187,7 +195,9 @@ until the tests in TASK-R10 exist.
   libraries, or data models. Repository interfaces accept and return domain
   values. Every Firestore document read/write has a tested mapping boundary,
   including IDs, priority, completion, and date/time values. Existing data
-  remains readable or has an explicit migration.
+  remains readable or has an explicit migration. **Status:** Import/type
+  boundary and mapping implementation are in place; mapping tests and
+  verification of existing-data compatibility remain pending.
 - **Verification:** Run domain/model unit tests, repository contract tests with
   fakes, `flutter analyze`, and a Firestore emulator or controlled integration
   test. Flutter SDK unavailable here; not run.

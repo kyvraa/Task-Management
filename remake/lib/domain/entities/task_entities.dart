@@ -1,6 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
-
 
 enum Priority { low, medium, high }
 
@@ -19,15 +17,6 @@ class TaskEntities extends Equatable {
 
   @override
   List<Object?> get props => [complete, id, task];
-
-  Map<String, dynamic> toMap() {
-    return {
-      'complete': complete,
-      'priority': priority.toString().split('.').last,
-      'id': id,
-      'task': task.toMap(),
-    };
-  }
 }
 
 class TaskData extends Equatable {
@@ -40,13 +29,6 @@ class TaskData extends Equatable {
 
   @override
   List<Object?> get props => [title, dateTime];
-
-  Map<String, dynamic> toMap() {
-    return {
-      'title': title,
-      'dateTime': dateTime.millisecondsSinceEpoch,
-    };
-  }
 
   bool get isEmpty => title.isEmpty;
 }

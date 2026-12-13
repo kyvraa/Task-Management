@@ -1,6 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:remake/data/models/task_models.dart';
-import 'package:remake/domain/entities/task_entities.dart';
 
 // di file ini kita implementasikan logika service kita, jadi sederhana nya ,
 // file services adalah file yang bertangung jawab sebagai penguhubung antara aplikasi dengan sisi api
@@ -11,10 +10,9 @@ class DataServices {
       FirebaseFirestore.instance.collection('task');
 
   // membuat fungsi penambahan data
-  Future<void> addTask(TaskEntities task) async {
+  Future<void> addTask(TaskModels task) async {
     try {
-      await _firestore.add(task
-          .toMap()); // disini kita hanya mengirimkan metode to map kita yang sudah kita buat pada class entities sebelumnya. ,
+      await _firestore.add(task.toMap());
       // jadi di firebase kita akan membuat data map baru sesuai struktur map kita.
     } catch (e) {
       throw Exception('Gagal dalam menambahkan tugas : $e');
@@ -31,10 +29,13 @@ class DataServices {
     }
   }
 
-  Future<void> updateTask(TaskEntities updatedTask) async {
+  Future<void> updateTask(TaskModels updatedTask) async {
     try {
-      await _firestore.doc(updatedTask.id).update(updatedTask
-          .toMap()); // mencari task berdasarkan id , selanjutnya akan di update sesuai pada map baru
+      final id = updatedTask.id;
+      if (id == null) {
+        throw ArgumentError('A task ID is required to update a task.');
+      }
+      await _firestore.doc(id).update(updatedTask.toMap());
     } catch (e) {
       throw Exception('Gagal dalam mengupdate tugas : $e');
     }

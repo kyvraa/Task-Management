@@ -16,7 +16,7 @@ class TasksRepositoryImpl implements TaskRepository {
   @override
   Future<DataState<void>> addTask(TaskEntities data) async {
     try {
-      await _services.addTask(data); // memangill fungsi penambahan data
+      await _services.addTask(TaskModels.fromEntity(data));
       return const DataSuccess(
           null); // mengembalikan data success dengan nilai null , dikarenakan kita tidak mengembalikan tipe data apa"/void
     } catch (e) {
@@ -38,7 +38,7 @@ class TasksRepositoryImpl implements TaskRepository {
   @override
   Future<DataState<void>> updateTask(TaskEntities data) async {
     try {
-      await _services.updateTask(data);
+      await _services.updateTask(TaskModels.fromEntity(data));
       return const DataSuccess(
           null); // mengembalikan data success dengan nilai null , dikarenakan kita tidak mengembalikan tipe data apa"/void
     } catch (e) {
@@ -47,10 +47,12 @@ class TasksRepositoryImpl implements TaskRepository {
   }
 
   @override
-  Stream<List<TaskModels>> getTasks() {
+  Stream<List<TaskEntities>> getTasks() {
     try {
       final tasksStream = _services.getTasks();
-      return tasksStream.map((tasks) => tasks)
+      return tasksStream.map(
+        (tasks) => tasks.map((task) => task.toEntity()).toList(),
+      )
         ..handleError((err) {
           throw Exception('Error: $err');
         }).timeout(const Duration(seconds: 10),
