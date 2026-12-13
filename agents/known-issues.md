@@ -80,3 +80,5 @@ get events. Compatibility streams derive from BLoC states, avoiding extra
 repository listeners. Empty lists succeed. Earlier evidence is historical.
 Concurrent write ordering, UI state retention and lifecycle tests remain
 follow-up work. Flutter SDK validation unavailable.
+
+TASK-006 / R10 (2026-12-14): Partially complete. Template test replaced with 15 cases in three files covering entities, fake-repository use cases, model mapping and CRUD BLoC states, empty snapshots, errors, recovery and cancellation. Existing flutter_test only; no Firebase initialization. Flutter SDK unavailable: analysis and tests unverified. Document snapshots, repository contracts, DI, widgets, navigation, integration and CI coverage remain open. Earlier template-test evidence is historical.
