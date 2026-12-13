@@ -2,7 +2,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:remake/common/style/theme/theme.dart';
-import 'package:remake/data/datasource/notifications.dart';
 import 'package:remake/firebase_options.dart';
 import 'package:remake/injection.dart';
 import 'package:remake/observer.dart';
@@ -14,7 +13,6 @@ void main(List<String> args) async {
   Bloc.observer = MyBlocObserver();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  await PushNotificationsServices().initNotification();
   await injectionInit(); 
 
   runApp(const MyApp());

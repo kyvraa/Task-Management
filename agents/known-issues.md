@@ -42,7 +42,7 @@ one with the corresponding slice in `agents/refactor-plan.md`.
   retry, and conflict behavior are not documented.
 - `injectionInit` has no asynchronous registration work, uses the global `ls`
   service locator name, and provides no test reset/override seam. App startup
-  initializes Firebase and messaging directly before DI, making isolated app
+  initializes Firebase directly before DI, making isolated app
   tests difficult.
 
 ## Task flow and presentation
@@ -58,9 +58,7 @@ one with the corresponding slice in `agents/refactor-plan.md`.
   date/time validation feedback, and partial reset behavior. Card dismissal and
   completion behavior are not implemented. Theme values and inline styles are
   inconsistent.
-- Messaging initializes permission/token/background handling but prints token
-  and message data, force-unwraps a nullable notification, and leaves
-  `taskReminder` as a no-op. Product scope and platform behavior are undefined.
+- TASK-009: remote messaging bootstrap and sensitive logging removed. Reminders are explicitly unavailable behind a service contract; platform implementation and task integration remain deferred. See .
 
 ## Tests, cleanup, and verification limits
 
