@@ -542,3 +542,10 @@ Testing work in TASK-R10 should start as soon as R03/R06 seams exist and should
 be delivered continuously, rather than postponed until the end. A decision to
 remove messaging can close TASK-R11 earlier; a decision to keep it requires its
 platform verification before release.
+
+TASK-005 / R07 (2026-12-14): CRUD handlers implemented; guarded emit.forEach
+owns the repository listener and cancels on close. Writes no longer dispatch
+get events. Compatibility streams derive from BLoC states, avoiding extra
+repository listeners. Empty lists succeed. Earlier evidence is historical.
+Concurrent write ordering, UI state retention and lifecycle tests remain
+follow-up work. Flutter SDK validation unavailable.

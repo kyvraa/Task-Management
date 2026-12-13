@@ -73,3 +73,10 @@ one with the corresponding slice in `agents/refactor-plan.md`.
   need confirmation before removal.
 - Flutter SDK is unavailable on this VM. No Flutter dependency resolution,
   analyzer, test, run, or build result is available from this audit.
+
+TASK-005 / R07 (2026-12-14): CRUD handlers implemented; guarded emit.forEach
+owns the repository listener and cancels on close. Writes no longer dispatch
+get events. Compatibility streams derive from BLoC states, avoiding extra
+repository listeners. Empty lists succeed. Earlier evidence is historical.
+Concurrent write ordering, UI state retention and lifecycle tests remain
+follow-up work. Flutter SDK validation unavailable.
