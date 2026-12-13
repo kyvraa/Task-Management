@@ -1,0 +1,24 @@
+name: Flutter quality gates
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: remake
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.19.6'
+          channel: stable
+      - run: flutter pub get
+      - name: Supply analysis import without Firebase configuration
+        run: |
+          if [ ! -f lib/firebase_options.dart ]; then
+            echo "import 'package:firebase_core/firebase_core.dart'; class DefaultFirebaseOptions { static FirebaseOptions get currentPlatform => throw UnsupportedError('Firebase unavailable in CI'); }" > lib/firebase_options.dart
+          fi
+      - run: flutter analyze --fatal-infos --fatal-warnings
+      - run: flutter test

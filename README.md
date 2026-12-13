@@ -1,37 +1,44 @@
-# To-Do List App with Real-Time Cloud Database (Firebase Firestore)
+# Task Management
 
-A cross-platform task management application developed using **Flutter** integrated with **Firebase Firestore** to provide real-time data synchronization and offline support. The app allows users to create, update, delete, and track tasks seamlessly across devices.
+Flutter task app using Firestore and BLoC. Package root: remake/; name: remake.
+CRUD handlers and real-time observation exist; offline/device behavior needs
+validation. Reminders are unavailable; messaging is not initialized at startup.
 
----
+## Setup and run
 
-## Features
+Clone this repository and enter Task-Management/remake. Install Flutter and
+your target host tools. CI selects Flutter 3.19.6 as an unverified baseline.
+The manifest requires Dart >=3.1.0 <4.0.0. Retain the committed lockfile.
 
-- Responsive UI built with Flutter for both **Android** and **iOS**
-- Real-time task synchronization using **Firebase Firestore**
-- Offline capabilities with automatic data syncing when online
-- Task management: add, edit, delete, and mark tasks as completed
+Run flutter pub get. Configure your own Firebase project with Firestore enabled.
+Using the FlutterFire CLI, run flutterfire configure from remake/ for your targets.
+Startup imports the ignored lib/firebase_options.dart and reads
+DefaultFirebaseOptions.currentPlatform. Keep generated options, platform
+configuration and credentials local; do not commit configuration values.
+Configure Firestore rules for your intended environment.
 
----
+Run flutter devices, then flutter run -d <device-id>. Android, iOS, Linux,
+macOS, web and Windows host directories exist; builds and plugin support on
+every target remain unverified. With appropriate host tools and Firebase setup,
+run flutter build <platform> from remake/.
 
-## Screenshot
+## Analyze and test
 
-![mediamodifier_image](https://github.com/Rifkyyyyyyyy/cloud_firestore/assets/129695871/39249200-2c75-4dc0-8836-5e4064158c9d)
+From remake/, run these commands in order:
 
----
+    flutter pub get
+    flutter analyze --fatal-infos --fatal-warnings
+    flutter test
 
-## Getting Started
+Isolated tests use fakes without live Firebase. Analysis of startup requires
+the Firebase options import above. CI supplies a temporary throwing stub for
+this import without configuration; it cannot run the application.
 
-### Prerequisites
+.github/workflows/flutter-quality.yml runs gates on pushes, pull requests and
+manual dispatch. Warnings and infos fail analysis. Flutter Lints has no global
+suppressions; strict language modes await an SDK-backed audit. Configure branch
+protection separately to require the job. Emulator tests, platform builds and
+device smoke checks remain separate verification work.
 
-- Flutter SDK installed
-- Firebase project setup with Firestore enabled
-- Android Studio / Xcode for emulator or real device testing
-
-### Installation
-
-1. Clone the repository  
-   ```bash
-   git clone https://github.com/kyvraa/Task-Management
-
-
-
+Flutter SDK is unavailable on the task VM. Dependency resolution, analysis,
+tests and builds were not run here. No passing CI result is claimed.

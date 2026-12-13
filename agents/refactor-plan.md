@@ -557,3 +557,10 @@ TASK-007 / R08 (2026-12-14): Partially complete. Task page and BLoC now live und
 TASK-008 / R09 (2026-12-14): Partially complete. Palette fields are immutable constants; Lexend is applied at theme level; task page debug prints removed. Form consolidation, lifecycle/validation, selected values, accessibility, completion/delete wiring and visual verification remain open. Flutter SDK unavailable; analysis and tests not run.
 
 TASK-009 / R11 (2026-12-14): Remote messaging removed from bootstrap; token retrieval, logging and unsafe background handler removed. Reminders explicitly deferred behind domain ReminderService and data UnavailableReminderService (false means unavailable, no schedules retained). Pure UTC deadline policy excludes past/equal instants and preserves subsecond precision; tests added but not run. No task lifecycle integration or product delivery guarantee. See agents/messaging.md for verification gates.
+
+TASK-010 / R12 docs and CI subset (2026-12-14): Workflow added for analysis
+and isolated tests in remake/. Analyzer strictness reviewed: Flutter Lints
+retained without suppressions; strict casts/inference/raw types deferred until
+SDK-backed audit. Both READMEs now document setup/run/test/build and limits.
+Broader R12 cleanup and R13 release validation remain open. Flutter unavailable;
+commands unverified and no passing CI result claimed.
