@@ -3,7 +3,7 @@ import 'package:remake/common/style/font/font.dart';
 
 ThemeData themeData() {
   return ThemeData(
-    // fontFamily: 'Lexend' ,
+    fontFamily: 'Lexend',
     textTheme: textTheme() ,
     splashColor: Colors.transparent ,
     highlightColor: Colors.transparent ,
