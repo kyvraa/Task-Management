@@ -41,6 +41,7 @@ Flutter SDK is unavailable on this VM; every command below is documented but **n
 | Local commands or release workflow | `agents/workflows.md` |
 | Known cleanup and constraints | `agents/known-issues.md` |
 | Prior architectural choices | `agents/decisions.md` |
+| Comprehensive refactor planning | `agents/refactor-plan.md` |
 
 ## Context maintenance
 
