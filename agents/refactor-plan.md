@@ -127,6 +127,11 @@ until the tests in TASK-R10 exist.
 
 ### TASK-R02 — Baseline and upgrade dependencies safely
 
+- **Status (TASK-011, 2026-12-14):** Partially complete. See
+  [dependency-baseline.md](dependency-baseline.md) for direct versions, update
+  boundaries and Firebase options status. Registry outdating, toolchain selection
+  and SDK/platform validation remain open. No dependency changes.
+
 - **Paths:** `remake/pubspec.yaml`, `remake/pubspec.lock`,
   `remake/analysis_options.yaml`, platform plugin configuration.
 - **Evidence:** The direct versions and SDK constraint are recorded above and
