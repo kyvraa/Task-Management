@@ -1,12 +1,35 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:remake/domain/analytics/task_analytics.dart';
+import 'package:remake/presentation/task/bloc/export.dart';
 
-class AnalyticsPage extends StatelessWidget {
+class AnalyticsPage extends StatefulWidget {
   const AnalyticsPage({super.key});
-
   @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: Text('Analytics is not available yet.')),
-    );
-  }
+  State<AnalyticsPage> createState() => _AnalyticsPageState();
+}
+
+class _AnalyticsPageState extends State<AnalyticsPage> {
+  int days = 7;
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Analytics')),
+    body: BlocBuilder<TaskBloc, TaskState>(builder: (context, state) {
+      if (state is TaskFailed) return const Center(child: Text('Unable to load analytics'));
+      if (state is! TaskSuccess) return const Center(child: CircularProgressIndicator());
+      final tasks = state.task!;
+      if (tasks.isEmpty) return const Center(child: Text('Add tasks to see analytics'));
+      final data = const CalculateTaskAnalytics()(tasks, now: DateTime.now(), days: days);
+      final rate = data['Completed']! / tasks.length;
+      return ListView(padding: const EdgeInsets.all(16), children: [
+        Text('Completion rate: ${(rate * 100).toStringAsFixed(0)}%'),
+        LinearProgressIndicator(value: rate),
+        const Text('Daily productivity and streak use scheduled dates. Completion timestamps and categories are not recorded.'),
+        Wrap(children: [7, 30].map((n) => ChoiceChip(label: Text('Last $n days'), selected: days == n,
+          onSelected: (_) => setState(() => days = n))).toList()),
+        ...data.entries.map((e) => ListTile(title: Text(e.key), trailing: Text('${e.value}'),
+          subtitle: e.key.startsWith('Day ') ? LinearProgressIndicator(value: e.value / tasks.length) : null)),
+      ]);
+    }),
+  );
 }
