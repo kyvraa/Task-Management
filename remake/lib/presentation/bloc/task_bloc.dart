@@ -18,7 +18,7 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
   final GetTaskUsecaseImpl _get; // mengambil usecase dari implemetasi get
 
   Stream<List<TaskEntities>> get dataStream =>
-      _get(); // meng'get data dari hasil stream _get
+      stream.where((state) => state is TaskSuccess).map((state) => state.task!); // meng'get data dari hasil stream _get
 
   Stream<String> get allTask {
     return dataStream.map((event) => event.length
@@ -46,12 +46,13 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
   }
 
   void _updateTask(
-      UpdateTasksEvemts events, Emitter<TaskState> emitter) async {}
+      UpdateTasksEvemts events, Emitter<TaskState> emitter) async { emitter(TaskLoading()); try { final result = await _update(params: events.update); emitter(result is DataSuccess ? const TaskOperation(msg: "data has been updated") : TaskFailed(err: result.err!)); } catch (e) { emitter(TaskFailed(err: e.toString())); } }
 
   void _deleteTask(
-      DeleteTasksEvents events, Emitter<TaskState> emitter) async {}
+      DeleteTasksEvents events, Emitter<TaskState> emitter) async { emitter(TaskLoading()); try { final result = await _delete(params: events.id); emitter(result is DataSuccess ? const TaskOperation(msg: 'data has been deleted') : TaskFailed(err: result.err!)); } catch (e) { emitter(TaskFailed(err: e.toString())); } }
 
   void _addTask(AddTasksEvents events, Emitter<TaskState> emitter) async {
+    emitter(TaskLoading());
     try {
       final result = await _add.call(
           params: events.task); // memanggil fungsi penambahan dari usecase
@@ -60,7 +61,7 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
         emitter(const TaskOperation(
             msg:
                 'data has been add')); // mengirimkan state operasi success jika data berhasil ditambahkan
-        add(GetTasksEvents()); // kembali pada event get task
+
       } else {
         emitter(TaskFailed(err: result.err!));
       }
@@ -69,22 +70,21 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
     }
   }
 
-  void _getTask(GetTasksEvents events, Emitter<TaskState> emitter) async {
+  bool _watching = false;
+  Future<void> _getTask(GetTasksEvents events, Emitter<TaskState> emitter) async {
+    if (_watching) return;
+    _watching = true;
+    emitter(TaskLoading());
     try {
-      await for (var data in _get.call()) {
-        // mengakses semua data yang berasal dari implementasi get data secara asynchronus
-        if (data.isNotEmpty) {
-          emitter(TaskSuccess(
-              task:
-                  data)); 
-        } else {
-          emitter(const TaskFailed(
-              err:
-                  "There are no tasks, please add tasks first")); // mengirimkan state failed dengan pesan penambahan tugas
-        }
-      }
+      await emitter.forEach<List<TaskEntities>>(
+        _get(),
+        onData: (tasks) => TaskSuccess(task: tasks),
+        onError: (Object error, StackTrace stackTrace) => TaskFailed(err: error.toString()),
+      );
     } catch (e) {
-      emitter(TaskFailed(err: 'Terjadi kesalahan: $e'));
+      if (!emitter.isDone) emitter(TaskFailed(err: e.toString()));
+    } finally {
+      _watching = false;
     }
   }
 }
