@@ -2,10 +2,10 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 class ColorsApp {
-  static Color kPrimary = const Color(0xFF2D63E9);
-  static Color white = const Color(0xFFFFFFFF);
-  static Color dark = const Color(0xFF000000);
-  static Color body = const Color(0xFFF1F2F4);
+  static const Color kPrimary = const Color(0xFF2D63E9);
+  static const Color white = const Color(0xFFFFFFFF);
+  static const Color dark = const Color(0xFF000000);
+  static const Color body = const Color(0xFFF1F2F4);
   static List<Color> random(int count) {
     Random random = Random();
     return List.generate(count, (index) {

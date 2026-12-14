@@ -249,13 +249,10 @@ class _TaskPageState extends State<TaskPage> {
             child: CircularProgressIndicator(),
           );
         } else if (state is TaskSuccess) {
-          print('panjang task : ${state.task!.length}');
           return StreamBuilder(
             stream: BlocProvider.of<TaskBloc>(context).dataStream,
             builder: (_, snapshot) {
-              print('koneksi : ${snapshot.connectionState}');
               final data = snapshot.data;
-              print('snapshot has data ? ${snapshot.hasData}');
               if (snapshot.hasData) {
                 return Expanded(
                   child: ListView.builder(
