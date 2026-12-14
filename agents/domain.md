@@ -1,0 +1,15 @@
+# Domain notes
+
+The product is a task-management app. The domain layer currently contains the task entity, repository contract, and task use cases for add, get, update, and delete operations.
+
+## Data and synchronization
+
+Firebase Firestore is the task persistence/synchronization technology. Data sources and repository implementation live under `remake/lib/data/`; keep backend-specific details there and preserve the domain contract at `remake/lib/domain/repository/`.
+
+The app also includes a Firebase Messaging data source for notifications. Exact collection names, task fields, synchronization edge cases, and notification behavior have not been audited in this context task; inspect the relevant code before relying on specifics.
+
+When changing behavior, keep repository and use-case contracts aligned with presentation state/events. Add or update behavior tests where practical. The only test file found in the quick check is `remake/test/widget_test.dart`.
+
+## Before extending task behavior
+
+Read the task entity and repository contract first, then the affected data source and BLoC flow. Do not infer validation rules, ordering guarantees, or offline behavior from folder names alone.
