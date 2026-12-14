@@ -1,3 +1,4 @@
+import 'package:remake/domain/task/recurrence.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:remake/domain/entities/task_entities.dart';
 
@@ -69,25 +70,31 @@ class TaskModels {
 }
 
 class TaskModelsData {
+  final Recurrence? recurrence;
+  final int? monthlyDay;
   final String title;
   final DateTime dateTime;
 
   const TaskModelsData({
+    this.recurrence,
+    this.monthlyDay,
     required String title,
     required DateTime dateTime,
   })  : title = title,
         dateTime = dateTime;
 
   factory TaskModelsData.fromEntity(TaskData entity) {
-    return TaskModelsData(title: entity.title, dateTime: entity.dateTime);
+    return TaskModelsData(title: entity.title, dateTime: entity.dateTime, recurrence: entity.recurrence, monthlyDay: entity.monthlyDay);
   }
 
   TaskData toEntity() {
-    return TaskData(title: title, dateTime: dateTime);
+    return TaskData(title: title, dateTime: dateTime, recurrence: recurrence, monthlyDay: monthlyDay);
   }
 
   factory TaskModelsData.fromMap(Map<String, dynamic> map) {
     return TaskModelsData(
+      recurrence: Recurrence.values.where((r) => r.name == map['recurrence']).firstOrNull,
+      monthlyDay: map['monthlyDay'] as int?,
       title: map['title'] ?? '',
       dateTime: DateTime.fromMillisecondsSinceEpoch(map['dateTime'] ?? 0),
     );
@@ -95,6 +102,8 @@ class TaskModelsData {
 
   Map<String, dynamic> toMap() {
     return {
+      'recurrence': recurrence?.name,
+      'monthlyDay': monthlyDay,
       'title': title,
       'dateTime': dateTime.millisecondsSinceEpoch,
     };
