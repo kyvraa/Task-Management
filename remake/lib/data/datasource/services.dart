@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:remake/data/models/task_models.dart';
+import 'package:remake/domain/task/recurrence.dart';
+import 'package:remake/domain/entities/task_entities.dart';
 
 // di file ini kita implementasikan logika service kita, jadi sederhana nya ,
 // file services adalah file yang bertangung jawab sebagai penguhubung antara aplikasi dengan sisi api
@@ -35,7 +37,24 @@ class DataServices {
       if (id == null) {
         throw ArgumentError('A task ID is required to update a task.');
       }
-      await _firestore.doc(id).update(updatedTask.toMap());
+      final reference = _firestore.doc(id);
+      await FirebaseFirestore.instance.runTransaction((transaction) async {
+        final previous = TaskModels.fromDoc(await transaction.get(reference));
+        final successor = _firestore.doc('recurring_$id');
+        final existing = await transaction.get(successor);
+        transaction.update(reference, updatedTask.toMap());
+        final data = updatedTask.task;
+        final rule = data.recurrence;
+        if (!previous.complete && updatedTask.complete && rule != null &&
+            !existing.exists) {
+          final anchor = data.monthlyDay ?? data.dateTime.day;
+          final next = TaskEntities(priority: updatedTask.priority,
+            task: TaskData(title: data.title,
+              dateTime: nextOccurrence(data.dateTime, rule, monthlyDay: anchor),
+              recurrence: rule, monthlyDay: anchor));
+          transaction.set(successor, TaskModels.fromEntity(next).toMap());
+        }
+      });
     } catch (e) {
       throw Exception('Gagal dalam mengupdate tugas : $e');
     }

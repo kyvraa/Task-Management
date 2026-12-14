@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:remake/domain/task/recurrence.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
@@ -19,6 +20,7 @@ class _AddButtonState extends State<AddButton> {
   final TextEditingController _tittleController = TextEditingController();
   final DateTime _now = DateTime.now();
   Priority? _selectedPriority;
+  Recurrence? _recurrence;
   DateTime? _selectedTime;
   DateTime? _selectedDate;
 
@@ -40,6 +42,7 @@ class _AddButtonState extends State<AddButton> {
   void _reset() {
     _tittleController.clear();
     _selectedPriority = null;
+    _recurrence = null;
     context.pop();
   }
 
@@ -85,12 +88,25 @@ class _AddButtonState extends State<AddButton> {
 
   Widget _buildField() {
     return SizedBox(
-      height: 180,
+      height: 230,
       width: SizeApp.kWidth(context),
       child: Padding(
         padding: const EdgeInsets.all(15),
         child: Stack(
           children: [
+            Positioned(top: 90, left: 0, right: 0,
+              child: StatefulBuilder(builder: (context, update) =>
+                DropdownButton<Recurrence>(
+                  hint: const Text('Does not repeat'),
+                  value: _recurrence,
+                  items: [
+                    const DropdownMenuItem<Recurrence>(
+                      value: null, child: Text('Does not repeat')),
+                    ...Recurrence.values.map((rule) => DropdownMenuItem(
+                      value: rule, child: Text(rule.name))),
+                  ],
+                  onChanged: (value) => update(() => _recurrence = value),
+                ))),
             Positioned(top: 0, left: 0, right: 0, child: _buildTaskTitleField()),
             Positioned(bottom: 0, left: 0, child: _buildBottomField()),
             Positioned(bottom: 0, right: 0, child: _buildSendButton())
@@ -270,6 +286,7 @@ class _AddButtonState extends State<AddButton> {
                   priority: _selectedPriority!,
                   task: TaskData(
                       title: _tittleController.text,
+                      recurrence: _recurrence,
                       dateTime: selectedDateTime))));
           _reset();
         },
