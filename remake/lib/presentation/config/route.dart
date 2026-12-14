@@ -1,3 +1,5 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:remake/presentation/task/bloc/export.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:remake/common/components/bottom/bottom.dart';
@@ -15,6 +17,16 @@ GoRouter goRouter() {
     navigatorKey: globalKey,
     initialLocation: pathEndpoint(endpoints: Endpoint.home),
     routes: [
+      GoRoute(path: '/task/:taskId', builder: (context, state) => Scaffold(
+        appBar: AppBar(title: const Text('Task')),
+        body: BlocBuilder<TaskBloc, TaskState>(builder: (context, tasks) {
+          if (tasks is! TaskSuccess) return const Center(child: CircularProgressIndicator());
+          final matches = tasks.task!.where((task) => task.id == state.pathParameters['taskId']);
+          if (matches.isEmpty) return const Center(child: Text('Task unavailable'));
+          final task = matches.first;
+          return ListTile(title: Text(task.task.title), subtitle: Text(task.task.dateTime.toLocal().toString()),
+            trailing: Icon(task.complete ? Icons.check_circle : Icons.schedule));
+        }))),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             BottomNav(shellBranch: navigationShell),
