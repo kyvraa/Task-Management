@@ -8,6 +8,7 @@ import 'package:remake/common/components/clip/clip.dart';
 import 'package:remake/common/style/colors/colors.dart';
 import 'package:remake/common/style/size/size.dart';
 import 'package:remake/domain/entities/task_entities.dart';
+import 'package:remake/domain/task/task_filter.dart';
 import 'package:remake/presentation/task/bloc/export.dart';
 
 class TaskPage extends StatefulWidget {
@@ -18,6 +19,34 @@ class TaskPage extends StatefulWidget {
 }
 
 class _TaskPageState extends State<TaskPage> {
+  String _query = '';
+  TaskStatus _status = TaskStatus.all;
+  Priority? _priority;
+  TaskSort _sort = TaskSort.due;
+  bool _overdueFirst = false;
+
+  Widget _filters() => Column(children: [
+    TextField(
+      decoration: const InputDecoration(labelText: 'Search tasks'),
+      onChanged: (v) => setState(() => _query = v),
+    ),
+    SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [
+      DropdownButton<TaskStatus>(value: _status, items: TaskStatus.values.map((v) =>
+        DropdownMenuItem(value: v, child: Text(v.name))).toList(),
+        onChanged: (v) => setState(() => _status = v!)),
+      const SizedBox(width: 12),
+      DropdownButton<int>(value: _priority?.index ?? -1, items: [
+        const DropdownMenuItem(value: -1, child: Text('All priorities')),
+        ...Priority.values.map((v) => DropdownMenuItem(value: v.index, child: Text(v.name))),
+      ], onChanged: (v) => setState(() => _priority = v == -1 ? null : Priority.values[v!])),
+      const SizedBox(width: 12),
+      DropdownButton<TaskSort>(value: _sort, items: TaskSort.values.map((v) =>
+        DropdownMenuItem(value: v, child: Text(v == TaskSort.created ? 'Created (input order)' : v.name))).toList(),
+        onChanged: (v) => setState(() => _sort = v!)),
+      FilterChip(label: const Text('Overdue first'), selected: _overdueFirst,
+        onSelected: (v) => setState(() => _overdueFirst = v)),
+    ])),
+  ]);
   @override
   void initState() {
     super.initState();
@@ -215,7 +244,7 @@ class _TaskPageState extends State<TaskPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const Text('Due today'),
+              const Text('Tasks · Uncategorized'),
               GestureDetector(
                   child: const Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -235,6 +264,7 @@ class _TaskPageState extends State<TaskPage> {
           const SizedBox(
             height: 10,
           ),
+          _filters(),
           _buildList()
         ],
       ),
@@ -252,8 +282,14 @@ class _TaskPageState extends State<TaskPage> {
           return StreamBuilder(
             stream: BlocProvider.of<TaskBloc>(context).dataStream,
             builder: (_, snapshot) {
-              final data = snapshot.data;
+              final data = snapshot.data == null ? null : filterTasks(
+                snapshot.data!, now: DateTime.now(), query: _query,
+                status: _status, priority: _priority, sort: _sort,
+                overdueFirst: _overdueFirst);
               if (snapshot.hasData) {
+                if (data!.isEmpty) {
+                  return const Expanded(child: Center(child: Text('No matching tasks')));
+                }
                 return Expanded(
                   child: ListView.builder(
                     itemCount: data!.length,
