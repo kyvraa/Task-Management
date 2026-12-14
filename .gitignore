@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+.idea/
+*.iml
+.env
+.env.*
+!.env.example
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase_options.dart
+**/firebase.json
+**/.dart_tool/
+**/build/
+**/coverage/

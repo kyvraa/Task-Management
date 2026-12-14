@@ -569,3 +569,8 @@ retained without suppressions; strict casts/inference/raw types deferred until
 SDK-backed audit. Both READMEs now document setup/run/test/build and limits.
 Broader R12 cleanup and R13 release validation remain open. Flutter unavailable;
 commands unverified and no passing CI result claimed.
+
+TASK-012 / R13 (2026-12-14): Hygiene subset complete: root ignore coverage,
+changelog/version policy and release checklist added. Existing version retained.
+No additional dead Dart files confirmed; placeholders removed in TASK-007.
+SDK, integration and platform release validation remain pending.

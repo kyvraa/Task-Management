@@ -20,3 +20,32 @@ throwing Firebase import stub without configuration, analyzes with fatal infos
 and warnings, then tests. Flutter Lints remains unsuppressed; strict language
 modes await SDK audit. Branch protection and platform/emulator checks remain
 separate. No local Flutter verification or passing CI result is claimed.
+
+## Release checklist
+
+TASK-012 / R13 (2026-12-14): hygiene prepared; release validation pending.
+
+1. Review branch diff and dependency lockfile; keep pubspec.lock tracked. Confirm
+   the toolchain against agents/dependency-baseline.md.
+2. Maintain remake/CHANGELOG.md under Unreleased. Select semantic versions:
+   major for incompatible changes, minor for features, patch for fixes. Update
+   version: x.y.z+build in remake/pubspec.yaml; increase build beyond the last
+   distributed build. Record build flag overrides. Date version notes when the
+   release is confirmed. Existing 1.0.0+1 is retained, without publication claims.
+3. From remake/ with Flutter installed, run flutter pub get, flutter analyze
+   and flutter test. Resolve failures and review CI for the release revision.
+4. Supply local Firebase configuration at README-documented locations. Validate
+   icons/fonts in a build. Run emulator/integration checks for CRUD, empty/error
+   states, navigation and offline/reconnect sync. Missing coverage remains an
+   open release gate. Reminders remain unavailable.
+5. Run flutter build <platform> for each distribution target on a suitable host.
+   Smoke-test startup, Firebase initialization and sync on representative devices.
+6. Align README claims and changelog with results. Review diffs/artifacts for
+   accidental configuration or generated output. Record revision, toolchain,
+   commands, outcomes and platform limitations as release evidence.
+
+Flutter is unavailable here; SDK checks remain unverified. Signing, credentials
+and publishing remain separate work. Root ignore rules cover local configuration,
+editor output, builds and coverage; they do not untrack existing files.
+No additional dead Dart files confirmed; placeholders were removed in TASK-007.
+Referenced helpers and observer are retained.
