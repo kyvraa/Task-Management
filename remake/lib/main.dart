@@ -6,7 +6,7 @@ import 'package:remake/data/datasource/notifications.dart';
 import 'package:remake/firebase_options.dart';
 import 'package:remake/injection.dart';
 import 'package:remake/observer.dart';
-import 'package:remake/presentation/bloc/export.dart';
+import 'package:remake/presentation/task/bloc/export.dart';
 import 'package:remake/presentation/config/route.dart';
 
 void main(List<String> args) async {
@@ -28,6 +28,14 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  final _router = goRouter();
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider<TaskBloc>(
@@ -35,7 +43,7 @@ class _MyAppState extends State<MyApp> {
       child: MaterialApp.router(
         theme: themeData(),
         debugShowCheckedModeBanner: false,
-        routerConfig: goRouter(),
+        routerConfig: _router,
         title: 'To-Do App',
       ),
     );

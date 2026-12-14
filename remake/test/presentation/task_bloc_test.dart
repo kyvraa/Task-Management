@@ -7,9 +7,9 @@ import 'package:remake/domain/usecase/add_usecase.dart';
 import 'package:remake/domain/usecase/update_usecase.dart';
 import 'package:remake/domain/usecase/delete_usecase.dart';
 import 'package:remake/domain/usecase/get_usecase.dart';
-import 'package:remake/presentation/bloc/task_bloc.dart';
-import 'package:remake/presentation/bloc/task_event.dart';
-import 'package:remake/presentation/bloc/task_state.dart';
+import 'package:remake/presentation/task/bloc/task_bloc.dart';
+import 'package:remake/presentation/task/bloc/task_event.dart';
+import 'package:remake/presentation/task/bloc/task_state.dart';
 
 class FakeRepository implements TaskRepository {
   final snapshots = StreamController<List<TaskEntities>>();

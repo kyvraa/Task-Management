@@ -1,6 +1,5 @@
 enum Endpoint {
   home,
-  addTask,
   profile,
   analytics,
   calendar
@@ -11,10 +10,6 @@ String pathEndpoint({required Endpoint endpoints, String? params}) {
   switch (endpoints) {
     case Endpoint.home:
       path = '/homepage';
-      break;
-
-    case Endpoint.addTask:
-      path = '/addTask'; 
       break;
 
     case Endpoint.profile:

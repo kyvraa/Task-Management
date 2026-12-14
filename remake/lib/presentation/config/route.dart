@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:remake/common/components/bottom/bottom.dart';
 import 'package:remake/constant/endpoint.dart';
-import 'package:remake/presentation/page/test1page.dart';
-import 'package:remake/presentation/page/test2page.dart';
-import 'package:remake/presentation/page/test3page.dart';
-import 'package:remake/presentation/view/view.dart';
+import 'package:remake/presentation/analytics/analytics_page.dart';
+import 'package:remake/presentation/calendar/calendar_page.dart';
+import 'package:remake/presentation/profile/profile_page.dart';
+import 'package:remake/presentation/task/pages/task_page.dart';
 
 
 final GlobalKey<NavigatorState> globalKey = GlobalKey();
@@ -23,7 +23,7 @@ GoRouter goRouter() {
             GoRoute(
               path: pathEndpoint(endpoints: Endpoint.home),
               pageBuilder: (context, state) => CustomTransitionPage(
-                child: const MyHomepage(),
+                child: const TaskPage(),
                 transitionsBuilder: (ctx, animation, secondary, child) {
                   const begin = 0.0;
                   const end = 1.0;
@@ -44,7 +44,7 @@ GoRouter goRouter() {
             GoRoute(
               path: pathEndpoint(endpoints: Endpoint.analytics),
               pageBuilder: (context, state) => CustomTransitionPage(
-                child: const Page1(),
+                child: const AnalyticsPage(),
                 transitionsBuilder: (ctx, animation, secondary, child) {
                   const begin = 0.0;
                   const end = 1.0;
@@ -65,7 +65,7 @@ GoRouter goRouter() {
             GoRoute(
               path: pathEndpoint(endpoints: Endpoint.calendar),
               pageBuilder: (context, state) => CustomTransitionPage(
-                child: const Page2(),
+                child: const CalendarPage(),
                 transitionsBuilder: (ctx, animation, secondary, child) {
                   const begin = 0.0;
                   const end = 1.0;
@@ -86,7 +86,7 @@ GoRouter goRouter() {
             GoRoute(
               path: pathEndpoint(endpoints: Endpoint.profile),
               pageBuilder: (context, state) => CustomTransitionPage(
-                child: const Page3(),
+                child: const ProfilePage(),
                 transitionsBuilder: (ctx, animation, secondary, child) {
                   const begin = 0.0;
                   const end = 1.0;

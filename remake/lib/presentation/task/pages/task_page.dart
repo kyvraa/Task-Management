@@ -8,16 +8,16 @@ import 'package:remake/common/components/clip/clip.dart';
 import 'package:remake/common/style/colors/colors.dart';
 import 'package:remake/common/style/size/size.dart';
 import 'package:remake/domain/entities/task_entities.dart';
-import 'package:remake/presentation/bloc/export.dart';
+import 'package:remake/presentation/task/bloc/export.dart';
 
-class MyHomepage extends StatefulWidget {
-  const MyHomepage({super.key});
+class TaskPage extends StatefulWidget {
+  const TaskPage({super.key});
 
   @override
-  State<MyHomepage> createState() => _MyHomepageState();
+  State<TaskPage> createState() => _TaskPageState();
 }
 
-class _MyHomepageState extends State<MyHomepage> {
+class _TaskPageState extends State<TaskPage> {
   @override
   void initState() {
     super.initState();

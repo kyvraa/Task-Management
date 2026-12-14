@@ -5,7 +5,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:remake/common/style/colors/colors.dart';
 import 'package:remake/common/style/size/size.dart';
 import 'package:remake/domain/entities/task_entities.dart';
-import 'package:remake/presentation/bloc/export.dart';
+import 'package:remake/presentation/task/bloc/export.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class AddButton extends StatefulWidget {
