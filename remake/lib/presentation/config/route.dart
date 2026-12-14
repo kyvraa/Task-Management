@@ -1,3 +1,5 @@
+import '../guest.dart';
+import '../../domain/task/transitions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:remake/presentation/task/bloc/export.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +11,6 @@ import 'package:remake/presentation/calendar/calendar_page.dart';
 import 'package:remake/presentation/profile/profile_page.dart';
 import 'package:remake/presentation/task/pages/task_page.dart';
 
-
 final GlobalKey<NavigatorState> globalKey = GlobalKey();
 
 GoRouter goRouter() {
@@ -17,16 +18,53 @@ GoRouter goRouter() {
     navigatorKey: globalKey,
     initialLocation: pathEndpoint(endpoints: Endpoint.home),
     routes: [
-      GoRoute(path: '/task/:taskId', builder: (context, state) => Scaffold(
-        appBar: AppBar(title: const Text('Task')),
-        body: BlocBuilder<TaskBloc, TaskState>(builder: (context, tasks) {
-          if (tasks is! TaskSuccess) return const Center(child: CircularProgressIndicator());
-          final matches = tasks.task!.where((task) => task.id == state.pathParameters['taskId']);
-          if (matches.isEmpty) return const Center(child: Text('Task unavailable'));
-          final task = matches.first;
-          return ListTile(title: Text(task.task.title), subtitle: Text(task.task.dateTime.toLocal().toString()),
-            trailing: Icon(task.complete ? Icons.check_circle : Icons.schedule));
-        }))),
+      for (final path in ['/welcome', '/auth'])
+        GoRoute(
+            path: path,
+            builder: (_, __) => GuestPage(welcome: path == '/welcome')),
+      GoRoute(
+          path: '/task/:taskId',
+          builder: (context, state) => Scaffold(
+              appBar: AppBar(title: const Text('Task')),
+              body: BlocBuilder<TaskBloc, TaskState>(builder: (context, tasks) {
+                if (tasks is TaskFailed)
+                  return const Center(child: Text('Unable to load task'));
+                if (tasks is! TaskSuccess)
+                  return const Center(child: CircularProgressIndicator());
+                final matches = tasks.task!
+                    .where((task) => task.id == state.pathParameters['taskId']);
+                if (matches.isEmpty)
+                  return const Center(child: Text('Task unavailable'));
+                final task = matches.first;
+                final due = task.task.dateTime.toLocal();
+                return ListView(padding: const EdgeInsets.all(16), children: [
+                  Text(task.task.title,
+                      style: Theme.of(context).textTheme.headlineSmall),
+                  Card(
+                      child: Column(children: [
+                    ListTile(
+                        leading: const Icon(Icons.schedule),
+                        title: Text(MaterialLocalizations.of(context)
+                            .formatFullDate(due)),
+                        subtitle:
+                            Text(TimeOfDay.fromDateTime(due).format(context))),
+                    ListTile(
+                        leading: const Icon(Icons.flag_outlined),
+                        title: Text(task.priority.name)),
+                    ListTile(
+                        leading: const Icon(Icons.repeat),
+                        title: Text(
+                            task.task.recurrence?.name ?? 'Does not repeat'))
+                  ])),
+                  FilledButton.icon(
+                      icon: Icon(task.complete ? Icons.undo : Icons.done),
+                      label:
+                          Text(task.complete ? 'Reopen task' : 'Mark complete'),
+                      onPressed: () => context.read<TaskBloc>().add(
+                          UpdateTasksEvemts(
+                              update: setCompletion(task, !task.complete))))
+                ]);
+              }))),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             BottomNav(shellBranch: navigationShell),
@@ -94,7 +132,7 @@ GoRouter goRouter() {
               ),
             ),
           ]),
-            StatefulShellBranch(routes: <RouteBase>[
+          StatefulShellBranch(routes: <RouteBase>[
             GoRoute(
               path: pathEndpoint(endpoints: Endpoint.profile),
               pageBuilder: (context, state) => CustomTransitionPage(
@@ -117,7 +155,6 @@ GoRouter goRouter() {
           ]),
         ],
       ),
-     
     ],
   );
 }

@@ -6,9 +6,9 @@ The product is a task-management app. The domain layer currently contains the ta
 
 Firebase Firestore is the task persistence/synchronization technology. Data sources and repository implementation live under `remake/lib/data/`; keep backend-specific details there and preserve the domain contract at `remake/lib/domain/repository/`.
 
-The app also includes a Firebase Messaging data source for notifications. Exact collection names, task fields, synchronization edge cases, and notification behavior have not been audited in this context task; inspect the relevant code before relying on specifics.
+The app uses Firebase Messaging and local notifications. See [the Firestore model](erd.md) for current storage and proposed owner isolation.
 
-When changing behavior, keep repository and use-case contracts aligned with presentation state/events. Add or update behavior tests where practical. The only test file found in the quick check is `remake/test/widget_test.dart`.
+When changing behavior, keep repository and use-case contracts aligned with presentation state/events. Add or update behavior tests where practical.
 
 ## Before extending task behavior
 
@@ -21,3 +21,5 @@ TASK-015 (partial): Calendar consumes TaskSuccess with a month view, due-date ma
 TASK-016: Pure domain/task/task_filter.dart combines title search, status, priority and category filtering, stable due/priority/created sorting, and optional overdue-first grouping. Category and creation metadata use optional adapters because the entity lacks those fields; defaults are Uncategorized and input order. Task page exposes search, status, priority, sort and overdue-first controls over the existing stream. Tests added in test/task_filter_test.dart; Flutter checks remain unverified because the SDK is unavailable.
 
 TASK-017: TaskData stores optional daily/weekly/monthly recurrence and a monthly day anchor. The add form offers recurrence. DataServices updates completion and creates a deterministic successor in one Firestore transaction on an incomplete-to-complete transition; repeated completion while the successor exists does not duplicate it. Next dates advance from the scheduled date, including overdue dates, preserving calendar time; monthly dates clamp to month end and retain the anchor. Existing documents without recurrence remain nonrecurring. Date calculation tests were added; Flutter execution and Firestore integration checks remain unverified. Deleting the successor allows a later reopen/completion to recreate it.
+
+TASK-018 moves the successor decision into domain/task/transitions.dart. Pending and completed can transition in either direction. Repeating the same status is idempotent. Reopening leaves existing successors intact. Overdue is derived and stays a subset of pending. Analytics groups completed tasks using the calendar helper and counts distinct consecutive scheduled days. Reopening removes that occurrence from the totals. The mobile reminder plan includes only pending tasks with nonblank IDs and strictly future deadlines converted to UTC. Each snapshot replaces schedules by ID and cancels obsolete IDs. TaskBloc restores the last live snapshot after mutation feedback. See [view coverage](view-coverage.md) for entry points.
