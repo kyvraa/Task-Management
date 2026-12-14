@@ -31,10 +31,11 @@ one with the corresponding slice in `agents/refactor-plan.md`.
   `agents/refactor-plan.md`. They should be upgraded only after selecting a
   supported Flutter/Dart matrix and adding tests, with the FlutterFire packages
   upgraded as a compatible group.
-- `domain/repository/tasks_repository.dart` imports and returns
-  `data/models/task_models.dart`; `domain/usecase/get_usecase.dart` does the
-  same. The domain entity also owns Firestore-style `toMap` serialization and
-  imports Flutter material. This is a verified layer-boundary violation.
+- TASK-R03 is partially complete (TASK-004): the domain repository and get use
+  case use `TaskEntities`, and data models explicitly map to/from domain values
+  while owning Firestore serialization. No domain file should import `data/`.
+  Mapping tests, malformed stored-value validation, and Firestore document-ID
+  behavior still need verification; Flutter checks are unavailable on this VM.
 - Firestore mapping assumes specific dynamic field types, and the repository's
   stream `try/catch`, `handleError`, and timeout do not define reliable async
   error semantics. Offline persistence, pending-write visibility, ordering,

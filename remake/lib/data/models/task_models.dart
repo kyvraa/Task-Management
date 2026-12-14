@@ -15,14 +15,18 @@ Priority _convert(String priority) {
   }
 }
 
-class TaskModels extends TaskEntities {
-  // membuat class model untuk berinteraksi dengan api
+class TaskModels {
+  final bool complete;
+  final String? id;
+  final Priority priority;
+  final TaskModelsData task;
+
   const TaskModels({
-    bool complete = false,
-    String id = '',
+    this.complete = false,
+    this.id,
     required Priority priority,
-    required TaskData task,
-  }) : super(complete: complete, id: id, priority: priority, task: task);
+    required this.task,
+  }) : priority = priority;
 
   factory TaskModels.fromDoc(DocumentSnapshot doc) {
     // membuat metode factory , untuk mengambil data dari document
@@ -35,20 +39,64 @@ class TaskModels extends TaskEntities {
       task: TaskModelsData.fromMap(data?['task'] ?? {}),
     );
   }
+
+  factory TaskModels.fromEntity(TaskEntities entity) {
+    return TaskModels(
+      complete: entity.complete,
+      id: entity.id,
+      priority: entity.priority,
+      task: TaskModelsData.fromEntity(entity.task),
+    );
+  }
+
+  TaskEntities toEntity() {
+    return TaskEntities(
+      complete: complete,
+      id: id,
+      priority: priority,
+      task: task.toEntity(),
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'complete': complete,
+      'priority': priority.toString().split('.').last,
+      'id': id,
+      'task': task.toMap(),
+    };
+  }
 }
 
-class TaskModelsData extends TaskData {
+class TaskModelsData {
+  final String title;
+  final DateTime dateTime;
+
   const TaskModelsData({
     required String title,
-    required DateTime time,
-  }) : super(
-          title: title,
-          dateTime: time,
-        );
+    required DateTime dateTime,
+  })  : title = title,
+        dateTime = dateTime;
+
+  factory TaskModelsData.fromEntity(TaskData entity) {
+    return TaskModelsData(title: entity.title, dateTime: entity.dateTime);
+  }
+
+  TaskData toEntity() {
+    return TaskData(title: title, dateTime: dateTime);
+  }
 
   factory TaskModelsData.fromMap(Map<String, dynamic> map) {
     return TaskModelsData(
-        title: map['title'] ?? '',
-        time: DateTime.fromMillisecondsSinceEpoch(map['dateTime'] ?? 0));
+      title: map['title'] ?? '',
+      dateTime: DateTime.fromMillisecondsSinceEpoch(map['dateTime'] ?? 0),
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'title': title,
+      'dateTime': dateTime.millisecondsSinceEpoch,
+    };
   }
 }
