@@ -10,23 +10,18 @@ import 'package:remake/presentation/task/bloc/export.dart';
 
 final ls = GetIt.instance;
 
+/// Registers task services, use cases and the task BLoC.
 Future<void> injectionInit() async {
-  // service
   ls.registerSingleton<DataServices>(
-      DataServices()); // mendaftarkan class service kedalam get it
+      DataServices());
 
-  // repository
   ls.registerSingleton<TaskRepository>(TasksRepositoryImpl(
-      ls())); // mendaftarkan class repository kedalam get it
-
-  // usecase
+      ls()));
 
   ls.registerSingleton<AddTaskUsecaseImpl>(AddTaskUsecaseImpl(ls()));
   ls.registerSingleton<UpdateTaskUsecaseImpl>(UpdateTaskUsecaseImpl(ls()));
   ls.registerSingleton<DeleteTaskUsecaseImpl>(DeleteTaskUsecaseImpl(ls()));
   ls.registerSingleton<GetTaskUsecaseImpl>(GetTaskUsecaseImpl(ls()));
-
-  // bloc
 
   ls.registerFactory<TaskBloc>(() => TaskBloc(ls(), ls(), ls(), ls()));
 }

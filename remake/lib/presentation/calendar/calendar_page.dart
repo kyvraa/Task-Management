@@ -4,6 +4,7 @@ import 'package:table_calendar/table_calendar.dart';
 import 'package:remake/domain/calendar/task_calendar.dart';
 import 'package:remake/presentation/task/bloc/export.dart';
 
+/// Displays tasks by local calendar day.
 class CalendarPage extends StatefulWidget {
   const CalendarPage({super.key});
   @override

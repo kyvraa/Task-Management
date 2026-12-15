@@ -1,6 +1,7 @@
-import '../entities/task_entities.dart';
-import 'recurrence.dart';
+import 'package:remake/domain/entities/task_entities.dart';
+import 'package:remake/domain/task/recurrence.dart';
 
+/// Returns the task with the requested completion status.
 TaskEntities setCompletion(TaskEntities current, bool completed) =>
     current.complete == completed
         ? current
@@ -10,6 +11,7 @@ TaskEntities setCompletion(TaskEntities current, bool completed) =>
             priority: current.priority,
             complete: completed);
 
+/// Builds the next occurrence only when a recurring task becomes complete.
 /// The transaction checks whether this occurrence has already been stored.
 TaskEntities? successorFor(TaskEntities before, TaskEntities after) {
   if (before.id != after.id) throw ArgumentError('Task identity changed');

@@ -1,10 +1,12 @@
-import '../entities/task_entities.dart';
+import 'package:remake/domain/entities/task_entities.dart';
 
+/// Returns local midnight for the day containing [value].
 DateTime calendarDay(DateTime value) {
   final d = value.toLocal();
   return DateTime(d.year, d.month, d.day);
 }
 
+/// Checks whether an incomplete task is past its deadline.
 bool isTaskOverdue(TaskEntities task, DateTime now) =>
     !task.complete && task.task.dateTime.isBefore(now);
 

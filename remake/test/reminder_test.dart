@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remake/domain/services/reminder_service.dart';
 
+/// Tests reminder behavior.
 void main() {
   test('absolute deadline boundaries and precision', () {
     final now = DateTime.utc(2026);

@@ -1,8 +1,10 @@
 import 'package:remake/domain/task/recurrence.dart';
 import 'package:equatable/equatable.dart';
 
+/// Importance assigned to a task.
 enum Priority { low, medium, high }
 
+/// A task with its identity, priority and completion status.
 class TaskEntities extends Equatable {
   final bool complete;
   final Priority priority;
@@ -20,6 +22,7 @@ class TaskEntities extends Equatable {
   List<Object?> get props => [complete, id, priority, task];
 }
 
+/// Title, due time and recurrence settings for a task.
 class TaskData extends Equatable {
   final Recurrence? recurrence;
   final int? monthlyDay;
@@ -36,5 +39,6 @@ class TaskData extends Equatable {
   @override
   List<Object?> get props => [title, dateTime, recurrence, monthlyDay];
 
+  /// Whether the title contains no characters.
   bool get isEmpty => title.isEmpty;
 }

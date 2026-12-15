@@ -5,45 +5,21 @@ import 'package:remake/domain/usecase/add_usecase.dart';
 import 'package:remake/domain/usecase/delete_usecase.dart';
 import 'package:remake/domain/usecase/get_usecase.dart';
 import 'package:remake/domain/usecase/update_usecase.dart';
-import 'export.dart';
+import 'package:remake/presentation/task/bloc/export.dart';
 
-import 'dart:async';
-
+/// Coordinates task writes and forwards live repository snapshots.
 class TaskBloc extends Bloc<TaskEvent, TaskState> {
-  final AddTaskUsecaseImpl _add; // mengambil usecase dari implementasi add
-  final UpdateTaskUsecaseImpl
-      _update; // mengambil usecase dari implementasi update
-  final DeleteTaskUsecaseImpl
-      _delete; // mengambil usecase dari implementasi delete
-  final GetTaskUsecaseImpl _get; // mengambil usecase dari implemetasi get
-
-  Stream<List<TaskEntities>> get dataStream => stream
-      .where((state) => state is TaskSuccess)
-      .map((state) => state.task!); // meng'get data dari hasil stream _get
-
-  Stream<String> get allTask {
-    return dataStream.map((event) => event.length
-        .toString()); // meng'get panjang dari data hasil data stream
-  }
-
-  Stream<String> get filterTime {
-    // meng'get data dari datastream dan memfilter jumlah data berdasarkan waktu pada hari ini
-    DateTime now = DateTime.now();
-    return dataStream.map((event) => event
-        .where((element) =>
-            element.task.dateTime.year == now.year &&
-            element.task.dateTime.month == now.month &&
-            element.task.dateTime.day == now.day)
-        .length
-        .toString());
-  }
+  final AddTaskUsecaseImpl _add;
+  final UpdateTaskUsecaseImpl _update;
+  final DeleteTaskUsecaseImpl _delete;
+  final GetTaskUsecaseImpl _get;
 
   TaskBloc(this._add, this._get, this._delete, this._update)
       : super(TaskInitial()) {
-    on<AddTasksEvents>(_addTask); // menambahkan event add task
-    on<UpdateTasksEvemts>(_updateTask); // menambahkan event update task
-    on<DeleteTasksEvents>(_deleteTask); // menambahkan event delete task
-    on<GetTasksEvents>(_getTask); // menambahkan event get task
+    on<AddTasksEvents>(_addTask);
+    on<UpdateTasksEvemts>(_updateTask);
+    on<DeleteTasksEvents>(_deleteTask);
+    on<GetTasksEvents>(_getTask);
   }
 
   void _updateTask(UpdateTasksEvemts events, Emitter<TaskState> emitter) async {
@@ -78,12 +54,11 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
     emitter(TaskLoading());
     try {
       final result = await _add.call(
-          params: events.task); // memanggil fungsi penambahan dari usecase
+          params: events.task);
       if (result is DataSuccess) {
-        // mengecek apakah status data bersifat success
         emitter(const TaskOperation(
             msg:
-                'data has been add')); // mengirimkan state operasi success jika data berhasil ditambahkan
+                'data has been add'));
       } else {
         emitter(TaskFailed(err: result.err!));
       }

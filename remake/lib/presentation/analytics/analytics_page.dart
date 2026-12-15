@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:remake/domain/analytics/task_analytics.dart';
 import 'package:remake/presentation/task/bloc/export.dart';
 
+/// Displays statistics derived from live task snapshots.
 class AnalyticsPage extends StatefulWidget {
   const AnalyticsPage({super.key});
   @override

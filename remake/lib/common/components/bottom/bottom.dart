@@ -4,7 +4,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:remake/common/components/add/add.dart';
 import 'package:remake/common/style/colors/colors.dart';
 
-
+/// Switches between branches of the navigation shell.
 class BottomNav extends StatelessWidget {
  final StatefulNavigationShell shellBranch;
 
@@ -12,7 +12,7 @@ class BottomNav extends StatelessWidget {
       : super(key: key ?? const ValueKey<String>('bottomnav'));
   @override
   Widget build(BuildContext context) {
-    return 
+    return
 Scaffold(
       backgroundColor: ColorsApp.body,
       body: shellBranch,
@@ -49,5 +49,3 @@ Scaffold(
   }
 
   }
-
-

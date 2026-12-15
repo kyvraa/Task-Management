@@ -1,5 +1,7 @@
+/// Supported intervals between task occurrences.
 enum Recurrence { daily, weekly, monthly }
 
+/// Advances a deadline while preserving the preferred monthly day.
 DateTime nextOccurrence(DateTime due, Recurrence rule, {int? monthlyDay}) {
   final make = due.isUtc ? DateTime.utc : DateTime.new;
   if (rule != Recurrence.monthly) {

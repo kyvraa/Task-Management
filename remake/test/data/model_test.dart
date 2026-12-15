@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remake/domain/entities/task_entities.dart';
 import 'package:remake/data/models/task_models.dart';
+/// Tests model behavior.
 void main() {
   for (final priority in Priority.values) {
     test('maps ${priority.name} with identity, completion and date', () {

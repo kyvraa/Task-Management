@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remake/domain/entities/task_entities.dart';
 
+/// Tests entity behavior.
 void main() {
   test('task details compare by value and identify empty titles', () {
     final date = DateTime.utc(2026);

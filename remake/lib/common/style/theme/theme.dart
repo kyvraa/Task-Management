@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import '../colors/colors.dart';
-import '../font/font.dart';
+import 'package:remake/common/style/colors/colors.dart';
+import 'package:remake/common/style/font/font.dart';
 
+/// Builds the shared Material theme.
 ThemeData themeData() => ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(seedColor: ColorsApp.kPrimary),

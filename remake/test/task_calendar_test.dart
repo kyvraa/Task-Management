@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:remake/domain/calendar/task_calendar.dart';
 import 'package:remake/domain/entities/task_entities.dart';
 
+/// Tests task calendar behavior.
 void main() {
   TaskEntities task(DateTime date, {bool complete = false}) => TaskEntities(
     priority: Priority.low, complete: complete,

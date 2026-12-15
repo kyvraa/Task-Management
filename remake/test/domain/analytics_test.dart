@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:remake/domain/analytics/task_analytics.dart';
 import 'package:remake/domain/entities/task_entities.dart';
 
+/// Tests analytics behavior.
 void main() {
   const calculate = CalculateTaskAnalytics();
   final now = DateTime(2026, 1, 1);

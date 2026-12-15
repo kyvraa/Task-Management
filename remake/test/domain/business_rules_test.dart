@@ -5,6 +5,7 @@ import 'package:remake/domain/task/recurrence.dart';
 import 'package:remake/domain/services/reminder_service.dart';
 import 'package:remake/domain/analytics/task_analytics.dart';
 
+/// Tests business rules behavior.
 void main() {
   final now = DateTime(2024, 1, 31, 9);
   TaskEntities item(String? id, DateTime due, {Recurrence? rule}) =>

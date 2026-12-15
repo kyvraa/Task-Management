@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:remake/domain/calendar/task_calendar.dart';
 import 'package:remake/presentation/task/bloc/export.dart';
 
+/// Shows the user profile and task summary.
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
   @override

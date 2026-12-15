@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// Builds the app's typography styles.
 TextTheme textTheme() {
   return const TextTheme(
     titleLarge: TextStyle(
@@ -17,6 +18,6 @@ TextTheme textTheme() {
       fontWeight: FontWeight.w300,
       fontFamily: 'Lexend',
     ),
-    
-  ); 
+
+  );
 }

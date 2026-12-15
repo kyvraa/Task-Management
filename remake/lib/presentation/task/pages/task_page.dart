@@ -7,6 +7,7 @@ import 'package:remake/domain/entities/task_entities.dart';
 import 'package:remake/domain/task/task_filter.dart';
 import 'package:remake/presentation/task/bloc/export.dart';
 
+/// Displays the live task list with search and filters.
 class TaskPage extends StatefulWidget {
   const TaskPage({super.key});
 

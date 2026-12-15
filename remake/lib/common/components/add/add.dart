@@ -4,6 +4,7 @@ import 'package:remake/domain/entities/task_entities.dart';
 import 'package:remake/domain/task/recurrence.dart';
 import 'package:remake/presentation/task/bloc/export.dart';
 
+/// Opens the task creation form.
 class AddButton extends StatelessWidget {
   const AddButton({super.key});
   @override

@@ -2,6 +2,7 @@ import 'package:remake/core/usecase/usecase.dart';
 import 'package:remake/domain/entities/task_entities.dart';
 import 'package:remake/domain/repository/tasks_repository.dart';
 
+/// Subscribes to repository task updates.
 class GetTaskUsecaseImpl
     implements Usecase2<List<TaskEntities>, void> {
   final TaskRepository _repository;

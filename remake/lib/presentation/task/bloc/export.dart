@@ -1,3 +1,3 @@
-export 'task_bloc.dart';
-export 'task_event.dart';
-export 'task_state.dart';
+export 'package:remake/presentation/task/bloc/task_bloc.dart';
+export 'package:remake/presentation/task/bloc/task_event.dart';
+export 'package:remake/presentation/task/bloc/task_state.dart';

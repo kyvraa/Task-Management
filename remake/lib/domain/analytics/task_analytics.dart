@@ -1,8 +1,10 @@
-import "../calendar/task_calendar.dart";
-import '../entities/task_entities.dart';
+import 'package:remake/domain/calendar/task_calendar.dart';
+import 'package:remake/domain/entities/task_entities.dart';
 
+/// Calculates task counts and completion trends.
 class CalculateTaskAnalytics {
   const CalculateTaskAnalytics();
+  /// Counts tasks by status and priority and computes the completion streak.
   Map<String, int> call(List<TaskEntities> tasks,
       {required DateTime now, int days = 7}) {
     final today = calendarDay(now);

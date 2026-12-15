@@ -1,5 +1,5 @@
-import '../guest.dart';
-import '../../domain/task/transitions.dart';
+import 'package:remake/presentation/guest.dart';
+import 'package:remake/domain/task/transitions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:remake/presentation/task/bloc/export.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +13,7 @@ import 'package:remake/presentation/task/pages/task_page.dart';
 
 final GlobalKey<NavigatorState> globalKey = GlobalKey();
 
+/// Builds the navigation shell and task routes.
 GoRouter goRouter() {
   return GoRouter(
     navigatorKey: globalKey,
