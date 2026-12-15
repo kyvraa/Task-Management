@@ -1,9 +1,12 @@
-import '../entities/task_entities.dart';
-import '../calendar/task_calendar.dart';
+import 'package:remake/domain/entities/task_entities.dart';
+import 'package:remake/domain/calendar/task_calendar.dart';
 
+/// Selects tasks by completion status.
 enum TaskStatus { all, pending, completed }
+/// Selects the ordering for filtered tasks.
 enum TaskSort { due, priority, created }
 
+/// Applies the search and filter criteria and orders matching tasks.
 /// Missing category metadata means Uncategorized; missing creation metadata
 /// preserves input order. Adapters allow metadata without schema changes.
 List<TaskEntities> filterTasks(Iterable<TaskEntities> tasks, {

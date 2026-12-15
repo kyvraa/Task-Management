@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remake/domain/task/recurrence.dart';
 
+/// Tests recurrence behavior.
 void main() {
   test('daily and weekly cross year boundaries preserving time', () {
     final due = DateTime.utc(2026, 12, 31, 9, 30);

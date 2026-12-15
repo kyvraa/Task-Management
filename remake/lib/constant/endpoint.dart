@@ -1,11 +1,13 @@
+/// Destinations in the main navigation shell.
 enum Endpoint {
   home,
   profile,
   analytics,
   calendar
-} 
+}
 
-String pathEndpoint({required Endpoint endpoints, String? params}) {
+/// Returns the route path for a navigation destination.
+String pathEndpoint({required Endpoint endpoints}) {
   String path = '';
   switch (endpoints) {
     case Endpoint.home:

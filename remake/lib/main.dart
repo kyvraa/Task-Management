@@ -14,6 +14,7 @@ import 'package:remake/observer.dart';
 import 'package:remake/presentation/task/bloc/export.dart';
 import 'package:remake/presentation/config/route.dart';
 
+/// Initializes Firebase and dependencies before mounting the app.
 void main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = MyBlocObserver();
@@ -26,6 +27,7 @@ void main(List<String> args) async {
   runApp(const MyApp());
 }
 
+/// Owns routing, messaging and reminder subscriptions.
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
@@ -82,6 +84,7 @@ class _MyAppState extends State<MyApp> {
     } catch (_) {/* Notifications must not prevent task access. */}
   }
 
+  /// Cancels messaging subscriptions.
   @override
   void dispose() {
     _tasks?.cancel();

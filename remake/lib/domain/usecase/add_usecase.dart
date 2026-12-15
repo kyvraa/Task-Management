@@ -3,6 +3,7 @@ import 'package:remake/core/usecase/usecase.dart';
 import 'package:remake/domain/entities/task_entities.dart';
 import 'package:remake/domain/repository/tasks_repository.dart';
 
+/// Validates a new task before saving it.
 class AddTaskUsecaseImpl implements Usecase<DataState<void>, TaskEntities> {
   final TaskRepository _repository;
   const AddTaskUsecaseImpl(this._repository);

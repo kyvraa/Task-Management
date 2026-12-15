@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+/// Shows onboarding or account information for guests.
 class GuestPage extends StatelessWidget {
   const GuestPage({super.key, required this.welcome});
   final bool welcome;

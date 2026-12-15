@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remake/data/datasource/push_payload.dart';
+/// Tests push payload behavior.
 void main() {
   test('rejects invalid IDs', () {
     expect(PushPayload.parse({}), isNull);

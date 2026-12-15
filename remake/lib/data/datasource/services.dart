@@ -2,34 +2,32 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:remake/data/models/task_models.dart';
 import 'package:remake/domain/task/transitions.dart';
 
-// di file ini kita implementasikan logika service kita, jadi sederhana nya ,
-// file services adalah file yang bertangung jawab sebagai penguhubung antara aplikasi dengan sisi api
-
+/// Reads and writes task documents in Firestore.
 class DataServices {
-  // membuat collection baru fireabase dengan nama task.
   final CollectionReference _firestore =
       FirebaseFirestore.instance.collection('task');
 
-  // membuat fungsi penambahan data
+  /// Stores a new task.
   Future<void> addTask(TaskModels task) async {
     try {
       await _firestore.add(task.toMap());
-      // jadi di firebase kita akan membuat data map baru sesuai struktur map kita.
     } catch (e) {
       throw Exception('Gagal dalam menambahkan tugas : $e');
     }
   }
 
+  /// Deletes the task identified by [id].
   Future<void> deleteTask(String id) async {
     try {
       await _firestore
           .doc(id)
-          .delete(); // menghapus data sesuai id yang sesuai pada firebase.
+          .delete();
     } catch (e) {
       throw Exception('Gagal dalam menghapus data : $e');
     }
   }
 
+  /// Persists changes to an existing task.
   Future<void> updateTask(TaskModels updatedTask) async {
     try {
       final id = updatedTask.id;
@@ -53,12 +51,12 @@ class DataServices {
     }
   }
 
+  /// Streams the current task list and subsequent changes.
   Stream<List<TaskModels>> getTasks() {
     try {
       return _firestore.snapshots().map((event) => event.docs
           .map((e) => TaskModels.fromDoc(e))
-          .toList()); // disini kita mengembalikan nilai list mengunakan konsep stream , jadi data yang dikirim akan masuk secara stream , maksudnya ,
-      // data yang baru ditambahkan / dihapus / selebihnya akan di tunggu selama data tersebut masih ada.
+          .toList());
     } catch (e) {
       if (e is FirebaseException && e.code == 'permission-denied') {
         throw Exception('Maaf anda tidak punya akses mengambil data');

@@ -11,6 +11,7 @@ import 'package:remake/presentation/task/bloc/task_bloc.dart';
 import 'package:remake/presentation/task/bloc/task_event.dart';
 import 'package:remake/presentation/task/bloc/task_state.dart';
 
+/// Supplies controlled task updates for BLoC tests.
 class FakeRepository implements TaskRepository {
   final snapshots = StreamController<List<TaskEntities>>();
   DataState<void> result = const DataSuccess<void>(null);
@@ -25,6 +26,7 @@ class FakeRepository implements TaskRepository {
   @override
   Stream<List<TaskEntities>> getTasks() { watches++; return snapshots.stream; }
 }
+/// Tests task bloc behavior.
 void main() {
   late FakeRepository repo;
   late TaskBloc bloc;

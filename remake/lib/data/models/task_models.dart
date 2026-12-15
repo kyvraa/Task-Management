@@ -2,7 +2,6 @@ import 'package:remake/domain/task/recurrence.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:remake/domain/entities/task_entities.dart';
 
-// membuat fungsi untuk mengconvert enum kedalam string , agar dapat diterima kedalam colecction firebase
 Priority _convert(String priority) {
   switch (priority) {
     case "low":
@@ -16,6 +15,7 @@ Priority _convert(String priority) {
   }
 }
 
+/// Firestore representation of a task document.
 class TaskModels {
   final bool complete;
   final String? id;
@@ -29,8 +29,8 @@ class TaskModels {
     required this.task,
   }) : priority = priority;
 
+  /// Reads task fields and identity from a Firestore document.
   factory TaskModels.fromDoc(DocumentSnapshot doc) {
-    // membuat metode factory , untuk mengambil data dari document
     final Map<String, dynamic>? data = doc.data() as Map<String, dynamic>?;
 
     return TaskModels(
@@ -41,6 +41,7 @@ class TaskModels {
     );
   }
 
+  /// Copies domain values into the storage model.
   factory TaskModels.fromEntity(TaskEntities entity) {
     return TaskModels(
       complete: entity.complete,
@@ -50,6 +51,7 @@ class TaskModels {
     );
   }
 
+  /// Converts stored fields to their domain representation.
   TaskEntities toEntity() {
     return TaskEntities(
       complete: complete,
@@ -59,6 +61,7 @@ class TaskModels {
     );
   }
 
+  /// Serializes the fields for Firestore.
   Map<String, dynamic> toMap() {
     return {
       'complete': complete,
@@ -69,6 +72,7 @@ class TaskModels {
   }
 }
 
+/// Stored title, deadline and recurrence details.
 class TaskModelsData {
   final Recurrence? recurrence;
   final int? monthlyDay;
@@ -83,14 +87,17 @@ class TaskModelsData {
   })  : title = title,
         dateTime = dateTime;
 
+  /// Copies domain values into the storage model.
   factory TaskModelsData.fromEntity(TaskData entity) {
     return TaskModelsData(title: entity.title, dateTime: entity.dateTime, recurrence: entity.recurrence, monthlyDay: entity.monthlyDay);
   }
 
+  /// Converts stored fields to their domain representation.
   TaskData toEntity() {
     return TaskData(title: title, dateTime: dateTime, recurrence: recurrence, monthlyDay: monthlyDay);
   }
 
+  /// Decodes the nested task details.
   factory TaskModelsData.fromMap(Map<String, dynamic> map) {
     return TaskModelsData(
       recurrence: Recurrence.values.where((r) => r.name == map['recurrence']).firstOrNull,
@@ -100,6 +107,7 @@ class TaskModelsData {
     );
   }
 
+  /// Serializes the fields for Firestore.
   Map<String, dynamic> toMap() {
     return {
       'recurrence': recurrence?.name,
