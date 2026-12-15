@@ -1,0 +1,65 @@
+import 'package:task_management/core/resource/datastate.dart';
+import 'package:task_management/data/datasource/services.dart';
+import 'package:task_management/data/models/task_models.dart';
+import 'package:task_management/domain/entities/task_entities.dart';
+import 'package:task_management/domain/repository/tasks_repository.dart';
+
+/// Maps stored tasks and write results to domain types.
+class TasksRepositoryImpl implements TaskRepository {
+  final DataServices _services;
+
+  const TasksRepositoryImpl(this._services);
+
+  /// Stores a new task.
+  @override
+  Future<DataState<void>> addTask(TaskEntities data) async {
+    try {
+      await _services.addTask(TaskModels.fromEntity(data));
+      return const DataSuccess(
+          null);
+    } catch (e) {
+      return DataFailed(e.toString());
+    }
+  }
+
+  /// Deletes the task identified by [id].
+  @override
+  Future<DataState<void>> deleteTask(String id) async {
+    try {
+      await _services.deleteTask(id);
+      return const DataSuccess(
+          null);
+    } catch (e) {
+      return DataFailed(e.toString());
+    }
+  }
+
+  /// Persists changes to an existing task.
+  @override
+  Future<DataState<void>> updateTask(TaskEntities data) async {
+    try {
+      await _services.updateTask(TaskModels.fromEntity(data));
+      return const DataSuccess(
+          null);
+    } catch (e) {
+      return DataFailed(e.toString());
+    }
+  }
+
+  /// Streams the current task list and subsequent changes.
+  @override
+  Stream<List<TaskEntities>> getTasks() {
+    try {
+      final tasksStream = _services.getTasks();
+      return tasksStream.map(
+        (tasks) => tasks.map((task) => task.toEntity()).toList(),
+      )
+        ..handleError((err) {
+          throw Exception('Error: $err');
+        }).timeout(const Duration(seconds: 10),
+            onTimeout: (sink) => Exception('error : $sink'));
+    } catch (e) {
+      throw Exception(e.toString());
+    }
+  }
+}

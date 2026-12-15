@@ -1,6 +1,6 @@
 # Architecture
 
-The Flutter package is `remake/`. Its `lib/` tree is clean-architecture-like, with data access, domain contracts/use cases, and presentation separated by folder.
+The Flutter package is the repository root. Its `lib/` tree is clean-architecture-like, with data access, domain contracts/use cases, and presentation separated by folder.
 
 ## Current responsibilities
 

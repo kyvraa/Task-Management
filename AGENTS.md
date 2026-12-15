@@ -1,26 +1,26 @@
 # Task Management
 
-Public Flutter task app with Firebase Firestore real-time sync. The Flutter package lives in `remake/` and is named `remake`.
+Public Flutter task app with Firebase Firestore real-time sync. The Flutter package lives in the repository root and is named `task_management`.
 
 ## Stack and architecture
 
-- Flutter / Dart 3 (`>=3.1.0 <4.0.0`); dependencies and assets are declared in `remake/pubspec.yaml`.
+- Flutter / Dart 3 (`>=3.1.0 <4.0.0`); dependencies and assets are declared in `pubspec.yaml`.
 - Firebase Core, Cloud Firestore and Messaging; `flutter_bloc` for presentation state, `get_it` for dependency injection, and `go_router` for routing.
 - Existing code uses clean-architecture-like `data`, `domain`, and `presentation` layers. The presentation layer currently uses BLoC; MVVM alignment is a proposal, not the current architecture.
-- Supported platform directories are present under `remake/` for Android, iOS, Linux, macOS, web, and Windows.
+- Supported platform directories are present at the repository root for Android, iOS, Linux, macOS, web, and Windows.
 
 ## Essential rules
 
 - Work on the assigned task branch. Never commit to `main`; do not switch branches, commit, or push unless explicitly requested.
 - Do not add secrets or Firebase configuration values to source control, documentation, logs, or examples. Refer to configuration by location/name only.
 - Write and maintain repository documentation in English.
-- Keep changes within the requested scope. The Flutter app is nested under `remake/`; run package commands there.
+- Keep changes within the requested scope. The Flutter app is located at the repository root; run package commands there.
 - Preserve the existing BLoC flow unless a task explicitly changes it. Keep data access in data, business contracts in domain, and UI/state orchestration in presentation.
 - Load only the context file needed for the task, using the table below.
 
 ## Verification commands
 
-Flutter SDK is unavailable on this VM; every command below is documented but **not verified here**. Run from `remake/` when an SDK is available.
+Flutter SDK is unavailable on this VM; every command below is documented but **not verified here**. Run from the repository root when an SDK is available.
 
 | Purpose | Command |
 |---|---|

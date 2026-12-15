@@ -1,17 +1,17 @@
 # Task Management
 
-Flutter task app using Firestore and BLoC. Package root: remake/; name: remake.
+Flutter task app using Firestore and BLoC. The task_management package lives at the repository root.
 CRUD handlers and real-time observation exist; offline/device behavior needs
 validation. Reminders are unavailable; messaging is not initialized at startup.
 
 ## Setup and run
 
-Clone this repository and enter Task-Management/remake. Install Flutter and
+Clone this repository and enter Task-Management. Install Flutter and
 your target host tools. CI selects Flutter 3.19.6 as an unverified baseline.
 The manifest requires Dart >=3.1.0 <4.0.0. Retain the committed lockfile.
 
 Run flutter pub get. Configure your own Firebase project with Firestore enabled.
-Using the FlutterFire CLI, run flutterfire configure from remake/ for your targets.
+Using the FlutterFire CLI, run flutterfire configure from the repository root for your targets.
 Startup imports the ignored lib/firebase_options.dart and reads
 DefaultFirebaseOptions.currentPlatform. Keep generated options, platform
 configuration and credentials local; do not commit configuration values.
@@ -20,11 +20,11 @@ Configure Firestore rules for your intended environment.
 Run flutter devices, then flutter run -d <device-id>. Android, iOS, Linux,
 macOS, web and Windows host directories exist; builds and plugin support on
 every target remain unverified. With appropriate host tools and Firebase setup,
-run flutter build <platform> from remake/.
+run flutter build <platform> from the repository root.
 
 ## Analyze and test
 
-From remake/, run these commands in order:
+From the repository root, run these commands in order:
 
     flutter pub get
     flutter analyze --fatal-infos --fatal-warnings
@@ -34,7 +34,7 @@ Isolated tests use fakes without live Firebase. Analysis of startup requires
 the Firebase options import above. CI supplies a temporary throwing stub for
 this import without configuration; it cannot run the application.
 
-.github/workflows/flutter-quality.yml runs gates on pushes, pull requests and
+The template in agents/ci/flutter-quality.yml defines gates on pushes, pull requests and
 manual dispatch. Warnings and infos fail analysis. Flutter Lints has no global
 suppressions; strict language modes await an SDK-backed audit. Configure branch
 protection separately to require the job. Emulator tests, platform builds and

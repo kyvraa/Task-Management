@@ -1,0 +1,115 @@
+import "package:task_management/domain/services/reminder_service.dart";
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:task_management/data/datasource/messaging_service.dart';
+import 'package:task_management/data/datasource/notifications.dart';
+import 'package:task_management/domain/repository/tasks_repository.dart';
+import 'dart:async';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:task_management/common/style/theme/theme.dart';
+import 'package:task_management/firebase_options.dart';
+import 'package:task_management/injection.dart';
+import 'package:task_management/observer.dart';
+import 'package:task_management/presentation/task/bloc/export.dart';
+import 'package:task_management/presentation/config/route.dart';
+
+/// Initializes Firebase and dependencies before mounting the app.
+void main(List<String> args) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  Bloc.observer = MyBlocObserver();
+
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  if (mobileMessaging)
+    FirebaseMessaging.onBackgroundMessage(messagingBackgroundHandler);
+  await injectionInit();
+
+  runApp(const MyApp());
+}
+
+/// Owns routing, messaging and reminder subscriptions.
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  final _router = goRouter();
+
+  MessagingService? _messaging;
+  StreamSubscription<dynamic>? _tasks;
+  final _reminders = LocalReminderService();
+  final Set<String> _scheduled = {};
+
+  @override
+  void initState() {
+    super.initState();
+    if (mobileMessaging)
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _initializeMessaging();
+      });
+  }
+
+  Future<void> _initializeMessaging() async {
+    void open(String location) {
+      if (mounted) _router.go(location);
+    }
+
+    try {
+      await _reminders.initialize(open: open);
+      _messaging = MessagingService(_reminders, open);
+      await _messaging!.initialize();
+      if (!mounted) return;
+      _tasks = ls<TaskRepository>().getTasks().asyncMap((tasks) async {
+        final plan = reminderPlan(tasks, DateTime.now());
+        final ids = plan.keys.toSet();
+        for (final id in _scheduled.difference(ids)) {
+          await _reminders.cancel(id);
+        }
+        // Also remove schedules retained across a previous process launch.
+        final pending = await _reminders.plugin.pendingNotificationRequests();
+        for (final request in pending) {
+          if (request.payload != null && !ids.contains(request.payload))
+            await _reminders.cancel(request.payload!);
+        }
+        for (final entry in plan.entries) {
+          await _reminders.schedule(entry.key, entry.value);
+        }
+        _scheduled
+          ..clear()
+          ..addAll(ids);
+      }).listen((_) {}, onError: (Object _) {});
+    } catch (_) {/* Notifications must not prevent task access. */}
+  }
+
+  /// Cancels messaging subscriptions.
+  @override
+  void dispose() {
+    _tasks?.cancel();
+    _messaging?.dispose();
+    _router.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<TaskBloc>(
+      create: (context) => ls()..add(GetTasksEvents()),
+      child: MaterialApp.router(
+        theme: themeData(),
+        debugShowCheckedModeBanner: false,
+        routerConfig: _router,
+        builder: (context, child) => BlocListener<TaskBloc, TaskState>(
+            listenWhen: (_, state) => state is TaskFailed,
+            listener: (context, state) => ScaffoldMessenger.of(context)
+                .showSnackBar(const SnackBar(
+                    content: Text(
+                        'Could not sync tasks. Check your connection and try again.'))),
+            child: child!),
+        title: 'To-Do App',
+      ),
+    );
+  }
+}

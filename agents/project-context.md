@@ -1,6 +1,6 @@
 # Project context
 
-Task-Management is a public Flutter task application with Firebase Firestore real-time synchronization. The actual Flutter package is `remake/`, and its Dart package name is `remake`.
+Task-Management is a public Flutter task application with Firebase Firestore real-time synchronization. The actual Flutter package is the repository root, and its Dart package name is `task_management`.
 
 ## Stack
 
@@ -8,7 +8,7 @@ Task-Management is a public Flutter task application with Firebase Firestore rea
 - Firebase: `firebase_core`, `cloud_firestore`, `firebase_messaging`.
 - App: `flutter_bloc`, `get_it`, `go_router`, `equatable`, `lucide_icons`, `table_calendar`.
 - Lint and tests: `flutter_lints`, `flutter_test`.
-- Icon and image asset directories and the Lexend font are declared in `remake/pubspec.yaml`; the image directory is absent from this checkout (see `known-issues.md`).
+- Icon and image asset directories and the Lexend font are declared in `pubspec.yaml`; the image directory is absent from this checkout (see `known-issues.md`).
 
 ## Current shape
 
