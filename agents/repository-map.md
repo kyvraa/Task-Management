@@ -6,7 +6,7 @@
 | the repository root | Flutter package root (`name: task_management`) |
 | `pubspec.yaml` | SDK range, dependencies, assets, and font declaration |
 | `lib/main.dart` | App entry point |
-| `lib/injection.dart` | GetIt dependency registration |
+| `lib/injection.dart` | Injectable entry point for generated GetIt registrations |
 | `lib/observer.dart` | BLoC observer integration |
 | `lib/data/` | Data sources, models, and repository implementation |
 | `lib/domain/` | Task entity, repository contract, and use cases |

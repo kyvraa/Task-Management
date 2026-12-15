@@ -1,47 +1,44 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:task_management/domain/task/recurrence.dart';
-import 'package:equatable/equatable.dart';
+
+part 'task_entities.freezed.dart';
+part 'task_entities.g.dart';
 
 /// Importance assigned to a task.
 enum Priority { low, medium, high }
 
 /// A task with its identity, priority and completion status.
-class TaskEntities extends Equatable {
-  final bool doing;
-  final Quadrant quadrant;
-  final bool complete;
-  final Priority priority;
-  final String? id;
-  final TaskData task;
+@freezed
+class TaskEntities with _$TaskEntities {
+  const TaskEntities._();
+  const factory TaskEntities({
+    @Default(false) bool doing,
+    @Default(Quadrant.neither) Quadrant quadrant,
+    @Default(false) bool complete,
+    required Priority priority,
+    String? id,
+    required TaskData task,
+  }) = _TaskEntities;
 
-  const TaskEntities({
-    this.doing = false,
-    this.quadrant = Quadrant.neither,
-    this.complete = false,
-    this.id,
-    required this.priority,
-    required this.task,
-  });
-
-  @override
-  List<Object?> get props => [doing, quadrant, complete, id, priority, task];
+  /// Decodes a serialized value.
+  factory TaskEntities.fromJson(Map<String, dynamic> json) =>
+      _$TaskEntitiesFromJson(json);
 }
 
 /// Title, due time and recurrence settings for a task.
-class TaskData extends Equatable {
-  final Recurrence? recurrence;
-  final int? monthlyDay;
-  final String title;
-  final DateTime dateTime;
+@freezed
+class TaskData with _$TaskData {
+  const TaskData._();
+  const factory TaskData({
+    Recurrence? recurrence,
+    int? monthlyDay,
+    required String title,
+    required DateTime dateTime,
+  }) = _TaskData;
 
-  const TaskData({
-    required this.title,
-    required this.dateTime,
-    this.recurrence,
-    this.monthlyDay,
-  });
-
-  @override
-  List<Object?> get props => [title, dateTime, recurrence, monthlyDay];
+  /// Decodes a serialized value.
+  factory TaskData.fromJson(Map<String, dynamic> json) =>
+      _$TaskDataFromJson(json);
 
   /// Whether the title contains no characters.
   bool get isEmpty => title.isEmpty;
@@ -59,16 +56,13 @@ extension Placement on TaskEntities {
   Stage get stage => complete
       ? Stage.done
       : doing
-      ? Stage.doing
-      : Stage.todo;
+          ? Stage.doing
+          : Stage.todo;
 
   /// Moves along one axis while preserving the other.
-  TaskEntities move({Stage? to, Quadrant? into}) => TaskEntities(
-    id: id,
-    task: task,
-    priority: priority,
-    complete: (to ?? stage) == Stage.done,
-    doing: (to ?? stage) == Stage.doing,
-    quadrant: into ?? quadrant,
-  );
+  TaskEntities move({Stage? to, Quadrant? into}) => copyWith(
+        complete: (to ?? stage) == Stage.done,
+        doing: (to ?? stage) == Stage.doing,
+        quadrant: into ?? quadrant,
+      );
 }

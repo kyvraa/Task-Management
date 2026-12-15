@@ -1,7 +1,9 @@
+import 'package:injectable/injectable.dart';
 import 'package:task_management/domain/pomodoro.dart';
 import 'package:task_management/data/journal.dart';
 
 /// Firestore mapping for pomodoro.
+@LazySingleton(as: PomodoroRepository)
 class FirestorePomodoro extends FirestoreJournal<Session>
     implements PomodoroRepository {
   FirestorePomodoro() : super('focus');

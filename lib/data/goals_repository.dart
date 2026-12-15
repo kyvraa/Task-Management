@@ -1,7 +1,9 @@
+import 'package:injectable/injectable.dart';
 import 'package:task_management/domain/goals.dart';
 import 'package:task_management/data/journal.dart';
 
 /// Firestore mapping for goals.
+@LazySingleton(as: GoalsRepository)
 class FirestoreGoals extends FirestoreJournal<Goal> implements GoalsRepository {
   FirestoreGoals() : super('goal');
   @override

@@ -1,3 +1,5 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:injectable/injectable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/core/resource/datastate.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
@@ -8,6 +10,7 @@ import 'package:task_management/domain/usecase/update_usecase.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 
 /// Coordinates task writes and forwards live repository snapshots.
+@injectable
 class TaskBloc extends Bloc<TaskEvent, TaskState> {
   final AddTaskUsecaseImpl _add;
   final UpdateTaskUsecaseImpl _update;
@@ -16,13 +19,14 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
 
   TaskBloc(this._add, this._get, this._delete, this._update)
       : super(TaskInitial()) {
-    on<AddTasksEvents>(_addTask);
-    on<UpdateTasksEvemts>(_updateTask);
-    on<DeleteTasksEvents>(_deleteTask);
-    on<GetTasksEvents>(_getTask);
+    on<AddTasksEvents>(_addTask, transformer: sequential());
+    on<UpdateTasksEvemts>(_updateTask, transformer: sequential());
+    on<DeleteTasksEvents>(_deleteTask, transformer: sequential());
+    on<GetTasksEvents>(_getTask, transformer: droppable());
   }
 
-  void _updateTask(UpdateTasksEvemts events, Emitter<TaskState> emitter) async {
+  Future<void> _updateTask(
+      UpdateTasksEvemts events, Emitter<TaskState> emitter) async {
     emitter(TaskLoading());
     try {
       final result = await _update(params: events.update);
@@ -36,7 +40,8 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
     }
   }
 
-  void _deleteTask(DeleteTasksEvents events, Emitter<TaskState> emitter) async {
+  Future<void> _deleteTask(
+      DeleteTasksEvents events, Emitter<TaskState> emitter) async {
     emitter(TaskLoading());
     try {
       final result = await _delete(params: events.id);
@@ -50,15 +55,13 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
     }
   }
 
-  void _addTask(AddTasksEvents events, Emitter<TaskState> emitter) async {
+  Future<void> _addTask(
+      AddTasksEvents events, Emitter<TaskState> emitter) async {
     emitter(TaskLoading());
     try {
-      final result = await _add.call(
-          params: events.task);
+      final result = await _add.call(params: events.task);
       if (result is DataSuccess) {
-        emitter(const TaskOperation(
-            msg:
-                'data has been add'));
+        emitter(const TaskOperation(msg: 'data has been add'));
       } else {
         emitter(TaskFailed(err: result.err!));
       }
@@ -70,11 +73,8 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
   }
 
   TaskSuccess? _snapshot;
-  bool _watching = false;
   Future<void> _getTask(
       GetTasksEvents events, Emitter<TaskState> emitter) async {
-    if (_watching) return;
-    _watching = true;
     emitter(TaskLoading());
     try {
       await emitter.forEach<List<TaskEntities>>(
@@ -87,8 +87,6 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
       );
     } catch (e) {
       if (!emitter.isDone) emitter(TaskFailed(err: e.toString()));
-    } finally {
-      _watching = false;
     }
   }
 }

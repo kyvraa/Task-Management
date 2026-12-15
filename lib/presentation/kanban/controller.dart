@@ -1,8 +1,10 @@
+import 'package:injectable/injectable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/kanban.dart';
 
 /// Tracks pending moves and failures on the kanban board.
+@injectable
 class KanbanCubit extends Cubit<String?> {
   final KanbanRepository _repo;
   KanbanCubit(this._repo) : super(null);
