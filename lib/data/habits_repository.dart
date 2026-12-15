@@ -1,0 +1,24 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:task_management/domain/habits.dart';
+import 'package:task_management/data/journal.dart';
+
+/// Firestore mapping for habits.
+class FirestoreHabits extends FirestoreJournal<Habit>
+    implements HabitsRepository {
+  FirestoreHabits() : super('habit');
+  @override
+  Habit decode(DateTime date, Map<String, dynamic> m) =>
+      Habit(date, m['title'], Set<int>.from(m['days']));
+  @override
+  Map<String, dynamic> encode(Habit item) => {
+    'title': item.title,
+    'days': item.days.toList(),
+  };
+  @override
+  Future<void> check(String id, int day, bool value) =>
+      FirebaseFirestore.instance.collection('productivity').doc(id).update({
+        'days': value
+            ? FieldValue.arrayUnion([day])
+            : FieldValue.arrayRemove([day]),
+      });
+}
