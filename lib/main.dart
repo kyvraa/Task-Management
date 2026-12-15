@@ -108,7 +108,7 @@ class _MyAppState extends State<MyApp> {
                     content: Text(
                         'Could not sync tasks. Check your connection and try again.'))),
             child: child!),
-        title: 'To-Do App',
+        title: 'Task Management',
       ),
     );
   }

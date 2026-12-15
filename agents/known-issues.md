@@ -7,6 +7,7 @@ one with the corresponding slice in `agents/refactor-plan.md`.
 ## Project identity and assets
 
 - TASK-020 moved the Flutter package to the repository root, renamed it to `task_management` and consolidated the setup documentation.
+- TASK-021 sets the display name to `Task Management` and the Android, iOS, macOS and Linux identifier to `com.kyvraa.taskmanagement`.
 - The missing asset declaration is resolved by TASK-003: the unused
   `lib/assets/image/` entry was removed after confirming no code references.
   `lib/assets/icons/` remains declared and `empty.png` exists. `view.dart`
