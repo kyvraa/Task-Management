@@ -1,3 +1,4 @@
+import 'package:task_management/data/session.dart';
 import 'package:injectable/injectable.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:task_management/domain/habits.dart';
@@ -17,10 +18,18 @@ class FirestoreHabits extends FirestoreJournal<Habit>
     'days': item.days.toList(),
   };
   @override
-  Future<void> check(String id, int day, bool value) =>
-      FirebaseFirestore.instance.collection('productivity').doc(id).update({
-        'days': value
-            ? FieldValue.arrayUnion([day])
-            : FieldValue.arrayRemove([day]),
+  Future<void> check(String id, int day, bool value) {
+    if (session.space.uid == null) {
+      return DeviceStore.edit('activity', (rows) {
+        final days = Set<int>.from(rows[id]['days']);
+        value ? days.add(day) : days.remove(day);
+        rows[id]['days'] = days.toList();
       });
+    }
+    return items.doc(id).update({
+      'days': value
+          ? FieldValue.arrayUnion([day])
+          : FieldValue.arrayRemove([day]),
+    });
+  }
 }

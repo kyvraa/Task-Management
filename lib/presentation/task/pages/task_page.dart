@@ -1,3 +1,4 @@
+import 'package:task_management/presentation/guest.dart';
 import 'package:task_management/presentation/productivity/page.dart';
 import "package:go_router/go_router.dart";
 import "package:task_management/domain/calendar/task_calendar.dart";
@@ -89,7 +90,7 @@ class _TaskPageState extends State<TaskPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: const Text('My tasks'),
+      title: const SpaceTitle(),
       actions: [
         PopupMenuButton<Tool>(
           tooltip: "Productivity tools",

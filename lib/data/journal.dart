@@ -1,3 +1,4 @@
+import 'package:task_management/data/session.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:task_management/domain/activity.dart';
 
@@ -6,7 +7,16 @@ abstract class FirestoreJournal<T extends Entry>
     implements ActivityRepository<T> {
   final String type;
   FirestoreJournal(this.type);
-  final _items = FirebaseFirestore.instance.collection('productivity');
+  final session = AccountSession.active.value!;
+
+  /// Activity records follow the current space.
+  CollectionReference<Map<String, dynamic>> get items =>
+      session.space.workspace == null
+      ? session.collection('productivity')
+      : session
+            .collection('members')
+            .doc(session.space.uid!)
+            .collection('productivity');
 
   /// Decodes a feature document.
   T decode(DateTime date, Map<String, dynamic> m);
@@ -14,23 +24,47 @@ abstract class FirestoreJournal<T extends Entry>
   /// Encodes feature fields.
   Map<String, dynamic> encode(T item);
   @override
-  Stream<Map<String, T>> watch() =>
-      _items.where('type', isEqualTo: type).snapshots().map((s) {
-        final entries = s.docs.map((doc) {
-          final m = doc.data();
-          return MapEntry(
-            doc.id,
-            decode(DateTime.fromMillisecondsSinceEpoch(m['date']), m),
-          );
-        }).toList()..sort((a, b) => b.value.date.compareTo(a.value.date));
-        return Map.fromEntries(entries);
-      });
+  Stream<Map<String, T>> watch() {
+    final rows = session.space.uid == null
+        ? DeviceStore.watch('activity')
+        : items
+              .where('type', isEqualTo: type)
+              .snapshots(includeMetadataChanges: true)
+              .map<Map<String, dynamic>>(
+                (s) => {
+                  if (session.space.workspace == null ||
+                      !s.metadata.isFromCache)
+                    for (final doc in s.docs) doc.id: doc.data(),
+                },
+              );
+    return rows.map((data) {
+      final entries = <MapEntry<String, T>>[
+        for (final row in data.entries)
+          if (row.value['type'] == type)
+            MapEntry(
+              row.key,
+              decode(
+                DateTime.fromMillisecondsSinceEpoch(row.value['date']),
+                row.value,
+              ),
+            ),
+      ]..sort((a, b) => b.value.date.compareTo(a.value.date));
+      return Map.fromEntries(entries);
+    });
+  }
+
   @override
   Future<void> save(T item) async {
-    await _items.add({
+    final data = {
       ...encode(item),
       'date': item.date.millisecondsSinceEpoch,
       'type': type,
-    });
+    };
+    if (session.space.uid == null) {
+      final id = FirebaseFirestore.instance.collection('ids').doc().id;
+      await DeviceStore.edit('activity', (rows) => rows[id] = data);
+    } else {
+      await items.add({...data, ...session.space.fields});
+    }
   }
 }

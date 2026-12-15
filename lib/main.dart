@@ -1,3 +1,4 @@
+import 'package:task_management/data/session.dart';
 import 'package:task_management/presentation/eisenhower/controller.dart';
 import 'package:task_management/presentation/kanban/controller.dart';
 import 'package:task_management/presentation/notes/controller.dart';
@@ -28,9 +29,17 @@ void main(List<String> args) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   if (mobileMessaging)
     FirebaseMessaging.onBackgroundMessage(messagingBackgroundHandler);
-  await injectionInit();
+  await DeviceStore.open();
+  AccountSession.start();
 
-  runApp(const MyApp());
+  runApp(
+    ValueListenableBuilder<AccountSession?>(
+      valueListenable: AccountSession.active,
+      builder: (_, session, __) => session == null
+          ? const SizedBox.shrink()
+          : MyApp(key: ObjectKey(session)),
+    ),
+  );
 }
 
 /// Owns routing, messaging and reminder subscriptions.
@@ -42,6 +51,7 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  final ls = injectionInit();
   final _router = goRouter();
 
   MessagingService? _messaging;
@@ -65,6 +75,9 @@ class _MyAppState extends State<MyApp> {
 
     try {
       await _reminders.initialize(open: open);
+      if (!mounted) return;
+      await _reminders.plugin.cancelAll();
+      if (!mounted) return;
       _messaging = MessagingService(_reminders, open);
       await _messaging!.initialize();
       if (!mounted) return;
@@ -84,13 +97,14 @@ class _MyAppState extends State<MyApp> {
                 await _reminders.cancel(request.payload!);
             }
             for (final entry in plan.entries) {
+              if (!mounted) return;
               await _reminders.schedule(entry.key, entry.value);
             }
             _scheduled
               ..clear()
               ..addAll(ids);
           })
-          .listen((_) {}, onError: (Object _) {});
+          .listen((_) {}, onError: (Object _) => _reminders.plugin.cancelAll());
     } catch (_) {
       /* Notifications must not prevent task access. */
     }
@@ -100,6 +114,9 @@ class _MyAppState extends State<MyApp> {
   @override
   void dispose() {
     _tasks?.cancel();
+    if (mobileMessaging)
+      _reminders.plugin.cancelAll().catchError((Object _) {});
+    ls.reset();
     _messaging?.dispose();
     _router.dispose();
     super.dispose();
