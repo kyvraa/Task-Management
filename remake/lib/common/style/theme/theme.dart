@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:remake/common/style/font/font.dart';
+import '../colors/colors.dart';
+import '../font/font.dart';
 
-ThemeData themeData() {
-  return ThemeData(
-    fontFamily: 'Lexend',
-    textTheme: textTheme() ,
-    splashColor: Colors.transparent ,
-    highlightColor: Colors.transparent ,
-  );
-}
+ThemeData themeData() => ThemeData(
+      useMaterial3: true,
+      colorScheme: ColorScheme.fromSeed(seedColor: ColorsApp.kPrimary),
+      scaffoldBackgroundColor: ColorsApp.body,
+      fontFamily: 'Lexend',
+      textTheme: textTheme(),
+      appBarTheme: const AppBarTheme(
+          backgroundColor: ColorsApp.body, centerTitle: false, elevation: 0),
+      inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: Colors.white,
+          border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16),
+              borderSide: BorderSide.none)),
+    );

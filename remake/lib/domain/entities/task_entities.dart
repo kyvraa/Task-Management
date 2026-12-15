@@ -17,7 +17,7 @@ class TaskEntities extends Equatable {
   });
 
   @override
-  List<Object?> get props => [complete, id, task];
+  List<Object?> get props => [complete, id, priority, task];
 }
 
 class TaskData extends Equatable {
@@ -26,9 +26,12 @@ class TaskData extends Equatable {
   final String title;
   final DateTime dateTime;
 
-
-  const TaskData(
-      {required this.title, required this.dateTime, this.recurrence, this.monthlyDay, });
+  const TaskData({
+    required this.title,
+    required this.dateTime,
+    this.recurrence,
+    this.monthlyDay,
+  });
 
   @override
   List<Object?> get props => [title, dateTime, recurrence, monthlyDay];

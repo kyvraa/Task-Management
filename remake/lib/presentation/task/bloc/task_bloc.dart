@@ -17,8 +17,9 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
       _delete; // mengambil usecase dari implementasi delete
   final GetTaskUsecaseImpl _get; // mengambil usecase dari implemetasi get
 
-  Stream<List<TaskEntities>> get dataStream =>
-      stream.where((state) => state is TaskSuccess).map((state) => state.task!); // meng'get data dari hasil stream _get
+  Stream<List<TaskEntities>> get dataStream => stream
+      .where((state) => state is TaskSuccess)
+      .map((state) => state.task!); // meng'get data dari hasil stream _get
 
   Stream<String> get allTask {
     return dataStream.map((event) => event.length
@@ -45,11 +46,33 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
     on<GetTasksEvents>(_getTask); // menambahkan event get task
   }
 
-  void _updateTask(
-      UpdateTasksEvemts events, Emitter<TaskState> emitter) async { emitter(TaskLoading()); try { final result = await _update(params: events.update); emitter(result is DataSuccess ? const TaskOperation(msg: "data has been updated") : TaskFailed(err: result.err!)); } catch (e) { emitter(TaskFailed(err: e.toString())); } }
+  void _updateTask(UpdateTasksEvemts events, Emitter<TaskState> emitter) async {
+    emitter(TaskLoading());
+    try {
+      final result = await _update(params: events.update);
+      emitter(result is DataSuccess
+          ? const TaskOperation(msg: "data has been updated")
+          : TaskFailed(err: result.err!));
+    } catch (e) {
+      emitter(TaskFailed(err: e.toString()));
+    } finally {
+      if (_snapshot != null) emitter(_snapshot!);
+    }
+  }
 
-  void _deleteTask(
-      DeleteTasksEvents events, Emitter<TaskState> emitter) async { emitter(TaskLoading()); try { final result = await _delete(params: events.id); emitter(result is DataSuccess ? const TaskOperation(msg: 'data has been deleted') : TaskFailed(err: result.err!)); } catch (e) { emitter(TaskFailed(err: e.toString())); } }
+  void _deleteTask(DeleteTasksEvents events, Emitter<TaskState> emitter) async {
+    emitter(TaskLoading());
+    try {
+      final result = await _delete(params: events.id);
+      emitter(result is DataSuccess
+          ? const TaskOperation(msg: 'data has been deleted')
+          : TaskFailed(err: result.err!));
+    } catch (e) {
+      emitter(TaskFailed(err: e.toString()));
+    } finally {
+      if (_snapshot != null) emitter(_snapshot!);
+    }
+  }
 
   void _addTask(AddTasksEvents events, Emitter<TaskState> emitter) async {
     emitter(TaskLoading());
@@ -61,25 +84,31 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
         emitter(const TaskOperation(
             msg:
                 'data has been add')); // mengirimkan state operasi success jika data berhasil ditambahkan
-
       } else {
         emitter(TaskFailed(err: result.err!));
       }
     } catch (e) {
       emitter(TaskFailed(err: e.toString()));
+    } finally {
+      if (_snapshot != null) emitter(_snapshot!);
     }
   }
 
+  TaskSuccess? _snapshot;
   bool _watching = false;
-  Future<void> _getTask(GetTasksEvents events, Emitter<TaskState> emitter) async {
+  Future<void> _getTask(
+      GetTasksEvents events, Emitter<TaskState> emitter) async {
     if (_watching) return;
     _watching = true;
     emitter(TaskLoading());
     try {
       await emitter.forEach<List<TaskEntities>>(
         _get(),
-        onData: (tasks) => TaskSuccess(task: tasks),
-        onError: (Object error, StackTrace stackTrace) => TaskFailed(err: error.toString()),
+        onData: (tasks) => _snapshot = TaskSuccess(task: tasks),
+        onError: (Object error, StackTrace stackTrace) {
+          _snapshot = null;
+          return TaskFailed(err: error.toString());
+        },
       );
     } catch (e) {
       if (!emitter.isDone) emitter(TaskFailed(err: e.toString()));
