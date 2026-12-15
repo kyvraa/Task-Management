@@ -4,7 +4,7 @@ The product is a task-management app. The domain layer currently contains the ta
 
 ## Data and synchronization
 
-Firebase Firestore is the task persistence/synchronization technology. Data sources and repository implementation live under `remake/lib/data/`; keep backend-specific details there and preserve the domain contract at `remake/lib/domain/repository/`.
+Firebase Firestore is the task persistence/synchronization technology. Data sources and repository implementation live under `lib/data/`; keep backend-specific details there and preserve the domain contract at `lib/domain/repository/`.
 
 The app uses Firebase Messaging and local notifications. See [the Firestore model](erd.md) for current storage and proposed owner isolation.
 

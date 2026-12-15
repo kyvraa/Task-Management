@@ -6,22 +6,14 @@ one with the corresponding slice in `agents/refactor-plan.md`.
 
 ## Project identity and assets
 
-- The Flutter package is nested under `remake/`, while the root README and
-  `remake/README.md` describe different levels of the project. The package
-  README is still generated starter content and the root README setup is
-  incomplete.
-- Package metadata is partially resolved by TASK-003: `remake/pubspec.yaml`
-  now describes the task app and real-time Firebase Firestore synchronization.
-  The package name remains `remake`; confirm the intended product/package
-  identity in a separate slice because imports and host/generated configuration
-  may be affected.
+- TASK-020 moved the Flutter package to the repository root, renamed it to `task_management` and consolidated the setup documentation.
 - The missing asset declaration is resolved by TASK-003: the unused
   `lib/assets/image/` entry was removed after confirming no code references.
   `lib/assets/icons/` remains declared and `empty.png` exists. `view.dart`
   references the icon directly; a consistent asset-reference convention remains
   follow-up work in R01.
-- `main.dart` imports `remake/firebase_options.dart`, but that generated file
-  is absent from this checkout and is ignored by `remake/.gitignore`. Local
+- `main.dart` imports `lib/firebase_options.dart`, but that generated file
+  is absent from this checkout and is ignored by `.gitignore`. Local
   Firebase configuration must be supplied by its documented generation/setup
   process; no configuration values should be committed.
 
@@ -62,7 +54,7 @@ one with the corresponding slice in `agents/refactor-plan.md`.
 
 ## Tests, cleanup, and verification limits
 
-- `remake/test/widget_test.dart` is the generated counter test and does not
+- `test/widget_test.dart` is the generated counter test and does not
   exercise this app. There are no audited unit, repository, BLoC, routing, or
   meaningful widget tests.
 - `observer.dart`, the BLoC, widgets, and notifications contain TODOs and

@@ -36,14 +36,14 @@ Exact outdated majors and latest/resolvable targets remain unverified because
 registry lookup was inconclusive. Capture Current, Upgradable, Resolvable and
 Latest using flutter pub outdated before choosing published targets.
 
-remake/lib/firebase_options.dart is absent and ignored by remake/.gitignore.
+lib/firebase_options.dart is absent and ignored by .gitignore.
 main.dart imports it and initializes Firebase with
 DefaultFirebaseOptions.currentPlatform. Authorized local generated configuration
 is required before startup can compile. Platform coverage and initialization
 remain unverified; no configuration values are reproduced here.
 
 Select an exact supported toolchain and review native requirements for all
-intended hosts before upgrades. From remake/, run flutter pub outdated,
+intended hosts before upgrades. From the repository root, run flutter pub outdated,
 flutter pub get, flutter analyze, flutter test and representative Android/iOS/web
 builds, plus intended desktop hosts. Review intentional lockfile changes.
 Flutter SDK unavailable: none of these commands or builds ran. Dependency files

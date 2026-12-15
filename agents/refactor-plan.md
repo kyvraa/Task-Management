@@ -2,13 +2,13 @@
 
 **Task:** TASK-002  
 **Audit date:** 2026-12-13  
-**Scope:** `remake/` Flutter package and repository-level documentation  
+**Scope:** Flutter package and repository-level documentation  
 **Deliverable status:** Plan only; no application code is changed by this task.
 
 ## How to use this plan
 
 This plan is based on a source audit of the 36 tracked Dart files under
-`remake/lib/`, the package manifests and lockfile, both README files, the
+`lib/`, the package manifests and lockfile, the README, the
 existing test, and the current repository guidance. Evidence below describes
 current code, while target patterns are proposed work. Slices are ordered and
 should be delivered as reviewable changes rather than as one large rewrite.
@@ -23,7 +23,7 @@ build.
 These areas do not need wholesale replacement, but they should be preserved or
 tightened during the slices below:
 
-- `remake/` is a recognizable Flutter package with platform hosts for Android,
+- The repository root contains a Flutter package with platform hosts for Android,
   iOS, Linux, macOS, web, and Windows, and a committed `pubspec.lock`.
 - The code already has separate `data/`, `domain/`, `presentation/`, and
   `core/` directories, plus a single composition point in `injection.dart`.
@@ -89,25 +89,9 @@ until the tests in TASK-R10 exist.
 - **Status (TASK-003, 2026-12-13):** Partially complete. Removed the unused
   missing image asset declaration, replaced the template package description
   with the task app's Firebase Firestore sync description, and corrected the
-  root README clone URL capitalization. The package remains under `remake/`
-  with name `remake`; package identity, broader README/setup documentation, and
-  asset-reference conventions remain for later slices. Flutter verification is
-  pending because the SDK is unavailable.
-- **Paths:** `README.md`, `remake/README.md`, `remake/pubspec.yaml`,
-  `remake/lib/assets/`, repository root layout.
-- **Evidence (TASK-002 audit, before TASK-003):** The Flutter package is nested
-  in `remake/`; its manifest said `name: remake` and
-  `description: A new Flutter project.`; the root README described a task app
-  but ended after a clone command; the package README was generated starter
-  text. `pubspec.yaml` declared
-  `lib/assets/icons/` and `lib/assets/image/`; the icons directory and
-  `empty.png` exist, but `lib/assets/image/` does not. The app currently refers
-  to `lib/assets/icons/empty.png` directly from a widget.
-- **Target pattern:** Make `remake/` the explicit package/application root in
-  contributor documentation. Confirm the intended public product/package name
-  and description before changing manifest identity. Either create and use a
-  real image asset directory or remove the unused declaration. Use a stable
-  asset namespace and reference declared asset paths consistently.
+  root README clone URL capitalization. TASK-020 consolidated the README and moved task_management to the repository root.
+- **Paths:** README.md, pubspec.yaml and lib/assets/.
+- **Target pattern:** Reference declared asset paths consistently.
 - **Risk:** Medium. Renaming the package affects imports, generated host files,
   Firebase configuration names, and any external automation. Asset path changes
   can fail only at runtime or build time.
@@ -115,12 +99,12 @@ until the tests in TASK-R10 exist.
   if host and generated configuration must be regenerated.
 - **Order/dependencies:** First. Identity and asset decisions are prerequisites
   for later route, test, and release work; do not rename by assumption.
-- **Acceptance criteria:** Root and package READMEs identify the same app,
+- **Acceptance criteria:** The README identifies the same app,
   package root, setup prerequisites, supported platforms, Firebase configuration
   location/name, and verification commands. `pubspec.yaml` declares only
   existing asset directories or includes the intended directory. Product name
   and package description are approved and consistent with host metadata.
-- **Verification:** From `remake/`, run `flutter pub get`, `flutter analyze`,
+- **Verification:** From the repository root, run `flutter pub get`, `flutter analyze`,
   and a debug build or `flutter test` asset-loading coverage. Inspect the built
   asset manifest. Flutter SDK unavailable here; none of these commands were
   run.
@@ -132,8 +116,8 @@ until the tests in TASK-R10 exist.
   boundaries and Firebase options status. Registry outdating, toolchain selection
   and SDK/platform validation remain open. No dependency changes.
 
-- **Paths:** `remake/pubspec.yaml`, `remake/pubspec.lock`,
-  `remake/analysis_options.yaml`, platform plugin configuration.
+- **Paths:** `pubspec.yaml`, `pubspec.lock`,
+  `analysis_options.yaml`, platform plugin configuration.
 - **Evidence:** The direct versions and SDK constraint are recorded above and
   the lockfile resolves the same direct versions. The package uses Firebase
   Core/Firestore/Messaging, BLoC, GetIt, GoRouter, Table Calendar, Lucide
@@ -170,12 +154,12 @@ until the tests in TASK-R10 exist.
   entity. The Firestore field layout is preserved. Mapping tests and validation
   of malformed stored values and ID behavior remain open; Flutter verification
   is pending because the SDK is unavailable.
-- **Paths:** `remake/lib/domain/entities/task_entities.dart`,
-  `remake/lib/domain/repository/tasks_repository.dart`,
-  `remake/lib/domain/usecase/get_usecase.dart`,
-  `remake/lib/data/models/task_models.dart`,
-  `remake/lib/data/repository/tasks_repo_impl.dart`,
-  `remake/lib/core/`.
+- **Paths:** `lib/domain/entities/task_entities.dart`,
+  `lib/domain/repository/tasks_repository.dart`,
+  `lib/domain/usecase/get_usecase.dart`,
+  `lib/data/models/task_models.dart`,
+  `lib/data/repository/tasks_repo_impl.dart`,
+  `lib/core/`.
 - **Evidence (TASK-002 audit, before TASK-004):** The domain repository
   imported `data/models/task_models.dart` and returned `Stream<List<TaskModels>>`;
   the get use case also returned `TaskModels`. `TaskModels` subclassed the
@@ -209,10 +193,10 @@ until the tests in TASK-R10 exist.
 
 ### TASK-R04 — Make use cases, result types, and validation explicit
 
-- **Paths:** `remake/lib/core/usecase/usecase.dart`,
-  `remake/lib/core/resource/datastate.dart`,
-  `remake/lib/domain/usecase/*.dart`,
-  `remake/lib/domain/entities/task_entities.dart`.
+- **Paths:** `lib/core/usecase/usecase.dart`,
+  `lib/core/resource/datastate.dart`,
+  `lib/domain/usecase/*.dart`,
+  `lib/domain/entities/task_entities.dart`.
 - **Evidence:** The generic use-case APIs use optional parameters and the
   delete/update use cases force unwrap `params!`; add throws a generic
   `Exception` for an empty title. `DataState` exposes nullable `value` and
@@ -239,10 +223,10 @@ until the tests in TASK-R10 exist.
 
 ### TASK-R05 — Isolate Firestore, mapping, error handling, and sync policy
 
-- **Paths:** `remake/lib/data/datasource/services.dart`,
-  `remake/lib/data/models/task_models.dart`,
-  `remake/lib/data/repository/tasks_repo_impl.dart`, Firebase platform setup,
-  `remake/lib/core/resource/`.
+- **Paths:** `lib/data/datasource/services.dart`,
+  `lib/data/models/task_models.dart`,
+  `lib/data/repository/tasks_repo_impl.dart`, Firebase platform setup,
+  `lib/core/resource/`.
 - **Evidence:** `DataServices` constructs a global
   `FirebaseFirestore.instance.collection('task')`, accepts domain entities,
   and catches generic exceptions. The `try/catch` around `snapshots()` cannot
@@ -275,9 +259,9 @@ until the tests in TASK-R10 exist.
 
 ### TASK-R06 — Make bootstrap, DI, and global observation testable
 
-- **Paths:** `remake/lib/main.dart`, `remake/lib/injection.dart`,
-  `remake/lib/observer.dart`, `remake/firebase_options.dart` (local/generated
-  configuration), `remake/.gitignore`.
+- **Paths:** `lib/main.dart`, `lib/injection.dart`,
+  `lib/observer.dart`, `lib/firebase_options.dart` (local/generated
+  configuration), `.gitignore`.
 - **Evidence:** `main` initializes Firebase, initializes notifications, then
   calls `injectionInit`; `firebase_options.dart` is imported by `main.dart` but
   is absent from this checkout because it is ignored. `injectionInit` is async
@@ -308,7 +292,7 @@ until the tests in TASK-R10 exist.
 
 ### TASK-R07 — Complete task BLoC lifecycle and feature state flow
 
-- **Paths:** `remake/lib/presentation/bloc/task_bloc.dart`,
+- **Paths:** `lib/presentation/bloc/task_bloc.dart`,
   `task_event.dart`, `task_state.dart`, `export.dart`, task use cases.
 - **Evidence:** Add is implemented, but `_updateTask` and `_deleteTask` are
   empty. `_getTask` uses `await for` on a long-lived stream; each add dispatches
@@ -339,11 +323,11 @@ until the tests in TASK-R10 exist.
 
 ### TASK-R08 — Reorganize presentation by feature and repair routing
 
-- **Paths:** `remake/lib/presentation/view/view.dart`,
-  `remake/lib/presentation/page/test1page.dart`, `test2page.dart`,
-  `test3page.dart`, `remake/lib/presentation/config/route.dart`,
-  `remake/lib/common/components/bottom/bottom.dart`,
-  `remake/lib/constant/endpoint.dart`.
+- **Paths:** `lib/presentation/view/view.dart`,
+  `lib/presentation/page/test1page.dart`, `test2page.dart`,
+  `test3page.dart`, `lib/presentation/config/route.dart`,
+  `lib/common/components/bottom/bottom.dart`,
+  `lib/constant/endpoint.dart`.
 - **Evidence:** The home screen is a 326-line `view.dart` containing page
   composition, BLoC listeners, nested stream builders, layout, error UI, and
   task list behavior. The three routed pages are named `test1page` etc., show
@@ -374,9 +358,9 @@ until the tests in TASK-R10 exist.
 
 ### TASK-R09 — Consolidate components, theme, accessibility, and form behavior
 
-- **Paths:** `remake/lib/common/components/add/add.dart`, `card/card.dart`,
-  `bottom/bottom.dart`, `clip/clip.dart`, `remake/lib/common/style/**`,
-  `remake/lib/presentation/view/view.dart`.
+- **Paths:** `lib/common/components/add/add.dart`, `card/card.dart`,
+  `bottom/bottom.dart`, `clip/clip.dart`, `lib/common/style/**`,
+  `lib/presentation/view/view.dart`.
 - **Evidence:** UI uses repeated inline colors, dimensions, text styles, and
   transition definitions. `themeData()` leaves the font-family assignment
   commented while individual text styles use Lexend. `ColorsApp` exposes
@@ -408,9 +392,9 @@ until the tests in TASK-R10 exist.
 
 ### TASK-R10 — Replace the template test with a layered test strategy
 
-- **Paths:** `remake/test/widget_test.dart`, new tests under
-  `remake/test/domain/`, `data/`, `presentation/`, `common/`, and optional
-  integration tests; `remake/lib/injection.dart` test seam.
+- **Paths:** `test/widget_test.dart`, new tests under
+  `test/domain/`, `data/`, `presentation/`, `common/`, and optional
+  integration tests; `lib/injection.dart` test seam.
 - **Evidence:** The only test is the generated counter smoke test. It imports
   `MyApp`, expects text `0`/`1`, and taps an add icon that does not represent
   the task app. The app entry point initializes Firebase and messaging and the
@@ -440,7 +424,7 @@ until the tests in TASK-R10 exist.
 
 ### TASK-R11 — Define Firebase Messaging and reminders as a real feature
 
-- **Paths:** `remake/lib/data/datasource/notifications.dart`, bootstrap,
+- **Paths:** `lib/data/datasource/notifications.dart`, bootstrap,
   platform notification configuration, task domain/data contracts if reminder
   state is persisted.
 - **Evidence:** `PushNotificationsServices.initNotification` requests
@@ -475,7 +459,7 @@ until the tests in TASK-R10 exist.
 
 ### TASK-R12 — Remove dead code, normalize naming, and improve maintainability
 
-- **Paths:** all `remake/lib/**/*.dart`, especially `observer.dart`,
+- **Paths:** all `lib/**/*.dart`, especially `observer.dart`,
   `presentation/page/test*.dart`, `constant/endpoint.dart`, `common/extension`,
   `common/style/colors`, `data/datasource/notifications.dart`, and comments.
 - **Evidence:** There are TODO comments in the observer, unconditional `print`
@@ -508,13 +492,10 @@ until the tests in TASK-R10 exist.
 
 ### TASK-R13 — Release gates and documentation closeout
 
-- **Paths:** `README.md`, `remake/README.md`, `AGENTS.md`, relevant `agents/`
-  context files, `remake/pubspec.yaml`, platform host configuration, CI/release
+- **Paths:** `README.md`, `AGENTS.md`, relevant `agents/`
+  context files, `pubspec.yaml`, platform host configuration, CI/release
   documentation if present.
-- **Evidence:** The root README claims real-time sync and offline support but
-  has incomplete setup instructions. The package README is generic starter
-  content. `AGENTS.md` correctly notes that Flutter commands are unverified,
-  but the selective loading table did not previously include this plan.
+- **Evidence:** The consolidated README documents setup and platform limits.
 - **Target pattern:** Publish one accurate setup/run/test/build guide, record
   the supported toolchain and Firebase configuration location without secrets,
   state the offline/sync and messaging behavior that is actually implemented,
@@ -525,7 +506,7 @@ until the tests in TASK-R10 exist.
   previously untested platform configuration.
 - **Complexity:** S/M.
 - **Order/dependencies:** Final slice after R01-R12 and any product decisions.
-- **Acceptance criteria:** A new contributor can identify `remake/` as the
+- **Acceptance criteria:** A new contributor can identify the repository root as the
   package root, configure Firebase by documented location/name, run the
   supported verification commands, and understand current feature limits.
   README claims match tested behavior. Architecture and known-issues context
@@ -564,9 +545,9 @@ TASK-008 / R09 (2026-12-14): Partially complete. Palette fields are immutable co
 TASK-009 / R11 (2026-12-14): Remote messaging removed from bootstrap; token retrieval, logging and unsafe background handler removed. Reminders explicitly deferred behind domain ReminderService and data UnavailableReminderService (false means unavailable, no schedules retained). Pure UTC deadline policy excludes past/equal instants and preserves subsecond precision; tests added but not run. No task lifecycle integration or product delivery guarantee. See agents/messaging.md for verification gates.
 
 TASK-010 / R12 docs and CI subset (2026-12-14): Workflow added for analysis
-and isolated tests in remake/. Analyzer strictness reviewed: Flutter Lints
+and isolated tests at the repository root. Analyzer strictness reviewed: Flutter Lints
 retained without suppressions; strict casts/inference/raw types deferred until
-SDK-backed audit. Both READMEs now document setup/run/test/build and limits.
+SDK-backed audit. The README now documents setup/run/test/build and limits.
 Broader R12 cleanup and R13 release validation remain open. Flutter unavailable;
 commands unverified and no passing CI result claimed.
 

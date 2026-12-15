@@ -8,5 +8,5 @@ Owner steps:
 - Supply local google-services.json, GoogleService-Info.plist and matching FlutterFire options without committing values. Configure Google Services Gradle integration as needed.
 - Enable iOS Push Notifications (aps-environment entitlement), Background Modes / Remote notifications and upload APNs credentials to Firebase. No signing files changed.
 - Use compileSdk 34+ and core library desugaring for the local notification plugin.
-- From remake/, run flutter pub get, dart format lib test, flutter analyze and flutter test; review the generated lockfile. Flutter SDK unavailable: none were run here.
+- From the repository root, run flutter pub get, dart format lib test, flutter analyze and flutter test; review the generated lockfile. Flutter SDK unavailable: none were run here.
 - Verify physical-device permission denial/grant, foreground/background/terminated delivery, taps, token rotation, task deletion/completion, deadline edits, restart/reboot and past deadlines. iOS pending notification limits require a scheduling window for large collections.
