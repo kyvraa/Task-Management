@@ -1,6 +1,6 @@
 {
-    "name": "remake",
-    "short_name": "remake",
+    "name": "Task Management",
+    "short_name": "Task Management",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

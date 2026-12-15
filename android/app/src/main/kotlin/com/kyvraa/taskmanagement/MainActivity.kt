@@ -1,4 +1,4 @@
-package com.example.remake
+package com.kyvraa.taskmanagement
 
 import io.flutter.embedding.android.FlutterActivity
 
