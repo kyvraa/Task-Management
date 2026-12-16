@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/task/recurrence.dart';
+import 'package:task_management/domain/task/task_metadata.dart';
 
 /// Opens the task creation form.
 class AddButton extends StatelessWidget {
@@ -31,6 +32,7 @@ class _TaskFormState extends State<_TaskForm> {
   String title = '';
   Priority priority = Priority.medium;
   Recurrence? repeat;
+  RecurrenceTiming timing = RecurrenceTiming.scheduleFollowing;
   DateTime due = DateTime.now().add(const Duration(hours: 1));
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
@@ -83,6 +85,19 @@ class _TaskFormState extends State<_TaskForm> {
                 selected: r == repeat,
                 onSelected: (_) => setState(() => repeat = r))
         ]),
+        if (repeat != null) ...[
+          const SizedBox(height: 12),
+          const Text('Next occurrence'),
+          Wrap(spacing: 8, children: [
+            for (final value in RecurrenceTiming.values)
+              ChoiceChip(
+                  label: Text(value == RecurrenceTiming.scheduleFollowing
+                      ? 'Follow schedule'
+                      : 'After completion'),
+                  selected: timing == value,
+                  onSelected: (_) => setState(() => timing = value))
+          ]),
+        ],
         const SizedBox(height: 16),
         FilledButton(
             onPressed: title.isEmpty
@@ -94,7 +109,10 @@ class _TaskFormState extends State<_TaskForm> {
                             title: title,
                             dateTime: DateTime(due.year, due.month, due.day,
                                 due.hour, due.minute),
-                            recurrence: repeat)));
+                            recurrence: repeat,
+                            monthlyDay:
+                                repeat == Recurrence.monthly ? due.day : null),
+                        metadata: TaskMetadata(recurrenceTiming: timing)));
                     Navigator.pop(context);
                   },
             child: const Text('Add task'))

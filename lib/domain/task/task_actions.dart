@@ -2,6 +2,8 @@ import 'package:equatable/equatable.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/task/task_checklist.dart';
 import 'package:task_management/domain/task/task_lifecycle.dart';
+import 'package:task_management/domain/task/recurrence.dart';
+import 'package:task_management/domain/task/reminder_types.dart';
 import 'package:task_management/domain/task/task_metadata.dart';
 import 'package:task_management/domain/task/task_schedule.dart';
 
@@ -22,13 +24,25 @@ TaskEntities quickCreateTask(
   String? projectId,
   String? categoryId,
   List<String> tagIds = const <String>[],
+  Recurrence? recurrence,
+  int? monthlyDay,
+  RecurrenceTiming recurrenceTiming = RecurrenceTiming.scheduleFollowing,
+  DateTime? recurrenceEndsOn,
+  int? recurrenceCount,
+  ReminderSource reminderSource = ReminderSource.deadline,
+  DateTime? reminderAt,
   DateTime? at,
 }) {
   final now = at ?? DateTime.now();
   final noDates = dateless || (plannedAt == null && deadline == null);
   return TaskEntities(
     priority: priority,
-    task: TaskData(title: title.trim(), dateTime: now),
+    task: TaskData(
+      title: title.trim(),
+      dateTime: recurrence == null ? now : (plannedAt ?? deadline ?? now),
+      recurrence: recurrence,
+      monthlyDay: monthlyDay,
+    ),
     metadata: TaskMetadata(
       plannedAt: plannedAt,
       plannedDateOnly: plannedDateOnly,
@@ -39,6 +53,11 @@ TaskEntities quickCreateTask(
       projectId: projectId,
       categoryId: categoryId,
       tagIds: tagIds,
+      recurrenceTiming: recurrenceTiming,
+      recurrenceEndsOn: recurrenceEndsOn,
+      recurrenceCount: recurrenceCount,
+      reminderSource: reminderSource,
+      reminderAt: reminderAt,
       history: [
         TaskHistoryEntry(status: TaskStatus.toDo, at: now),
       ],

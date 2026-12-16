@@ -37,7 +37,8 @@ TASK-012 / R13 (2026-12-14): hygiene prepared; release validation pending.
 4. Supply local Firebase configuration at README-documented locations. Validate
    icons/fonts in a build. Run emulator/integration checks for CRUD, empty/error
    states, navigation and offline/reconnect sync. Missing coverage remains an
-   open release gate. Reminders remain unavailable.
+   open release gate. Reminder scheduling is implemented but notification delivery,
+   quiet-hour transitions and timezone changes remain device checks.
 5. Run flutter build <platform> for each distribution target on a suitable host.
    Smoke-test startup, Firebase initialization and sync on representative devices.
 6. Align README claims and changelog with results. Review diffs/artifacts for

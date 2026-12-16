@@ -10,6 +10,9 @@ import "package:task_management/domain/services/reminder_service.dart";
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:task_management/data/datasource/messaging_service.dart';
 import 'package:task_management/data/datasource/notifications.dart';
+import 'package:task_management/domain/services/reminder_preferences.dart';
+import 'package:task_management/domain/entities/task_entities.dart';
+import 'package:task_management/domain/task/reminder_types.dart';
 import 'package:task_management/domain/repository/tasks_repository.dart';
 import 'dart:async';
 import 'package:firebase_core/firebase_core.dart';
@@ -21,6 +24,7 @@ import 'package:task_management/injection.dart';
 import 'package:task_management/observer.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 import 'package:task_management/presentation/config/route.dart';
+import 'package:task_management/presentation/reminders/reminder_preferences_scope.dart';
 
 /// Initializes Firebase and dependencies before mounting the app.
 void main(List<String> args) async {
@@ -59,16 +63,56 @@ class _MyAppState extends State<MyApp> {
 
   MessagingService? _messaging;
   StreamSubscription<dynamic>? _tasks;
-  final _reminders = LocalReminderService();
+  late final LocalReminderService _reminders;
+  late final ReminderPreferencesRepository _preferences;
+  StreamSubscription<ReminderPreferences>? _preferenceChanges;
   final Set<String> _scheduled = {};
+  List<TaskEntities> _latestTasks = const [];
 
   @override
   void initState() {
     super.initState();
+    _reminders = ls<LocalReminderService>();
+    _preferences = ls<ReminderPreferencesRepository>();
+    _preferenceChanges = _preferences.changes.listen(
+      (_) => _onPreferencesChanged(),
+    );
     if (mobileMessaging)
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _initializeMessaging();
       });
+  }
+
+  void _onPreferencesChanged() {
+    if (!mobileMessaging) return;
+    _reminders.plugin.cancelAll().catchError((Object _) {});
+    _applyReminders(_latestTasks).catchError((Object _) {});
+  }
+
+  Future<void> _applyReminders(List<TaskEntities> tasks) async {
+    _latestTasks = tasks;
+    final plan = reminderPlan(
+      tasks,
+      DateTime.now(),
+      preferences: _preferences.current,
+    );
+    final ids = plan.keys.toSet();
+    for (final id in _scheduled.difference(ids)) {
+      await _reminders.cancel(id);
+    }
+    // Also remove schedules retained across a previous process launch.
+    final pending = await _reminders.plugin.pendingNotificationRequests();
+    for (final request in pending) {
+      if (request.payload != null && !ids.contains(request.payload))
+        await _reminders.cancel(request.payload!);
+    }
+    for (final entry in plan.entries) {
+      if (!mounted) return;
+      await _reminders.schedule(entry.key, entry.value);
+    }
+    _scheduled
+      ..clear()
+      ..addAll(ids);
   }
 
   Future<void> _initializeMessaging() async {
@@ -86,27 +130,7 @@ class _MyAppState extends State<MyApp> {
       if (!mounted) return;
       _tasks = ls<TaskRepository>()
           .getTasks()
-          .asyncMap((tasks) async {
-            final plan = reminderPlan(tasks, DateTime.now());
-            final ids = plan.keys.toSet();
-            for (final id in _scheduled.difference(ids)) {
-              await _reminders.cancel(id);
-            }
-            // Also remove schedules retained across a previous process launch.
-            final pending = await _reminders.plugin
-                .pendingNotificationRequests();
-            for (final request in pending) {
-              if (request.payload != null && !ids.contains(request.payload))
-                await _reminders.cancel(request.payload!);
-            }
-            for (final entry in plan.entries) {
-              if (!mounted) return;
-              await _reminders.schedule(entry.key, entry.value);
-            }
-            _scheduled
-              ..clear()
-              ..addAll(ids);
-          })
+          .asyncMap(_applyReminders)
           .listen((_) {}, onError: (Object _) => _reminders.plugin.cancelAll());
     } catch (_) {
       /* Notifications must not prevent task access. */
@@ -116,6 +140,7 @@ class _MyAppState extends State<MyApp> {
   /// Cancels messaging subscriptions.
   @override
   void dispose() {
+    _preferenceChanges?.cancel();
     _tasks?.cancel();
     if (mobileMessaging)
       _reminders.plugin.cancelAll().catchError((Object _) {});
@@ -146,17 +171,26 @@ class _MyAppState extends State<MyApp> {
         theme: themeData(),
         debugShowCheckedModeBanner: false,
         routerConfig: _router,
-        builder: (context, child) => BlocListener<TaskBloc, TaskState>(
-          listenWhen: (_, state) => state is TaskFailed,
-          listener: (context, state) =>
+        builder: (context, child) => ReminderPreferencesScope(
+          repository: _preferences,
+          child: BlocListener<TaskBloc, TaskState>(
+            listenWhen: (_, state) => state is TaskFailed,
+            listener: (context, state) {
+              final error = state is TaskFailed ? state.err : null;
+              final conflict = error != null &&
+                  error.contains('changed on another device');
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
+                SnackBar(
                   content: Text(
-                    'Could not sync tasks. Check your connection and try again.',
+                    conflict
+                        ? error
+                        : 'Could not sync tasks. Check your connection and try again.',
                   ),
                 ),
-              ),
-          child: child!,
+              );
+            },
+            child: child!,
+          ),
         ),
         title: 'Task Management',
       ),

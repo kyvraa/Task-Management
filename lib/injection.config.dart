@@ -10,7 +10,9 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:task_management/data/datasource/notifications.dart' as _i911;
 import 'package:task_management/data/datasource/services.dart' as _i74;
+import 'package:task_management/data/reminder_preferences_store.dart' as _i912;
 import 'package:task_management/data/eisenhower_repository.dart' as _i808;
 import 'package:task_management/data/goals_repository.dart' as _i431;
 import 'package:task_management/data/habits_repository.dart' as _i938;
@@ -26,6 +28,8 @@ import 'package:task_management/domain/notes.dart' as _i642;
 import 'package:task_management/domain/pomodoro.dart' as _i324;
 import 'package:task_management/domain/repository/tasks_repository.dart'
     as _i95;
+import 'package:task_management/domain/services/reminder_preferences.dart'
+    as _i913;
 import 'package:task_management/domain/usecase/add_usecase.dart' as _i20;
 import 'package:task_management/domain/usecase/delete_usecase.dart' as _i529;
 import 'package:task_management/domain/usecase/get_usecase.dart' as _i368;
@@ -51,6 +55,10 @@ extension GetItInjectableX on _i174.GetIt {
       environmentFilter,
     );
     gh.singleton<_i74.DataServices>(() => _i74.DataServices());
+    gh.singleton<_i911.LocalReminderService>(
+        () => _i911.LocalReminderService());
+    gh.singleton<_i913.ReminderPreferencesRepository>(
+        () => _i912.ReminderPreferencesStore());
     gh.lazySingleton<_i757.HabitsRepository>(() => _i938.FirestoreHabits());
     gh.factory<_i395.HabitsCubit>(
         () => _i395.HabitsCubit(gh<_i757.HabitsRepository>()));

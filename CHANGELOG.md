@@ -12,3 +12,5 @@
 
 Existing manifest version: `1.0.0+1`. Publication history is unverified.
 Release policy: `../agents/workflows.md`.
+
+- TASK-027 Batch 3: recurrence timing, occurrence identity, deterministic two-device successors, skip and series edit scopes, end date/count; reminder deadline/planned/explicit sources, snooze, quiet hours, daily summary, local/fixed timezone; Focus View; offline pending labels and revision conflict explanation.
