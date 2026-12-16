@@ -26,3 +26,6 @@ TASK-027 adds `lib/presentation/focus/focus_page.dart` at `/focus`, `lib/present
 The bottom bar and My tasks menu open /tools/{focus,habits,matrix,kanban,goals,notes}. Each feature (pomodoro, habits, eisenhower, kanban, goals, notes) has lib/presentation/<feature>/{page,controller}.dart, lib/domain/<feature>.dart and lib/data/<feature>_repository.dart. Shared activity storage uses lib/data/journal.dart. Boards consume TaskBloc snapshots and use DataServices.transformTask for transactional moves. Shared analytics, board lanes and stream handling remain in lib/presentation/productivity/.
 
 TASK-028 adds `lib/presentation/projects/projects_page.dart` at `/projects` (linked from Home), `lib/presentation/projects/controller.dart`, `lib/domain/task/personal_projects.dart`, `lib/data/personal_projects_repository.dart` and `lib/data/task_templates_repository.dart`. The analytics page now consumes `calculateTaskAnalyticsReport` from `lib/domain/analytics/task_analytics.dart`.
+
+
+TASK-029 adds `lib/domain/workspace/collaboration.dart`, `lib/data/collaboration_repository.dart`, `lib/presentation/workspace/{controller,collaboration_page}.dart` at `/workspace`, and `test/domain/task_batch5_test.dart`. Task metadata assignment fields live in `lib/domain/task/task_metadata.dart`; DI, routes, task-page and profile navigation include collaboration.

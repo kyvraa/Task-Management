@@ -15,25 +15,127 @@ service cloud.firestore {
       function member(data) {
         return request.auth != null && request.auth.uid in data.members;
       }
+      function roleOf(data) {
+        return request.auth.uid == data.ownerId ? 'owner' :
+          (data.memberRoles != null && request.auth.uid in data.memberRoles.keys()
+            ? data.memberRoles[request.auth.uid] : 'member');
+      }
+      function isAdmin(data) {
+        return member(data) && roleOf(data) in ['owner','admin'];
+      }
+      function canWriteContent(data) {
+        return member(data) && roleOf(data) != 'viewer';
+      }
       allow read: if member(resource.data);
-      allow update: if member(resource.data) && !self(resource.data.ownerId)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
-        && request.resource.data.members == resource.data.members.removeAll([request.auth.uid]);
+      allow create: if request.auth != null
+        && request.resource.data.ownerId == request.auth.uid
+        && request.auth.uid in request.resource.data.members;
+      allow update: if member(resource.data) && (
+        (self(resource.data.ownerId)
+          && request.resource.data.ownerId in request.resource.data.members)
+        || (isAdmin(resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members','memberRoles','name']))
+        || (!self(resource.data.ownerId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+          && request.resource.data.members == resource.data.members.removeAll([request.auth.uid]))
+      );
       allow delete: if self(resource.data.ownerId);
+
+      function workspace() {
+        return get(/databases/$(database)/documents/workspaces/$(team)).data;
+      }
+      function canReadProject(project) {
+        return member(workspace()) && (
+          project.isPrivate != true
+          || roleOf(workspace()) in ['owner','admin']
+          || project.leadId == request.auth.uid
+          || request.auth.uid in project.memberIds
+        );
+      }
+      function canReadProjectById(projectId) {
+        return member(workspace()) && canReadProject(
+          get(/databases/$(database)/documents/workspaces/$(team)/collaboration/$(projectId)).data
+        );
+      }
+      function isWorkspaceAdmin() {
+        return isAdmin(workspace());
+      }
+      function canWriteTasks() {
+        return canWriteContent(workspace());
+      }
+      function currentRole() {
+        return roleOf(workspace());
+      }
+
       match /members/{uid}/productivity/{id} {
         function authorized() {
-          return self(uid) && member(get(/databases/$(database)/documents/workspaces/$(team)).data);
+          return self(uid) && member(workspace());
         }
         allow read: if authorized();
         allow create, update: if authorized() && request.resource.data.workspaceId == team
           && request.resource.data.ownerId == null;
       }
+
+      match /collaboration/{id} {
+        allow read: if member(workspace()) && (
+          resource.data.type == 'workspace'
+          || (resource.data.type == 'invite' && isWorkspaceAdmin())
+          || (resource.data.type == 'project' && canReadProject(resource.data))
+          || (resource.data.type == 'comment' && (
+            resource.data.projectId == null
+            || canReadProjectById(resource.data.projectId)))
+          || (resource.data.type == 'history' && (
+            resource.data.projectId == null
+            || canReadProjectById(resource.data.projectId)))
+        );
+        allow create: if member(workspace())
+          && request.resource.data.workspaceId == team
+          && request.resource.data.ownerId == null
+          && (
+            (request.resource.data.type == 'workspace' && isWorkspaceAdmin())
+            || (request.resource.data.type == 'invite' && isWorkspaceAdmin()
+              && request.resource.data.createdBy == request.auth.uid
+              && request.resource.data.role != 'owner')
+            || (request.resource.data.type == 'project'
+              && currentRole() in ['owner','admin','projectLead'])
+            || (request.resource.data.type == 'comment'
+              && currentRole() != 'viewer'
+              && request.resource.data.authorId == request.auth.uid
+              && (request.resource.data.projectId == null
+                || canReadProjectById(request.resource.data.projectId)))
+            || (request.resource.data.type == 'history'
+              && currentRole() != 'viewer'
+              && request.resource.data.actorId == request.auth.uid
+              && (request.resource.data.projectId == null
+                || canReadProjectById(request.resource.data.projectId)))
+          );
+        allow update: if member(workspace())
+          && request.resource.data.workspaceId == team
+          && request.resource.data.ownerId == null
+          && (
+            (resource.data.type == 'workspace' && request.resource.data.type == 'workspace'
+              && isWorkspaceAdmin())
+            || (resource.data.type == 'invite' && request.resource.data.type == 'invite'
+              && isWorkspaceAdmin())
+            || (resource.data.type == 'project' && request.resource.data.type == 'project'
+              && currentRole() in ['owner','admin','projectLead'])
+            || (resource.data.type == 'comment' && request.resource.data.type == 'comment'
+              && currentRole() != 'viewer'
+              && (resource.data.authorId == request.auth.uid
+                || currentRole() in ['owner','admin']))
+          );
+        allow delete: if false;
+      }
+
       match /{kind}/{id} {
-        function access() {
-          return kind == 'tasks' && member(get(/databases/$(database)/documents/workspaces/$(team)).data);
+        function readable() {
+          return kind == 'tasks' && member(workspace());
         }
-        allow read: if access();
-        allow create, update: if access() && request.resource.data.workspaceId == team
+        function writable() {
+          return kind == 'tasks' && canWriteTasks();
+        }
+        allow read: if readable();
+        allow create, update: if writable() && request.resource.data.workspaceId == team
           && request.resource.data.ownerId == null;
       }
     }
