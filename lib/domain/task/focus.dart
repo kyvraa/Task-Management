@@ -41,15 +41,18 @@ class FocusEntry extends Equatable {
 ///
 /// Archived, trashed, cancelled, done and blocked tasks are excluded. Overdue
 /// work comes first, then in-progress work, then tasks planned or due today.
-/// The result is deduplicated by task identity and capped by [limit].
+/// Passing [projectId] scopes focus to one personal project. The result is
+/// deduplicated by task identity and capped by [limit].
 List<FocusEntry> focusTasks(
   Iterable<TaskEntities> tasks,
   DateTime now, {
   int limit = 20,
+  String? projectId,
 }) {
   final today = taskDay(now);
   final entries = <FocusEntry>[];
   for (final task in uniqueTasks(tasks)) {
+    if (projectId != null && task.metadata.projectId != projectId) continue;
     if (!task.isActive ||
         task.status == TaskStatus.done ||
         task.status == TaskStatus.cancelled ||

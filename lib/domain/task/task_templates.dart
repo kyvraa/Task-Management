@@ -55,6 +55,10 @@ class TaskTemplate extends Equatable {
   });
 
   /// Builds a template from an existing task without copying its history.
+  ///
+  /// Only reusable structure is kept: title, priority, recurrence, checklist,
+  /// organization, tag and date-only choices. Completion, cancellation,
+  /// archive/trash state, history and the source task identity are ignored.
   factory TaskTemplate.fromTask(String id, TaskEntities task) => TaskTemplate(
         id: id,
         title: task.task.title,
@@ -67,6 +71,90 @@ class TaskTemplate extends Equatable {
         plannedDateOnly: task.metadata.plannedDateOnly,
         deadlineDateOnly: task.metadata.deadlineDateOnly,
       );
+
+  /// Decodes a stored template.
+  ///
+  /// Missing and malformed enum values fall back to safe defaults instead of
+  /// throwing, so one bad personal template cannot break the library screen.
+  factory TaskTemplate.fromJson(Map<String, dynamic> json) {
+    final rawPriority = json['priority']?.toString();
+    final rawRecurrence = json['recurrence']?.toString();
+    final rawChecklist = json['checklist'];
+    final rawTags = json['tagIds'];
+    return TaskTemplate(
+      id: json['id']?.toString() ?? '',
+      title: json['title']?.toString() ?? '',
+      priority: Priority.values.firstWhere(
+        (value) => value.name == rawPriority,
+        orElse: () => Priority.medium,
+      ),
+      recurrence: Recurrence.values
+              .where((value) => value.name == rawRecurrence)
+              .isEmpty
+          ? null
+          : Recurrence.values.firstWhere(
+              (value) => value.name == rawRecurrence,
+            ),
+      checklist: rawChecklist is List
+          ? [
+              for (final entry in rawChecklist)
+                if (entry is Map)
+                  ChecklistItem.fromJson(entry.cast<String, dynamic>()),
+            ]
+          : const <ChecklistItem>[],
+      projectId: json['projectId'] as String?,
+      categoryId: json['categoryId'] as String?,
+      tagIds: rawTags is List
+          ? [for (final tag in rawTags) if (tag != null) tag.toString()]
+          : const <String>[],
+      plannedDateOnly: json['plannedDateOnly'] == true,
+      deadlineDateOnly: json['deadlineDateOnly'] == true,
+    );
+  }
+
+  /// Returns a copy with the requested fields replaced.
+  TaskTemplate copyWith({
+    String? id,
+    String? title,
+    Priority? priority,
+    Recurrence? recurrence,
+    List<ChecklistItem>? checklist,
+    String? projectId,
+    String? categoryId,
+    List<String>? tagIds,
+    bool? plannedDateOnly,
+    bool? deadlineDateOnly,
+  }) =>
+      TaskTemplate(
+        id: id ?? this.id,
+        title: title ?? this.title,
+        priority: priority ?? this.priority,
+        recurrence: recurrence ?? this.recurrence,
+        checklist: checklist ?? this.checklist,
+        projectId: projectId ?? this.projectId,
+        categoryId: categoryId ?? this.categoryId,
+        tagIds: tagIds ?? this.tagIds,
+        plannedDateOnly: plannedDateOnly ?? this.plannedDateOnly,
+        deadlineDateOnly: deadlineDateOnly ?? this.deadlineDateOnly,
+      );
+
+  /// Encodes this template for storage.
+  ///
+  /// The payload never contains lifecycle history, completion metadata,
+  /// cancellation or archive flags because the template type does not model
+  /// them.
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'title': title,
+        'priority': priority.name,
+        'recurrence': recurrence?.name,
+        'checklist': [for (final item in checklist) item.toJson()],
+        'projectId': projectId,
+        'categoryId': categoryId,
+        'tagIds': tagIds,
+        'plannedDateOnly': plannedDateOnly,
+        'deadlineDateOnly': deadlineDateOnly,
+      };
 
   @override
   List<Object?> get props => [
