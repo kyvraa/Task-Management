@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/task/recurrence.dart';
-import 'package:task_management/presentation/task/bloc/export.dart';
 
 /// Opens the task creation form.
 class AddButton extends StatelessWidget {
-  const AddButton({super.key});
+  const AddButton({super.key, required this.onCreate});
+
+  /// Receives a submitted task for the owning presentation layer.
+  final void Function(TaskEntities) onCreate;
   @override
   Widget build(BuildContext context) => FloatingActionButton(
       tooltip: 'New task',
@@ -16,11 +17,12 @@ class AddButton extends StatelessWidget {
           isScrollControlled: true,
           useSafeArea: true,
           showDragHandle: true,
-          builder: (_) => const _TaskForm()));
+          builder: (_) => _TaskForm(onCreate: onCreate)));
 }
 
 class _TaskForm extends StatefulWidget {
-  const _TaskForm();
+  const _TaskForm({required this.onCreate});
+  final void Function(TaskEntities) onCreate;
   @override
   State<_TaskForm> createState() => _TaskFormState();
 }
@@ -86,14 +88,13 @@ class _TaskFormState extends State<_TaskForm> {
             onPressed: title.isEmpty
                 ? null
                 : () {
-                    context.read<TaskBloc>().add(AddTasksEvents(
-                        task: TaskEntities(
-                            priority: priority,
-                            task: TaskData(
-                                title: title,
-                                dateTime: DateTime(due.year, due.month, due.day,
-                                    due.hour, due.minute),
-                                recurrence: repeat))));
+                    widget.onCreate(TaskEntities(
+                        priority: priority,
+                        task: TaskData(
+                            title: title,
+                            dateTime: DateTime(due.year, due.month, due.day,
+                                due.hour, due.minute),
+                            recurrence: repeat)));
                     Navigator.pop(context);
                   },
             child: const Text('Add task'))

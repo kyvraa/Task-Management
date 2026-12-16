@@ -101,11 +101,11 @@ class DataServices {
     }
     return _firestore.snapshots(includeMetadataChanges: true).map((snapshot) {
       final meta = snapshot.metadata;
-      session.status.value = meta.hasPendingWrites
+      session.updateStatus(meta.hasPendingWrites
           ? 'Unsynced · this account only'
           : meta.isFromCache
           ? 'Offline cache'
-          : 'Synced';
+          : 'Synced');
       if (session.space.workspace != null && meta.isFromCache)
         return <TaskModels>[];
       return [

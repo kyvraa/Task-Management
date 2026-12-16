@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_management/common/components/add/add.dart';
+import 'package:task_management/domain/entities/task_entities.dart';
 
 /// Scrollable destinations follow the branch order in the router.
 class BottomNav extends StatelessWidget {
+  /// Router shell used for branch navigation.
   final StatefulNavigationShell shellBranch;
-  const BottomNav({super.key, required this.shellBranch});
+
+  /// Receives a submitted task from the shared add action.
+  final void Function(TaskEntities) onCreate;
+  const BottomNav({super.key, required this.shellBranch, required this.onCreate});
   static const _tabs = [
     (Icons.home, 'Home'),
     (Icons.insights, 'Analytics'),
@@ -22,7 +27,7 @@ class BottomNav extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     body: shellBranch,
     floatingActionButton: shellBranch.currentIndex == 0
-        ? const AddButton()
+        ? AddButton(onCreate: onCreate)
         : null,
     bottomNavigationBar: Material(
       elevation: 6,
