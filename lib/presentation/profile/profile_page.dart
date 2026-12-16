@@ -3,6 +3,8 @@ import "package:go_router/go_router.dart";
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/domain/calendar/task_calendar.dart';
+import 'package:task_management/domain/task/task_lifecycle.dart';
+import 'package:task_management/domain/task/task_schedule.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 
 /// Shows the user profile and task summary.
@@ -29,7 +31,10 @@ class ProfilePage extends StatelessWidget {
               return const ListTile(title: Text('Unable to load summary.'));
             if (state is! TaskSuccess)
               return const Center(child: CircularProgressIndicator());
-            final tasks = state.task!;
+            final tasks = state.task!
+                .where((task) =>
+                    !task.isHidden && task.status != TaskStatus.cancelled)
+                .toList();
             return Column(
               children: [
                 ListTile(

@@ -15,6 +15,10 @@ _$TaskEntitiesImpl _$$TaskEntitiesImplFromJson(Map<String, dynamic> json) =>
       priority: $enumDecode(_$PriorityEnumMap, json['priority']),
       id: json['id'] as String?,
       task: TaskData.fromJson(json['task'] as Map<String, dynamic>),
+      metadata: json['metadata'] == null
+          ? const TaskMetadata()
+          : TaskMetadata.fromJson(
+              (json['metadata'] as Map).cast<String, dynamic>()),
     );
 
 Map<String, dynamic> _$$TaskEntitiesImplToJson(_$TaskEntitiesImpl instance) =>
@@ -25,6 +29,7 @@ Map<String, dynamic> _$$TaskEntitiesImplToJson(_$TaskEntitiesImpl instance) =>
       'priority': _$PriorityEnumMap[instance.priority]!,
       'id': instance.id,
       'task': instance.task.toJson(),
+      'metadata': instance.metadata.toJson(),
     };
 
 const _$QuadrantEnumMap = {

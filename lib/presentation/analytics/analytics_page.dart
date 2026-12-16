@@ -2,6 +2,7 @@ import 'package:task_management/presentation/productivity/page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/domain/analytics/task_analytics.dart';
+import 'package:task_management/domain/task/task_schedule.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 
 /// Displays statistics derived from live task snapshots.
@@ -22,7 +23,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
           return const Center(child: Text('Unable to load analytics'));
         if (state is! TaskSuccess)
           return const Center(child: CircularProgressIndicator());
-        final tasks = state.task!;
+        final tasks = state.task!.where((task) => !task.isHidden).toList();
         if (tasks.isEmpty)
           return ListView(
             children: const [

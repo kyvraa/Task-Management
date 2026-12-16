@@ -5,7 +5,10 @@ import 'package:task_management/presentation/kanban/page.dart';
 import 'package:task_management/presentation/goals/page.dart';
 import 'package:task_management/presentation/notes/page.dart';
 import 'package:task_management/presentation/guest.dart';
-import 'package:task_management/domain/task/transitions.dart';
+import 'package:task_management/domain/task/task_actions.dart';
+import 'package:task_management/domain/task/task_checklist.dart';
+import 'package:task_management/domain/task/task_lifecycle.dart';
+import 'package:task_management/domain/task/task_schedule.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +19,7 @@ import 'package:task_management/presentation/analytics/analytics_page.dart';
 import 'package:task_management/presentation/calendar/calendar_page.dart';
 import 'package:task_management/presentation/profile/profile_page.dart';
 import 'package:task_management/presentation/task/pages/task_page.dart';
+import 'package:task_management/presentation/task/pages/task_views_page.dart';
 
 /// Builds the navigation shell and task routes.
 GoRouter goRouter() {
@@ -27,6 +31,10 @@ GoRouter goRouter() {
           path: path,
           builder: (_, __) => GuestPage(welcome: path == '/welcome'),
         ),
+      GoRoute(
+        path: '/views',
+        builder: (_, __) => const TaskViewsPage(),
+      ),
       GoRoute(
         path: '/task/:taskId',
         builder: (context, state) => Scaffold(
@@ -43,7 +51,7 @@ GoRouter goRouter() {
               if (matches.isEmpty)
                 return const Center(child: Text('Task unavailable'));
               final task = matches.first;
-              final due = task.task.dateTime.toLocal();
+              final schedule = task.effectivePlanned ?? task.effectiveDeadline;
               return ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
@@ -57,13 +65,18 @@ GoRouter goRouter() {
                         ListTile(
                           leading: const Icon(Icons.schedule),
                           title: Text(
-                            MaterialLocalizations.of(
-                              context,
-                            ).formatFullDate(due),
+                            schedule == null
+                                ? 'Dateless'
+                                : MaterialLocalizations.of(
+                                    context,
+                                  ).formatFullDate(schedule.toLocal()),
                           ),
-                          subtitle: Text(
-                            TimeOfDay.fromDateTime(due).format(context),
-                          ),
+                          subtitle: schedule == null
+                              ? null
+                              : Text(
+                                  TimeOfDay.fromDateTime(schedule.toLocal())
+                                      .format(context),
+                                ),
                         ),
                         ListTile(
                           leading: const Icon(Icons.flag_outlined),
@@ -75,20 +88,73 @@ GoRouter goRouter() {
                             task.task.recurrence?.name ?? 'Does not repeat',
                           ),
                         ),
+                        ListTile(
+                          leading: const Icon(Icons.flag_outlined),
+                          title: Text('Status: ${task.status.label}'),
+                          subtitle: task.metadata.cancelled
+                              ? Text(
+                                  task.metadata.cancelReason ?? 'Cancelled',
+                                )
+                              : task.metadata.completedAt == null
+                                  ? null
+                                  : Text(
+                                      'Completed '
+                                      '${task.metadata.completedBy ?? 'unknown'} · '
+                                      '${task.metadata.completedAt!.toLocal()}',
+                                    ),
+                        ),
                       ],
                     ),
                   ),
+                  if (task.metadata.checklist.isNotEmpty)
+                    Card(
+                      child: Column(
+                        children: [
+                          for (final item in task.metadata.checklist)
+                            CheckboxListTile(
+                              value: item.done,
+                              title: Text(
+                                item.required ? '${item.title} (required)' : item.title,
+                              ),
+                              onChanged: (done) {
+                                final updated = task.copyWith(
+                                  metadata: task.metadata.copyWith(
+                                    checklist: toggleChecklistItem(
+                                      task.metadata.checklist,
+                                      item.id,
+                                      done,
+                                    ),
+                                  ),
+                                );
+                                context.read<TaskBloc>().add(
+                                      UpdateTasksEvemts(update: updated),
+                                    );
+                              },
+                            ),
+                        ],
+                      ),
+                    ),
                   SpaceActions(task.id!),
                   FilledButton.icon(
                     icon: Icon(task.complete ? Icons.undo : Icons.done),
                     label: Text(
                       task.complete ? 'Reopen task' : 'Mark complete',
                     ),
-                    onPressed: () => context.read<TaskBloc>().add(
-                      UpdateTasksEvemts(
-                        update: setCompletion(task, !task.complete),
-                      ),
-                    ),
+                    onPressed: () {
+                      final result = changeStatus(
+                        task,
+                        task.complete ? TaskStatus.toDo : TaskStatus.done,
+                      );
+                      if (!result.isSuccess) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(result.error!)),
+                        );
+                        return;
+                      }
+                      context.read<TaskBloc>().add(
+                        UpdateTasksEvemts(update: result.task!),
+                      );
+                    },
                   ),
                 ],
               );

@@ -1,4 +1,5 @@
 import 'package:task_management/domain/entities/task_entities.dart';
+import 'package:task_management/domain/task/task_checklist.dart';
 
 /// A requested kanban placement.
 class KanbanMove {
@@ -9,6 +10,10 @@ class KanbanMove {
   /// Applies this placement to the latest stored task.
   TaskEntities apply(TaskEntities current) {
     if (id != current.id) throw ArgumentError('Task identity changed');
+    if (destination == Stage.done &&
+        !checklistSatisfied(current.metadata.checklist)) {
+      throw StateError('Required checklist items are incomplete');
+    }
     return current.move(to: destination);
   }
 }

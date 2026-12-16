@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:task_management/domain/task/recurrence.dart';
+import 'package:task_management/domain/task/task_metadata.dart';
 
 part 'task_entities.freezed.dart';
 part 'task_entities.g.dart';
@@ -18,6 +19,7 @@ class TaskEntities with _$TaskEntities {
     required Priority priority,
     String? id,
     required TaskData task,
+    @Default(TaskMetadata()) TaskMetadata metadata,
   }) = _TaskEntities;
 
   /// Decodes a serialized value.

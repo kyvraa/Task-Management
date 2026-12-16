@@ -2,7 +2,7 @@ import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/calendar/task_calendar.dart';
 
 /// Selects tasks by completion status.
-enum TaskStatus { all, pending, completed }
+enum TaskFilterStatus { all, pending, completed }
 /// Selects the ordering for filtered tasks.
 enum TaskSort { due, priority, created }
 
@@ -11,7 +11,7 @@ enum TaskSort { due, priority, created }
 /// preserves input order. Adapters allow metadata without schema changes.
 List<TaskEntities> filterTasks(Iterable<TaskEntities> tasks, {
   String query = '',
-  TaskStatus status = TaskStatus.all,
+  TaskFilterStatus status = TaskFilterStatus.all,
   Priority? priority,
   String? category,
   TaskSort sort = TaskSort.due,
@@ -23,7 +23,7 @@ List<TaskEntities> filterTasks(Iterable<TaskEntities> tasks, {
   final indexed = tasks.toList().asMap().entries.where((e) {
     final t = e.value;
     return t.task.title.toLowerCase().contains(query.trim().toLowerCase()) &&
-        (status == TaskStatus.all || (status == TaskStatus.completed) == t.complete) &&
+        (status == TaskFilterStatus.all || (status == TaskFilterStatus.completed) == t.complete) &&
         (priority == null || t.priority == priority) &&
         (category == null || (categoryOf?.call(t) ?? 'Uncategorized') == category);
   }).toList();

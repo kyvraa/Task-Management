@@ -7,6 +7,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/task/task_filter.dart';
+import 'package:task_management/domain/task/task_lifecycle.dart';
+import 'package:task_management/domain/task/task_schedule.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 
 /// Displays the live task list with search and filters.
@@ -19,7 +21,7 @@ class TaskPage extends StatefulWidget {
 
 class _TaskPageState extends State<TaskPage> {
   String _query = '';
-  TaskStatus _status = TaskStatus.all;
+  TaskFilterStatus _status = TaskFilterStatus.all;
   Priority? _priority;
   TaskSort _sort = TaskSort.due;
   bool _overdueFirst = false;
@@ -37,9 +39,9 @@ class _TaskPageState extends State<TaskPage> {
         scrollDirection: Axis.horizontal,
         child: Row(
           children: [
-            DropdownButton<TaskStatus>(
+            DropdownButton<TaskFilterStatus>(
               value: _status,
-              items: TaskStatus.values
+              items: TaskFilterStatus.values
                   .map((v) => DropdownMenuItem(value: v, child: Text(v.name)))
                   .toList(),
               onChanged: (v) => setState(() => _status = v!),
@@ -102,6 +104,11 @@ class _TaskPageState extends State<TaskPage> {
           ],
         ),
         IconButton(
+          tooltip: 'Inbox, Today and Upcoming',
+          onPressed: () => context.push('/views'),
+          icon: const Icon(Icons.view_agenda_outlined),
+        ),
+        IconButton(
           tooltip: 'Getting started',
           onPressed: () => context.push('/welcome'),
           icon: const Icon(Icons.help_outline),
@@ -114,10 +121,10 @@ class _TaskPageState extends State<TaskPage> {
           return const Center(child: Text('Unable to load tasks.'));
         if (state is! TaskSuccess)
           return const Center(child: CircularProgressIndicator());
-        final tasks = state.task!;
+        final tasks = state.task!.where((task) => !task.isHidden).toList();
         final now = DateTime.now();
         final today = tasks
-            .where((t) => calendarDay(t.task.dateTime) == calendarDay(now))
+            .where((t) => taskDayOf(t) == calendarDay(now))
             .length;
         final matches = filterTasks(
           tasks,
@@ -164,7 +171,10 @@ class _TaskPageState extends State<TaskPage> {
                   ),
                   title: Text(t.task.title),
                   subtitle: Text(
-                    '${MaterialLocalizations.of(context).formatMediumDate(t.task.dateTime.toLocal())} · ${t.priority.name} priority${isTaskOverdue(t, now) ? " · Overdue" : ""}',
+                    '${t.status.label} · '
+                    '${MaterialLocalizations.of(context).formatMediumDate((t.effectivePlanned ?? t.effectiveDeadline ?? t.task.dateTime).toLocal())} · '
+                    '${t.priority.name} priority'
+                    '${isTaskOverdue(t, now) ? " · Overdue" : ""}',
                   ),
                   trailing: const Icon(Icons.chevron_right),
                 ),

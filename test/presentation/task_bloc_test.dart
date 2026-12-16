@@ -24,6 +24,8 @@ class FakeRepository implements TaskRepository {
   @override
   Future<DataState<void>> deleteTask(String id) async { input = id; return result; }
   @override
+  Future<DataState<void>> restoreTask(String id) async { input = id; return result; }
+  @override
   Stream<List<TaskEntities>> getTasks() { watches++; return snapshots.stream; }
 }
 /// Tests task bloc behavior.

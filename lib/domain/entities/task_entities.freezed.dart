@@ -26,6 +26,7 @@ mixin _$TaskEntities {
   Priority get priority => throw _privateConstructorUsedError;
   String? get id => throw _privateConstructorUsedError;
   TaskData get task => throw _privateConstructorUsedError;
+  TaskMetadata get metadata => throw _privateConstructorUsedError;
 
   /// Serializes this TaskEntities to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -49,7 +50,8 @@ abstract class $TaskEntitiesCopyWith<$Res> {
       bool complete,
       Priority priority,
       String? id,
-      TaskData task});
+      TaskData task,
+      TaskMetadata metadata});
 
   $TaskDataCopyWith<$Res> get task;
 }
@@ -75,6 +77,7 @@ class _$TaskEntitiesCopyWithImpl<$Res, $Val extends TaskEntities>
     Object? priority = null,
     Object? id = freezed,
     Object? task = null,
+    Object? metadata = null,
   }) {
     return _then(_value.copyWith(
       doing: null == doing
@@ -101,6 +104,10 @@ class _$TaskEntitiesCopyWithImpl<$Res, $Val extends TaskEntities>
           ? _value.task
           : task // ignore: cast_nullable_to_non_nullable
               as TaskData,
+      metadata: null == metadata
+          ? _value.metadata
+          : metadata // ignore: cast_nullable_to_non_nullable
+              as TaskMetadata,
     ) as $Val);
   }
 
@@ -129,7 +136,8 @@ abstract class _$$TaskEntitiesImplCopyWith<$Res>
       bool complete,
       Priority priority,
       String? id,
-      TaskData task});
+      TaskData task,
+      TaskMetadata metadata});
 
   @override
   $TaskDataCopyWith<$Res> get task;
@@ -154,6 +162,7 @@ class __$$TaskEntitiesImplCopyWithImpl<$Res>
     Object? priority = null,
     Object? id = freezed,
     Object? task = null,
+    Object? metadata = null,
   }) {
     return _then(_$TaskEntitiesImpl(
       doing: null == doing
@@ -180,6 +189,10 @@ class __$$TaskEntitiesImplCopyWithImpl<$Res>
           ? _value.task
           : task // ignore: cast_nullable_to_non_nullable
               as TaskData,
+      metadata: null == metadata
+          ? _value.metadata
+          : metadata // ignore: cast_nullable_to_non_nullable
+              as TaskMetadata,
     ));
   }
 }
@@ -193,7 +206,8 @@ class _$TaskEntitiesImpl extends _TaskEntities {
       this.complete = false,
       required this.priority,
       this.id,
-      required this.task})
+      required this.task,
+      this.metadata = const TaskMetadata()})
       : super._();
 
   factory _$TaskEntitiesImpl.fromJson(Map<String, dynamic> json) =>
@@ -214,10 +228,13 @@ class _$TaskEntitiesImpl extends _TaskEntities {
   final String? id;
   @override
   final TaskData task;
+  @override
+  @JsonKey()
+  final TaskMetadata metadata;
 
   @override
   String toString() {
-    return 'TaskEntities(doing: $doing, quadrant: $quadrant, complete: $complete, priority: $priority, id: $id, task: $task)';
+    return 'TaskEntities(doing: $doing, quadrant: $quadrant, complete: $complete, priority: $priority, id: $id, task: $task, metadata: $metadata)';
   }
 
   @override
@@ -233,13 +250,15 @@ class _$TaskEntitiesImpl extends _TaskEntities {
             (identical(other.priority, priority) ||
                 other.priority == priority) &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.task, task) || other.task == task));
+            (identical(other.task, task) || other.task == task) &&
+            (identical(other.metadata, metadata) ||
+                other.metadata == metadata));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, doing, quadrant, complete, priority, id, task);
+  int get hashCode => Object.hash(
+      runtimeType, doing, quadrant, complete, priority, id, task, metadata);
 
   /// Create a copy of TaskEntities
   /// with the given fields replaced by the non-null parameter values.
@@ -264,7 +283,8 @@ abstract class _TaskEntities extends TaskEntities {
       final bool complete,
       required final Priority priority,
       final String? id,
-      required final TaskData task}) = _$TaskEntitiesImpl;
+      required final TaskData task,
+      final TaskMetadata metadata}) = _$TaskEntitiesImpl;
   const _TaskEntities._() : super._();
 
   factory _TaskEntities.fromJson(Map<String, dynamic> json) =
@@ -282,6 +302,8 @@ abstract class _TaskEntities extends TaskEntities {
   String? get id;
   @override
   TaskData get task;
+  @override
+  TaskMetadata get metadata;
 
   /// Create a copy of TaskEntities
   /// with the given fields replaced by the non-null parameter values.
