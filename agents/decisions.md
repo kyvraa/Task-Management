@@ -77,6 +77,14 @@
 - **Consequences:** Personal data remains private and collaboration is disabled outside workspaces. Existing task documents decode unchanged. Rules now depend on the member role map and collaboration document shapes, so provisioners must keep them aligned. DI was hand-edited; Flutter/Firestore verification remains pending.
 - **Evidence:** `lib/domain/workspace/collaboration.dart`, `lib/data/collaboration_repository.dart`, `lib/presentation/workspace/collaboration_page.dart`, `firestore.rules`, `test/domain/task_batch5_test.dart`.
 
+### 2026-12-16 — Workspace planning milestones, dependencies and reports for TASK-030 Batch 6
+
+- **Status:** accepted
+- **Context:** Workspaces needed shared milestones, task dependency impact warnings, a workload view and aggregate team reports that separate planned, due and completed work without ranking members. Existing task metadata and the workspace collaboration collection already provided additive task fields and workspace-only shared records.
+- **Decision:** Add pure planning contracts in `lib/domain/workspace/planning.dart`. Store milestones in the workspace collaboration collection with the `milestone` type discriminator and optional `projectId` access boundary. Keep dependencies and milestone assignment as additive `TaskMetadata` fields (`milestoneId`/`dependsOnTaskIds`). Make dependency edits reject self-dependencies, missing targets and cycles while exposing advisory impact warnings for prerequisites and transitive dependents. Compute workload in workspace directory order and team reports as aggregate totals with no per-member breakdown or ordering. Wire `PlanningRepository`/`PlanningCubit` through hand-updated DI, `/planning`, navigation and Firestore rules.
+- **Consequences:** Existing task documents and collaboration snapshots decode unchanged. Milestones are workspace-only; personal and guest spaces receive an empty planning snapshot. Firestore rules now allow role-gated milestone reads/writes, and the detail completion flow shows a warning confirmation rather than blocking completion. Flutter, Firestore emulator and rules validation remain unverified on this VM.
+- **Evidence:** `lib/domain/workspace/planning.dart`, `lib/data/planning_repository.dart`, `lib/presentation/planning/planning_page.dart`, `firestore.rules`, `test/domain/task_batch6_test.dart`.
+
 No other architecture decisions are recorded in the repository context available for this setup task.
 
 ## Decision record template

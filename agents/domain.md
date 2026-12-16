@@ -70,3 +70,12 @@ TASK-029 Batch 5 (2026-12-16) adds workspace collaboration after the personal ta
 - Private shared projects are visible only to workspace owner/admin, the project lead and explicit project members. A project link token identifies a project but `canAccessProject`/`resolveProjectLink` never grant access from the link alone.
 - Comments, attachments and mentions are access-bound to workspace membership and project access. Mentions are filtered to accessible users, attachments inherit comment visibility, and private project comments/history are hidden from members without project access.
 - Collaboration history is append-only and filters entries attached to inaccessible private projects.
+
+TASK-030 Batch 6 (2026-12-16) adds workspace milestones, task dependencies, workload and team reports.
+
+- Workspace milestones are shared records with an optional project boundary, target date, completion time and archive flag. Owner, admin and project-lead roles manage them; milestones attached to private shared projects follow project access. Task progress uses `TaskMetadata.milestoneId`, excludes archived/trashed tasks and tracks cancelled work separately from the completion denominator.
+- Tasks store prerequisites in `TaskMetadata.dependsOnTaskIds`. Adding a dependency rejects self-dependencies, missing tasks when a snapshot is supplied and dependency cycles. `analyzeTaskDependencyImpact` reports incomplete prerequisites and transitive downstream dependents and builds an advisory warning; completing a task in the detail page confirms the warning instead of silently blocking the change.
+- `calculateWorkload` reports per-member assigned/open/in-progress/blocked/overdue/done/cancelled counts plus unassigned work. Member entries follow workspace directory order, never output counts, so it is not a ranking.
+- `calculateTeamReport` aggregates planned, due and completed-in-range counts plus done, unknown legacy completions, open, overdue and cancelled totals. It supports project and milestone scope and intentionally exposes no per-member breakdown or ranking.
+
+`lib/presentation/planning/planning_page.dart` renders the Milestones, Dependencies, Workload and Reports tabs over the existing task BLoC plus `CollaborationCubit` and `PlanningCubit`. Tests live in `test/domain/task_batch6_test.dart`; Flutter analysis, dependency resolution and test execution remain unverified because the SDK is unavailable.

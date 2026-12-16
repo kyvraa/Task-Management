@@ -8,6 +8,7 @@ import 'package:task_management/presentation/habits/controller.dart';
 import 'package:task_management/presentation/pomodoro/controller.dart';
 import 'package:task_management/presentation/projects/controller.dart';
 import 'package:task_management/presentation/workspace/controller.dart';
+import 'package:task_management/presentation/planning/controller.dart';
 import "package:task_management/domain/services/reminder_service.dart";
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:task_management/data/datasource/messaging_service.dart';
@@ -169,6 +170,9 @@ class _MyAppState extends State<MyApp> {
         BlocProvider<TemplatesCubit>(create: (_) => ls<TemplatesCubit>()),
         BlocProvider<CollaborationCubit>(
           create: (_) => ls<CollaborationCubit>(),
+        ),
+        BlocProvider<PlanningCubit>(
+          create: (_) => ls<PlanningCubit>(),
         ),
         BlocProvider<FocusCubit>(
           create: (context) => FocusCubit(context.read<PomodoroCubit>()),

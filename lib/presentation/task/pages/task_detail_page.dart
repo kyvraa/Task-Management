@@ -9,6 +9,7 @@ import 'package:task_management/domain/task/task_checklist.dart';
 import 'package:task_management/domain/task/task_lifecycle.dart';
 import 'package:task_management/domain/task/task_recurrence.dart';
 import 'package:task_management/domain/task/task_schedule.dart';
+import 'package:task_management/domain/workspace/planning.dart';
 import 'package:task_management/presentation/guest.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 
@@ -47,13 +48,18 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
             if (matches.isEmpty) {
               return const Center(child: Text('Task unavailable'));
             }
-            return _body(context, matches.first);
+            return _body(context, matches.first, state.task!);
           },
         ),
       );
 
-  Widget _body(BuildContext context, TaskEntities task) {
+  Widget _body(
+    BuildContext context,
+    TaskEntities task,
+    List<TaskEntities> allTasks,
+  ) {
     final schedule = task.effectivePlanned ?? task.effectiveDeadline;
+    final dependencyImpact = analyzeTaskDependencyImpact(task, allTasks);
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -103,6 +109,15 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
             ],
           ),
         ),
+        if (dependencyImpact.warning != null)
+          Card(
+            color: Theme.of(context).colorScheme.errorContainer,
+            child: ListTile(
+              leading: const Icon(Icons.warning_amber),
+              title: const Text('Dependency impact warning'),
+              subtitle: Text(dependencyImpact.warning!),
+            ),
+          ),
         if (task.metadata.checklist.isNotEmpty)
           Card(
             child: Column(
@@ -135,17 +150,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
         FilledButton.icon(
           icon: Icon(task.complete ? Icons.undo : Icons.done),
           label: Text(task.complete ? 'Reopen task' : 'Mark complete'),
-          onPressed: () {
-            final result = changeStatus(
-              task,
-              task.complete ? TaskStatus.toDo : TaskStatus.done,
-            );
-            if (!result.isSuccess) {
-              _snack(context, result.error!);
-              return;
-            }
-            _dispatch(context, result.task!);
-          },
+          onPressed: () => _changeCompletion(context, task, allTasks),
         ),
       ],
     );
@@ -472,6 +477,43 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     for (final id in plan.removeIds) {
       context.read<TaskBloc>().add(DeleteTasksEvents(id: id));
     }
+  }
+
+  Future<void> _changeCompletion(
+    BuildContext context,
+    TaskEntities task,
+    List<TaskEntities> allTasks,
+  ) async {
+    final next = task.complete ? TaskStatus.toDo : TaskStatus.done;
+    final impact = analyzeTaskDependencyImpact(task, allTasks);
+    if (next == TaskStatus.done && impact.warning != null) {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Dependency impact'),
+          content: Text(
+            '${impact.warning}\n\nComplete this task anyway?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Complete anyway'),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !context.mounted) return;
+    }
+    final result = changeStatus(task, next);
+    if (!result.isSuccess) {
+      if (context.mounted) _snack(context, result.error!);
+      return;
+    }
+    _dispatch(context, result.task!);
   }
 
   void _dispatch(BuildContext context, TaskEntities task) {

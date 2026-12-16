@@ -29,3 +29,5 @@ TASK-028 adds `lib/presentation/projects/projects_page.dart` at `/projects` (lin
 
 
 TASK-029 adds `lib/domain/workspace/collaboration.dart`, `lib/data/collaboration_repository.dart`, `lib/presentation/workspace/{controller,collaboration_page}.dart` at `/workspace`, and `test/domain/task_batch5_test.dart`. Task metadata assignment fields live in `lib/domain/task/task_metadata.dart`; DI, routes, task-page and profile navigation include collaboration.
+
+TASK-030 adds `lib/domain/workspace/planning.dart`, `lib/data/planning_repository.dart`, `lib/presentation/planning/{controller,planning_page}.dart` at `/planning`, and `test/domain/task_batch6_test.dart`. Task metadata adds optional `milestoneId` and `dependsOnTaskIds`; DI, routes, Home/Profile navigation, the task detail impact warning and Firestore rules include planning records.
