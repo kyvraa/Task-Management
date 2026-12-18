@@ -39,6 +39,7 @@ dependencies:
   firebase_messaging: ^14.7.10
   flutter:
     sdk: flutter
+  flutter_svg: ^2.0.10+1
   freezed_annotation: ^2.4.4
   json_annotation: ^4.9.0
   injectable: ^2.5.0
@@ -72,6 +73,10 @@ flutter:
   assets:
     - lib/assets/icons/
     - assets/fonts/OFL.txt
+    - assets/brand/
+    - assets/flags/
+    - assets/icons/
+    - assets/illustrations/
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
   # For details regarding adding assets from package dependencies, see

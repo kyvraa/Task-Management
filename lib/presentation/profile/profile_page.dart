@@ -23,7 +23,7 @@ class ProfilePage extends StatelessWidget {
             title: Text(AccountSessionScope.instance.current!.label),
             subtitle: const Text("Account access"),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push("/auth"),
+            onTap: () => context.push("/account"),
           ),
         ),
         Card(

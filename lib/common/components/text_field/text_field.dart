@@ -26,6 +26,7 @@ class DaylineTextField extends StatefulWidget {
     this.focusNode,
     this.maxLines = 1,
     this.errorText,
+    this.readOnly = false,
   });
 
   final TextEditingController? controller;
@@ -45,6 +46,7 @@ class DaylineTextField extends StatefulWidget {
   final FocusNode? focusNode;
   final int maxLines;
   final String? errorText;
+  final bool readOnly;
 
   @override
   State<DaylineTextField> createState() => _DaylineTextFieldState();
@@ -78,6 +80,7 @@ class _DaylineTextFieldState extends State<DaylineTextField> {
       controller: widget.controller,
       focusNode: widget.focusNode,
       enabled: widget.enabled,
+      readOnly: widget.readOnly,
       autofocus: widget.autofocus,
       obscureText: isPassword && _obscured,
       keyboardType: widget.keyboardType,

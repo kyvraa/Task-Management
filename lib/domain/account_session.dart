@@ -15,7 +15,30 @@ abstract interface class AccountSessionView {
   Stream<String> get statusChanges;
 
   /// Authenticates with an existing account or creates one.
-  Future<void> login(String email, String password, bool register);
+  Future<void> login(
+    String email,
+    String password,
+    bool register, {
+    String? displayName,
+  });
+
+  /// Sends a password-reset link to [email].
+  Future<void> requestPasswordReset(String email);
+
+  /// Sends or resends the verification email for the active login.
+  Future<void> sendEmailVerification();
+
+  /// Reloads the active login and reports whether its email is verified.
+  Future<bool> refreshEmailVerification();
+
+  /// Whether the active login has a verified email address.
+  bool get emailVerified;
+
+  /// Language code stored on this device.
+  String get languageCode;
+
+  /// Persists [code] as the device language preference.
+  Future<void> setLanguage(String code);
 
   /// Ends the current authenticated session.
   Future<void> logout();

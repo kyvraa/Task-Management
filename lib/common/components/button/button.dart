@@ -15,6 +15,7 @@ class DaylineButton extends StatelessWidget {
     this.variant = DaylineButtonVariant.primary,
     this.icon,
     this.expand = false,
+    this.loading = false,
   });
 
   final String label;
@@ -22,11 +23,13 @@ class DaylineButton extends StatelessWidget {
   final DaylineButtonVariant variant;
   final IconData? icon;
   final bool expand;
+  final bool loading;
 
   @override
   Widget build(BuildContext context) {
     final isDisabled =
-        variant == DaylineButtonVariant.disabled || onPressed == null;
+        variant == DaylineButtonVariant.disabled ||
+        (!loading && onPressed == null);
     final Color background;
     final Color foreground;
     final Color borderColor;
@@ -55,7 +58,7 @@ class DaylineButton extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: isDisabled ? null : onPressed,
+          onTap: isDisabled || loading ? null : onPressed,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Center(
@@ -63,7 +66,17 @@ class DaylineButton extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (icon != null) ...[
+                  if (loading) ...[
+                    SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: foreground,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                  ] else if (icon != null) ...[
                     Icon(icon, size: 18, color: foreground),
                     const SizedBox(width: 8),
                   ],
@@ -83,7 +96,7 @@ class DaylineButton extends StatelessWidget {
 
     return Semantics(
       button: true,
-      enabled: !isDisabled,
+      enabled: !isDisabled && !loading,
       label: label,
       child: expand ? SizedBox(width: double.infinity, child: content) : content,
     );

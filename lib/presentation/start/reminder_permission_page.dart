@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:task_management/common/style/colors/colors.dart';
+import 'package:task_management/common/style/font/font.dart';
+import 'package:task_management/presentation/start/start_widgets.dart';
+
+/// Reminder permission preview before entering the app.
+class ReminderPermissionPage extends StatelessWidget {
+  const ReminderPermissionPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: DaylineColors.canvas,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: StartNavigation(
+                onBack: () => startBack(context, fallback: '/homepage'),
+              ),
+            ),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, constraints) => SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                    child: Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SvgPicture.asset(
+                            'assets/illustrations/reminder.svg',
+                            width: 200,
+                            height: 200,
+                            semanticsLabel: 'Pengingat Dayline',
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            'Aktifkan pengingat?',
+                            textAlign: TextAlign.center,
+                            style: DaylineTypography.title.copyWith(
+                              color: DaylineColors.heading,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            'Dayline bisa mengingatkanmu sebelum rencana, sebelum tenggat, atau pada jam tertentu. Jam tenang bisa diatur nanti.',
+                            textAlign: TextAlign.center,
+                            style: DaylineTypography.body.copyWith(
+                              color: DaylineColors.muted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+              child: StartFooterActions(
+                primaryLabel: 'Aktifkan',
+                onPrimary: () => context.go('/homepage'),
+                secondaryLabel: 'Nanti',
+                onSecondary: () => startBack(context, fallback: '/homepage'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

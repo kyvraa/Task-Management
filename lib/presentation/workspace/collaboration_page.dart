@@ -48,7 +48,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
                 ),
                 const SizedBox(height: 12),
                 FilledButton(
-                  onPressed: () => context.push('/auth'),
+                  onPressed: () => context.push('/account'),
                   child: const Text('Open account and spaces'),
                 ),
               ],

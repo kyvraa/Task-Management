@@ -5,6 +5,15 @@ import 'package:task_management/presentation/kanban/page.dart';
 import 'package:task_management/presentation/goals/page.dart';
 import 'package:task_management/presentation/notes/page.dart';
 import 'package:task_management/presentation/guest.dart';
+import 'package:task_management/presentation/start/guest_welcome_page.dart';
+import 'package:task_management/presentation/start/language_page.dart';
+import 'package:task_management/presentation/start/login_page.dart';
+import 'package:task_management/presentation/start/onboarding_page.dart';
+import 'package:task_management/presentation/start/password_recovery_page.dart';
+import 'package:task_management/presentation/start/register_page.dart';
+import 'package:task_management/presentation/start/reminder_permission_page.dart';
+import 'package:task_management/presentation/start/splash_page.dart';
+import 'package:task_management/presentation/start/verify_email_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 import 'package:flutter/material.dart';
@@ -25,13 +34,66 @@ import 'package:task_management/presentation/planning/planning_page.dart';
 /// Builds the navigation shell and task routes.
 GoRouter goRouter() {
   return GoRouter(
-    initialLocation: pathEndpoint(endpoints: Endpoint.home),
+    initialLocation: '/splash',
     routes: [
-      for (final path in ['/welcome', '/auth'])
-        GoRoute(
-          path: path,
-          builder: (_, __) => GuestPage(welcome: path == '/welcome'),
-        ),
+      GoRoute(
+        path: '/splash',
+        builder: (_, __) => const SplashPage(),
+      ),
+      GoRoute(
+        path: '/onboarding',
+        builder: (_, __) => const OnboardingPage(),
+      ),
+      GoRoute(
+        path: '/welcome',
+        builder: (_, __) => const GuestWelcomePage(),
+      ),
+      GoRoute(
+        path: '/auth',
+        builder: (_, __) => const LoginPage(),
+      ),
+      GoRoute(
+        path: '/login',
+        builder: (_, __) => const LoginPage(),
+      ),
+      GoRoute(
+        path: '/register',
+        builder: (_, __) => const RegisterPage(),
+      ),
+      GoRoute(
+        path: '/forgot-password',
+        builder: (_, __) => const ForgotPasswordPage(),
+      ),
+      GoRoute(
+        path: '/reset-sent',
+        builder: (_, state) {
+          final extra = state.extra;
+          return ResetEmailSentPage(
+            email: extra is String ? extra : null,
+          );
+        },
+      ),
+      GoRoute(
+        path: '/verify-email',
+        builder: (_, state) {
+          final extra = state.extra;
+          return VerifyEmailPage(
+            email: extra is String ? extra : null,
+          );
+        },
+      ),
+      GoRoute(
+        path: '/reminder-permission',
+        builder: (_, __) => const ReminderPermissionPage(),
+      ),
+      GoRoute(
+        path: '/language',
+        builder: (_, __) => const LanguagePage(),
+      ),
+      GoRoute(
+        path: '/account',
+        builder: (_, __) => const GuestPage(),
+      ),
       GoRoute(
         path: '/views',
         builder: (_, __) => const TaskViewsPage(),

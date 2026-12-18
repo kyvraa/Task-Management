@@ -59,6 +59,28 @@ class AccountSession implements AccountSessionView {
   String get status => _status.value;
 
   @override
+  bool get emailVerified => _auth.currentUser?.emailVerified ?? false;
+
+  @override
+  String get languageCode {
+    try {
+      final value = DeviceStore.read('language')['code'];
+      if (value is String && value.isNotEmpty) return value;
+    } catch (_) {
+      // Fall back to the default language when device storage is unavailable.
+    }
+    return 'id';
+  }
+
+  @override
+  Future<void> setLanguage(String code) =>
+      DeviceStore.edit('language', (rows) {
+        rows
+          ..clear()
+          ..['code'] = code;
+      });
+
+  @override
   Stream<String> get statusChanges => _statusEvents.stream;
 
   /// Updates the synchronization label and notifies listeners.
@@ -83,15 +105,45 @@ class AccountSession implements AccountSessionView {
   }
 
   /// Authenticates without importing guest data.
-  Future<void> login(String email, String password, bool register) async {
+  @override
+  Future<void> login(
+    String email,
+    String password,
+    bool register, {
+    String? displayName,
+  }) async {
     if (register) {
-      await _auth.createUserWithEmailAndPassword(
+      final credential = await _auth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
+      final name = displayName?.trim();
+      if (name != null && name.isNotEmpty) {
+        await credential.user?.updateDisplayName(name);
+      }
+      await credential.user?.sendEmailVerification();
     } else {
       await _auth.signInWithEmailAndPassword(email: email, password: password);
     }
+  }
+
+  @override
+  Future<void> requestPasswordReset(String email) =>
+      _auth.sendPasswordResetEmail(email: email);
+
+  @override
+  Future<void> sendEmailVerification() async {
+    final user = _auth.currentUser;
+    if (user == null || user.emailVerified) return;
+    await user.sendEmailVerification();
+  }
+
+  @override
+  Future<bool> refreshEmailVerification() async {
+    final user = _auth.currentUser;
+    if (user == null) return false;
+    await user.reload();
+    return _auth.currentUser?.emailVerified ?? false;
   }
 
   /// Ends the current authenticated session.
