@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function self(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    match /users/{uid}/{kind}/{id} {
+      allow read: if self(uid) && kind in ['tasks','productivity','imports'];
+      allow create: if self(uid) && kind == 'imports';
+      allow create, update: if self(uid) && kind in ['tasks','productivity']
+        && request.resource.data.ownerId == uid && request.resource.data.workspaceId == null;
+      allow delete: if self(uid) && kind in ['tasks','productivity'];
+    }
+    match /workspaces/{team} {
+      function member(data) {
+        return request.auth != null && request.auth.uid in data.members;
+      }
+      allow read: if member(resource.data);
+      allow update: if member(resource.data) && !self(resource.data.ownerId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+        && request.resource.data.members == resource.data.members.removeAll([request.auth.uid]);
+      allow delete: if self(resource.data.ownerId);
+      match /members/{uid}/productivity/{id} {
+        function authorized() {
+          return self(uid) && member(get(/databases/$(database)/documents/workspaces/$(team)).data);
+        }
+        allow read: if authorized();
+        allow create, update: if authorized() && request.resource.data.workspaceId == team
+          && request.resource.data.ownerId == null;
+      }
+      match /{kind}/{id} {
+        function access() {
+          return kind == 'tasks' && member(get(/databases/$(database)/documents/workspaces/$(team)).data);
+        }
+        allow read: if access();
+        allow create, update: if access() && request.resource.data.workspaceId == team
+          && request.resource.data.ownerId == null;
+      }
+    }
+  }
+}

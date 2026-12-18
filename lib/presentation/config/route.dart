@@ -17,12 +17,9 @@ import 'package:task_management/presentation/calendar/calendar_page.dart';
 import 'package:task_management/presentation/profile/profile_page.dart';
 import 'package:task_management/presentation/task/pages/task_page.dart';
 
-final GlobalKey<NavigatorState> globalKey = GlobalKey();
-
 /// Builds the navigation shell and task routes.
 GoRouter goRouter() {
   return GoRouter(
-    navigatorKey: globalKey,
     initialLocation: pathEndpoint(endpoints: Endpoint.home),
     routes: [
       for (final path in ['/welcome', '/auth'])
@@ -81,6 +78,7 @@ GoRouter goRouter() {
                       ],
                     ),
                   ),
+                  SpaceActions(task.id!),
                   FilledButton.icon(
                     icon: Icon(task.complete ? Icons.undo : Icons.done),
                     label: Text(
