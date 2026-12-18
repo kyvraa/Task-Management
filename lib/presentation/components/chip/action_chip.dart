@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
@@ -53,7 +54,7 @@ class DaylineActionChip extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (icon != null) ...[
-                        Icon(icon, size: 16, color: foreground),
+                        DaylineIcon(icon, size: 16, color: foreground),
                         const SizedBox(width: 6),
                       ],
                       Text(

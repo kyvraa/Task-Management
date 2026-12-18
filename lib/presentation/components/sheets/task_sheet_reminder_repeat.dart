@@ -127,13 +127,13 @@ class _ReminderRepeatSheetState extends State<_ReminderRepeatSheet> {
         DaylineGroupedCard(
           children: [
             DaylineGroupedRow(
-              icon: LucideIcons.bell,
+              icon: DaylineIcons.bell,
               title: context.l10n.reminders,
               subtitle: _reminderSummary,
               showChevron: false,
             ),
             DaylineGroupedRow(
-              icon: LucideIcons.repeat,
+              icon: DaylineIcons.repeat,
               title: context.l10n.repeat,
               subtitle: _recurrenceLabel(_recurrence),
               showChevron: false,

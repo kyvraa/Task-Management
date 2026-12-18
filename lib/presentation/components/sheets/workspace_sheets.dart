@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -115,7 +114,7 @@ class _SourceRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
-              const DaylineIconBox(icon: LucideIcons.calendar),
+              const DaylineIconBox(icon: DaylineIcons.calendar),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -608,7 +607,7 @@ Future<DaylineScheduleImpactChoice?> showScheduleImpactSheet(
             children: [
               for (final title in affectedTitles)
                 DaylineGroupedRow(
-                  icon: LucideIcons.gitBranch,
+                  icon: DaylineIcons.gitBranch,
                   title: title,
                   showChevron: false,
                 ),
@@ -660,7 +659,7 @@ Future<void> showImportCompleteSheet(
             children: [
               for (final title in summary.importedTitles.take(5))
                 DaylineGroupedRow(
-                  icon: LucideIcons.inbox,
+                  icon: DaylineIcons.inbox,
                   title: title,
                   showChevron: false,
                 ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
@@ -65,8 +65,8 @@ class DaylineSnackbar extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               if (showIcon) ...[
-                const Icon(
-                  LucideIcons.check,
+                const DaylineIcon(
+                  DaylineIcons.check,
                   size: 18,
                   color: DaylineColors.surface,
                 ),

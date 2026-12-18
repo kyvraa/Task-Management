@@ -18,7 +18,7 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const DaylineIconBox(
-              icon: LucideIcons.users,
+              icon: DaylineIcons.users,
               backgroundColor: DaylineColors.selectedTint,
             ),
             const SizedBox(width: 12),
@@ -40,7 +40,7 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
             ? DaylineEmptyState(
                 title: context.l10n.noMembersYet,
                 description: context.l10n.inviteMembersToSeeWorkload,
-                icon: LucideIcons.users,
+                icon: DaylineIcons.users,
                 padding: EdgeInsets.symmetric(vertical: 16),
               )
             : DaylineGroupedCard(
@@ -92,7 +92,7 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
             DaylineEmptyState(
               title: context.l10n.noTasksYet,
               description: context.l10n.noTasksAssignedToThisMember,
-              icon: LucideIcons.user,
+              icon: DaylineIcons.user,
               padding: EdgeInsets.symmetric(vertical: 16),
             )
           else
@@ -101,8 +101,8 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
                 for (final task in entry.tasks.take(12))
                   DaylineGroupedRow(
                     icon: task.status == TaskStatus.done
-                        ? LucideIcons.checkCircle
-                        : LucideIcons.circle,
+                        ? DaylineIcons.checkCircle
+                        : DaylineIcons.circle,
                     title: task.task.title,
                     subtitle: statusLabel(context.l10n, task.status),
                     onTap: task.id == null
@@ -151,7 +151,7 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const DaylineIconBox(
-              icon: LucideIcons.users,
+              icon: DaylineIcons.users,
               backgroundColor: DaylineColors.selectedTint,
             ),
             const SizedBox(width: 12),
@@ -201,16 +201,16 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
         child: DaylineGroupedCard(
           children: [
             _metric(context.l10n.plannedInRange, report.planned,
-                LucideIcons.calendar),
-            _metric(context.l10n.dueInRange, report.due, LucideIcons.timer),
+                DaylineIcons.calendar),
+            _metric(context.l10n.dueInRange, report.due, DaylineIcons.timer),
             _metric(context.l10n.doneInRange, report.completed,
-                LucideIcons.checkCircle),
+                DaylineIcons.checkCircle),
             _metric(context.l10n.olderCompletionDateUnknown,
-                report.unknownCompleted, LucideIcons.clock),
-            _metric(context.l10n.openNow, report.open, LucideIcons.circle),
+                report.unknownCompleted, DaylineIcons.clock),
+            _metric(context.l10n.openNow, report.open, DaylineIcons.circle),
             _metric(context.l10n.overdueNow, report.overdue,
-                LucideIcons.alertTriangle),
-            _metric(context.l10n.cancelled, report.cancelled, LucideIcons.ban),
+                DaylineIcons.alertTriangle),
+            _metric(context.l10n.cancelled, report.cancelled, DaylineIcons.ban),
           ],
         ),
       ),

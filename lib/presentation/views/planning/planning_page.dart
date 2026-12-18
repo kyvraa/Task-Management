@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -68,7 +67,7 @@ class _PlanningPageState extends State<PlanningPage> {
           title: context.l10n.planningIsWorkspaceOnly,
           description:
               context.l10n.milestonesDependenciesWorkloadAndTeamReports,
-          icon: LucideIcons.flag,
+          icon: DaylineIcons.flag,
           action: DaylineButton(
             label: context.l10n.openAccountAndSpaces,
             expand: true,
@@ -95,7 +94,7 @@ class _PlanningPageState extends State<PlanningPage> {
               title: context.l10n.workspaceNotActiveYet,
               description:
                   context.l10n.workspaceHasNoPlanningProfileYet((workspaceId).toString()),
-              icon: LucideIcons.users,
+              icon: DaylineIcons.users,
               action: DaylineButton(
                 label: context.l10n.openWorkspace,
                 expand: true,

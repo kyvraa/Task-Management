@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
@@ -651,19 +651,19 @@ class _AuthMenu extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         _AccountMenuRow(
-          icon: LucideIcons.users,
+          icon: DaylineIcons.users,
           title: context.l10n.membersAndAccess,
           subtitle: context.l10n.ownerAdminsManageRoles,
           onTap: () => _navigateFromMenu(dialogContext, router, '/workspace'),
         ),
         _AccountMenuRow(
-          icon: LucideIcons.briefcase,
+          icon: DaylineIcons.briefcase,
           title: context.l10n.teamWorkload,
           subtitle: context.l10n.projectLeadAndUpNotRanking,
           onTap: () => _navigateFromMenu(dialogContext, router, '/planning'),
         ),
         _AccountMenuRow(
-          icon: LucideIcons.flag,
+          icon: DaylineIcons.flag,
           title: context.l10n.milestonesAndDependencies,
           subtitle: context.l10n.perProjectAccess,
           onTap: () => _navigateFromMenu(dialogContext, router, '/planning'),
@@ -679,31 +679,31 @@ class _AuthMenu extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         _AccountMenuRow(
-          icon: LucideIcons.clock,
+          icon: DaylineIcons.clock,
           title: context.l10n.activity,
           subtitle: context.l10n.taskChangeHistory,
           onTap: () => _navigateFromMenu(dialogContext, router, '/activity'),
         ),
         _AccountMenuRow(
-          icon: LucideIcons.trendingUp,
+          icon: DaylineIcons.trendingUp,
           title: context.l10n.insights,
           subtitle: context.l10n.plannedDueDone,
           onTap: () => _navigateFromMenu(dialogContext, router, '/analytics'),
         ),
         _AccountMenuRow(
-          icon: LucideIcons.settings,
+          icon: DaylineIcons.settings,
           title: context.l10n.settingsAndTrash,
           subtitle: context.l10n.remindersTimeZoneRestoreTasks,
           onTap: () => _navigateFromMenu(dialogContext, router, '/profile'),
         ),
         _AccountMenuRow(
-          icon: LucideIcons.refreshCw,
+          icon: DaylineIcons.refreshCw,
           title: context.l10n.switchAccount,
           subtitle: context.l10n.otherAccountsDataAndRemindersStay,
           onTap: () => _navigateFromMenu(dialogContext, router, '/account'),
         ),
         _AccountMenuRow(
-          icon: LucideIcons.logOut,
+          icon: DaylineIcons.logOut,
           title: context.l10n.signOut,
           subtitle: context.l10n.workspaceTasksStayInWorkspace,
           danger: true,
@@ -754,14 +754,14 @@ class _GuestMenu extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         _AccountMenuRow(
-          icon: LucideIcons.sun,
+          icon: DaylineIcons.sun,
           title: context.l10n.todayInboxUpcoming,
           subtitle: context.l10n.personalTasksOnDevice,
           highlighted: true,
           onTap: () => _navigateFromMenu(dialogContext, router, '/homepage'),
         ),
         _AccountMenuRow(
-          icon: LucideIcons.calendar,
+          icon: DaylineIcons.calendar,
           title: context.l10n.calendarAndPersonalProjects,
           subtitle: context.l10n.noSync,
           onTap: () => _navigateFromMenu(dialogContext, router, '/calendar'),
@@ -777,21 +777,21 @@ class _GuestMenu extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         _AccountMenuRow(
-          icon: LucideIcons.lock,
+          icon: DaylineIcons.lock,
           title: context.l10n.workspacesAndMembers,
           subtitle: context.l10n.signInToOpen,
           locked: true,
           onTap: () => _navigateFromMenu(dialogContext, router, '/login'),
         ),
         _AccountMenuRow(
-          icon: LucideIcons.lock,
+          icon: DaylineIcons.lock,
           title: context.l10n.teamWorkloadAndMilestones,
           subtitle: context.l10n.signInToOpen,
           locked: true,
           onTap: () => _navigateFromMenu(dialogContext, router, '/login'),
         ),
         _AccountMenuRow(
-          icon: LucideIcons.lock,
+          icon: DaylineIcons.lock,
           title: context.l10n.syncAcrossDevices,
           subtitle: context.l10n.signInToOpen,
           locked: true,
@@ -808,13 +808,13 @@ class _GuestMenu extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         _AccountMenuRow(
-          icon: LucideIcons.logIn,
+          icon: DaylineIcons.logIn,
           title: context.l10n.signIn,
           subtitle: context.l10n.pickGuestTasksToImport,
           onTap: () => _navigateFromMenu(dialogContext, router, '/login'),
         ),
         _AccountMenuRow(
-          icon: LucideIcons.userPlus,
+          icon: DaylineIcons.userPlus,
           title: context.l10n.createAccount,
           subtitle: context.l10n.saveTasksFromOtherDevices,
           onTap: () => _navigateFromMenu(dialogContext, router, '/register'),
@@ -885,7 +885,7 @@ class _AccountMenuRow extends StatelessWidget {
                     color: iconBackground,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(icon, size: 20, color: iconColor),
+                  child: DaylineIcon(icon, size: 20, color: iconColor),
                 ),
                 const SizedBox(width: 12),
                 Expanded(

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -95,7 +94,7 @@ class SettingsNotificationsPage extends StatelessWidget {
                       ValueListenableBuilder<bool>(
                         valueListenable: settings.taskReminders,
                         builder: (context, enabled, _) => DaylineGroupedRow(
-                          icon: LucideIcons.bell,
+                          icon: DaylineIcons.bell,
                           title: context.l10n.taskReminders,
                           subtitle:
                               enabled ? context.l10n.asDeadlineApproaches : context.l10n.inactive,
@@ -109,7 +108,7 @@ class SettingsNotificationsPage extends StatelessWidget {
                         ),
                       ),
                       DaylineGroupedRow(
-                        icon: LucideIcons.sun,
+                        icon: DaylineIcons.sun,
                         title: context.l10n.morningSummary,
                         subtitle: preferences.dailySummaryEnabled
                             ? context.l10n.everyDay2((_hour(context, preferences.dailySummaryHour)).toString())
@@ -126,7 +125,7 @@ class SettingsNotificationsPage extends StatelessWidget {
                       ValueListenableBuilder<bool>(
                         valueListenable: settings.workspaceActivity,
                         builder: (context, enabled, _) => DaylineGroupedRow(
-                          icon: LucideIcons.list,
+                          icon: DaylineIcons.list,
                           title: context.l10n.workspaceActivity,
                           subtitle: enabled
                               ? context.l10n.commentsAndAssignments
@@ -151,7 +150,7 @@ class SettingsNotificationsPage extends StatelessWidget {
                       DaylineGroupedCard(
                         children: [
                           DaylineGroupedRow(
-                            icon: LucideIcons.moon,
+                            icon: DaylineIcons.moon,
                             title: context.l10n.quietHours,
                             subtitle: _quietSummary(context, preferences),
                             onTap: () => _editQuietHours(context),
@@ -169,7 +168,7 @@ class SettingsNotificationsPage extends StatelessWidget {
                             valueListenable: settings.quietWeekends,
                             builder: (context, enabled, _) =>
                                 DaylineGroupedRow(
-                              icon: LucideIcons.calendar,
+                              icon: DaylineIcons.calendar,
                               title: context.l10n.quietDays,
                               subtitle:
                                   enabled ? context.l10n.saturdayAndSunday : context.l10n.inactive,
@@ -223,7 +222,7 @@ class SettingsNotificationsPage extends StatelessWidget {
                       DaylineGroupedCard(
                         children: [
                           DaylineGroupedRow(
-                            icon: LucideIcons.clock,
+                            icon: DaylineIcons.clock,
                             title: context.l10n.fixedTimeZone,
                             subtitle: preferences.zone == ReminderZone.fixed
                                 ? context.l10n.utc((_offset(preferences.fixedOffsetMinutes)).toString())

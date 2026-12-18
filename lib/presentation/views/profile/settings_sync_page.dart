@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -114,7 +113,7 @@ class SettingsSyncPage extends StatelessWidget {
                   child: DaylineGroupedCard(
                     children: [
                       DaylineGroupedRow(
-                        icon: LucideIcons.clock,
+                        icon: DaylineIcons.clock,
                         title: context.l10n.lastSynced,
                         subtitle: guest
                                   ? context.l10n.thisDeviceOnly
@@ -122,7 +121,7 @@ class SettingsSyncPage extends StatelessWidget {
                         showChevron: false,
                       ),
                       DaylineGroupedRow(
-                        icon: LucideIcons.refreshCw,
+                        icon: DaylineIcons.refreshCw,
                         title: context.l10n.changesPending,
                         subtitle:
                             pending ? context.l10n.changesAreWaiting : context.l10n.noChanges,
@@ -142,7 +141,7 @@ class SettingsSyncPage extends StatelessWidget {
               ValueListenableBuilder<bool>(
                 valueListenable: settings.autoSync,
                 builder: (context, enabled, _) => DaylineGroupedRow(
-                  icon: LucideIcons.refreshCw,
+                  icon: DaylineIcons.refreshCw,
                   title: context.l10n.autoSync,
                   subtitle: enabled ? context.l10n.whenOnline : context.l10n.manual,
                   showChevron: false,
@@ -158,7 +157,7 @@ class SettingsSyncPage extends StatelessWidget {
               ValueListenableBuilder<bool>(
                 valueListenable: settings.wifiOnly,
                 builder: (context, enabled, _) => DaylineGroupedRow(
-                  icon: LucideIcons.wifiOff,
+                  icon: DaylineIcons.wifiOff,
                   title: context.l10n.wiFiOnly,
                   subtitle: enabled ? context.l10n.saveMobileData : context.l10n.inactive,
                   showChevron: false,
@@ -179,13 +178,13 @@ class SettingsSyncPage extends StatelessWidget {
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                icon: LucideIcons.download,
+                icon: DaylineIcons.download,
                 title: context.l10n.exportData,
                 subtitle: context.l10n.jsonAndCsv,
                 onTap: () => _exportData(context),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.plus,
+                icon: DaylineIcons.plus,
                 title: context.l10n.importOlderTasks,
                 subtitle: canImport
                     ? context.l10n.fromGuestTasksOnThisDevice

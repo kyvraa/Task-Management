@@ -20,7 +20,7 @@ extension _CollaborationSections on _CollaborationPageState {
               title: context.l10n.noInvitesYet,
               description:
                   context.l10n.invitesCanBeScopedToWorkspace,
-              icon: LucideIcons.mail,
+              icon: DaylineIcons.mail,
               padding: EdgeInsets.symmetric(vertical: 16),
             )
           : DaylineGroupedCard(
@@ -28,8 +28,8 @@ extension _CollaborationSections on _CollaborationPageState {
                 for (final invite in data.invites)
                   DaylineGroupedRow(
                     icon: invite.isActiveAt(now)
-                        ? LucideIcons.mail
-                        : LucideIcons.ban,
+                        ? DaylineIcons.mail
+                        : DaylineIcons.ban,
                     title:
                         '${invite.role.localizedLabel(context.l10n)} · ${_inviteScopeName(invite.scope)}'
                         '${invite.targetId == null ? '' : ' · ${invite.targetId}'}',
@@ -80,7 +80,7 @@ extension _CollaborationSections on _CollaborationPageState {
       trailing: role?.canManageProjects == true
           ? DaylineActionChip(
               label: context.l10n.newProject,
-              icon: LucideIcons.plus,
+              icon: DaylineIcons.plus,
               onTap: () => _createProject(context, workspace, uid),
             )
           : null,
@@ -89,7 +89,7 @@ extension _CollaborationSections on _CollaborationPageState {
               title: context.l10n.noSharedProjectsYet,
               description:
                   context.l10n.privateProjectsStayHiddenUnlessYou,
-              icon: LucideIcons.folder,
+              icon: DaylineIcons.folder,
               padding: EdgeInsets.symmetric(vertical: 16),
             )
           : DaylineGroupedCard(
@@ -97,8 +97,8 @@ extension _CollaborationSections on _CollaborationPageState {
                 for (final project in projects)
                   DaylineGroupedRow(
                     icon: project.isPrivate
-                        ? LucideIcons.lock
-                        : LucideIcons.folder,
+                        ? DaylineIcons.lock
+                        : DaylineIcons.folder,
                     title: project.name,
                     subtitle:
                         context.l10n.leadMembers((project.isPrivate ? context.l10n.privateLabel : context.l10n.workspace).toString(), (_memberName(workspace, project.leadId)).toString(), context.l10n.formatNumber(project.memberIds.length)),
@@ -107,7 +107,7 @@ extension _CollaborationSections on _CollaborationPageState {
                       '${Uri.encodeComponent(project.id)}',
                     ),
                     trailing: DaylineSquareIconButton(
-                      icon: LucideIcons.link,
+                      icon: DaylineIcons.link,
                       label: context.l10n.shareProjectLink,
                       tooltip: context.l10n.shareProjectLink,
                       radius: 12,
@@ -147,7 +147,7 @@ extension _CollaborationSections on _CollaborationPageState {
               title: context.l10n.noTasksYet,
               description:
                   context.l10n.accessibleWorkspaceTasksWillAppearHere,
-              icon: LucideIcons.user,
+              icon: DaylineIcons.user,
               padding: EdgeInsets.symmetric(vertical: 16),
             )
           : Column(
@@ -179,7 +179,7 @@ extension _CollaborationSections on _CollaborationPageState {
                   DaylineGroupedCard(
                     children: [
                       DaylineGroupedRow(
-                        icon: LucideIcons.user,
+                        icon: DaylineIcons.user,
                         title: context.l10n.mainAssignee,
                         subtitle: currentAssignee == null ||
                                 currentAssignee.isEmpty
@@ -230,7 +230,7 @@ extension _CollaborationSections on _CollaborationPageState {
                             subtitle: context.l10n.watchers,
                             trailing: role?.canEditTasks == true
                                 ? DaylineSquareIconButton(
-                                    icon: LucideIcons.trash2,
+                                    icon: DaylineIcons.trash2,
                                     label:
                                         context.l10n.stopWatching2((_memberName(workspace, watcher)).toString()),
                                     tooltip: context.l10n.stopWatching,
@@ -261,7 +261,7 @@ extension _CollaborationSections on _CollaborationPageState {
                                 !selected.metadata.watcherIds
                                     .contains(member.uid))
                               DaylineActionChip(
-                                icon: LucideIcons.eye,
+                                icon: DaylineIcons.eye,
                                 label:
                                     context.l10n.watch((member.displayName ?? member.uid).toString()),
                                 onTap: () => _addWatcher(
@@ -307,7 +307,7 @@ extension _CollaborationSections on _CollaborationPageState {
               label: selected == null
                   ? context.l10n.addWorkspaceComment
                   : context.l10n.commentsOn((selected.task.title).toString()),
-              icon: LucideIcons.messageSquare,
+              icon: DaylineIcons.messageSquare,
               variant: DaylineButtonVariant.outline,
               expand: true,
               onPressed: () =>
@@ -320,7 +320,7 @@ extension _CollaborationSections on _CollaborationPageState {
               title: context.l10n.noCommentsYet,
               description:
                   context.l10n.commentsAndAttachmentsFollowWorkspaceAnd,
-              icon: LucideIcons.messageSquare,
+              icon: DaylineIcons.messageSquare,
               padding: EdgeInsets.symmetric(vertical: 16),
             )
           else
@@ -371,8 +371,8 @@ extension _CollaborationSections on _CollaborationPageState {
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Icon(
-                                  LucideIcons.paperclip,
+                                const DaylineIcon(
+                                  DaylineIcons.paperclip,
                                   size: 16,
                                   color: DaylineColors.muted,
                                 ),
@@ -432,14 +432,14 @@ extension _CollaborationSections on _CollaborationPageState {
           ? DaylineEmptyState(
               title: context.l10n.noHistoryYet,
               description: context.l10n.memberProjectAndInviteChangesAppear,
-              icon: LucideIcons.clock,
+              icon: DaylineIcons.clock,
               padding: EdgeInsets.symmetric(vertical: 16),
             )
           : DaylineGroupedCard(
               children: [
                 for (final entry in history)
                   DaylineGroupedRow(
-                    icon: LucideIcons.clock,
+                    icon: DaylineIcons.clock,
                     title: entry.summary ?? entry.action.localizedLabel(context.l10n),
                     subtitle:
                         '${_memberName(workspace, entry.actorId)} · '

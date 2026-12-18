@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/add/add.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
@@ -138,7 +137,7 @@ class ProjectsPage extends StatelessWidget {
                                         title: context.l10n.noProjectsYet,
                                         description:
                                             context.l10n.createProjectToGroupYourPersonal,
-                                        icon: LucideIcons.folder,
+                                        icon: DaylineIcons.folder,
                                         padding: EdgeInsets.symmetric(
                                           vertical: 16,
                                         ),
@@ -157,7 +156,7 @@ class ProjectsPage extends StatelessWidget {
                                         title: context.l10n.noTemplatesYet,
                                         description:
                                             context.l10n.saveFrequentlyUsedTasksToRecreate,
-                                        icon: LucideIcons.stickyNote,
+                                        icon: DaylineIcons.stickyNote,
                                         padding: EdgeInsets.symmetric(
                                           vertical: 16,
                                         ),
@@ -236,7 +235,7 @@ class ProjectsPage extends StatelessWidget {
     final progress = summary.progress;
     final archived = summary.project.archived;
     return DaylineGroupedRow(
-      icon: archived ? LucideIcons.archive : LucideIcons.folder,
+      icon: archived ? DaylineIcons.archive : DaylineIcons.folder,
       title: summary.project.name,
       subtitle: archived
           ? context.l10n.tasksCanBeRestored((summary.tasks.length))
@@ -258,7 +257,7 @@ class ProjectsPage extends StatelessWidget {
   Widget _templateRow(BuildContext context, StoredTemplate stored) {
     final template = stored.template;
     return DaylineGroupedRow(
-      icon: LucideIcons.stickyNote,
+      icon: DaylineIcons.stickyNote,
       title: template.title,
       subtitle: context.l10n.checklistItems((priorityLabel(context.l10n, template.priority)).toString(), context.l10n.formatNumber(template.checklist.length), (template.recurrence == null ? '' : ' · ${recurrenceLabel(context.l10n, template.recurrence)}').toString()),
       showChevron: false,
@@ -566,7 +565,7 @@ class ProjectDetailPage extends StatelessWidget {
                       title: context.l10n.noTasksInThisProjectYet,
                       description:
                           context.l10n.addTasksAndPickThisProject,
-                      icon: LucideIcons.folder,
+                      icon: DaylineIcons.folder,
                       padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
                     ),
                   if (working.isNotEmpty)

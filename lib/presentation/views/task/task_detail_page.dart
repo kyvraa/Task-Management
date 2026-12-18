@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/add/add.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
@@ -61,7 +60,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                   }
                 }
                 return DaylineSquareIconButton(
-                  icon: LucideIcons.moreVertical,
+                  icon: DaylineIcons.moreVertical,
                   label: context.l10n.actionMenu,
                   tooltip: context.l10n.actionMenu,
                   radius: 14,
@@ -92,7 +91,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                 title: context.l10n.taskNotFound,
                 description:
                     context.l10n.taskMayHaveBeenMovedOr,
-                icon: LucideIcons.search,
+                icon: DaylineIcons.search,
               );
             }
             return _body(context, matches.first, state.task!);
@@ -181,7 +180,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
               DaylineGroupedCard(
                 children: [
                   DaylineGroupedRow(
-                    icon: LucideIcons.calendar,
+                    icon: DaylineIcons.calendar,
                     title: context.l10n.plan,
                     subtitle: _formatSchedule(
                       planned,
@@ -190,7 +189,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                     onTap: () => _editSchedule(context, task, allTasks, false),
                   ),
                   DaylineGroupedRow(
-                    icon: LucideIcons.clock,
+                    icon: DaylineIcons.clock,
                     title: context.l10n.deadline,
                     subtitle: _formatSchedule(
                       deadline,
@@ -199,32 +198,32 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                     onTap: () => _editSchedule(context, task, allTasks, true),
                   ),
                   DaylineGroupedRow(
-                    icon: LucideIcons.flag,
+                    icon: DaylineIcons.flag,
                     title: context.l10n.priority,
                     subtitle: priorityLabel(context.l10n, task.priority),
                     showChevron: false,
                   ),
                   DaylineGroupedRow(
-                    icon: LucideIcons.checkCircle,
+                    icon: DaylineIcons.checkCircle,
                     title: context.l10n.status,
                     subtitle: statusMeta,
                     showChevron: false,
                   ),
                   DaylineGroupedRow(
-                    icon: LucideIcons.bell,
+                    icon: DaylineIcons.bell,
                     title: context.l10n.reminderAndRepeat,
                     subtitle:
                         '${_reminderSummary(task)} · ${_repeatSummary(task)}',
                     onTap: () => _editReminderRepeat(context, task),
                   ),
                   DaylineGroupedRow(
-                    icon: LucideIcons.user,
+                    icon: DaylineIcons.user,
                     title: context.l10n.assignee,
                     subtitle: task.metadata.assigneeId ?? context.l10n.unassigned,
                     onTap: () => _pickAssignee(context, task),
                   ),
                   DaylineGroupedRow(
-                    icon: LucideIcons.messageSquare,
+                    icon: DaylineIcons.messageSquare,
                     title: context.l10n.followUp,
                     subtitle: context.l10n.setFollowUpReminder,
                     onTap: () => _editFollowUp(context, task),
@@ -458,7 +457,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
             if (meta.reminderSource == ReminderSource.explicit) ...[
               const SizedBox(height: 8),
               DaylineGroupedRow(
-                icon: LucideIcons.bell,
+                icon: DaylineIcons.bell,
                 title: context.l10n.reminderTime,
                 subtitle: meta.reminderAt == null
                     ? context.l10n.pickSpecificTime
@@ -470,7 +469,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
             if (snoozeActive) ...[
               const SizedBox(height: 8),
               DaylineGroupedRow(
-                icon: LucideIcons.clock,
+                icon: DaylineIcons.clock,
                 title: context.l10n.snoozedUntil((_formatSchedule(snooze, false)).toString()),
                 subtitle: context.l10n.deadlineDoesnTChange,
                 showChevron: false,

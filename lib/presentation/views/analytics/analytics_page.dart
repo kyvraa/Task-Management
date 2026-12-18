@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -63,7 +62,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                     title: context.l10n.noInsightsDataYet,
                     description:
                         context.l10n.addTasksToSeeCompletionAnd,
-                    icon: LucideIcons.trendingUp,
+                    icon: DaylineIcons.trendingUp,
                   ),
                 ],
               );
@@ -186,7 +185,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                   child: DaylineGroupedCard(
                     children: [
                       DaylineGroupedRow(
-                        icon: LucideIcons.trendingUp,
+                        icon: DaylineIcons.trendingUp,
                         title: context.l10n.daysInRow((report.streak)),
                         subtitle:
                             context.l10n.consecutiveLocalDaysWithAtLeast,
@@ -327,7 +326,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
           return DaylineEmptyState(
             title: context.l10n.noTasksYet,
             description: context.l10n.groupTasksIntoProjectsToSee,
-            icon: LucideIcons.folder,
+            icon: DaylineIcons.folder,
             padding: EdgeInsets.symmetric(vertical: 16),
           );
         }

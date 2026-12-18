@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -81,7 +80,7 @@ class _TrashPageState extends State<TrashPage> {
                         title: context.l10n.trashIsEmpty,
                         description:
                             context.l10n.trashedTasksAppearHereAndStay,
-                        icon: LucideIcons.trash2,
+                        icon: DaylineIcons.trash2,
                         padding: EdgeInsets.symmetric(vertical: 24),
                       )
                     : Column(
@@ -91,7 +90,7 @@ class _TrashPageState extends State<TrashPage> {
                             children: [
                               for (final task in trashed)
                                 DaylineGroupedRow(
-                                  icon: LucideIcons.trash2,
+                                  icon: DaylineIcons.trash2,
                                   title: task.task.title,
                                   subtitle:
                                       context.l10n.inTrash((projectLabel(context.l10n, task)).toString()),

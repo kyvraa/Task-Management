@@ -39,7 +39,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
           title: context.l10n.noWorkspaceTasksYet,
           description:
               context.l10n.createTasksToSetUpMilestones,
-          icon: LucideIcons.gitBranch,
+          icon: DaylineIcons.gitBranch,
           padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
         ),
       ];
@@ -127,7 +127,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
           child: Row(
             children: [
               const DaylineIconBox(
-                icon: LucideIcons.checkCircle,
+                icon: DaylineIcons.checkCircle,
                 backgroundColor: DaylineColors.selectedTint,
               ),
               const SizedBox(width: 12),
@@ -148,7 +148,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
         child: DaylineGroupedCard(
           children: [
             DaylineGroupedRow(
-              icon: LucideIcons.flag,
+              icon: DaylineIcons.flag,
               title: milestoneName.isEmpty
                   ? context.l10n.noMilestonesYet
                   : milestoneName,
@@ -200,7 +200,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
               DaylineEmptyState(
                 title: context.l10n.noPrerequisitesYet,
                 description: context.l10n.thisTaskIsnTWaitingOn,
-                icon: LucideIcons.list,
+                icon: DaylineIcons.list,
                 padding: EdgeInsets.symmetric(vertical: 16),
               )
             else
@@ -208,13 +208,13 @@ extension _PlanningDependenciesSection on _PlanningPageState {
                 children: [
                   for (final id in dependencyIds)
                     DaylineGroupedRow(
-                      icon: LucideIcons.list,
+                      icon: DaylineIcons.list,
                       title: _taskTitle(id, tasks),
                       subtitle: context.l10n.prerequisites,
                       showChevron: false,
                       trailing: canEdit
                           ? DaylineSquareIconButton(
-                              icon: LucideIcons.trash2,
+                              icon: DaylineIcons.trash2,
                               label: context.l10n.removePrerequisite,
                               tooltip: context.l10n.removePrerequisite,
                               radius: 12,
@@ -230,7 +230,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
               Align(
                 alignment: Alignment.centerLeft,
                 child: DaylineActionChip(
-                  icon: LucideIcons.link,
+                  icon: DaylineIcons.link,
                   label: context.l10n.addPrerequisite,
                   onTap: () =>
                       _addDependency(context, current, others, tasks),
@@ -250,7 +250,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
                 title: context.l10n.doesnTBlockOtherTasks,
                 description:
                     context.l10n.thisTaskIsnTPrerequisiteFor,
-                icon: LucideIcons.gitBranch,
+                icon: DaylineIcons.gitBranch,
                 padding: EdgeInsets.symmetric(vertical: 16),
               )
             else
@@ -258,7 +258,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
                 children: [
                   for (final id in impact!.dependents)
                     DaylineGroupedRow(
-                      icon: LucideIcons.arrowRight,
+                      icon: DaylineIcons.arrowRight,
                       title: _taskTitle(id, tasks),
                       subtitle: context.l10n.dependentTasks,
                       showChevron: false,

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -49,7 +48,7 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
           title: context.l10n.projectsAreWorkspaceOnly,
           description:
               context.l10n.signInAndPickWorkspaceTo,
-          icon: LucideIcons.lock,
+          icon: DaylineIcons.lock,
           action: DaylineButton(
             label: context.l10n.openAccountAndSpaces,
             expand: true,
@@ -76,7 +75,7 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
               title: context.l10n.workspaceNotActiveYet,
               description:
                   context.l10n.activateWorkspaceOnMembersPageTo,
-              icon: LucideIcons.users,
+              icon: DaylineIcons.users,
             );
           }
           SharedProject? project;
@@ -98,7 +97,7 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
               title: context.l10n.projectUnavailable,
               description:
                   context.l10n.privateProjectsAreOnlyVisibleTo,
-              icon: LucideIcons.lock,
+              icon: DaylineIcons.lock,
               action: DaylineButton(
                 label: context.l10n.back,
                 variant: DaylineButtonVariant.outline,
@@ -208,14 +207,14 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
                               title: context.l10n.noActivityYet,
                               description:
                                   context.l10n.changesToThisProjectWillAppear,
-                              icon: LucideIcons.clock,
+                              icon: DaylineIcons.clock,
                               padding: EdgeInsets.symmetric(vertical: 16),
                             )
                           : DaylineGroupedCard(
                               children: [
                                 for (final entry in history)
                                   DaylineGroupedRow(
-                                    icon: LucideIcons.clock,
+                                    icon: DaylineIcons.clock,
                                     title: entry.summary ?? entry.action.localizedLabel(context.l10n),
                                     subtitle:
                                         '${_memberName(workspace, entry.actorId)} · '
@@ -258,7 +257,7 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
                         title: context.l10n.noTasksInThisProjectYet,
                         description:
                             context.l10n.tasksUsingThisProjectWillAppear,
-                        icon: LucideIcons.folder,
+                        icon: DaylineIcons.folder,
                         padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
                       ),
                   ],

@@ -103,37 +103,37 @@ class _MenuEntry {
 
 List<_MenuEntry> _coreMenuEntries(AppLocalizations l10n) => [
   _MenuEntry(
-    icon: LucideIcons.trendingUp,
+    icon: DaylineIcons.trendingUp,
     title: l10n.insights,
     subtitle: l10n.completionAndStreakSummary,
     route: '/analytics',
   ),
   _MenuEntry(
-    icon: LucideIcons.timer,
+    icon: DaylineIcons.timer,
     title: l10n.focusView,
     subtitle: l10n.workOnSingleMostUrgentTask,
     route: '/focus',
   ),
   _MenuEntry(
-    icon: LucideIcons.clock,
+    icon: DaylineIcons.clock,
     title: l10n.activity,
     subtitle: l10n.taskStatusChangeHistory,
     route: '/activity',
   ),
   _MenuEntry(
-    icon: LucideIcons.trash2,
+    icon: DaylineIcons.trash2,
     title: l10n.trash,
     subtitle: l10n.trashedTasks,
     route: '/trash',
   ),
   _MenuEntry(
-    icon: LucideIcons.users,
+    icon: DaylineIcons.users,
     title: l10n.accountAndSpaces,
     subtitle: l10n.signInWorkspacesAndGuestTask,
     route: '/account',
   ),
   _MenuEntry(
-    icon: LucideIcons.user,
+    icon: DaylineIcons.user,
     title: l10n.profileAndSettings,
     subtitle: l10n.summaryAndReminderPreferences,
     route: '/profile',
@@ -142,13 +142,13 @@ List<_MenuEntry> _coreMenuEntries(AppLocalizations l10n) => [
 
 List<_MenuEntry> _workspaceEntries(AppLocalizations l10n) => [
   _MenuEntry(
-    icon: LucideIcons.users,
+    icon: DaylineIcons.users,
     title: l10n.workspace,
     subtitle: l10n.collaborationRolesAndInvites,
     route: '/workspace',
   ),
   _MenuEntry(
-    icon: LucideIcons.flag,
+    icon: DaylineIcons.flag,
     title: l10n.milestonesAndPlanning,
     subtitle: l10n.dependenciesWorkloadAndTeamReports2,
     route: '/planning',
@@ -232,7 +232,7 @@ Future<void> showCoreMenu(BuildContext context) {
               DaylineGroupedCard(
                 children: [
                   DaylineGroupedRow(
-                    icon: LucideIcons.share2,
+                    icon: DaylineIcons.share2,
                     title: context.l10n.saveFromShare,
                     subtitle: context.l10n.pasteLinkOrTitleFromBrowser,
                     onTap: () {

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
@@ -88,7 +87,7 @@ class _CalendarState extends State<CalendarPage> {
               actions: [
                 const CoreSearchButton(),
                 DaylineSquareIconButton(
-                  icon: LucideIcons.settings,
+                  icon: DaylineIcons.settings,
                   label: context.l10n.calendarSources,
                   tooltip: context.l10n.calendarSources,
                   radius: 14,
@@ -190,8 +189,8 @@ class _CalendarState extends State<CalendarPage> {
           tooltip: context.l10n.previousMonth,
           constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
           onPressed: () => _shiftMonth(-1),
-          icon: const Icon(
-            LucideIcons.chevronLeft,
+          icon: const DaylineIcon(
+            DaylineIcons.chevronLeft,
             size: 20,
             color: DaylineColors.muted,
           ),
@@ -209,8 +208,8 @@ class _CalendarState extends State<CalendarPage> {
           tooltip: context.l10n.nextMonth,
           constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
           onPressed: () => _shiftMonth(1),
-          icon: const Icon(
-            LucideIcons.chevronRight,
+          icon: const DaylineIcon(
+            DaylineIcons.chevronRight,
             size: 20,
             color: DaylineColors.muted,
           ),
@@ -280,7 +279,7 @@ class _CalendarState extends State<CalendarPage> {
           CoreEmptyState(
             title: context.l10n.noTasksOnThisDay,
             description: context.l10n.pickAnotherDateOrAddNew,
-            icon: LucideIcons.calendar,
+            icon: DaylineIcons.calendar,
             padding: EdgeInsets.fromLTRB(0, 16, 0, 24),
           ),
         if (planned.isNotEmpty)

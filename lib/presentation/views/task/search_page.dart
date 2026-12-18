@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -149,12 +148,12 @@ class _SearchPageState extends State<SearchPage> {
                 children: [
                   DaylineActionChip(
                     label: context.l10n.filterAndSort,
-                    icon: LucideIcons.slidersHorizontal,
+                    icon: DaylineIcons.slidersHorizontal,
                     onTap: () => _openFilters(projects),
                   ),
                   DaylineActionChip(
                     label: context.l10n.saveFilter,
-                    icon: LucideIcons.bookmark,
+                    icon: DaylineIcons.bookmark,
                     onTap: () => _saveFilter(projects),
                   ),
                 ],
@@ -178,7 +177,7 @@ class _SearchPageState extends State<SearchPage> {
                     children: [
                       for (final item in _saved)
                         DaylineGroupedRow(
-                          icon: LucideIcons.bookmark,
+                          icon: DaylineIcons.bookmark,
                           title: item.name,
                           subtitle:
                               '${daylineStatusLabel(context.l10n, item.filter.status)} · '
@@ -206,7 +205,7 @@ class _SearchPageState extends State<SearchPage> {
                     ? DaylineEmptyState(
                         title: context.l10n.taskNotFound,
                         description: context.l10n.tryAnotherKeywordOrChangeFilters,
-                        icon: LucideIcons.search,
+                        icon: DaylineIcons.search,
                         padding: EdgeInsets.symmetric(vertical: 24),
                       )
                     : CoreTaskRows(tasks: matches, now: now),

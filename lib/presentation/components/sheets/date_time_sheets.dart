@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -189,8 +188,8 @@ class _DueDateSheetState extends State<_DueDateSheet> {
               tooltip: context.l10n.previousMonth,
               constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
               onPressed: () => _shiftMonth(-1),
-              icon: const Icon(
-                LucideIcons.chevronLeft,
+              icon: const DaylineIcon(
+                DaylineIcons.chevronLeft,
                 size: 20,
                 color: DaylineColors.muted,
               ),
@@ -208,8 +207,8 @@ class _DueDateSheetState extends State<_DueDateSheet> {
               tooltip: context.l10n.nextMonth,
               constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
               onPressed: () => _shiftMonth(1),
-              icon: const Icon(
-                LucideIcons.chevronRight,
+              icon: const DaylineIcon(
+                DaylineIcons.chevronRight,
                 size: 20,
                 color: DaylineColors.muted,
               ),
@@ -256,7 +255,7 @@ class _DueDateSheetState extends State<_DueDateSheet> {
         DaylineGroupedCard(
           children: [
             DaylineGroupedRow(
-              icon: LucideIcons.clock,
+              icon: DaylineIcons.clock,
               title: context.l10n.setTime,
               subtitle: _time == null ? context.l10n.noTime : _timeLabel(context.l10n, _time!),
               onTap: _pickTime,

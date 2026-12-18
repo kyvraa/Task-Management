@@ -94,7 +94,7 @@ extension _CollaborationMembersSection on _CollaborationPageState {
               if (canManage) ...[
                 DaylineButton(
                   label: context.l10n.inviteMembers,
-                  icon: LucideIcons.userPlus,
+                  icon: DaylineIcons.userPlus,
                   expand: true,
                   onPressed: () => _createInvite(context, workspace, uid),
                 ),
@@ -104,7 +104,7 @@ extension _CollaborationMembersSection on _CollaborationPageState {
                 DaylineEmptyState(
                   title: context.l10n.noMembersYet,
                   description: context.l10n.inviteMembersToStartCollaborating,
-                  icon: LucideIcons.users,
+                  icon: DaylineIcons.users,
                   padding: EdgeInsets.symmetric(vertical: 16),
                 )
               else
@@ -135,7 +135,7 @@ extension _CollaborationMembersSection on _CollaborationPageState {
                 const SizedBox(height: 12),
                 DaylineButton(
                   label: context.l10n.leaveWithHandover,
-                  icon: LucideIcons.logOut,
+                  icon: DaylineIcons.logOut,
                   variant: DaylineButtonVariant.outline,
                   expand: true,
                   onPressed: () =>
@@ -181,13 +181,13 @@ extension _CollaborationMembersSection on _CollaborationPageState {
           DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                icon: LucideIcons.settings,
+                icon: DaylineIcons.settings,
                 title: context.l10n.changeRole,
                 subtitle: context.l10n.currentRole((member.role.localizedLabel(context.l10n)).toString()),
                 onTap: () => Navigator.of(sheetContext).pop('role'),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.logOut,
+                icon: DaylineIcons.logOut,
                 title: context.l10n.removeFromWorkspace,
                 subtitle: context.l10n.tasksAndProjectsHandedOverTo,
                 onTap: () => Navigator.of(sheetContext).pop('remove'),

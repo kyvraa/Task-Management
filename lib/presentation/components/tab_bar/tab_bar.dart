@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
@@ -114,7 +115,7 @@ class _DaylineTabButton extends StatelessWidget {
                 Stack(
                   clipBehavior: Clip.none,
                   children: [
-                    Icon(item.icon, size: 24, color: color),
+                    DaylineIcon(item.icon, size: 24, color: color),
                     if (badgeCount > 0)
                       Positioned(
                         top: -4,

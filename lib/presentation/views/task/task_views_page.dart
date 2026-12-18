@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/add/add.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
@@ -57,7 +56,7 @@ class InboxPage extends StatelessWidget {
                           context.l10n.tasksWithoutPlanOrDeadlineAppear,
                       action: DaylineButton(
                         label: context.l10n.addTask,
-                        icon: LucideIcons.plus,
+                        icon: DaylineIcons.plus,
                         expand: true,
                         onPressed: () => showAddTaskSheet(
                           context,
@@ -192,7 +191,7 @@ class ActivityPage extends StatelessWidget {
             return CoreEmptyState(
               title: context.l10n.noActivityYet,
               description: context.l10n.taskStatusChangesWillAppearHere,
-              icon: LucideIcons.clock,
+              icon: DaylineIcons.clock,
             );
           }
           final groups = <DateTime, List<TaskActivity>>{};

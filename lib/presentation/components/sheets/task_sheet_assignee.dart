@@ -102,8 +102,8 @@ class _AssigneeSheetState extends State<_AssigneeSheet> {
                   color: DaylineColors.selectedTint,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(
-                  LucideIcons.userMinus,
+                child: const DaylineIcon(
+                  DaylineIcons.userMinus,
                   size: 18,
                   color: DaylineColors.heading,
                 ),

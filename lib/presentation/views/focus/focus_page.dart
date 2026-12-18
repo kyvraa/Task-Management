@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
@@ -65,7 +64,7 @@ class _FocusPageState extends State<FocusPage> {
             body: CoreEmptyState(
               title: context.l10n.nothingNeedsFocus,
               description: context.l10n.planOrStartTasksToSee,
-              icon: LucideIcons.flag,
+              icon: DaylineIcons.flag,
               action: DaylineButton(
                 label: context.l10n.back,
                 variant: DaylineButtonVariant.outline,
@@ -177,7 +176,7 @@ class _FocusPageState extends State<FocusPage> {
                             _toggleChecklist(context, selected.task, item),
                       ),
                     DaylineGroupedRow(
-                      icon: LucideIcons.arrowRight,
+                      icon: DaylineIcons.arrowRight,
                       title: context.l10n.changeFocusTask,
                       subtitle: entries.length > 1
                           ? context.l10n.pickAnotherActiveTask
@@ -188,7 +187,7 @@ class _FocusPageState extends State<FocusPage> {
                           : null,
                     ),
                     DaylineGroupedRow(
-                      icon: LucideIcons.flag,
+                      icon: DaylineIcons.flag,
                       title: context.l10n.openTaskDetails,
                       subtitle: context.l10n.seeAllSettings,
                       showChevron: true,
@@ -265,7 +264,7 @@ class _FocusPageState extends State<FocusPage> {
               children: [
                 for (final entry in entries)
                   DaylineGroupedRow(
-                    icon: LucideIcons.flag,
+                    icon: DaylineIcons.flag,
                     title: entry.task.task.title,
                     subtitle: '${projectLabel(context.l10n, entry.task)} · '
                         '${_reasonLabel(entry.reason)}',

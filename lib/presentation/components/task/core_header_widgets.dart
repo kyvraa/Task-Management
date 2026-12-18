@@ -42,7 +42,7 @@ class DaylineSquareIconButton extends StatelessWidget {
           child: SizedBox(
             width: DaylineSpacing.touchTarget,
             height: DaylineSpacing.touchTarget,
-            child: Icon(icon, size: 22, color: iconColor),
+            child: DaylineIcon(icon, size: 22, color: iconColor),
           ),
         ),
       ),
@@ -61,7 +61,7 @@ class CoreSearchButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DaylineSquareIconButton(
-        icon: LucideIcons.search,
+        icon: DaylineIcons.search,
         label: context.l10n.searchTasks,
         tooltip: context.l10n.searchTasks,
         onPressed: onPressed ?? () => context.push('/search'),
@@ -84,7 +84,7 @@ class CoreMenuButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DaylineSquareIconButton(
-        icon: LucideIcons.list,
+        icon: DaylineIcons.list,
         label: context.l10n.openMenu,
         tooltip: context.l10n.openMenu,
         radius: 14,
@@ -184,7 +184,7 @@ class CoreAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: showBack
           ? Center(
               child: DaylineSquareIconButton(
-                icon: LucideIcons.arrowLeft,
+                icon: DaylineIcons.arrowLeft,
                 label: context.l10n.back,
                 tooltip: context.l10n.back,
                 radius: 16,

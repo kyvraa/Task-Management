@@ -34,7 +34,7 @@ extension _PlanningMilestonesSection on _PlanningPageState {
       if (role?.canManageMilestones == true) ...[
         DaylineButton(
           label: context.l10n.newMilestone,
-          icon: LucideIcons.plus,
+          icon: DaylineIcons.plus,
           expand: true,
           onPressed: () => _createMilestone(
             context,
@@ -51,7 +51,7 @@ extension _PlanningMilestonesSection on _PlanningPageState {
           title: context.l10n.noMilestonesYet,
           description:
               context.l10n.createMilestonesToGroupTasksAround,
-          icon: LucideIcons.flag,
+          icon: DaylineIcons.flag,
           padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
         )
       else
@@ -190,11 +190,11 @@ extension _PlanningMilestonesSection on _PlanningPageState {
   }
 
   IconData _milestoneIcon(MilestoneStatus status) => switch (status) {
-        MilestoneStatus.completed => LucideIcons.checkCircle,
-        MilestoneStatus.archived => LucideIcons.archive,
-        MilestoneStatus.overdue => LucideIcons.alertTriangle,
-        MilestoneStatus.dueSoon => LucideIcons.clock,
-        MilestoneStatus.open => LucideIcons.flag,
+        MilestoneStatus.completed => DaylineIcons.checkCircle,
+        MilestoneStatus.archived => DaylineIcons.archive,
+        MilestoneStatus.overdue => DaylineIcons.alertTriangle,
+        MilestoneStatus.dueSoon => DaylineIcons.clock,
+        MilestoneStatus.open => DaylineIcons.flag,
       };
 
   Future<void> _createMilestone(
@@ -260,7 +260,7 @@ extension _PlanningMilestonesSection on _PlanningPageState {
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: const DaylineIconBox(icon: LucideIcons.calendar),
+                  leading: const DaylineIconBox(icon: DaylineIcons.calendar),
                   title: Text(context.l10n.targetDate),
                   subtitle: Text(formatDayDate(context.l10n, dueAt)),
                   onTap: () async {

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/add/add.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
@@ -139,7 +138,7 @@ class TaskPage extends StatelessWidget {
               children: [
                 DaylineActionChip(
                   label: context.l10n.todayReview,
-                  icon: LucideIcons.clipboardCheck,
+                  icon: DaylineIcons.clipboardCheck,
                   onTap: () => _review(context, visible, now),
                 ),
               ],
@@ -152,7 +151,7 @@ class TaskPage extends StatelessWidget {
                 context.l10n.addNewTaskOrPlanOne,
             action: DaylineButton(
               label: context.l10n.addTask,
-              icon: LucideIcons.plus,
+              icon: DaylineIcons.plus,
               expand: true,
               onPressed: () => showAddTaskSheet(
                 context,
@@ -188,7 +187,7 @@ class TaskPage extends StatelessWidget {
                     .read<TaskBloc>()
                     .add(AddTasksEvents(task: task)),
               ),
-              icon: const Icon(LucideIcons.plus, size: 18),
+              icon: const DaylineIcon(DaylineIcons.plus, size: 18),
               label: Text(context.l10n.addTaskForToday),
             ),
           ),

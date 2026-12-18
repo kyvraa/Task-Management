@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/add/add.dart';
 import 'package:task_management/presentation/components/app_bar/app_bar.dart';
 import 'package:task_management/presentation/components/avatar/avatar.dart';
@@ -25,6 +24,7 @@ import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/theme/theme.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
 import 'package:task_management/l10n/app_localizations.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 
 void main() {
   test('Dayline tokens match the design contract', () {
@@ -115,7 +115,7 @@ void main() {
                 children: [
                   DaylineGroupedRow(
                     title: 'Pengingat',
-                    icon: LucideIcons.bell,
+                    icon: DaylineIcons.bell,
                   ),
                   DaylineGroupedRow(title: 'Bahasa', subtitle: 'Indonesia'),
                 ],
@@ -166,15 +166,15 @@ void main() {
           floatingActionButton: DaylineFab(onPressed: () {}),
           bottomNavigationBar: DaylineTabBar(
             items: const [
-              DaylineTabItem(icon: LucideIcons.sun, label: 'Hari ini'),
+              DaylineTabItem(icon: DaylineIcons.sun, label: 'Hari ini'),
               DaylineTabItem(
-                icon: LucideIcons.inbox,
+                icon: DaylineIcons.inbox,
                 label: 'Inbox',
                 badgeCount: 3,
               ),
-              DaylineTabItem(icon: LucideIcons.calendar, label: 'Kalender'),
-              DaylineTabItem(icon: LucideIcons.folder, label: 'Project'),
-              DaylineTabItem(icon: LucideIcons.clock, label: 'Mendatang'),
+              DaylineTabItem(icon: DaylineIcons.calendar, label: 'Kalender'),
+              DaylineTabItem(icon: DaylineIcons.folder, label: 'Project'),
+              DaylineTabItem(icon: DaylineIcons.clock, label: 'Mendatang'),
             ],
             selectedIndex: 1,
             onSelected: (_) {},
@@ -228,14 +228,14 @@ void main() {
       ),
     );
 
-    expect(find.byIcon(LucideIcons.eye), findsOneWidget);
-    expect(find.byIcon(LucideIcons.eyeOff), findsNothing);
+    expect(find.byIcon(DaylineIcons.eye), findsOneWidget);
+    expect(find.byIcon(DaylineIcons.eyeOff), findsNothing);
 
-    await tester.tap(find.byIcon(LucideIcons.eye));
+    await tester.tap(find.byIcon(DaylineIcons.eye));
     await tester.pump();
 
-    expect(find.byIcon(LucideIcons.eyeOff), findsOneWidget);
-    expect(find.byIcon(LucideIcons.eye), findsNothing);
+    expect(find.byIcon(DaylineIcons.eyeOff), findsOneWidget);
+    expect(find.byIcon(DaylineIcons.eye), findsNothing);
   });
 
   testWidgets('AddButton renders the pink Dayline FAB', (tester) async {
@@ -252,6 +252,6 @@ void main() {
     );
 
     expect(find.byType(DaylineFab), findsOneWidget);
-    expect(find.byIcon(LucideIcons.plus), findsOneWidget);
+    expect(find.byIcon(DaylineIcons.plus), findsOneWidget);
   });
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -109,7 +108,7 @@ class SettingsAppearancePage extends StatelessWidget {
               ValueListenableBuilder<String>(
                 valueListenable: settings.theme,
                 builder: (context, theme, _) => DaylineGroupedRow(
-                  icon: LucideIcons.palette,
+                  icon: DaylineIcons.palette,
                   title: context.l10n.theme,
                   subtitle: _themeName(context.l10n, theme),
                   onTap: () => _pickTheme(context),
@@ -118,7 +117,7 @@ class SettingsAppearancePage extends StatelessWidget {
               ValueListenableBuilder<bool>(
                 valueListenable: settings.followSystem,
                 builder: (context, enabled, _) => DaylineGroupedRow(
-                  icon: LucideIcons.sun,
+                  icon: DaylineIcons.sun,
                   title: context.l10n.followSystem,
                   subtitle: enabled ? context.l10n.automaticallyDarkAtNight : context.l10n.inactive,
                   showChevron: false,
@@ -139,7 +138,7 @@ class SettingsAppearancePage extends StatelessWidget {
               ValueListenableBuilder<int>(
                 valueListenable: settings.textSizeIndex,
                 builder: (context, _, __) => DaylineGroupedRow(
-                  icon: LucideIcons.info,
+                  icon: DaylineIcons.info,
                   title: context.l10n.textSize,
                   subtitle: _textSizeName(context.l10n, settings.textSizeIndex.value),
                   onTap: () => _pickTextSize(context),
@@ -148,7 +147,7 @@ class SettingsAppearancePage extends StatelessWidget {
               ValueListenableBuilder<String>(
                 valueListenable: settings.listDensity,
                 builder: (context, density, _) => DaylineGroupedRow(
-                  icon: LucideIcons.list,
+                  icon: DaylineIcons.list,
                   title: context.l10n.listDensity,
                   subtitle: _densityName(context.l10n, density),
                   onTap: () => _pickDensity(context),
@@ -157,7 +156,7 @@ class SettingsAppearancePage extends StatelessWidget {
               ValueListenableBuilder<bool>(
                 valueListenable: settings.reduceMotion,
                 builder: (context, enabled, _) => DaylineGroupedRow(
-                  icon: LucideIcons.refreshCw,
+                  icon: DaylineIcons.refreshCw,
                   title: context.l10n.reduceMotion,
                   subtitle: enabled ? context.l10n.shorterTransitions : context.l10n.inactive,
                   showChevron: false,

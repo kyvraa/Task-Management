@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/l10n/l10n_extension.dart';
@@ -49,8 +49,8 @@ class DaylineAvatar extends StatelessWidget {
                 height: 1,
               ),
             )
-          : Icon(
-              LucideIcons.user,
+          : DaylineIcon(
+              DaylineIcons.user,
               size: size * 0.5,
               color: DaylineColors.heading,
             ),

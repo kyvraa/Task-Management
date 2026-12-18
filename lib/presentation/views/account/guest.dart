@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/app_bar/app_bar.dart';
 import 'package:task_management/presentation/components/grouped_card/grouped_card.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/components/section_heading/section_heading.dart';
 import 'package:task_management/presentation/components/snackbar/snackbar.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
@@ -200,17 +200,17 @@ class _GuestState extends State<GuestPage> {
             DaylineGroupedCard(
               children: [
                 DaylineGroupedRow(
-                  icon: LucideIcons.logIn,
+                  icon: DaylineIcons.logIn,
                   title: context.l10n.signIn,
                   onTap: () => context.push('/login'),
                 ),
                 DaylineGroupedRow(
-                  icon: LucideIcons.userPlus,
+                  icon: DaylineIcons.userPlus,
                   title: context.l10n.createAccount,
                   onTap: () => context.push('/register'),
                 ),
                 DaylineGroupedRow(
-                  icon: LucideIcons.arrowRight,
+                  icon: DaylineIcons.arrowRight,
                   title: context.l10n.continueAsGuest,
                   onTap: () => context.go('/homepage'),
                 ),
@@ -222,14 +222,14 @@ class _GuestState extends State<GuestPage> {
             DaylineGroupedCard(
               children: [
                 DaylineGroupedRow(
-                  icon: LucideIcons.user,
+                  icon: DaylineIcons.user,
                   title: context.l10n.personalTasks,
                   subtitle: context.l10n.personal,
                   onTap: () => AccountSessionScope.instance.select(null),
                 ),
                 if (s.space.workspace == null)
                   DaylineGroupedRow(
-                    icon: LucideIcons.download,
+                    icon: DaylineIcons.download,
                     title: context.l10n.importGuestTasks,
                     onTap: () => _importGuest(context),
                   ),
@@ -255,7 +255,7 @@ class _GuestState extends State<GuestPage> {
                       children: [
                         for (final team in entries)
                           DaylineGroupedRow(
-                            icon: LucideIcons.users,
+                            icon: DaylineIcons.users,
                             title: team.key,
                             subtitle: team.value ? context.l10n.owner : context.l10n.member,
                             showChevron: false,
@@ -289,12 +289,12 @@ class _GuestState extends State<GuestPage> {
             DaylineGroupedCard(
               children: [
                 DaylineGroupedRow(
-                  icon: LucideIcons.logOut,
+                  icon: DaylineIcons.logOut,
                   title: context.l10n.signOutSwitchAccount,
                   onTap: () => _logout(context),
                 ),
                 DaylineGroupedRow(
-                  icon: LucideIcons.trash2,
+                  icon: DaylineIcons.trash2,
                   title: context.l10n.deleteAccount,
                   onTap: () => _deleteAccount(context),
                 ),

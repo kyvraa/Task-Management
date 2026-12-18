@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -63,7 +62,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
           title: context.l10n.collaborationIsWorkspaceOnly,
           description:
               context.l10n.personalTasksStayPersonalAndAre,
-          icon: LucideIcons.lock,
+          icon: DaylineIcons.lock,
           action: DaylineButton(
             label: context.l10n.openAccountAndSpaces,
             expand: true,
@@ -104,7 +103,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
               title: context.l10n.workspaceNotActiveYet,
               description:
                   context.l10n.workspaceHasNoCollaborationProfileYet((workspaceId).toString()),
-              icon: LucideIcons.users,
+              icon: DaylineIcons.users,
               action: DaylineButton(
                 label: context.l10n.activateWorkspace,
                 expand: true,

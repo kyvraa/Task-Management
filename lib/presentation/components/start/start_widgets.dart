@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/button/button.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/components/text_field/text_field.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -83,8 +83,8 @@ class StartBackButton extends StatelessWidget {
           child: const SizedBox(
             width: 48,
             height: 48,
-            child: Icon(
-              LucideIcons.arrowLeft,
+            child: DaylineIcon(
+              DaylineIcons.arrowLeft,
               size: 24,
               color: DaylineColors.text,
             ),

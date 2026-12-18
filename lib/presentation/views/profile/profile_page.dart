@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -41,19 +40,19 @@ class ProfilePage extends StatelessWidget {
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                icon: LucideIcons.user,
+                icon: DaylineIcons.user,
                 title: context.l10n.account,
                 subtitle: context.l10n.profileAndSync,
                 onTap: () => context.push('/settings/profile'),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.bell,
+                icon: DaylineIcons.bell,
                 title: context.l10n.reminders,
                 subtitle: context.l10n.notificationsAndQuietHours,
                 onTap: () => context.push('/settings/notifications'),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.clock,
+                icon: DaylineIcons.clock,
                 title: context.l10n.timeZone,
                 subtitle: context.l10n.planAndDeadline,
                 onTap: () => context.push('/settings/notifications'),
@@ -61,44 +60,44 @@ class ProfilePage extends StatelessWidget {
               ValueListenableBuilder<String>(
                 valueListenable: preferences.theme,
                 builder: (context, theme, _) => DaylineGroupedRow(
-                  icon: LucideIcons.palette,
+                  icon: DaylineIcons.palette,
                   title: context.l10n.appearance,
                   subtitle: context.l10n.themeAndTextSize2((_themeName(context.l10n, theme)).toString()),
                   onTap: () => context.push('/settings/appearance'),
                 ),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.list,
+                icon: DaylineIcons.list,
                 title: context.l10n.activity,
                 subtitle: context.l10n.taskChangeHistory,
                 onTap: () => context.push('/activity'),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.trash2,
+                icon: DaylineIcons.trash2,
                 title: context.l10n.trash,
                 subtitle: context.l10n.restoreDeletedTasks,
                 onTap: () => context.push('/trash'),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.languages,
+                icon: DaylineIcons.languages,
                 title: context.l10n.language,
                 subtitle: context.l10n.text3Languages((_languageName(languageCode)).toString()),
                 onTap: () => context.push('/language'),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.refreshCw,
+                icon: DaylineIcons.refreshCw,
                 title: context.l10n.syncLabel,
                 subtitle: context.l10n.tasksOnAllDevices,
                 onTap: () => context.push('/settings/sync'),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.lock,
+                icon: DaylineIcons.lock,
                 title: context.l10n.privacy,
                 subtitle: context.l10n.yourDataAndAccess,
                 onTap: () => context.push('/settings/privacy'),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.info,
+                icon: DaylineIcons.info,
                 title: context.l10n.help,
                 subtitle: context.l10n.guideAndSupport,
                 onTap: () => context.push('/settings/help'),
@@ -111,13 +110,13 @@ class ProfilePage extends StatelessWidget {
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                icon: LucideIcons.users,
+                icon: DaylineIcons.users,
                 title: context.l10n.membersAndAccess,
                 subtitle: context.l10n.rolesInvitesAndSharedProjects,
                 onTap: () => context.push('/workspace'),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.briefcase,
+                icon: DaylineIcons.briefcase,
                 title: context.l10n.milestonesAndPlanning,
                 subtitle: context.l10n.dependenciesWorkloadAndTeamReports,
                 onTap: () => context.push('/planning'),

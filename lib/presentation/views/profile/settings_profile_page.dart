@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/domain/entities/task/task_lifecycle.dart';
@@ -149,7 +148,7 @@ class SettingsProfilePage extends StatelessWidget {
                 onTap: () => _editName(context, session),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.mail,
+                icon: DaylineIcons.mail,
                 title: context.l10n.email,
                 subtitle: email,
                 showChevron: false,
@@ -171,7 +170,7 @@ class SettingsProfilePage extends StatelessWidget {
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                icon: LucideIcons.lock,
+                icon: DaylineIcons.lock,
                 title: context.l10n.password,
                 subtitle: guest
                     ? context.l10n.signInToSetUp
@@ -180,7 +179,7 @@ class SettingsProfilePage extends StatelessWidget {
                     context.push(guest ? '/login' : '/forgot-password'),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.refreshCw,
+                icon: DaylineIcons.refreshCw,
                 title: context.l10n.deviceSession,
                 subtitle: guest
                     ? context.l10n.thisDeviceOnly
@@ -195,7 +194,7 @@ class SettingsProfilePage extends StatelessWidget {
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                icon: LucideIcons.logOut,
+                icon: DaylineIcons.logOut,
                 title: context.l10n.signOut,
                 subtitle: guest
                     ? context.l10n.notSignedIn
@@ -204,7 +203,7 @@ class SettingsProfilePage extends StatelessWidget {
                 onTap: guest ? null : () => _logout(context, session),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.trash2,
+                icon: DaylineIcons.trash2,
                 title: context.l10n.deleteAccount,
                 subtitle: guest
                     ? context.l10n.notSignedIn
@@ -238,7 +237,7 @@ class SettingsProfilePage extends StatelessWidget {
               return DaylineGroupedCard(
                 children: [
                   DaylineGroupedRow(
-                    icon: LucideIcons.list,
+                    icon: DaylineIcons.list,
                     title: context.l10n.totalTasks,
                     subtitle: tasks.isEmpty
                         ? context.l10n.noTasksYet
@@ -246,21 +245,21 @@ class SettingsProfilePage extends StatelessWidget {
                     showChevron: false,
                   ),
                   DaylineGroupedRow(
-                    icon: LucideIcons.checkCircle,
+                    icon: DaylineIcons.checkCircle,
                     title: context.l10n.done,
                     subtitle: context.l10n.formatNumber(
                         tasks.where((task) => task.complete).length),
                     showChevron: false,
                   ),
                   DaylineGroupedRow(
-                    icon: LucideIcons.circle,
+                    icon: DaylineIcons.circle,
                     title: context.l10n.snoozed,
                     subtitle: context.l10n.formatNumber(
                         tasks.where((task) => !task.complete).length),
                     showChevron: false,
                   ),
                   DaylineGroupedRow(
-                    icon: LucideIcons.alertTriangle,
+                    icon: DaylineIcons.alertTriangle,
                     title: context.l10n.overdue,
                     subtitle: context.l10n.formatNumber(
                         tasks.where((task) => task.isOverdueAt(now)).length),

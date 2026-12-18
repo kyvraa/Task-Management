@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -95,13 +94,13 @@ class SettingsPrivacyPage extends StatelessWidget {
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                icon: LucideIcons.download,
+                icon: DaylineIcons.download,
                 title: context.l10n.downloadMyData,
                 subtitle: context.l10n.allTasksAndActivity,
                 onTap: () => _exportData(context),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.clock,
+                icon: DaylineIcons.clock,
                 title: context.l10n.activityHistory,
                 subtitle: context.l10n.yourTaskChanges,
                 onTap: () => context.push('/activity'),
@@ -114,19 +113,19 @@ class SettingsPrivacyPage extends StatelessWidget {
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                icon: LucideIcons.user,
+                icon: DaylineIcons.user,
                 title: context.l10n.connectedDevices,
                 subtitle: guest ? context.l10n.thisDeviceOnly : context.l10n.thisDeviceIsActive,
                 showChevron: false,
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.bell,
+                icon: DaylineIcons.bell,
                 title: context.l10n.notificationPermission,
                 subtitle: context.l10n.setViaReminders,
                 onTap: () => context.push('/settings/notifications'),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.calendar,
+                icon: DaylineIcons.calendar,
                 title: context.l10n.deviceCalendar,
                 subtitle: context.l10n.inAppCalendarSources,
                 onTap: () => context.push('/calendar'),
@@ -139,7 +138,7 @@ class SettingsPrivacyPage extends StatelessWidget {
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                icon: LucideIcons.trash2,
+                icon: DaylineIcons.trash2,
                 title: context.l10n.deleteLocalData,
                 subtitle: context.l10n.guestTasksOnThisDevice,
                 onTap: () => _clearLocalData(context),

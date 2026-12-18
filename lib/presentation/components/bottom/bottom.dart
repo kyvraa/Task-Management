@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/add/add.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/components/tab_bar/tab_bar.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
@@ -31,19 +31,19 @@ class BottomNav extends StatelessWidget {
               state is TaskSuccess ? state.task! : const <TaskEntities>[];
           final inboxCount = inboxTasks(tasks).length;
           final items = <DaylineTabItem>[
-            DaylineTabItem(icon: LucideIcons.sun, label: context.l10n.today),
+            DaylineTabItem(icon: DaylineIcons.sun, label: context.l10n.today),
             DaylineTabItem(
-              icon: LucideIcons.inbox,
+              icon: DaylineIcons.inbox,
               label: context.l10n.inbox,
               badgeCount: inboxCount > 0 ? inboxCount : null,
             ),
             DaylineTabItem(
-              icon: LucideIcons.calendar,
+              icon: DaylineIcons.calendar,
               label: context.l10n.calendar,
             ),
-            DaylineTabItem(icon: LucideIcons.folder, label: context.l10n.project),
+            DaylineTabItem(icon: DaylineIcons.folder, label: context.l10n.project),
             DaylineTabItem(
-              icon: LucideIcons.clock,
+              icon: DaylineIcons.clock,
               label: context.l10n.upcoming,
             ),
           ];

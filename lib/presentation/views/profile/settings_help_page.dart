@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -122,19 +121,19 @@ class SettingsHelpPage extends StatelessWidget {
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                icon: LucideIcons.info,
+                icon: DaylineIcons.info,
                 title: context.l10n.quickStart,
                 subtitle: context.l10n.inboxPlansProgress,
                 onTap: () => _showQuickStart(context),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.clipboardCheck,
+                icon: DaylineIcons.clipboardCheck,
                 title: context.l10n.shortcuts,
                 subtitle: context.l10n.quickAddAndSearch,
                 onTap: () => _showShortcuts(context),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.bookmark,
+                icon: DaylineIcons.bookmark,
                 title: context.l10n.aboutDayline,
                 subtitle: context.l10n.version100,
                 onTap: () => showAboutDaylineDialog(
@@ -152,13 +151,13 @@ class SettingsHelpPage extends StatelessWidget {
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                icon: LucideIcons.mail,
+                icon: DaylineIcons.mail,
                 title: context.l10n.contactSupport,
                 subtitle: context.l10n.repliesIn12BusinessDays,
                 onTap: () => _showSupport(context, context.l10n.contactSupport),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.alertCircle,
+                icon: DaylineIcons.alertCircle,
                 title: context.l10n.reportProblem,
                 subtitle: context.l10n.includeScreenshot,
                 onTap: () => _showSupport(context, context.l10n.reportProblem),
