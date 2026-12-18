@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/common/components/components.dart';
+import 'package:task_management/common/style/colors/colors.dart';
+import 'package:task_management/common/style/font/font.dart';
 import 'package:task_management/domain/account_session.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/task/task_lifecycle.dart';
 import 'package:task_management/domain/workspace/collaboration.dart';
+import 'package:task_management/presentation/sheets/sheet_frame.dart';
 import 'package:task_management/presentation/sheets/workspace_sheets.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
+import 'package:task_management/presentation/task/widgets/core_widgets.dart';
 import 'package:task_management/presentation/workspace/controller.dart';
 
 /// Workspace collaboration page for roles, invites, shared projects,
@@ -30,62 +36,70 @@ class _CollaborationPageState extends State<CollaborationPage> {
     final session = AccountSessionScope.instance.current!;
     final uid = session.space.uid;
     final workspaceId = session.space.workspace;
-    final appBar = AppBar(title: const Text('Workspace collaboration'));
+    const appBar = CoreAppBar(
+      title: 'Anggota & akses',
+      actions: [CoreAccountButton()],
+    );
     if (uid == null || workspaceId == null) {
       return Scaffold(
+        backgroundColor: DaylineColors.canvas,
         appBar: appBar,
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.groups_outlined, size: 48),
-                const SizedBox(height: 12),
-                const Text(
-                  'Collaboration is available inside a workspace. '
-                  'Personal tasks stay personal and are never shared.',
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 12),
-                FilledButton(
-                  onPressed: () => context.push('/account'),
-                  child: const Text('Open account and spaces'),
-                ),
-              ],
-            ),
+        body: CoreEmptyState(
+          title: 'Kolaborasi khusus workspace',
+          description:
+              'Task pribadi tetap pribadi dan tidak pernah dibagikan. '
+              'Masuk dan pilih workspace untuk mengelola anggota.',
+          icon: LucideIcons.lock,
+          action: DaylineButton(
+            label: 'Buka akun & ruang',
+            expand: true,
+            onPressed: () => context.push('/account'),
           ),
         ),
       );
     }
     return Scaffold(
+      backgroundColor: DaylineColors.canvas,
       appBar: appBar,
       body: BlocBuilder<CollaborationCubit, CollaborationState>(
         builder: (context, state) {
           final data = state.snapshot;
           if (data == null) {
-            return const Center(child: CircularProgressIndicator());
+            return Column(
+              children: [
+                if (state.error != null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                    child: DaylineBanner(
+                      type: DaylineBannerType.error,
+                      message: state.error!,
+                    ),
+                  ),
+                const Expanded(
+                  child: DaylineShimmerScreen(
+                    kind: DaylineShimmerKind.members,
+                    padding: EdgeInsets.fromLTRB(16, 8, 16, 24),
+                  ),
+                ),
+              ],
+            );
           }
           final workspace = data.workspace;
           if (workspace == null) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text('Workspace $workspaceId has no collaboration profile.'),
-                    const SizedBox(height: 12),
-                    FilledButton(
-                      onPressed: () => _createWorkspace(
-                        context,
-                        workspaceId,
-                        uid,
-                        session.label,
-                      ),
-                      child: const Text('Initialize workspace'),
-                    ),
-                  ],
+            return CoreEmptyState(
+              title: 'Workspace belum aktif',
+              description:
+                  'Workspace $workspaceId belum punya profil kolaborasi. '
+                  'Aktifkan untuk mulai mengundang anggota.',
+              icon: LucideIcons.users,
+              action: DaylineButton(
+                label: 'Aktifkan workspace',
+                expand: true,
+                onPressed: () => _createWorkspace(
+                  context,
+                  workspaceId,
+                  uid,
+                  session.label,
                 ),
               ),
             );
@@ -97,10 +111,27 @@ class _CollaborationPageState extends State<CollaborationPage> {
                   : const <TaskEntities>[];
               final selected = _selectedTask(tasks);
               return ListView(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
                 children: [
-                  if (state.error != null) _notice(context, state.error!),
+                  const CoreSyncBanner(),
+                  if (state.error != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: DaylineBanner(
+                        type: DaylineBannerType.error,
+                        message: state.error!,
+                      ),
+                    ),
+                  if (taskState is TaskFailed)
+                    const Padding(
+                      padding: EdgeInsets.only(bottom: 12),
+                      child: DaylineBanner(
+                        type: DaylineBannerType.error,
+                        message: 'Gagal memuat task workspace.',
+                      ),
+                    ),
                   _workspaceSummary(context, workspace, uid, tasks, data),
+                  const SizedBox(height: 16),
                   _membersSection(context, workspace, uid, data),
                   _invitesSection(context, workspace, uid, data),
                   _projectsSection(context, workspace, uid, data),
@@ -157,19 +188,6 @@ class _CollaborationPageState extends State<CollaborationPage> {
         );
   }
 
-  Widget _notice(BuildContext context, String message) => Card(
-        color: Theme.of(context).colorScheme.errorContainer,
-        child: ListTile(
-          leading: const Icon(Icons.error_outline),
-          title: Text(message),
-        ),
-      );
-
-  Widget _section(BuildContext context, String label) => Padding(
-        padding: const EdgeInsets.fromLTRB(4, 16, 4, 4),
-        child: Text(label, style: Theme.of(context).textTheme.titleMedium),
-      );
-
   Widget _workspaceSummary(
     BuildContext context,
     Workspace workspace,
@@ -181,15 +199,22 @@ class _CollaborationPageState extends State<CollaborationPage> {
     final openTasks = tasks
         .where((task) => !task.isHidden && task.status != TaskStatus.done)
         .length;
-    return Card(
-      child: ListTile(
-        leading: const Icon(Icons.groups),
-        title: Text(workspace.name ?? workspace.id),
-        subtitle: Text(
-          '${role?.label ?? 'No role'} · ${workspace.members.length} members · '
-          '$openTasks open tasks · ${data.projects.length} shared projects',
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          workspace.name ?? workspace.id,
+          style: DaylineTypography.display.copyWith(
+            color: DaylineColors.heading,
+          ),
         ),
-      ),
+        const SizedBox(height: 4),
+        Text(
+          '${role?.label ?? 'Tanpa role'} · ${workspace.members.length} anggota · '
+          '$openTasks task aktif · ${data.projects.length} project bersama',
+          style: DaylineTypography.body.copyWith(color: DaylineColors.muted),
+        ),
+      ],
     );
   }
 
@@ -201,74 +226,133 @@ class _CollaborationPageState extends State<CollaborationPage> {
   ) {
     final role = workspace.roleOf(uid);
     final canManage = role?.canManageMembers == true;
+    final members = workspace.members;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _section(context, 'Members and roles'),
-        for (final member in workspace.members)
-          Card(
-            child: ListTile(
-              leading: CircleAvatar(
-                child: Text(
-                  (member.displayName ?? member.uid).isEmpty
-                      ? '?'
-                      : (member.displayName ?? member.uid)
-                          .substring(0, 1)
-                          .toUpperCase(),
+        CoreSection(
+          title: 'Anggota aktif',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (canManage) ...[
+                DaylineButton(
+                  label: 'Undang anggota',
+                  icon: LucideIcons.userPlus,
+                  expand: true,
+                  onPressed: () => _createInvite(context, workspace, uid),
                 ),
-              ),
-              title: Text(member.displayName ?? member.uid),
-              subtitle: Text('${member.role.label} · ${member.uid}'),
-              trailing: canManage &&
-                      member.role != WorkspaceRole.owner &&
-                      member.uid != uid
-                  ? IconButton(
-                      tooltip: 'Ubah role',
-                      icon: const Icon(Icons.manage_accounts_outlined),
-                      onPressed: () => _promptRole(
-                        context,
-                        workspace,
-                        uid,
-                        member,
-                        data.projects.isEmpty ? null : data.projects.first.name,
+                const SizedBox(height: 12),
+              ],
+              if (members.isEmpty)
+                const DaylineEmptyState(
+                  title: 'Belum ada anggota',
+                  description: 'Undang anggota untuk mulai berkolaborasi.',
+                  icon: LucideIcons.users,
+                  padding: EdgeInsets.symmetric(vertical: 16),
+                )
+              else
+                DaylineGroupedCard(
+                  children: [
+                    for (final member in members)
+                      DaylineMemberRow(
+                        title: member.displayName ?? member.uid,
+                        subtitle: _memberSubtitle(workspace, member, uid),
+                        showChevron: canManage &&
+                            member.role != WorkspaceRole.owner &&
+                            member.uid != uid,
+                        onTap: canManage &&
+                                member.role != WorkspaceRole.owner &&
+                                member.uid != uid
+                            ? () => _openMemberActions(
+                                  context,
+                                  workspace,
+                                  uid,
+                                  member,
+                                  data,
+                                )
+                            : null,
                       ),
-                    )
-                  : null,
-            ),
+                  ],
+                ),
+              if (role != null) ...[
+                const SizedBox(height: 12),
+                DaylineButton(
+                  label: 'Keluar dengan serah terima',
+                  icon: LucideIcons.logOut,
+                  variant: DaylineButtonVariant.outline,
+                  expand: true,
+                  onPressed: () =>
+                      _leaveWorkspace(context, workspace, uid, data),
+                ),
+              ],
+            ],
           ),
-        Wrap(
-          spacing: 8,
-          children: [
-            if (canManage)
-              OutlinedButton.icon(
-                onPressed: () => _createInvite(context, workspace, uid),
-                icon: const Icon(Icons.person_add_alt),
-                label: const Text('Undang anggota'),
-              ),
-            if (workspace.roleOf(uid) != null)
-              TextButton.icon(
-                onPressed: () =>
-                    _leaveWorkspace(context, workspace, uid, data),
-                icon: const Icon(Icons.logout),
-                label: const Text('Leave with handover'),
-              ),
-            if (canManage)
-              for (final member in workspace.members)
-                if (member.role != WorkspaceRole.owner && member.uid != uid)
-                  TextButton(
-                    onPressed: () => _removeMember(
-                      context,
-                      workspace,
-                      uid,
-                      member.uid,
-                      data,
-                    ),
-                    child: Text('Remove ${member.displayName ?? member.uid}'),
-                  ),
-          ],
         ),
       ],
     );
+  }
+
+  String _memberName(Workspace workspace, String uid) {
+    final member = workspace.memberOf(uid);
+    return member?.displayName ?? member?.uid ?? uid;
+  }
+
+  String _memberSubtitle(Workspace workspace, WorkspaceMember member, String uid) {
+    final parts = <String>[member.role.label];
+    if (member.uid == uid) {
+      parts.add('Kamu');
+    } else if (member.email != null && member.email!.isNotEmpty) {
+      parts.add(member.email!);
+    } else {
+      parts.add(member.uid);
+    }
+    return parts.join(' · ');
+  }
+
+  Future<void> _openMemberActions(
+    BuildContext context,
+    Workspace workspace,
+    String uid,
+    WorkspaceMember member,
+    CollaborationSnapshot data,
+  ) async {
+    final action = await showDaylineSheet<String>(
+      context,
+      (sheetContext) => DaylineSheetShell(
+        title: member.displayName ?? member.uid,
+        children: [
+          DaylineGroupedCard(
+            children: [
+              DaylineGroupedRow(
+                icon: LucideIcons.settings,
+                title: 'Ubah role',
+                subtitle: 'Role saat ini ${member.role.label}',
+                onTap: () => Navigator.of(sheetContext).pop('role'),
+              ),
+              DaylineGroupedRow(
+                icon: LucideIcons.logOut,
+                title: 'Keluarkan dari workspace',
+                subtitle: 'Task dan project dialihkan ke anggota lain',
+                onTap: () => Navigator.of(sheetContext).pop('remove'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+    if (!context.mounted) return;
+    if (action == 'role') {
+      await _promptRole(
+        context,
+        workspace,
+        uid,
+        member,
+        data.projects.isEmpty ? null : data.projects.first.name,
+      );
+    } else if (action == 'remove') {
+      await _removeMember(context, workspace, uid, member.uid, data);
+    }
   }
 
   Future<void> _promptRole(
@@ -312,6 +396,17 @@ class _CollaborationPageState extends State<CollaborationPage> {
     );
   }
 
+  String _inviteScopeName(InviteScope scope) => switch (scope) {
+        InviteScope.workspace => 'Workspace',
+        InviteScope.project => 'Project',
+        InviteScope.task => 'Task',
+      };
+
+  String _shortMoment(DateTime value) {
+    final local = value.toLocal();
+    return '${formatShortDateId(local)} · ${formatTimeId(local)}';
+  }
+
   Widget _invitesSection(
     BuildContext context,
     Workspace workspace,
@@ -321,55 +416,50 @@ class _CollaborationPageState extends State<CollaborationPage> {
     final role = workspace.roleOf(uid);
     final canManage = role?.canManageInvites == true;
     final now = DateTime.now();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _section(context, 'Scoped invites'),
-        if (data.invites.isEmpty)
-          const ListTile(
-            title: Text('No invites yet.'),
-            subtitle: Text(
-              'Invites can target the workspace, one project or one task '
-              'and can be revoked before use.',
+    return CoreSection(
+      title: 'Undangan menunggu',
+      child: data.invites.isEmpty
+          ? const DaylineEmptyState(
+              title: 'Belum ada undangan',
+              description:
+                  'Undangan bisa dibatasi untuk workspace, satu project, atau satu task dan bisa dicabut sebelum dipakai.',
+              icon: LucideIcons.mail,
+              padding: EdgeInsets.symmetric(vertical: 16),
+            )
+          : DaylineGroupedCard(
+              children: [
+                for (final invite in data.invites)
+                  DaylineGroupedRow(
+                    icon: invite.isActiveAt(now)
+                        ? LucideIcons.mail
+                        : LucideIcons.ban,
+                    title:
+                        '${invite.role.label} · ${_inviteScopeName(invite.scope)}'
+                        '${invite.targetId == null ? '' : ' · ${invite.targetId}'}',
+                    subtitle: invite.isRevoked
+                        ? 'Dicabut'
+                        : invite.isAccepted
+                            ? 'Diterima oleh ${invite.acceptedBy}'
+                            : invite.isExpiredAt(now)
+                                ? 'Kedaluwarsa'
+                                : 'Aktif sampai '
+                                    '${invite.expiresAt == null ? 'tanpa batas' : _shortMoment(invite.expiresAt!)}',
+                    showChevron: false,
+                    trailing: canManage && invite.isActiveAt(now)
+                        ? DaylineActionChip(
+                            label: 'Cabut',
+                            onTap: () => context
+                                .read<CollaborationCubit>()
+                                .revokeInvite(
+                                  invite,
+                                  workspace: workspace,
+                                  actorId: uid,
+                                ),
+                          )
+                        : null,
+                  ),
+              ],
             ),
-          ),
-        for (final invite in data.invites)
-          Card(
-            child: ListTile(
-              leading: Icon(
-                invite.isActiveAt(now)
-                    ? Icons.mark_email_unread_outlined
-                    : Icons.block_outlined,
-              ),
-              title: Text(
-                '${invite.role.label} · ${invite.scope.name}'
-                '${invite.targetId == null ? '' : ' · ${invite.targetId}'}',
-              ),
-              subtitle: Text(
-                invite.isRevoked
-                    ? 'Revoked'
-                    : invite.isAccepted
-                        ? 'Accepted by ${invite.acceptedBy}'
-                        : invite.isExpiredAt(now)
-                            ? 'Expired'
-                            : 'Active until '
-                                '${invite.expiresAt?.toLocal() ?? 'no expiry'}',
-              ),
-              trailing: canManage && invite.isActiveAt(now)
-                  ? TextButton(
-                      onPressed: () => context
-                          .read<CollaborationCubit>()
-                          .revokeInvite(
-                            invite,
-                            workspace: workspace,
-                            actorId: uid,
-                          ),
-                      child: const Text('Revoke'),
-                    )
-                  : null,
-            ),
-          ),
-      ],
     );
   }
 
@@ -389,47 +479,51 @@ class _CollaborationPageState extends State<CollaborationPage> {
         ))
           project,
     ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _section(context, 'Shared projects'),
-        if (role?.canManageProjects == true)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: OutlinedButton.icon(
-              onPressed: () => _createProject(context, workspace, uid),
-              icon: const Icon(Icons.create_new_folder_outlined),
-              label: const Text('New shared project'),
+    return CoreSection(
+      title: 'Project bersama',
+      trailing: role?.canManageProjects == true
+          ? DaylineActionChip(
+              label: 'Project baru',
+              icon: LucideIcons.plus,
+              onTap: () => _createProject(context, workspace, uid),
+            )
+          : null,
+      child: projects.isEmpty
+          ? const DaylineEmptyState(
+              title: 'Belum ada project bersama',
+              description:
+                  'Project privat tetap tersembunyi kecuali kamu pemilik, admin, project lead, atau anggota yang diundang.',
+              icon: LucideIcons.folder,
+              padding: EdgeInsets.symmetric(vertical: 16),
+            )
+          : DaylineGroupedCard(
+              children: [
+                for (final project in projects)
+                  DaylineGroupedRow(
+                    icon: project.isPrivate
+                        ? LucideIcons.lock
+                        : LucideIcons.folder,
+                    title: project.name,
+                    subtitle:
+                        '${project.isPrivate ? 'Privat' : 'Workspace'} · '
+                        'Lead ${_memberName(workspace, project.leadId)} · '
+                        '${project.memberIds.length} anggota',
+                    onTap: () => context.push(
+                      '/workspace/project/'
+                      '${Uri.encodeComponent(project.id)}',
+                    ),
+                    trailing: DaylineSquareIconButton(
+                      icon: LucideIcons.link,
+                      label: 'Bagikan tautan project',
+                      tooltip: 'Bagikan tautan project',
+                      radius: 12,
+                      onPressed: () =>
+                          _shareProject(context, workspace, uid, project),
+                    ),
+                    showChevron: true,
+                  ),
+              ],
             ),
-          ),
-        if (projects.isEmpty)
-          const ListTile(
-            title: Text('No accessible shared projects.'),
-            subtitle: Text(
-              'Private projects stay hidden unless you are the lead, an '
-              'explicit project member or a workspace admin.',
-            ),
-          ),
-        for (final project in projects)
-          Card(
-            child: ListTile(
-              leading: Icon(
-                project.isPrivate ? Icons.lock_outline : Icons.folder_shared,
-              ),
-              title: Text(project.name),
-              subtitle: Text(
-                '${project.isPrivate ? 'Private' : 'Workspace'} · '
-                'Lead ${project.leadId} · '
-                '${project.memberIds.length} explicit members',
-              ),
-              trailing: IconButton(
-                tooltip: 'Share project link',
-                icon: const Icon(Icons.link),
-                onPressed: () => _shareProject(context, workspace, uid, project),
-              ),
-            ),
-          ),
-      ],
     );
   }
 
@@ -446,105 +540,150 @@ class _CollaborationPageState extends State<CollaborationPage> {
       for (final member in workspace.members)
         if (member.role.canBeAssigned) member,
     ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _section(context, 'Assignment and watchers'),
-        if (tasks.isEmpty)
-          const ListTile(
-            title: Text('No tasks available for assignment.'),
-          )
-        else ...[
-          DropdownButtonFormField<String>(
-            value: selected?.id,
-            decoration: const InputDecoration(labelText: 'Task'),
-            items: [
-              for (final task in tasks)
-                if (task.id != null)
-                  DropdownMenuItem(
-                    value: task.id,
-                    child: Text(task.task.title),
-                  ),
-            ],
-            onChanged: (value) => setState(() => _selectedTaskId = value),
-          ),
-          if (selected != null) ...[
-            ListTile(
-              title: const Text('Main assignee'),
-              subtitle: Text(selected.metadata.assigneeId ?? 'Unassigned'),
-              trailing: role?.canEditTasks == true
-                  ? DropdownButton<String>(
-                      value: selected.metadata.assigneeId ?? '',
-                      items: [
-                        const DropdownMenuItem(
-                          value: '',
-                          child: Text('Unassigned'),
-                        ),
-                        for (final member in assignable)
+    final currentAssignee = selected?.metadata.assigneeId;
+    final assigneeValue = assignable.any(
+      (member) => member.uid == currentAssignee,
+    )
+        ? currentAssignee!
+        : '';
+    return CoreSection(
+      title: 'Penugasan & pengawas',
+      child: tasks.isEmpty
+          ? const DaylineEmptyState(
+              title: 'Belum ada task',
+              description:
+                  'Task workspace yang bisa diakses akan muncul di sini untuk ditugaskan.',
+              icon: LucideIcons.user,
+              padding: EdgeInsets.symmetric(vertical: 16),
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                CorePanel(
+                  padding: const EdgeInsets.all(12),
+                  child: DropdownButtonFormField<String>(
+                    value: selected?.id,
+                    isExpanded: true,
+                    decoration: const InputDecoration(labelText: 'Task'),
+                    items: [
+                      for (final task in tasks)
+                        if (task.id != null)
                           DropdownMenuItem(
-                            value: member.uid,
-                            child: Text(member.displayName ?? member.uid),
+                            value: task.id,
+                            child: Text(
+                              task.task.title,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
-                      ],
-                      onChanged: (value) => _assign(
-                        context,
-                        workspace,
-                        uid,
-                        selected,
-                        value == null || value.isEmpty ? null : value,
-                      ),
-                    )
-                  : null,
-            ),
-            if (selected.metadata.watcherIds.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: [
-                    for (final watcher in selected.metadata.watcherIds)
-                      InputChip(
-                        label: Text(watcher),
-                        onDeleted: role?.canEditTasks == true
-                            ? () => _removeWatcher(
-                                context,
-                                workspace,
-                                uid,
-                                selected,
-                                watcher,
+                    ],
+                    onChanged: (value) =>
+                        setState(() => _selectedTaskId = value),
+                  ),
+                ),
+                if (selected != null) ...[
+                  const SizedBox(height: 12),
+                  DaylineGroupedCard(
+                    children: [
+                      DaylineGroupedRow(
+                        icon: LucideIcons.user,
+                        title: 'Penanggung jawab utama',
+                        subtitle: currentAssignee == null ||
+                                currentAssignee.isEmpty
+                            ? 'Belum ditugaskan'
+                            : _memberName(workspace, currentAssignee),
+                        showChevron: false,
+                        trailing: role?.canEditTasks == true
+                            ? SizedBox(
+                                width: 132,
+                                child: DropdownButton<String>(
+                                  value: assigneeValue,
+                                  isExpanded: true,
+                                  underline: const SizedBox.shrink(),
+                                  items: [
+                                    const DropdownMenuItem(
+                                      value: '',
+                                      child: Text(
+                                        'Belum ditugaskan',
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    for (final member in assignable)
+                                      DropdownMenuItem(
+                                        value: member.uid,
+                                        child: Text(
+                                          member.displayName ?? member.uid,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                  ],
+                                  onChanged: (value) => _assign(
+                                    context,
+                                    workspace,
+                                    uid,
+                                    selected,
+                                    value == null || value.isEmpty
+                                        ? null
+                                        : value,
+                                  ),
+                                ),
                               )
                             : null,
                       ),
-                  ],
-                ),
-              ),
-            if (role?.canEditTasks == true)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final member in workspace.members)
-                      if (member.uid != selected.metadata.assigneeId &&
-                          !selected.metadata.watcherIds.contains(member.uid))
-                        ActionChip(
-                          avatar: const Icon(Icons.visibility_outlined, size: 16),
-                          label: Text('Watch: ${member.displayName ?? member.uid}'),
-                          onPressed: () => _addWatcher(
-                            context,
-                            workspace,
-                            uid,
-                            selected,
-                            member.uid,
+                      if (selected.metadata.watcherIds.isNotEmpty) ...[
+                        for (final watcher in selected.metadata.watcherIds)
+                          DaylineMemberRow(
+                            title: _memberName(workspace, watcher),
+                            subtitle: 'Pengawas',
+                            trailing: role?.canEditTasks == true
+                                ? DaylineSquareIconButton(
+                                    icon: LucideIcons.trash2,
+                                    label:
+                                        'Hentikan pantau ${_memberName(workspace, watcher)}',
+                                    tooltip: 'Hentikan pantau',
+                                    radius: 12,
+                                    onPressed: () => _removeWatcher(
+                                      context,
+                                      workspace,
+                                      uid,
+                                      selected,
+                                      watcher,
+                                    ),
+                                  )
+                                : null,
                           ),
-                        ),
-                  ],
-                ),
-              ),
-          ],
-        ],
-      ],
+                      ],
+                    ],
+                  ),
+                  if (role?.canEditTasks == true)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        children: [
+                          for (final member in workspace.members)
+                            if (member.uid !=
+                                    selected.metadata.assigneeId &&
+                                !selected.metadata.watcherIds
+                                    .contains(member.uid))
+                              DaylineActionChip(
+                                icon: LucideIcons.eye,
+                                label:
+                                    'Pantau ${member.displayName ?? member.uid}',
+                                onTap: () => _addWatcher(
+                                  context,
+                                  workspace,
+                                  uid,
+                                  selected,
+                                  member.uid,
+                                ),
+                              ),
+                        ],
+                      ),
+                    ),
+                ],
+              ],
+            ),
     );
   }
 
@@ -564,73 +703,120 @@ class _CollaborationPageState extends State<CollaborationPage> {
       viewerId: uid,
       projects: data.projects,
     );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _section(context, 'Comments, mentions and attachments'),
-        if (role?.canComment == true)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: OutlinedButton.icon(
-              onPressed: () => _addComment(context, workspace, uid, data, selected),
-              icon: const Icon(Icons.add_comment_outlined),
-              label: Text(
-                selected == null
-                    ? 'Add workspace comment'
-                    : 'Comment on ${selected.task.title}',
-              ),
+    return CoreSection(
+      title: 'Komentar & lampiran',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (role?.canComment == true) ...[
+            DaylineButton(
+              label: selected == null
+                  ? 'Tambah komentar workspace'
+                  : 'Komentar di ${selected.task.title}',
+              icon: LucideIcons.messageSquare,
+              variant: DaylineButtonVariant.outline,
+              expand: true,
+              onPressed: () =>
+                  _addComment(context, workspace, uid, data, selected),
             ),
-          ),
-        if (comments.isEmpty)
-          const ListTile(
-            title: Text('No visible comments.'),
-            subtitle: Text(
-              'Comments and attachments follow workspace and project access.',
-            ),
-          ),
-        for (final comment in comments)
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${comment.authorId} · ${comment.createdAt.toLocal()}',
-                    style: Theme.of(context).textTheme.labelMedium,
+            const SizedBox(height: 12),
+          ],
+          if (comments.isEmpty)
+            const DaylineEmptyState(
+              title: 'Belum ada komentar',
+              description:
+                  'Komentar dan lampiran mengikuti akses workspace dan project.',
+              icon: LucideIcons.messageSquare,
+              padding: EdgeInsets.symmetric(vertical: 16),
+            )
+          else
+            DaylineGroupedCard(
+              children: [
+                for (final comment in comments)
+                  Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '${_memberName(workspace, comment.authorId)} · '
+                          '${_shortMoment(comment.createdAt)}',
+                          style: DaylineTypography.meta.copyWith(
+                            color: DaylineColors.muted,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          comment.body,
+                          style: DaylineTypography.body.copyWith(
+                            color: DaylineColors.text,
+                          ),
+                        ),
+                        if (comment.mentions.isNotEmpty) ...[
+                          const SizedBox(height: 6),
+                          Text(
+                            'Sebutan: ${accessibleCommentMentions(
+                              comment: comment,
+                              workspace: workspace,
+                              projects: data.projects,
+                            ).map((id) => _memberName(workspace, id)).join(', ')}',
+                            style: DaylineTypography.meta.copyWith(
+                              color: DaylineColors.muted,
+                            ),
+                          ),
+                        ],
+                        for (final attachment in visibleCommentAttachments(
+                          comment: comment,
+                          workspace: workspace,
+                          viewerId: uid,
+                          projects: data.projects,
+                        ))
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Icon(
+                                  LucideIcons.paperclip,
+                                  size: 16,
+                                  color: DaylineColors.muted,
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        attachment.name,
+                                        style: DaylineTypography.meta.copyWith(
+                                          color: DaylineColors.text,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                      if (attachment.uri != null)
+                                        Text(
+                                          attachment.uri!,
+                                          style: DaylineTypography.meta
+                                              .copyWith(
+                                            color: DaylineColors.muted,
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 6),
-                  Text(comment.body),
-                  if (comment.mentions.isNotEmpty) ...[
-                    const SizedBox(height: 4),
-                    Text(
-                      'Mentions: ${accessibleCommentMentions(
-                        comment: comment,
-                        workspace: workspace,
-                        projects: data.projects,
-                      ).join(', ')}',
-                    ),
-                  ],
-                  for (final attachment in visibleCommentAttachments(
-                    comment: comment,
-                    workspace: workspace,
-                    viewerId: uid,
-                    projects: data.projects,
-                  ))
-                    ListTile(
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.attach_file),
-                      title: Text(attachment.name),
-                      subtitle: attachment.uri == null
-                          ? null
-                          : Text(attachment.uri!),
-                    ),
-                ],
-              ),
+              ],
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -646,26 +832,28 @@ class _CollaborationPageState extends State<CollaborationPage> {
       viewerId: uid,
       projects: data.projects,
     );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _section(context, 'History'),
-        if (history.isEmpty)
-          const ListTile(title: Text('No workspace history yet.'))
-        else
-          for (final entry in history)
-            ListTile(
-              dense: true,
-              leading: const Icon(Icons.history),
-              title: Text(
-                entry.summary ?? entry.action.name,
-              ),
-              subtitle: Text(
-                '${entry.action.name} · ${entry.actorId} · '
-                '${entry.at.toLocal()}',
-              ),
+    return CoreSection(
+      title: 'Riwayat',
+      child: history.isEmpty
+          ? const DaylineEmptyState(
+              title: 'Belum ada riwayat',
+              description: 'Perubahan anggota, project, dan undangan tampil di sini.',
+              icon: LucideIcons.clock,
+              padding: EdgeInsets.symmetric(vertical: 16),
+            )
+          : DaylineGroupedCard(
+              children: [
+                for (final entry in history)
+                  DaylineGroupedRow(
+                    icon: LucideIcons.clock,
+                    title: entry.summary ?? entry.action.name,
+                    subtitle:
+                        '${_memberName(workspace, entry.actorId)} · '
+                        '${_shortMoment(entry.at)}',
+                    showChevron: false,
+                  ),
+              ],
             ),
-      ],
     );
   }
 

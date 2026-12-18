@@ -48,7 +48,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
               );
             }
             if (state is! TaskSuccess) {
-              return const CoreLoadingList();
+              return const CoreLoadingList(kind: DaylineShimmerKind.insights);
             }
             final tasks =
                 state.task!.where((task) => !task.isHidden).toList();

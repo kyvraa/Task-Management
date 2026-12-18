@@ -51,7 +51,7 @@ class _FocusPageState extends State<FocusPage> {
           return const Scaffold(
             backgroundColor: DaylineColors.canvas,
             appBar: appBar,
-            body: CoreLoadingList(),
+            body: CoreLoadingList(kind: DaylineShimmerKind.taskDetail),
           );
         }
         final now = DateTime.now();

@@ -626,36 +626,18 @@ class CoreSummaryMetric extends StatelessWidget {
 
 /// Shimmer placeholders for a loading task screen.
 class CoreLoadingList extends StatelessWidget {
-  const CoreLoadingList({super.key});
+  const CoreLoadingList({
+    super.key,
+    this.kind = DaylineShimmerKind.today,
+    this.padding = const EdgeInsets.fromLTRB(16, 8, 16, 24),
+  });
+
+  final DaylineShimmerKind kind;
+  final EdgeInsetsGeometry padding;
 
   @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: const [
-          Row(
-            children: [
-              Expanded(child: DaylineShimmerCard(height: 68)),
-              SizedBox(width: 16),
-              Expanded(child: DaylineShimmerCard(height: 68)),
-              SizedBox(width: 16),
-              Expanded(child: DaylineShimmerCard(height: 68)),
-            ],
-          ),
-          SizedBox(height: 20),
-          DaylineShimmerLine(width: 132),
-          SizedBox(height: 12),
-          DaylineShimmerCard(height: 152),
-          SizedBox(height: 20),
-          DaylineShimmerLine(width: 112),
-          SizedBox(height: 12),
-          DaylineShimmerCard(height: 120),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      DaylineShimmerScreen(kind: kind, padding: padding);
 }
 
 /// Centered error state with the offline illustration and retry action.

@@ -14,6 +14,12 @@ import 'package:task_management/presentation/notes/page.dart';
 import 'package:task_management/presentation/planning/planning_page.dart';
 import 'package:task_management/presentation/pomodoro/page.dart';
 import 'package:task_management/presentation/profile/profile_page.dart';
+import 'package:task_management/presentation/profile/settings_appearance_page.dart';
+import 'package:task_management/presentation/profile/settings_help_page.dart';
+import 'package:task_management/presentation/profile/settings_notifications_page.dart';
+import 'package:task_management/presentation/profile/settings_privacy_page.dart';
+import 'package:task_management/presentation/profile/settings_profile_page.dart';
+import 'package:task_management/presentation/profile/settings_sync_page.dart';
 import 'package:task_management/presentation/projects/projects_page.dart';
 import 'package:task_management/presentation/start/guest_welcome_page.dart';
 import 'package:task_management/presentation/start/language_page.dart';
@@ -31,6 +37,7 @@ import 'package:task_management/presentation/task/pages/task_page.dart';
 import 'package:task_management/presentation/task/pages/task_views_page.dart';
 import 'package:task_management/presentation/task/pages/trash_page.dart';
 import 'package:task_management/presentation/workspace/collaboration_page.dart';
+import 'package:task_management/presentation/workspace/workspace_project_page.dart';
 
 /// Builds the navigation shell and task routes.
 GoRouter goRouter() {
@@ -132,12 +139,46 @@ GoRouter goRouter() {
         builder: (_, __) => const ProfilePage(),
       ),
       GoRoute(
+        path: '/settings',
+        builder: (_, __) => const ProfilePage(),
+      ),
+      GoRoute(
+        path: '/settings/profile',
+        builder: (_, __) => const SettingsProfilePage(),
+      ),
+      GoRoute(
+        path: '/settings/notifications',
+        builder: (_, __) => const SettingsNotificationsPage(),
+      ),
+      GoRoute(
+        path: '/settings/appearance',
+        builder: (_, __) => const SettingsAppearancePage(),
+      ),
+      GoRoute(
+        path: '/settings/sync',
+        builder: (_, __) => const SettingsSyncPage(),
+      ),
+      GoRoute(
+        path: '/settings/privacy',
+        builder: (_, __) => const SettingsPrivacyPage(),
+      ),
+      GoRoute(
+        path: '/settings/help',
+        builder: (_, __) => const SettingsHelpPage(),
+      ),
+      GoRoute(
         path: '/focus',
         builder: (_, __) => const FocusPage(),
       ),
       GoRoute(
         path: '/workspace',
         builder: (_, __) => const CollaborationPage(),
+      ),
+      GoRoute(
+        path: '/workspace/project/:projectId',
+        builder: (context, state) => WorkspaceProjectPage(
+          projectId: state.pathParameters['projectId']!,
+        ),
       ),
       GoRoute(
         path: '/planning',

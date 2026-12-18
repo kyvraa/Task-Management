@@ -1,0 +1,131 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/common/components/components.dart';
+import 'package:task_management/common/style/colors/colors.dart';
+import 'package:task_management/common/style/font/font.dart';
+import 'package:task_management/domain/account_session.dart';
+import 'package:task_management/presentation/profile/settings_scaffold.dart';
+import 'package:task_management/presentation/sheets/account_overlays.dart';
+import 'package:task_management/presentation/sheets/sheet_frame.dart';
+import 'package:task_management/presentation/task/widgets/core_widgets.dart';
+
+/// Privacy, data-download, device access and local-data controls.
+class SettingsPrivacyPage extends StatelessWidget {
+  const SettingsPrivacyPage({super.key});
+
+  Future<void> _exportData(BuildContext context) async {
+    final format = await showExportDataSheet(context);
+    if (format == null || !context.mounted) return;
+    DaylineSnackbar.show(
+      context,
+      message: 'Ekspor ${format.toUpperCase()} belum tersedia di versi ini',
+      showIcon: false,
+    );
+  }
+
+  Future<void> _clearLocalData(BuildContext context) async {
+    final confirmed = await showDaylineDialog<bool>(
+      context,
+      builder: (dialogContext) => DaylineDialogContent(
+        title: 'Hapus data lokal?',
+        description:
+            'Task guest di perangkat ini akan dihapus. Task akun dan workspace tidak ikut terhapus.',
+        actions: [
+          DaylineDialogActions(
+            stack: true,
+            children: [
+              DaylinePrimaryButton(
+                label: 'Hapus data lokal',
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+              ),
+              DaylineOutlineButton(
+                label: 'Batal',
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    DaylineSnackbar.show(
+      context,
+      message: 'Penghapusan data lokal belum tersedia di versi ini',
+      showIcon: false,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final session = AccountSessionScope.instance.current!;
+    final guest = session.space.uid == null;
+    return SettingsPageScaffold(
+      title: 'Privasi',
+      subtitle: 'Data dan akses kamu',
+      children: [
+        CoreSection(
+          title: 'Data pribadi',
+          child: DaylineGroupedCard(
+            children: [
+              DaylineGroupedRow(
+                icon: LucideIcons.download,
+                title: 'Unduh data saya',
+                subtitle: 'Semua task dan aktivitas',
+                onTap: () => _exportData(context),
+              ),
+              DaylineGroupedRow(
+                icon: LucideIcons.clock,
+                title: 'Riwayat aktivitas',
+                subtitle: 'Perubahan task kamu',
+                onTap: () => context.push('/activity'),
+              ),
+            ],
+          ),
+        ),
+        CoreSection(
+          title: 'Akses',
+          child: DaylineGroupedCard(
+            children: [
+              DaylineGroupedRow(
+                icon: LucideIcons.user,
+                title: 'Perangkat terhubung',
+                subtitle: guest ? 'Perangkat ini saja' : 'Perangkat ini aktif',
+                showChevron: false,
+              ),
+              DaylineGroupedRow(
+                icon: LucideIcons.bell,
+                title: 'Izin notifikasi',
+                subtitle: 'Diatur lewat pengingat',
+                onTap: () => context.push('/settings/notifications'),
+              ),
+              DaylineGroupedRow(
+                icon: LucideIcons.calendar,
+                title: 'Kalender perangkat',
+                subtitle: 'Sumber kalender di aplikasi',
+                onTap: () => context.push('/calendar'),
+              ),
+            ],
+          ),
+        ),
+        CoreSection(
+          title: 'Kontrol',
+          child: DaylineGroupedCard(
+            children: [
+              DaylineGroupedRow(
+                icon: LucideIcons.trash2,
+                title: 'Hapus data lokal',
+                subtitle: 'Task guest di perangkat ini',
+                onTap: () => _clearLocalData(context),
+              ),
+            ],
+          ),
+        ),
+        Text(
+          'Link project privat hanya menandai project. Akses tetap membutuhkan keanggotaan workspace atau izin project.',
+          style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
+        ),
+      ],
+    );
+  }
+}

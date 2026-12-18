@@ -29,11 +29,15 @@ class _TrashPageState extends State<TrashPage> {
         builder: (context, state) {
           if (state is TaskFailed) {
             return CoreErrorState(
+              title: 'Gagal memuat Sampah',
               onRetry: () => context.read<TaskBloc>().add(GetTasksEvents()),
             );
           }
           if (state is! TaskSuccess) {
-            return const CoreLoadingList();
+            return const CoreLoadingList(
+              kind: DaylineShimmerKind.trash,
+              padding: EdgeInsets.fromLTRB(16, 8, 16, 24),
+            );
           }
           final trashed = state.task!
               .where((task) => task.metadata.trashed)

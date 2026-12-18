@@ -47,7 +47,7 @@ class TaskPage extends StatelessWidget {
                     );
                   }
                   if (state is! TaskSuccess) {
-                    return const CoreLoadingList();
+                    return const CoreLoadingList(kind: DaylineShimmerKind.today);
                   }
                   return _content(context, state.task!, now);
                 },

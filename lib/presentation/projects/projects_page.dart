@@ -54,7 +54,7 @@ class ProjectsPage extends StatelessWidget {
                       );
                     }
                     if (taskState is! TaskSuccess) {
-                      return const CoreLoadingList();
+                      return const CoreLoadingList(kind: DaylineShimmerKind.projects);
                     }
                     final tasks = taskState.task!;
                     return BlocBuilder<ProjectsCubit,
@@ -470,7 +470,7 @@ class ProjectDetailPage extends StatelessWidget {
             );
           }
           if (taskState is! TaskSuccess) {
-            return const CoreLoadingList();
+            return const CoreLoadingList(kind: DaylineShimmerKind.projectDetail);
           }
           return BlocBuilder<ProjectsCubit, JournalState<PersonalProject>>(
             builder: (context, projectState) {

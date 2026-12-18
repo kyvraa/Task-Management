@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/common/style/colors/colors.dart';
+import 'package:task_management/common/components/components.dart';
 import 'package:task_management/common/style/tokens/tokens.dart';
 import 'package:task_management/common/components/snackbar/snackbar.dart';
 import 'package:task_management/common/style/font/font.dart';
@@ -105,7 +106,7 @@ class _CalendarState extends State<CalendarPage> {
                     );
                   }
                   if (state is! TaskSuccess) {
-                    return const CoreLoadingList();
+                    return const CoreLoadingList(kind: DaylineShimmerKind.calendar);
                   }
                   return _content(context, state.task!);
                 },

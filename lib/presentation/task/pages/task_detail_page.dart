@@ -84,7 +84,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
               );
             }
             if (state is! TaskSuccess) {
-              return const CoreLoadingList();
+              return const CoreLoadingList(kind: DaylineShimmerKind.taskDetail);
             }
             final matches =
                 state.task!.where((task) => task.id == widget.taskId);

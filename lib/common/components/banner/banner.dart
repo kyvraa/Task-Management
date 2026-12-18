@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/common/style/colors/colors.dart';
 import 'package:task_management/common/style/font/font.dart';
@@ -41,7 +42,15 @@ class DaylineBanner extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(icon, size: 18, color: iconColor),
+          if (offline)
+            SvgPicture.asset(
+              'assets/illustrations/offline-cloud.svg',
+              width: 28,
+              height: 22,
+              semanticsLabel: 'Offline',
+            )
+          else
+            Icon(icon, size: 18, color: iconColor),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

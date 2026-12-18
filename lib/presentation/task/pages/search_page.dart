@@ -102,7 +102,7 @@ class _SearchPageState extends State<SearchPage> {
             );
           }
           if (state is! TaskSuccess) {
-            return const CoreLoadingList();
+            return const CoreLoadingList(kind: DaylineShimmerKind.search);
           }
           final now = DateTime.now();
           final visible =

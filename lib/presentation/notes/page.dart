@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task_management/presentation/task/bloc/export.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/common/components/components.dart';
+import 'package:task_management/common/style/colors/colors.dart';
+import 'package:task_management/common/style/font/font.dart';
 import 'package:task_management/domain/productivity.dart';
 import 'package:task_management/presentation/notes/controller.dart';
+import 'package:task_management/presentation/task/bloc/export.dart';
+import 'package:task_management/presentation/task/widgets/core_widgets.dart';
 
 /// Live notes workspace.
 class NotesPage extends StatefulWidget {
   const NotesPage({super.key});
+
   @override
   State<NotesPage> createState() => _Page();
 }
@@ -15,6 +21,7 @@ class NotesPage extends StatefulWidget {
 class _Page extends State<NotesPage> {
   String? selected;
   final input = TextEditingController();
+
   @override
   void dispose() {
     input.dispose();
@@ -31,72 +38,164 @@ class _Page extends State<NotesPage> {
       for (final t in tasks)
         if (t.id != null) t.id!: t.task.title,
     };
-    Widget link(String id) => TextButton(
-      onPressed: names.containsKey(id) ? () => context.push('/task/$id') : null,
-      child: Text(names[id] ?? 'Task unavailable'),
-    );
     final dates = MaterialLocalizations.of(context);
-    Widget picker(bool enabled) => DropdownButton<String>(
-      isExpanded: true,
-      value: names.containsKey(selected) ? selected : null,
-      hint: const Text("Choose a task"),
-      items: [
-        for (final e in names.entries)
-          DropdownMenuItem(
-            value: e.key,
-            child: Text(e.value, overflow: TextOverflow.ellipsis),
-          ),
-      ],
-      onChanged: enabled ? (id) => setState(() => selected = id) : null,
-    );
-    final children = <Widget>[];
-    if (state.error != null) children.add(Text(state.error!));
-    if (state.items == null && state.error == null)
-      children.add(const LinearProgressIndicator());
-    children.addAll([
-      TextField(
-        controller: input,
-        maxLines: 3,
-        decoration: const InputDecoration(labelText: 'Note'),
-      ),
-      picker(true),
-      FilledButton(
-        onPressed: () {
-          final value = input.text.trim();
-          final date = DateTime.now();
-          if (value.isEmpty || !names.containsKey(selected)) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Enter text and select any required tasks'),
-              ),
-            );
-            return;
-          }
-          store.save(Memo(date, value, selected!));
-          setState(() {
-            input.clear();
-          });
-        },
-        child: const Text('Save'),
-      ),
-      const Divider(),
-    ]);
-    for (final m in items.values) {
-      children.add(
-        Card(
-          child: ListTile(
-            title: SelectableText(m.text),
-            subtitle: link(m.taskId),
-            trailing: Text(dates.formatShortDate(m.date)),
-          ),
-        ),
-      );
-    }
-    if (items.isEmpty && state.items != null)
-      children.add(const Center(child: Text('No notes yet')));
+    final loading = state.items == null && state.error == null;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Notes')),
-      body: ListView(padding: const EdgeInsets.all(16), children: children),
+      backgroundColor: DaylineColors.canvas,
+      appBar: const CoreAppBar(title: 'Catatan cepat'),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        children: [
+          const CoreSyncBanner(),
+          if (state.error != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: DaylineBanner(
+                type: DaylineBannerType.error,
+                message: state.error!,
+              ),
+            ),
+          if (loading) ...[
+            const DaylineShimmerCard(height: 168),
+            const SizedBox(height: 16),
+            const DaylineShimmerCard(height: 120),
+          ] else ...[
+            CoreSection(
+              title: 'Catatan baru',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  DaylineTextField(
+                    controller: input,
+                    maxLines: 3,
+                    hintText: 'Tulis catatan',
+                  ),
+                  const SizedBox(height: 8),
+                  CorePanel(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: DropdownButton<String>(
+                      isExpanded: true,
+                      underline: const SizedBox.shrink(),
+                      value: names.containsKey(selected) ? selected : null,
+                      hint: Text(
+                        'Pilih task',
+                        style: DaylineTypography.body.copyWith(
+                          color: DaylineColors.muted,
+                        ),
+                      ),
+                      items: [
+                        for (final entry in names.entries)
+                          DropdownMenuItem(
+                            value: entry.key,
+                            child: Text(
+                              entry.value,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                      ],
+                      onChanged: (id) => setState(() => selected = id),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  DaylineButton(
+                    label: 'Simpan catatan',
+                    expand: true,
+                    onPressed: () {
+                      final value = input.text.trim();
+                      final date = DateTime.now();
+                      if (value.isEmpty || !names.containsKey(selected)) {
+                        DaylineSnackbar.show(
+                          context,
+                          message: 'Isi catatan dan pilih task terlebih dahulu',
+                          showIcon: false,
+                        );
+                        return;
+                      }
+                      store.save(Memo(date, value, selected!));
+                      setState(() {
+                        input.clear();
+                      });
+                    },
+                  ),
+                ],
+              ),
+            ),
+            CoreSection(
+              title: 'Daftar catatan',
+              child: items.isEmpty
+                  ? const DaylineEmptyState(
+                      title: 'Belum ada catatan',
+                      description:
+                          'Catatan yang ditautkan ke task akan muncul di sini.',
+                      icon: LucideIcons.stickyNote,
+                      padding: EdgeInsets.symmetric(vertical: 16),
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final memo in items.values)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: CorePanel(
+                              padding: const EdgeInsets.all(12),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  SelectableText(
+                                    memo.text,
+                                    style: DaylineTypography.body.copyWith(
+                                      color: DaylineColors.text,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Align(
+                                          alignment: Alignment.centerLeft,
+                                          child: TextButton(
+                                            onPressed:
+                                                names.containsKey(memo.taskId)
+                                                    ? () => context.push(
+                                                          '/task/'
+                                                          '${Uri.encodeComponent(memo.taskId)}',
+                                                        )
+                                                    : null,
+                                            style: TextButton.styleFrom(
+                                              padding: const EdgeInsets
+                                                  .symmetric(horizontal: 8),
+                                              minimumSize:
+                                                  const Size(48, 48),
+                                            ),
+                                            child: Text(
+                                              names[memo.taskId] ??
+                                                  'Task tidak tersedia',
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        dates.formatShortDate(memo.date),
+                                        style: DaylineTypography.meta.copyWith(
+                                          color: DaylineColors.muted,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

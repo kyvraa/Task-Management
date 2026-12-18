@@ -1,13 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/common/components/components.dart';
+import 'package:task_management/common/style/colors/colors.dart';
+import 'package:task_management/common/style/font/font.dart';
+import 'package:task_management/common/style/tokens/tokens.dart';
 import 'package:task_management/domain/account_session.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/task/task_lifecycle.dart';
 import 'package:task_management/domain/workspace/collaboration.dart';
 import 'package:task_management/domain/workspace/planning.dart';
 import 'package:task_management/presentation/planning/controller.dart';
+import 'package:task_management/presentation/sheets/sheet_frame.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
+import 'package:task_management/presentation/task/widgets/core_widgets.dart';
 import 'package:task_management/presentation/workspace/controller.dart';
 
 /// Workspace planning page for milestones, task dependencies, workload and
@@ -28,152 +35,191 @@ class PlanningPage extends StatefulWidget {
 class _PlanningPageState extends State<PlanningPage> {
   String? _selectedTaskId;
   int _reportDays = 7;
+  int _tab = 0;
 
   @override
   Widget build(BuildContext context) {
     final session = AccountSessionScope.instance.current!;
     final uid = session.space.uid;
     final workspaceId = session.space.workspace;
+    const appBar = CoreAppBar(
+      title: 'Perencanaan',
+      actions: [CoreAccountButton()],
+    );
     if (uid == null || workspaceId == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Milestones & team planning')),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.flag_outlined, size: 48),
-                const SizedBox(height: 12),
-                const Text(
-                  'Milestones, dependencies, workload and team reports are '
-                  'available inside a workspace. Personal tasks stay personal.',
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 12),
-                FilledButton(
-                  onPressed: () => context.push('/account'),
-                  child: const Text('Open account and spaces'),
-                ),
-              ],
-            ),
+        backgroundColor: DaylineColors.canvas,
+        appBar: appBar,
+        body: CoreEmptyState(
+          title: 'Perencanaan khusus workspace',
+          description:
+              'Milestone, dependency, beban kerja, dan laporan tim tersedia di dalam workspace. Task pribadi tetap pribadi.',
+          icon: LucideIcons.flag,
+          action: DaylineButton(
+            label: 'Buka akun & ruang',
+            expand: true,
+            onPressed: () => context.push('/account'),
           ),
         ),
       );
     }
-    return DefaultTabController(
-      length: 4,
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Milestones & team planning'),
-          bottom: const TabBar(
-            tabs: [
-              Tab(text: 'Milestones'),
-              Tab(text: 'Dependencies'),
-              Tab(text: 'Workload'),
-              Tab(text: 'Reports'),
-            ],
-          ),
-        ),
-        body: BlocBuilder<CollaborationCubit, CollaborationState>(
-          builder: (context, collabState) {
-            final collab = collabState.snapshot;
-            if (collab == null) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            final workspace = collab.workspace;
-            if (workspace == null) {
-              return Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text('Workspace $workspaceId has no planning profile.'),
-                      const SizedBox(height: 12),
-                      FilledButton(
-                        onPressed: () => context.push('/workspace'),
-                        child: const Text('Open workspace collaboration'),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            }
-            return BlocBuilder<PlanningCubit, PlanningState>(
-              builder: (context, planState) {
-                final plan = planState.snapshot;
-                if (plan == null) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                return BlocBuilder<TaskBloc, TaskState>(
-                  builder: (context, taskState) {
-                    if (taskState is TaskFailed) {
-                      return const Center(
-                        child: Text('Unable to load planning tasks.'),
-                      );
-                    }
-                    if (taskState is! TaskSuccess) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
-                    final tasks = visibleWorkspaceTasks(
-                      taskState.task!,
-                      workspace: workspace,
-                      viewerId: uid,
-                      projects: collab.projects,
-                    );
-                    final now = DateTime.now();
-                    return TabBarView(
-                      children: [
-                        _milestonesTab(
-                          context,
-                          workspace,
-                          uid,
-                          collab,
-                          plan,
-                          tasks,
-                          now,
-                          planState.error ?? collabState.error,
-                        ),
-                        _dependenciesTab(
-                          context,
-                          workspace,
-                          uid,
-                          collab,
-                          plan,
-                          tasks,
-                        ),
-                        _workloadTab(context, workspace, tasks, now),
-                        _reportsTab(context, tasks, now),
-                      ],
-                    );
-                  },
-                );
-              },
+    return Scaffold(
+      backgroundColor: DaylineColors.canvas,
+      appBar: appBar,
+      body: BlocBuilder<CollaborationCubit, CollaborationState>(
+        builder: (context, collabState) {
+          final collab = collabState.snapshot;
+          if (collab == null) {
+            return const DaylineShimmerScreen(
+              kind: DaylineShimmerKind.workspaceProject,
+              padding: EdgeInsets.fromLTRB(16, 8, 16, 32),
             );
-          },
-        ),
+          }
+          final workspace = collab.workspace;
+          if (workspace == null) {
+            return CoreEmptyState(
+              title: 'Workspace belum aktif',
+              description:
+                  'Workspace $workspaceId belum punya profil perencanaan. '
+                  'Buka halaman anggota untuk mengaktifkan kolaborasi.',
+              icon: LucideIcons.users,
+              action: DaylineButton(
+                label: 'Buka workspace',
+                expand: true,
+                onPressed: () => context.push('/workspace'),
+              ),
+            );
+          }
+          return BlocBuilder<PlanningCubit, PlanningState>(
+            builder: (context, planState) {
+              final plan = planState.snapshot;
+              if (plan == null) {
+                return const DaylineShimmerScreen(
+                  kind: DaylineShimmerKind.workspaceProject,
+                  padding: EdgeInsets.fromLTRB(16, 8, 16, 32),
+                );
+              }
+              return BlocBuilder<TaskBloc, TaskState>(
+                builder: (context, taskState) {
+                  if (taskState is TaskFailed) {
+                    return CoreErrorState(
+                      title: 'Gagal memuat perencanaan',
+                      onRetry: () =>
+                          context.read<TaskBloc>().add(GetTasksEvents()),
+                    );
+                  }
+                  if (taskState is! TaskSuccess) {
+                    return const DaylineShimmerScreen(
+                      kind: DaylineShimmerKind.workspaceProject,
+                      padding: EdgeInsets.fromLTRB(16, 8, 16, 32),
+                    );
+                  }
+                  final tasks = visibleWorkspaceTasks(
+                    taskState.task!,
+                    workspace: workspace,
+                    viewerId: uid,
+                    projects: collab.projects,
+                  );
+                  final now = DateTime.now();
+                  return ListView(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+                    children: [
+                      const CoreSyncBanner(),
+                      if (planState.error != null || collabState.error != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: DaylineBanner(
+                            type: DaylineBannerType.error,
+                            message: planState.error ?? collabState.error!,
+                          ),
+                        ),
+                      Text(
+                        'Perencanaan',
+                        style: DaylineTypography.display.copyWith(
+                          color: DaylineColors.heading,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        workspace.name ?? workspace.id,
+                        style: DaylineTypography.body.copyWith(
+                          color: DaylineColors.muted,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        children: [
+                          DaylineActionChip(
+                            label: 'Milestone',
+                            selected: _tab == 0,
+                            onTap: () => setState(() => _tab = 0),
+                          ),
+                          DaylineActionChip(
+                            label: 'Dependency',
+                            selected: _tab == 1,
+                            onTap: () => setState(() => _tab = 1),
+                          ),
+                          DaylineActionChip(
+                            label: 'Beban kerja',
+                            selected: _tab == 2,
+                            onTap: () => setState(() => _tab = 2),
+                          ),
+                          DaylineActionChip(
+                            label: 'Laporan',
+                            selected: _tab == 3,
+                            onTap: () => setState(() => _tab = 3),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      ...switch (_tab) {
+                        1 => _dependenciesContent(
+                            context,
+                            workspace,
+                            uid,
+                            collab,
+                            plan,
+                            tasks,
+                          ),
+                        2 => _workloadContent(
+                            context,
+                            workspace,
+                            tasks,
+                            now,
+                          ),
+                        3 => _reportsContent(context, tasks, now),
+                        _ => _milestonesContent(
+                            context,
+                            workspace,
+                            uid,
+                            collab,
+                            plan,
+                            tasks,
+                            now,
+                          ),
+                      },
+                    ],
+                  );
+                },
+              );
+            },
+          );
+        },
       ),
     );
   }
 
-  Widget _notice(BuildContext context, String message) => Card(
-        color: Theme.of(context).colorScheme.errorContainer,
-        child: ListTile(
-          leading: const Icon(Icons.error_outline),
-          title: Text(message),
-        ),
-      );
+  String _milestoneStatusLabel(MilestoneStatus status) => switch (status) {
+        MilestoneStatus.completed => 'Selesai',
+        MilestoneStatus.archived => 'Diarsipkan',
+        MilestoneStatus.overdue => 'Terlambat',
+        MilestoneStatus.dueSoon => 'Segera jatuh tempo',
+        MilestoneStatus.open => 'Terbuka',
+      };
 
-  Widget _section(BuildContext context, String label) => Padding(
-        padding: const EdgeInsets.fromLTRB(4, 16, 4, 4),
-        child: Text(label, style: Theme.of(context).textTheme.titleMedium),
-      );
-
-  String _formatDate(BuildContext context, DateTime value) =>
-      MaterialLocalizations.of(context).formatMediumDate(value.toLocal());
-
-  Widget _milestonesTab(
+  List<Widget> _milestonesContent(
     BuildContext context,
     Workspace workspace,
     String uid,
@@ -181,7 +227,6 @@ class _PlanningPageState extends State<PlanningPage> {
     PlanningSnapshot plan,
     List<TaskEntities> tasks,
     DateTime now,
-    String? error,
   ) {
     final role = workspace.roleOf(uid);
     final milestones = visibleMilestones(
@@ -192,46 +237,41 @@ class _PlanningPageState extends State<PlanningPage> {
       includeArchived: true,
     );
     final summaries = summarizeMilestones(milestones, tasks, now: now);
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-      children: [
-        if (error != null) _notice(context, error),
-        const Card(
-          child: ListTile(
-            leading: Icon(Icons.flag_outlined),
-            title: Text('Workspace milestones'),
-            subtitle: Text(
-              'Track target dates and task progress. Milestones are shared '
-              'inside this workspace and follow project access.',
-            ),
+    return [
+      if (role?.canManageMilestones == true) ...[
+        DaylineButton(
+          label: 'Milestone baru',
+          icon: LucideIcons.plus,
+          expand: true,
+          onPressed: () => _createMilestone(
+            context,
+            workspace,
+            uid,
+            collab,
+            milestones,
           ),
         ),
-        if (role?.canManageMilestones == true)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: OutlinedButton.icon(
-              onPressed: () => _createMilestone(
-                context,
-                workspace,
-                uid,
-                collab,
-                milestones,
-              ),
-              icon: const Icon(Icons.add),
-              label: const Text('New milestone'),
-            ),
-          ),
-        if (summaries.isEmpty)
-          const ListTile(
-            title: Text('No milestones yet.'),
-            subtitle: Text(
-              'Create a milestone to group tasks around a target date.',
-            ),
-          ),
-        for (final summary in summaries)
-          _milestoneCard(context, workspace, uid, summary),
+        const SizedBox(height: 16),
       ],
-    );
+      if (summaries.isEmpty)
+        const CoreEmptyState(
+          title: 'Belum ada milestone',
+          description:
+              'Buat milestone untuk mengelompokkan task di sekitar target tanggal.',
+          icon: LucideIcons.flag,
+          padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
+        )
+      else
+        for (final summary in summaries)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: _milestoneCard(context, workspace, uid, summary, now),
+          ),
+      Text(
+        'Milestone dibagikan di dalam workspace ini dan mengikuti akses project.',
+        style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
+      ),
+    ];
   }
 
   Widget _milestoneCard(
@@ -239,92 +279,132 @@ class _PlanningPageState extends State<PlanningPage> {
     Workspace workspace,
     String uid,
     MilestoneSummary summary,
+    DateTime now,
   ) {
     final milestone = summary.milestone;
     final progress = summary.progress;
     final canManage = workspace.roleOf(uid)?.canManageMilestones == true;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(_milestoneIcon(summary.status)),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        milestone.name,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      Text(
-                        '${summary.status.label} · Due '
-                        '${_formatDate(context, milestone.dueAt)}'
-                        '${milestone.projectId == null ? '' : ' · Project ${milestone.projectId}'}',
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            if (milestone.description != null &&
-                milestone.description!.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(milestone.description!),
-            ],
-            const SizedBox(height: 8),
-            LinearProgressIndicator(value: progress.ratio),
-            const SizedBox(height: 4),
-            Text(
-              '${progress.done}/${progress.denominator} done · '
-              '${progress.open} open · ${progress.overdue} overdue · '
-              '${progress.cancelled} cancelled',
-            ),
-            if (canManage)
-              Wrap(
-                spacing: 8,
-                children: [
-                  if (!milestone.archived)
-                    TextButton(
-                      onPressed: () => _setMilestoneCompletion(
-                        context,
-                        workspace,
-                        uid,
-                        milestone,
-                        !milestone.isCompleted,
-                      ),
-                      child: Text(
-                        milestone.isCompleted ? 'Reopen' : 'Complete',
+    final active = summary.status != MilestoneStatus.completed &&
+        summary.status != MilestoneStatus.archived;
+    return CorePanel(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 16),
+      radius: 12,
+      backgroundColor:
+          active ? DaylineColors.surface : DaylineColors.canvas,
+      borderColor:
+          active ? DaylineColors.primary : DaylineColors.border,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              DaylineIconBox(
+                icon: _milestoneIcon(summary.status),
+                backgroundColor: active
+                    ? DaylineColors.dayHighlight
+                    : DaylineColors.selectedTint,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      '${milestone.name}'
+                      '${milestone.isCompleted ? '' : ' · ${(progress.ratio * 100).toStringAsFixed(0)}% selesai'}',
+                      style: DaylineTypography.label.copyWith(
+                        color: DaylineColors.text,
                       ),
                     ),
-                  TextButton(
-                    onPressed: () => _setMilestoneArchived(
+                    const SizedBox(height: 4),
+                    Text(
+                      '${_milestoneStatusLabel(summary.status)} · '
+                      'Tenggat ${formatDayDateId(milestone.dueAt.toLocal())}'
+                      '${milestone.projectId == null ? '' : ' · Project ${milestone.projectId}'}',
+                      style: DaylineTypography.meta.copyWith(
+                        color: DaylineColors.muted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (milestone.description != null &&
+              milestone.description!.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              milestone.description!,
+              style: DaylineTypography.body.copyWith(
+                color: DaylineColors.muted,
+              ),
+            ),
+          ],
+          const SizedBox(height: 12),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(DaylineRadius.pill),
+            child: LinearProgressIndicator(
+              value: progress.ratio,
+              minHeight: 8,
+              color: DaylineColors.success,
+              backgroundColor: DaylineColors.border,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '${progress.done}/${progress.denominator} selesai · '
+            '${progress.open} aktif · ${progress.overdue} terlambat · '
+            '${progress.cancelled} dibatalkan',
+            style: DaylineTypography.meta.copyWith(
+              color: DaylineColors.muted,
+            ),
+          ),
+          if (canManage) ...[
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                if (!milestone.archived)
+                  DaylineActionChip(
+                    label: milestone.isCompleted
+                        ? 'Buka kembali'
+                        : 'Tandai selesai',
+                    onTap: () => _setMilestoneCompletion(
                       context,
                       workspace,
                       uid,
                       milestone,
-                      !milestone.archived,
+                      !milestone.isCompleted,
                     ),
-                    child: Text(milestone.archived ? 'Restore' : 'Archive'),
                   ),
-                ],
-              ),
+                DaylineActionChip(
+                  label: milestone.archived ? 'Pulihkan' : 'Arsipkan',
+                  onTap: () => _setMilestoneArchived(
+                    context,
+                    workspace,
+                    uid,
+                    milestone,
+                    !milestone.archived,
+                  ),
+                ),
+              ],
+            ),
           ],
-        ),
+        ],
       ),
     );
   }
 
   IconData _milestoneIcon(MilestoneStatus status) => switch (status) {
-        MilestoneStatus.completed => Icons.check_circle_outline,
-        MilestoneStatus.archived => Icons.archive_outlined,
-        MilestoneStatus.overdue => Icons.warning_amber,
-        MilestoneStatus.dueSoon => Icons.schedule,
-        MilestoneStatus.open => Icons.flag_outlined,
+        MilestoneStatus.completed => LucideIcons.checkCircle,
+        MilestoneStatus.archived => LucideIcons.archive,
+        MilestoneStatus.overdue => LucideIcons.alertTriangle,
+        MilestoneStatus.dueSoon => LucideIcons.clock,
+        MilestoneStatus.open => LucideIcons.flag,
       };
 
   Future<void> _createMilestone(
@@ -352,29 +432,30 @@ class _PlanningPageState extends State<PlanningPage> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('New milestone'),
+          title: const Text('Milestone baru'),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 TextField(
                   controller: name,
-                  decoration: const InputDecoration(labelText: 'Name'),
+                  decoration: const InputDecoration(labelText: 'Nama'),
                 ),
                 TextField(
                   controller: description,
                   maxLines: 2,
                   decoration: const InputDecoration(
-                    labelText: 'Description (optional)',
+                    labelText: 'Deskripsi (opsional)',
                   ),
                 ),
                 DropdownButtonFormField<String>(
                   value: projectId ?? '',
+                  isExpanded: true,
                   decoration: const InputDecoration(labelText: 'Project'),
                   items: [
                     const DropdownMenuItem(
                       value: '',
-                      child: Text('Workspace-wide'),
+                      child: Text('Seluruh workspace'),
                     ),
                     for (final project in accessibleProjects)
                       DropdownMenuItem(
@@ -389,9 +470,9 @@ class _PlanningPageState extends State<PlanningPage> {
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.event),
-                  title: const Text('Target date'),
-                  subtitle: Text(_formatDate(context, dueAt)),
+                  leading: const DaylineIconBox(icon: LucideIcons.calendar),
+                  title: const Text('Target tanggal'),
+                  subtitle: Text(formatDayDateId(dueAt)),
                   onTap: () async {
                     final picked = await showDatePicker(
                       context: context,
@@ -416,11 +497,11 @@ class _PlanningPageState extends State<PlanningPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: const Text('Batal'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Create'),
+              child: const Text('Buat'),
             ),
           ],
         ),
@@ -492,7 +573,7 @@ class _PlanningPageState extends State<PlanningPage> {
     }
   }
 
-  Widget _dependenciesTab(
+  List<Widget> _dependenciesContent(
     BuildContext context,
     Workspace workspace,
     String uid,
@@ -521,152 +602,245 @@ class _PlanningPageState extends State<PlanningPage> {
       includeArchived: true,
     );
     final canEdit = workspace.roleOf(uid)?.canEditTasks == true;
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-      children: [
-        const Card(
-          child: ListTile(
-            leading: Icon(Icons.account_tree_outlined),
-            title: Text('Task dependencies'),
-            subtitle: Text(
-              'Link prerequisites to a task and review downstream impact '
-              'before completing or editing dependent work.',
-            ),
+    if (current == null) {
+      return const [
+        CoreEmptyState(
+          title: 'Belum ada task workspace',
+          description:
+              'Buat task untuk mengatur milestone dan dependency.',
+          icon: LucideIcons.gitBranch,
+          padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
+        ),
+      ];
+    }
+    final impact = analyzeTaskDependencyImpact(current, tasks);
+    final milestoneId = current.metadata.milestoneId;
+    final milestoneValue =
+        milestones.any((milestone) => milestone.id == milestoneId)
+            ? milestoneId!
+            : '';
+    String milestoneName = '';
+    for (final milestone in milestones) {
+      if (milestone.id == milestoneId) {
+        milestoneName = milestone.name;
+        break;
+      }
+    }
+    final dependencyIds = current.metadata.dependsOnTaskIds;
+    final others = [
+      for (final candidate in tasks)
+        if (candidate.id != null && candidate.id != current.id) candidate,
+    ];
+    return [
+      CorePanel(
+        padding: const EdgeInsets.all(12),
+        child: DropdownButtonFormField<String>(
+          value: current.id,
+          isExpanded: true,
+          decoration: const InputDecoration(labelText: 'Task'),
+          items: [
+            for (final task in tasksWithIds)
+              DropdownMenuItem(
+                value: task.id,
+                child: Text(
+                  task.task.title,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+          ],
+          onChanged: (value) => setState(() => _selectedTaskId = value),
+        ),
+      ),
+      const SizedBox(height: 12),
+      Text(
+        current.task.title,
+        style: DaylineTypography.title.copyWith(
+          color: DaylineColors.heading,
+        ),
+      ),
+      const SizedBox(height: 12),
+      if (impact.warning != null)
+        CorePanel(
+          padding: const EdgeInsets.all(12),
+          radius: 12,
+          backgroundColor: DaylineColors.selectedTint,
+          borderColor: DaylineColors.primary,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Tertahan',
+                style: DaylineTypography.label.copyWith(
+                  color: DaylineColors.heading,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                impact.warning!,
+                style: DaylineTypography.meta.copyWith(
+                  color: DaylineColors.muted,
+                ),
+              ),
+            ],
+          ),
+        )
+      else
+        CorePanel(
+          padding: const EdgeInsets.all(12),
+          radius: 12,
+          child: Row(
+            children: [
+              const DaylineIconBox(
+                icon: LucideIcons.checkCircle,
+                backgroundColor: DaylineColors.selectedTint,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'Tidak ada dampak dependency pada task ini.',
+                  style: DaylineTypography.body.copyWith(
+                    color: DaylineColors.text,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
-        if (tasksWithIds.isEmpty)
-          const ListTile(
-            title: Text('No workspace tasks available.'),
-            subtitle: Text('Create a task to assign milestones or dependencies.'),
-          )
-        else ...[
-          DropdownButtonFormField<String>(
-            value: current?.id,
-            decoration: const InputDecoration(labelText: 'Task'),
-            items: [
-              for (final task in tasksWithIds)
-                DropdownMenuItem(
-                  value: task.id,
-                  child: Text(task.task.title),
-                ),
-            ],
-            onChanged: (value) => setState(() => _selectedTaskId = value),
-          ),
-          if (current != null) ...[
-            ListTile(
-              title: const Text('Milestone'),
-              subtitle: Text(current.metadata.milestoneId ?? 'No milestone'),
+      const SizedBox(height: 16),
+      CoreSection(
+        title: 'Milestone',
+        child: DaylineGroupedCard(
+          children: [
+            DaylineGroupedRow(
+              icon: LucideIcons.flag,
+              title: milestoneName.isEmpty
+                  ? 'Belum ada milestone'
+                  : milestoneName,
+              subtitle: 'Milestone task',
+              showChevron: false,
               trailing: canEdit
-                  ? DropdownButton<String>(
-                      value: milestones.any(
-                        (milestone) =>
-                            milestone.id == current.metadata.milestoneId,
-                      )
-                          ? current.metadata.milestoneId!
-                          : '',
-                      items: [
-                        const DropdownMenuItem(
-                          value: '',
-                          child: Text('No milestone'),
-                        ),
-                        for (final milestone in milestones)
-                          DropdownMenuItem(
-                            value: milestone.id,
-                            child: Text(milestone.name),
+                  ? SizedBox(
+                      width: 132,
+                      child: DropdownButton<String>(
+                        value: milestoneValue,
+                        isDense: true,
+                        isExpanded: true,
+                        underline: const SizedBox.shrink(),
+                        items: [
+                          const DropdownMenuItem(
+                            value: '',
+                            child: Text(
+                              'Tanpa milestone',
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
-                      ],
-                      onChanged: (value) => _assignMilestone(
-                        context,
-                        current,
-                        value == null || value.isEmpty ? null : value,
+                          for (final milestone in milestones)
+                            DropdownMenuItem(
+                              value: milestone.id,
+                              child: Text(
+                                milestone.name,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                        ],
+                        onChanged: (value) => _assignMilestone(
+                          context,
+                          current,
+                          value == null || value.isEmpty ? null : value,
+                        ),
                       ),
                     )
                   : null,
             ),
-            _dependencySection(context, current, tasks, canEdit),
-            _impactCard(context, current, tasks),
           ],
-        ],
-      ],
-    );
-  }
-
-  Widget _dependencySection(
-    BuildContext context,
-    TaskEntities task,
-    List<TaskEntities> allTasks,
-    bool canEdit,
-  ) {
-    final dependencyIds = task.metadata.dependsOnTaskIds;
-    final others = [
-      for (final candidate in allTasks)
-        if (candidate.id != null && candidate.id != task.id) candidate,
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _section(context, 'Depends on'),
-        if (dependencyIds.isEmpty)
-          const ListTile(title: Text('No prerequisites.'))
-        else
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 4,
-              children: [
-                for (final id in dependencyIds)
-                  InputChip(
-                    label: Text(_taskTitle(id, allTasks)),
-                    onDeleted: canEdit
-                        ? () => _removeDependency(context, task, id, allTasks)
-                        : null,
-                  ),
-              ],
-            ),
-          ),
-        if (canEdit && others.isNotEmpty)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              child: OutlinedButton.icon(
-                onPressed: () => _addDependency(context, task, others, allTasks),
-                icon: const Icon(Icons.link),
-                label: const Text('Add dependency'),
+        ),
+      ),
+      CoreSection(
+        title: 'Menunggu',
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (dependencyIds.isEmpty)
+              const DaylineEmptyState(
+                title: 'Belum ada prasyarat',
+                description: 'Task ini tidak menunggu task lain.',
+                icon: LucideIcons.list,
+                padding: EdgeInsets.symmetric(vertical: 16),
+              )
+            else
+              DaylineGroupedCard(
+                children: [
+                  for (final id in dependencyIds)
+                    DaylineGroupedRow(
+                      icon: LucideIcons.list,
+                      title: _taskTitle(id, tasks),
+                      subtitle: 'Prasyarat',
+                      showChevron: false,
+                      trailing: canEdit
+                          ? DaylineSquareIconButton(
+                              icon: LucideIcons.trash2,
+                              label: 'Hapus prasyarat',
+                              tooltip: 'Hapus prasyarat',
+                              radius: 12,
+                              onPressed: () =>
+                                  _removeDependency(context, current, id, tasks),
+                            )
+                          : null,
+                    ),
+                ],
+              ),
+            if (canEdit && others.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: DaylineActionChip(
+                  icon: LucideIcons.link,
+                  label: 'Tambah prasyarat',
+                  onTap: () =>
+                      _addDependency(context, current, others, tasks),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+      CoreSection(
+        title: 'Menghambat',
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (impact.dependents.isEmpty)
+              const DaylineEmptyState(
+                title: 'Tidak menghambat task lain',
+                description:
+                    'Task ini tidak menjadi prasyarat task lain.',
+                icon: LucideIcons.gitBranch,
+                padding: EdgeInsets.symmetric(vertical: 16),
+              )
+            else
+              DaylineGroupedCard(
+                children: [
+                  for (final id in impact.dependents)
+                    DaylineGroupedRow(
+                      icon: LucideIcons.arrowRight,
+                      title: _taskTitle(id, tasks),
+                      subtitle: 'Task yang bergantung',
+                      showChevron: false,
+                    ),
+                ],
+              ),
+            const SizedBox(height: 8),
+            Text(
+              'Perubahan tanggal pada task penghambat ditinjau sebelum jadwal lain ikut berubah.',
+              style: DaylineTypography.meta.copyWith(
+                color: DaylineColors.muted,
               ),
             ),
-          ),
-      ],
-    );
-  }
-
-  Widget _impactCard(
-    BuildContext context,
-    TaskEntities task,
-    List<TaskEntities> allTasks,
-  ) {
-    final impact = analyzeTaskDependencyImpact(task, allTasks);
-    final warning = impact.warning;
-    if (warning == null) {
-      return const Card(
-        child: ListTile(
-          leading: Icon(Icons.check_circle_outline),
-          title: Text('No dependency impact'),
-          subtitle: Text(
-            'No incomplete prerequisites or downstream tasks affect this task.',
-          ),
+          ],
         ),
-      );
-    }
-    return Card(
-      color: Theme.of(context).colorScheme.errorContainer,
-      child: ListTile(
-        leading: const Icon(Icons.warning_amber),
-        title: const Text('Dependency impact warning'),
-        subtitle: Text(warning),
       ),
-    );
+    ];
   }
 
   String _taskTitle(String id, List<TaskEntities> allTasks) {
@@ -698,12 +872,13 @@ class _PlanningPageState extends State<PlanningPage> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Add prerequisite'),
+          title: const Text('Tambah prasyarat'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               DropdownButtonFormField<String>(
                 value: selectedId,
+                isExpanded: true,
                 decoration: const InputDecoration(labelText: 'Task'),
                 items: [
                   for (final candidate in others)
@@ -720,19 +895,18 @@ class _PlanningPageState extends State<PlanningPage> {
               ),
               const SizedBox(height: 8),
               const Text(
-                'Completing this task will warn about unfinished downstream '
-                'tasks. Circular dependencies are rejected.',
+                'Menyelesaikan task ini akan memberi peringatan tentang task turunan yang belum selesai. Dependency melingkar ditolak.',
               ),
             ],
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
+              child: const Text('Batal'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, selectedId),
-              child: const Text('Add'),
+              child: const Text('Tambah'),
             ),
           ],
         ),
@@ -762,208 +936,286 @@ class _PlanningPageState extends State<PlanningPage> {
     context.read<TaskBloc>().add(UpdateTasksEvemts(update: result.task!));
   }
 
-  Widget _workloadTab(
+  List<Widget> _workloadContent(
     BuildContext context,
     Workspace workspace,
     List<TaskEntities> tasks,
     DateTime now,
   ) {
     final overview = calculateWorkload(tasks, workspace: workspace, now: now);
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-      children: [
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.balance),
-            title: const Text('Workload by member'),
-            subtitle: Text(
-              '${overview.assignedTotal} assigned · ${overview.openTotal} open · '
-              '${overview.unassignedOpen} unassigned open. Listed in directory '
-              'order, not as a ranking.',
+    return [
+      CorePanel(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const DaylineIconBox(
+              icon: LucideIcons.users,
+              backgroundColor: DaylineColors.selectedTint,
             ),
-          ),
-        ),
-        if (overview.members.isEmpty)
-          const ListTile(title: Text('No workspace members found.'))
-        else
-          for (final entry in overview.members)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: CircleAvatar(
-                        child: Text(
-                          (entry.displayName ?? entry.memberId).isEmpty
-                              ? '?'
-                              : (entry.displayName ?? entry.memberId)
-                                  .substring(0, 1)
-                                  .toUpperCase(),
-                        ),
-                      ),
-                      title: Text(entry.displayName ?? entry.memberId),
-                      subtitle: Text(
-                        '${entry.role.label} · ${entry.assigned} assigned · '
-                        '${entry.open} open · ${entry.inProgress} in progress · '
-                        '${entry.blocked} blocked · ${entry.overdue} overdue · '
-                        '${entry.done} done · ${entry.cancelled} cancelled',
-                      ),
-                    ),
-                    if (entry.tasks.isNotEmpty)
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 4,
-                        children: [
-                          for (final task in entry.tasks.take(5))
-                            Chip(label: Text(task.task.title)),
-                          if (entry.tasks.length > 5)
-                            Chip(
-                              label: Text('+${entry.tasks.length - 5} more'),
-                            ),
-                        ],
-                      ),
-                  ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                '${overview.assignedTotal} ditugaskan · '
+                '${overview.openTotal} aktif · '
+                '${overview.unassignedOpen} belum ditugaskan. '
+                'Urutan direktori workspace, bukan peringkat.',
+                style: DaylineTypography.body.copyWith(
+                  color: DaylineColors.text,
                 ),
               ),
             ),
-        if (overview.unassigned.isNotEmpty) ...[
-          _section(context, 'Unassigned'),
-          for (final task in overview.unassigned.take(10))
-            ListTile(
-              dense: true,
-              leading: const Icon(Icons.person_off_outlined),
-              title: Text(task.task.title),
-              subtitle: Text(task.status.label),
+          ],
+        ),
+      ),
+      const SizedBox(height: 16),
+      CoreSection(
+        title: 'Task aktif per penanggung jawab',
+        child: overview.members.isEmpty
+            ? const DaylineEmptyState(
+                title: 'Belum ada anggota',
+                description: 'Undang anggota untuk melihat beban kerja.',
+                icon: LucideIcons.users,
+                padding: EdgeInsets.symmetric(vertical: 16),
+              )
+            : DaylineGroupedCard(
+                children: [
+                  for (final entry in overview.members)
+                    DaylineMemberRow(
+                      title: entry.displayName ?? entry.memberId,
+                      subtitle:
+                          '${entry.role.label} · ${entry.open} aktif · '
+                          '${entry.blocked} tertahan · ${entry.overdue} lewat tenggat · '
+                          '${entry.done} selesai',
+                      showChevron: true,
+                      onTap: () => _showMemberWorkload(context, entry),
+                    ),
+                ],
+              ),
+      ),
+      const SizedBox(height: 8),
+      Text(
+        'Urutan direktori workspace, bukan peringkat. Laporan tim memisahkan direncanakan, tenggat, dan selesai.',
+        style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
+      ),
+      if (overview.unassigned.isNotEmpty)
+        CoreSection(
+          title: 'Perlu dialihkan',
+          child: CoreTaskRows(
+            tasks: overview.unassigned.take(10).toList(),
+            now: now,
+          ),
+        ),
+    ];
+  }
+
+  Future<void> _showMemberWorkload(
+    BuildContext context,
+    MemberWorkload entry,
+  ) async {
+    await showDaylineSheet<void>(
+      context,
+      (sheetContext) => DaylineSheetShell(
+        title: entry.displayName ?? entry.memberId,
+        children: [
+          Text(
+            '${entry.role.label} · ${entry.open} aktif · '
+            '${entry.inProgress} dikerjakan · ${entry.blocked} tertahan · '
+            '${entry.overdue} lewat tenggat · ${entry.done} selesai · '
+            '${entry.cancelled} dibatalkan',
+            style: DaylineTypography.body.copyWith(
+              color: DaylineColors.muted,
+            ),
+          ),
+          const SizedBox(height: 12),
+          if (entry.tasks.isEmpty)
+            const DaylineEmptyState(
+              title: 'Belum ada task',
+              description: 'Belum ada task yang ditugaskan ke anggota ini.',
+              icon: LucideIcons.user,
+              padding: EdgeInsets.symmetric(vertical: 16),
+            )
+          else
+            DaylineGroupedCard(
+              children: [
+                for (final task in entry.tasks.take(12))
+                  DaylineGroupedRow(
+                    icon: task.status == TaskStatus.done
+                        ? LucideIcons.checkCircle
+                        : LucideIcons.circle,
+                    title: task.task.title,
+                    subtitle: statusLabelId(task.status),
+                    onTap: task.id == null
+                        ? null
+                        : () {
+                            Navigator.of(sheetContext).pop();
+                            context.push(
+                              '/task/${Uri.encodeComponent(task.id!)}',
+                            );
+                          },
+                  ),
+              ],
             ),
         ],
-      ],
+      ),
     );
   }
 
-  Widget _reportsTab(
+  List<Widget> _reportsContent(
     BuildContext context,
     List<TaskEntities> tasks,
     DateTime now,
   ) {
     final report = calculateTeamReport(tasks, now: now, days: _reportDays);
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-      children: [
-        Wrap(
-          spacing: 8,
+    return [
+      Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: [
+          DaylineActionChip(
+            label: '7 hari terakhir',
+            selected: _reportDays == 7,
+            onTap: () => setState(() => _reportDays = 7),
+          ),
+          DaylineActionChip(
+            label: '30 hari terakhir',
+            selected: _reportDays == 30,
+            onTap: () => setState(() => _reportDays = 30),
+          ),
+        ],
+      ),
+      const SizedBox(height: 16),
+      CorePanel(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (final days in const [7, 30])
-              ChoiceChip(
-                label: Text('Last $days days'),
-                selected: _reportDays == days,
-                onSelected: (_) => setState(() => _reportDays = days),
+            const DaylineIconBox(
+              icon: LucideIcons.users,
+              backgroundColor: DaylineColors.selectedTint,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                'Total workspace yang terlihat. Direncanakan, tenggat, dan selesai dihitung terpisah tanpa peringkat anggota.',
+                style: DaylineTypography.body.copyWith(
+                  color: DaylineColors.text,
+                ),
               ),
+            ),
           ],
         ),
-        const SizedBox(height: 8),
-        const Card(
-          child: ListTile(
-            leading: Icon(Icons.groups_outlined),
-            title: Text('Team report'),
-            subtitle: Text(
-              'Aggregated workspace totals for visible tasks. Planned, due and '
-              'completed are counted separately and no member ranking is '
-              'produced.',
+      ),
+      const SizedBox(height: 12),
+      Row(
+        children: [
+          Expanded(
+            child: CoreSummaryMetric(
+              label: 'Direncanakan',
+              value: '${report.planned}',
+              valueColor: DaylineColors.primary,
+              backgroundColor: DaylineColors.selectedTint,
             ),
           ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: CoreSummaryMetric(
+              label: 'Tenggat',
+              value: '${report.due}',
+              valueColor: DaylineColors.heading,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: CoreSummaryMetric(
+              label: 'Selesai',
+              value: '${report.completed}',
+              valueColor: DaylineColors.success,
+            ),
+          ),
+        ],
+      ),
+      const SizedBox(height: 16),
+      CoreSection(
+        title: 'Laporan tim',
+        child: DaylineGroupedCard(
+          children: [
+            _metric('Direncanakan dalam rentang', report.planned,
+                LucideIcons.calendar),
+            _metric('Tenggat dalam rentang', report.due, LucideIcons.timer),
+            _metric('Selesai dalam rentang', report.completed,
+                LucideIcons.checkCircle),
+            _metric('Selesai lama · tanggal tidak diketahui',
+                report.unknownCompleted, LucideIcons.clock),
+            _metric('Terbuka sekarang', report.open, LucideIcons.circle),
+            _metric('Terlambat sekarang', report.overdue,
+                LucideIcons.alertTriangle),
+            _metric('Dibatalkan', report.cancelled, LucideIcons.ban),
+          ],
         ),
-        Card(
+      ),
+      CoreSection(
+        title: 'Tingkat penyelesaian',
+        child: CorePanel(
+          padding: const EdgeInsets.all(16),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              _metric(
-                context,
-                'Planned in range',
-                report.planned,
-                Icons.event_available,
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      '${(report.completionRate * 100).toStringAsFixed(0)}% selesai',
+                      style: DaylineTypography.section.copyWith(
+                        color: DaylineColors.text,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '${report.done} dari ${report.done + report.open} task',
+                    style: DaylineTypography.meta.copyWith(
+                      color: DaylineColors.muted,
+                    ),
+                  ),
+                ],
               ),
-              _metric(
-                context,
-                'Due in range',
-                report.due,
-                Icons.timer_outlined,
-              ),
-              _metric(
-                context,
-                'Completed in range',
-                report.completed,
-                Icons.task_alt,
-              ),
-              _metric(
-                context,
-                'Legacy completed · unknown date',
-                report.unknownCompleted,
-                Icons.help_outline,
-              ),
-              _metric(
-                context,
-                'Open now',
-                report.open,
-                Icons.radio_button_unchecked,
-              ),
-              _metric(
-                context,
-                'Overdue now',
-                report.overdue,
-                Icons.warning_amber,
-              ),
-              _metric(
-                context,
-                'Cancelled',
-                report.cancelled,
-                Icons.block,
+              const SizedBox(height: 8),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(DaylineRadius.pill),
+                child: LinearProgressIndicator(
+                  value: report.completionRate,
+                  minHeight: 8,
+                  color: DaylineColors.success,
+                  backgroundColor: DaylineColors.border,
+                ),
               ),
             ],
           ),
         ),
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.percent),
-            title: Text(
-              '${(report.completionRate * 100).toStringAsFixed(0)}% complete',
-            ),
-            subtitle: const Text(
-              'All-time done share of visible non-cancelled tasks.',
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          'Planned and due counts use each task planned day and deadline inside '
-          'the selected window. Completed uses recorded completion times; '
-          'legacy completions without a recorded time stay unknown. Reports are '
-          'aggregate only and never rank members.',
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-      ],
-    );
+      ),
+      Text(
+        'Rencana dan tenggat memakai hari rencana dan tenggat di dalam rentang. '
+        'Selesai memakai waktu selesai yang tercatat; penyelesaian lama tanpa tanggal tetap dihitung tanpa tanggal. '
+        'Laporan hanya agregat dan tidak pernah memberi peringkat anggota.',
+        style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
+      ),
+    ];
   }
 
-  Widget _metric(
-    BuildContext context,
-    String label,
-    int value,
-    IconData icon,
-  ) =>
-      ListTile(
-        leading: Icon(icon),
-        title: Text(label),
+  Widget _metric(String label, int value, IconData icon) => DaylineGroupedRow(
+        icon: icon,
+        title: label,
+        showChevron: false,
         trailing: Text(
           '$value',
-          style: Theme.of(context).textTheme.titleMedium,
+          style: DaylineTypography.section.copyWith(
+            color: DaylineColors.heading,
+          ),
         ),
       );
 
   void _snack(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    DaylineSnackbar.show(context, message: message, showIcon: false);
   }
 }

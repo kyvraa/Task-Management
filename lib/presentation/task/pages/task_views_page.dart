@@ -47,7 +47,7 @@ class InboxPage extends StatelessWidget {
                     );
                   }
                   if (state is! TaskSuccess) {
-                    return const CoreLoadingList();
+                    return const CoreLoadingList(kind: DaylineShimmerKind.inbox);
                   }
                   final inbox = inboxTasks(state.task!);
                   if (inbox.isEmpty) {
@@ -120,7 +120,7 @@ class UpcomingPage extends StatelessWidget {
                     );
                   }
                   if (state is! TaskSuccess) {
-                    return const CoreLoadingList();
+                    return const CoreLoadingList(kind: DaylineShimmerKind.upcoming);
                   }
                   final groups = groupedUpcomingTasks(state.task!, now);
                   if (groups.isEmpty) {
@@ -185,7 +185,7 @@ class ActivityPage extends StatelessWidget {
             );
           }
           if (state is! TaskSuccess) {
-            return const CoreLoadingList();
+            return const CoreLoadingList(kind: DaylineShimmerKind.activity);
           }
           final activity = recentActivity(state.task!, limit: 50);
           if (activity.isEmpty) {
@@ -372,7 +372,7 @@ class _TaskViewsPageState extends State<TaskViewsPage> {
               );
             }
             if (state is! TaskSuccess) {
-              return const CoreLoadingList();
+              return const CoreLoadingList(kind: DaylineShimmerKind.inbox);
             }
             final tasks = state.task!;
             final now = DateTime.now();

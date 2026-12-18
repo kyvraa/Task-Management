@@ -1,19 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task_management/presentation/task/bloc/export.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/common/components/components.dart';
+import 'package:task_management/common/style/colors/colors.dart';
+import 'package:task_management/common/style/font/font.dart';
+import 'package:task_management/common/style/tokens/tokens.dart';
 import 'package:task_management/domain/productivity.dart';
 import 'package:task_management/presentation/goals/controller.dart';
+import 'package:task_management/presentation/task/bloc/export.dart';
+import 'package:task_management/presentation/task/widgets/core_widgets.dart';
 
 /// Live goals workspace.
 class GoalsPage extends StatefulWidget {
   const GoalsPage({super.key});
+
   @override
   State<GoalsPage> createState() => _Page();
 }
 
 class _Page extends State<GoalsPage> {
   final input = TextEditingController();
+
   @override
   void dispose() {
     input.dispose();
@@ -22,6 +30,7 @@ class _Page extends State<GoalsPage> {
 
   final ids = <String>{};
   bool monthly = false;
+
   @override
   Widget build(BuildContext context) {
     final store = context.watch<GoalsCubit>();
@@ -37,91 +46,272 @@ class _Page extends State<GoalsPage> {
         .map((t) => t.id)
         .whereType<String>()
         .toSet();
-    Widget link(String id) => TextButton(
-      onPressed: names.containsKey(id) ? () => context.push('/task/$id') : null,
-      child: Text(names[id] ?? 'Task unavailable'),
-    );
     final dates = MaterialLocalizations.of(context);
-    final children = <Widget>[];
-    if (state.error != null) children.add(Text(state.error!));
-    if (state.items == null && state.error == null)
-      children.add(const LinearProgressIndicator());
-    children.addAll([
-      TextField(
-        controller: input,
-        maxLines: 1,
-        decoration: const InputDecoration(labelText: 'Goal'),
-      ),
-      SwitchListTile(
-        title: Text(monthly ? 'This month' : 'This week'),
-        value: monthly,
-        onChanged: (v) => setState(() => monthly = v),
-      ),
-      ExpansionTile(
-        title: Text('Linked tasks (${ids.length})'),
+    final loading = state.items == null && state.error == null;
+
+    return Scaffold(
+      backgroundColor: DaylineColors.canvas,
+      appBar: const CoreAppBar(title: 'Tujuan'),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
-          for (final e in names.entries)
-            CheckboxListTile(
-              title: Text(e.value),
-              value: ids.contains(e.key),
-              onChanged: (v) => setState(() {
-                if (v!) {
-                  ids.add(e.key);
-                } else {
-                  ids.remove(e.key);
-                }
-              }),
+          const CoreSyncBanner(),
+          if (state.error != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: DaylineBanner(
+                type: DaylineBannerType.error,
+                message: state.error!,
+              ),
             ),
+          if (loading) ...[
+            const DaylineShimmerCard(height: 168),
+            const SizedBox(height: 16),
+            const DaylineShimmerCard(height: 140),
+          ] else ...[
+            CoreSection(
+              title: 'Tujuan baru',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  DaylineTextField(
+                    controller: input,
+                    maxLines: 1,
+                    hintText: 'Tulis tujuan',
+                  ),
+                  const SizedBox(height: 8),
+                  DaylineGroupedCard(
+                    children: [
+                      DaylineGroupedRow(
+                        icon: LucideIcons.flag,
+                        title: 'Periode',
+                        subtitle: monthly ? 'Bulan ini' : 'Minggu ini',
+                        showChevron: false,
+                        trailing: DaylineSwitch(
+                          value: monthly,
+                          semanticLabel: 'Tujuan bulanan',
+                          onChanged: (value) =>
+                              setState(() => monthly = value),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  ExpansionTile(
+                    tilePadding: const EdgeInsets.symmetric(horizontal: 4),
+                    childrenPadding: EdgeInsets.zero,
+                    shape: const RoundedRectangleBorder(
+                      side: BorderSide.none,
+                    ),
+                    collapsedShape: const RoundedRectangleBorder(
+                      side: BorderSide.none,
+                    ),
+                    iconColor: DaylineColors.heading,
+                    collapsedIconColor: DaylineColors.muted,
+                    title: Text(
+                      'Task terkait (${ids.length})',
+                      style: DaylineTypography.label.copyWith(
+                        color: DaylineColors.text,
+                      ),
+                    ),
+                    children: [
+                      if (names.isEmpty)
+                        const DaylineEmptyState(
+                          title: 'Belum ada task',
+                          description:
+                              'Task yang tersedia akan muncul untuk ditautkan.',
+                          icon: LucideIcons.list,
+                          padding: EdgeInsets.symmetric(vertical: 16),
+                        )
+                      else
+                        DaylineGroupedCard(
+                          children: [
+                            for (final entry in names.entries)
+                              _taskPickerRow(entry.key, entry.value),
+                          ],
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  DaylineButton(
+                    label: 'Simpan tujuan',
+                    expand: true,
+                    onPressed: () {
+                      final value = input.text.trim();
+                      final date = DateTime.now();
+                      ids.retainAll(names.keys);
+                      if (value.isEmpty || ids.isEmpty) {
+                        DaylineSnackbar.show(
+                          context,
+                          message:
+                              'Isi tujuan dan pilih minimal satu task terkait',
+                          showIcon: false,
+                        );
+                        return;
+                      }
+                      store.save(Goal(date, value, monthly, Set.of(ids)));
+                      setState(() {
+                        input.clear();
+                        ids.clear();
+                      });
+                    },
+                  ),
+                ],
+              ),
+            ),
+            CoreSection(
+              title: 'Daftar tujuan',
+              child: items.isEmpty
+                  ? const DaylineEmptyState(
+                      title: 'Belum ada tujuan',
+                      description:
+                          'Buat tujuan mingguan atau bulanan dan tautkan task untuk memantau progres.',
+                      icon: LucideIcons.flag,
+                      padding: EdgeInsets.symmetric(vertical: 16),
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final goal in items.values)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: _goalCard(context, goal, names, done, dates),
+                          ),
+                      ],
+                    ),
+            ),
+          ],
         ],
       ),
-      FilledButton(
-        onPressed: () {
-          final value = input.text.trim();
-          final date = DateTime.now();
-          ids.retainAll(names.keys);
-          if (value.isEmpty || ids.isEmpty) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Enter text and select any required tasks'),
-              ),
-            );
-            return;
+    );
+  }
+
+  Widget _taskPickerRow(String id, String title) {
+    final selected = ids.contains(id);
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: title,
+      child: InkWell(
+        onTap: () => setState(() {
+          if (selected) {
+            ids.remove(id);
+          } else {
+            ids.add(id);
           }
-          store.save(Goal(date, value, monthly, Set.of(ids)));
-          setState(() {
-            input.clear();
-            ids.clear();
-          });
-        },
-        child: const Text('Save'),
-      ),
-      const Divider(),
-    ]);
-    for (final g in items.values) {
-      final progress = g.progress(done);
-      children.add(
-        Card(
-          child: ExpansionTile(
-            title: Text(g.title),
-            subtitle: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        }),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            child: Row(
               children: [
-                Text(
-                  '${g.monthly ? 'Monthly' : 'Weekly'} · through ${dates.formatMediumDate(g.due)} · ${(progress * 100).round()}%',
+                DaylineCheckbox(
+                  value: selected,
+                  semanticLabel: 'Pilih $title',
+                  onChanged: (value) => setState(() {
+                    if (value) {
+                      ids.add(id);
+                    } else {
+                      ids.remove(id);
+                    }
+                  }),
                 ),
-                LinearProgressIndicator(value: progress),
+                const SizedBox(width: 4),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: DaylineTypography.body.copyWith(
+                      color: DaylineColors.text,
+                    ),
+                  ),
+                ),
               ],
             ),
-            children: [for (final id in g.ids) link(id)],
           ),
         ),
-      );
-    }
-    if (items.isEmpty && state.items != null)
-      children.add(const Center(child: Text('No goals yet')));
-    return Scaffold(
-      appBar: AppBar(title: const Text('Goals')),
-      body: ListView(padding: const EdgeInsets.all(16), children: children),
+      ),
+    );
+  }
+
+  Widget _goalCard(
+    BuildContext context,
+    Goal goal,
+    Map<String, String> names,
+    Set<String> done,
+    MaterialLocalizations dates,
+  ) {
+    final progress = goal.progress(done);
+    return CorePanel(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const DaylineIconBox(
+                icon: LucideIcons.flag,
+                backgroundColor: DaylineColors.selectedTint,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      goal.title,
+                      style: DaylineTypography.label.copyWith(
+                        color: DaylineColors.text,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${goal.monthly ? 'Bulanan' : 'Mingguan'} · '
+                      'sampai ${dates.formatMediumDate(goal.due)} · '
+                      '${(progress * 100).round()}%',
+                      style: DaylineTypography.meta.copyWith(
+                        color: DaylineColors.muted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(DaylineRadius.pill),
+            child: LinearProgressIndicator(
+              value: progress,
+              minHeight: 8,
+              color: DaylineColors.success,
+              backgroundColor: DaylineColors.border,
+            ),
+          ),
+          if (goal.ids.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                for (final id in goal.ids)
+                  DaylineActionChip(
+                    icon: LucideIcons.link,
+                    label: names[id] ?? 'Task tidak tersedia',
+                    onTap: names.containsKey(id)
+                        ? () => context.push(
+                              '/task/${Uri.encodeComponent(id)}',
+                            )
+                        : null,
+                  ),
+              ],
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
