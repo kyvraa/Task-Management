@@ -68,6 +68,10 @@ import 'package:task_management/presentation/viewmodel/projects/controller.dart'
 import 'package:task_management/presentation/viewmodel/workspace/controller.dart' as _i1203;
 import 'package:task_management/presentation/viewmodel/planning/controller.dart' as _i1303;
 import 'package:task_management/presentation/viewmodel/task/task_bloc.dart' as _i870;
+import 'package:task_management/presentation/viewmodel/analytics/controller.dart'
+    as _i2201;
+import 'package:task_management/presentation/viewmodel/account/controller.dart'
+    as _i2202;
 
 extension GetItInjectableX on _i174.GetIt {
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -108,6 +112,12 @@ extension GetItInjectableX on _i174.GetIt {
           transition: gh<_i2114.TransitionTaskUsecase>(),
           toggleChecklist: gh<_i2113.ToggleChecklistItemUsecase>(),
           skipOccurrence: gh<_i2112.SkipRecurrenceOccurrenceUsecase>(),
+        ));
+    gh.factory<_i2201.AnalyticsCubit>(() => _i2201.AnalyticsCubit(
+          gh<_i2116.CalculateTaskAnalyticsUsecase>(),
+        ));
+    gh.factory<_i2202.AccountCubit>(() => _i2202.AccountCubit(
+          gh<_i2115.ImportGuestTasksUsecase>(),
         ));
     gh.lazySingleton<_i324.PomodoroRepository>(
         () => _i1010.FirestorePomodoro());

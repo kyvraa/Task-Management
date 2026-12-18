@@ -9,7 +9,6 @@ import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
 import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/task_actions.dart';
 import 'package:task_management/domain/entities/task/task_lifecycle.dart';
 import 'package:task_management/domain/entities/task/task_schedule.dart';
 import 'package:task_management/domain/entities/task/task_views.dart';
@@ -959,7 +958,9 @@ Future<void> _openShareToTask(BuildContext context) async {
     ],
   );
   if (draft == null || !context.mounted) return;
-  final task = quickCreateTask(draft.title, projectId: draft.projectId);
+  final task = context
+      .read<TaskBloc>()
+      .draftTask(draft.title, projectId: draft.projectId);
   context.read<TaskBloc>().add(AddTasksEvents(task: task));
   DaylineSnackbar.show(
     context,

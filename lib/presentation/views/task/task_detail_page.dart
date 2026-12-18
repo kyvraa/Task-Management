@@ -6,15 +6,12 @@ import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/services/reminder_service.dart';
 import 'package:task_management/domain/entities/task/recurrence.dart';
 import 'package:task_management/domain/entities/task/reminder_types.dart';
-import 'package:task_management/domain/entities/task/task_actions.dart';
 import 'package:task_management/domain/entities/task/task_checklist.dart';
 import 'package:task_management/domain/entities/task/task_lifecycle.dart';
 import 'package:task_management/domain/entities/task/task_recurrence.dart';
 import 'package:task_management/domain/entities/task/task_schedule.dart';
-import 'package:task_management/domain/entities/workspace/dependency.dart';
 import 'package:task_management/presentation/components/sheets/date_time_sheets.dart';
 import 'package:task_management/presentation/components/sheets/task_sheet_actions.dart';
 import 'package:task_management/presentation/components/sheets/workspace_sheets.dart';
@@ -105,8 +102,21 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     BuildContext context,
     TaskEntities task,
     List<TaskEntities> allTasks,
+  ) =>
+      BlocBuilder<PlanningCubit, PlanningState>(
+        builder: (context, _) => _bodyContent(context, task, allTasks),
+      );
+
+  Widget _bodyContent(
+    BuildContext context,
+    TaskEntities task,
+    List<TaskEntities> allTasks,
   ) {
-    final dependencyImpact = analyzeTaskDependencyImpact(task, allTasks);
+    final planning = context.read<PlanningCubit>();
+    planning.requestDependencyImpact(task, allTasks);
+    final dependencyImpact = planning.state.impactTaskId == task.id
+        ? planning.state.impact
+        : null;
     final checklistDone =
         task.metadata.checklist.where((item) => item.done).length;
     final checklistTotal = task.metadata.checklist.length;
@@ -223,12 +233,12 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
             ],
           ),
         ),
-        if (dependencyImpact.warning != null)
+        if (dependencyImpact?.warning != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 16),
             child: DaylineBanner(
               type: DaylineBannerType.error,
-              message: 'Dampak ketergantungan: ${dependencyImpact.warning}',
+              message: 'Dampak ketergantungan: ${dependencyImpact!.warning}',
             ),
           ),
         if (task.metadata.checklist.isNotEmpty)
@@ -400,12 +410,14 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                   onPressed: () {
                     final state = context.read<TaskBloc>().state;
                     final tasks = state is TaskSuccess ? state.task! : [task];
-                    final plan = planRecurrenceEdit(
-                      tasks,
-                      task,
-                      RecurrenceEditScope.stopSeries,
+                    final bloc = context.read<TaskBloc>();
+                    bloc.applyRecurrencePlan(
+                      bloc.planRecurrence(
+                        tasks,
+                        task,
+                        RecurrenceEditScope.stopSeries,
+                      ),
                     );
-                    _applyPlan(context, plan);
                   },
                   child: const Text('Hentikan rangkaian'),
                 ),
@@ -462,7 +474,9 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                 showChevron: false,
                 trailing: TextButton(
                   onPressed: () =>
-                      _dispatch(context, clearReminderSnooze(task)),
+                      context
+                          .read<TaskBloc>()
+                          .add(ClearReminderSnoozeEvent(task)),
                   child: const Text('Hapus'),
                 ),
               ),
@@ -616,10 +630,9 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
   }
 
   void _snooze(BuildContext context, TaskEntities task, Duration delay) {
-    _dispatch(
-      context,
-      snoozeReminder(task, DateTime.now().add(delay)),
-    );
+    context
+        .read<TaskBloc>()
+        .add(SnoozeReminderEvent(task, DateTime.now().add(delay)));
   }
 
   void _saveScoped(
@@ -629,18 +642,8 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
   ) {
     final state = context.read<TaskBloc>().state;
     final tasks = state is TaskSuccess ? state.task! : [source];
-    _applyPlan(context, planRecurrenceEdit(tasks, edited, _scope));
-  }
-
-  void _applyPlan(BuildContext context, RecurrenceEditPlan plan) {
-    for (final update in plan.updates) {
-      if (update.id != null) {
-        context.read<TaskBloc>().add(UpdateTasksEvemts(update: update));
-      }
-    }
-    for (final id in plan.removeIds) {
-      context.read<TaskBloc>().add(DeleteTasksEvents(id: id));
-    }
+    final bloc = context.read<TaskBloc>();
+    bloc.applyRecurrencePlan(bloc.planRecurrence(tasks, edited, _scope));
   }
 
   Future<void> _changeCompletion(
@@ -740,34 +743,12 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
         }
         break;
       case DaylineTaskAction.duplicate:
-        final copy = quickCreateTask(
-          task.task.title,
-          priority: task.priority,
-          plannedAt: task.effectivePlanned,
-          deadline: task.effectiveDeadline,
-          plannedDateOnly: task.metadata.plannedDateOnly,
-          deadlineDateOnly: task.metadata.deadlineDateOnly,
-          dateless: task.metadata.dateless,
-          checklist: [
-            for (final item in task.metadata.checklist)
-              item.copyWith(done: false),
-          ],
-          projectId: task.metadata.projectId,
-          recurrence: task.task.recurrence,
-          monthlyDay: task.task.monthlyDay,
-          recurrenceTiming: task.metadata.recurrenceTiming,
-          reminderSource: task.metadata.reminderSource,
-          reminderAt: task.metadata.reminderAt,
-          assigneeId: task.metadata.assigneeId,
-          watcherIds: task.metadata.watcherIds,
-          milestoneId: task.metadata.milestoneId,
-          dependsOnTaskIds: task.metadata.dependsOnTaskIds,
-        );
+        final copy = context.read<TaskBloc>().duplicateTask(task);
         context.read<TaskBloc>().add(AddTasksEvents(task: copy));
         _snack(context, 'Task diduplikat');
         break;
       case DaylineTaskAction.archive:
-        _dispatch(context, archiveTask(task));
+        context.read<TaskBloc>().add(ArchiveTaskEvent(task));
         _snack(context, 'Task diarsipkan');
         break;
       case DaylineTaskAction.delete:

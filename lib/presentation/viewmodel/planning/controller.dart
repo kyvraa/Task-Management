@@ -15,6 +15,8 @@ import 'package:task_management/domain/usecases/planning/transition_milestone_us
 typedef PlanningState = ({
   PlanningSnapshot? snapshot,
   String? error,
+  TaskDependencyImpact? impact,
+  String? impactTaskId,
 });
 
 /// Coordinates workspace milestones for the active workspace.
@@ -47,12 +49,19 @@ class PlanningCubit extends Cubit<PlanningState> {
             changeDependency ?? const ChangeTaskDependencyUsecase(),
         _analyzeDependency =
             analyzeDependency ?? const AnalyzeTaskDependencyUsecase(),
-        super((snapshot: null, error: null)) {
+        super((snapshot: null, error: null, impact: null, impactTaskId: null)) {
     _subscription = _repository.watch().listen(
-          (snapshot) => emit((snapshot: snapshot, error: null)),
+          (snapshot) => emit((
+            snapshot: snapshot,
+            error: null,
+            impact: state.impact,
+            impactTaskId: state.impactTaskId,
+          )),
           onError: (Object error) => emit((
             snapshot: state.snapshot,
             error: 'Could not load planning',
+            impact: state.impact,
+            impactTaskId: state.impactTaskId,
           )),
         );
   }
@@ -65,6 +74,8 @@ class PlanningCubit extends Cubit<PlanningState> {
         emit((
           snapshot: state.snapshot,
           error: 'Could not save planning changes',
+          impact: state.impact,
+          impactTaskId: state.impactTaskId,
         ));
       }
     }
@@ -144,4 +155,28 @@ class PlanningCubit extends Cubit<PlanningState> {
     await _subscription.cancel();
     await super.close();
   }
+
+  /// Computes dependency impact through the usecase and publishes it in
+  /// [state] for the view to render. Re-requesting the same task with the
+  /// same dependency set is a no-op so views can call this during build.
+  Future<void> requestDependencyImpact(
+    TaskEntities task,
+    Iterable<TaskEntities> allTasks,
+  ) async {
+    final key = '${task.id}:${task.metadata.dependsOnTaskIds.join(',')}:'
+        '${task.complete}:${allTasks.length}';
+    if (_impactKey == key) return;
+    _impactKey = key;
+    final impact = await dependencyImpact(task, allTasks);
+    if (isClosed || _impactKey != key) return;
+    emit((
+      snapshot: state.snapshot,
+      error: state.error,
+      impact: impact,
+      impactTaskId: task.id,
+    ));
+  }
+
+  String? _impactKey;
+
 }

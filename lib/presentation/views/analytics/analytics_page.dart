@@ -6,7 +6,7 @@ import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/domain/entities/analytics/task_analytics.dart';
-import 'package:task_management/domain/usecases/analytics/calculate_analytics_usecase.dart';
+import 'package:task_management/presentation/viewmodel/analytics/controller.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/entities/task/personal_projects.dart';
 import 'package:task_management/domain/entities/task/task_lifecycle.dart';
@@ -31,21 +31,6 @@ class AnalyticsPage extends StatefulWidget {
 
 class _AnalyticsPageState extends State<AnalyticsPage> {
   int days = 7;
-  Future<TaskAnalyticsReport>? _reportFuture;
-  String? _reportKey;
-
-  Future<TaskAnalyticsReport> _report(List<TaskEntities> tasks) {
-    final now = DateTime.now();
-    final key = '$days-${now.day}-'
-        '${tasks.map((t) => '${t.id}:${t.complete}:${t.metadata.history.length}').join(',')}';
-    if (_reportKey != key) {
-      _reportKey = key;
-      _reportFuture = const CalculateTaskAnalyticsUsecase()(
-        params: (tasks: tasks, now: now, days: days, projectId: null),
-      );
-    }
-    return _reportFuture!;
-  }
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -83,10 +68,12 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                 ],
               );
             }
-            return FutureBuilder<TaskAnalyticsReport>(
-              future: _report(tasks),
-              builder: (context, snapshot) {
-                final report = snapshot.data;
+            context.read<AnalyticsCubit>().load(tasks, days: days);
+            return BlocBuilder<AnalyticsCubit, AnalyticsState>(
+              builder: (context, analyticsState) {
+                final report = analyticsState.days == days
+                    ? analyticsState.report
+                    : null;
                 if (report == null) {
                   return const CoreLoadingList(
                     kind: DaylineShimmerKind.insights,

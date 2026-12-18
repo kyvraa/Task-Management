@@ -184,7 +184,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
     );
     await context.read<CollaborationCubit>().saveWorkspace(workspace);
     await context.read<CollaborationCubit>().appendHistory(
-          recordCollaborationHistory(
+          context.read<CollaborationCubit>().buildHistoryEntry(
             id: 'history_${workspace.id}_workspace_init',
             action: CollaborationAction.memberAdded,
             actorId: uid,
@@ -392,7 +392,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
     final cubit = context.read<CollaborationCubit>();
     await cubit.saveWorkspace(updated);
     await cubit.appendHistory(
-      recordCollaborationHistory(
+      context.read<CollaborationCubit>().buildHistoryEntry(
         id: 'history_${workspace.id}_${member.uid}_role_${now.microsecondsSinceEpoch}',
         action: CollaborationAction.memberRoleChanged,
         actorId: actorId,
@@ -873,7 +873,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
     if (draft == null || !context.mounted) return;
     final now = DateTime.now();
     try {
-      final invite = createWorkspaceInvite(
+      final invite = context.read<CollaborationCubit>().buildInvite(
         id: 'invite_${now.microsecondsSinceEpoch}',
         workspace: workspace,
         actorId: uid,
@@ -888,7 +888,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
       final cubit = context.read<CollaborationCubit>();
       await cubit.saveInvite(invite);
       await cubit.appendHistory(
-        recordCollaborationHistory(
+        context.read<CollaborationCubit>().buildHistoryEntry(
           id: 'history_${invite.id}_created',
           action: CollaborationAction.inviteCreated,
           actorId: uid,
@@ -998,7 +998,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
     final cubit = context.read<CollaborationCubit>();
     await cubit.saveProject(project);
     await cubit.appendHistory(
-      recordCollaborationHistory(
+      context.read<CollaborationCubit>().buildHistoryEntry(
         id: 'history_${project.id}_created',
         action: CollaborationAction.projectCreated,
         actorId: uid,
@@ -1018,7 +1018,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
   ) async {
     final now = DateTime.now();
     try {
-      final link = createProjectLink(
+      final link = context.read<CollaborationCubit>().buildProjectLink(
         project: project,
         workspace: workspace,
         actorId: uid,
@@ -1026,7 +1026,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
         createdAt: now,
       );
       await context.read<CollaborationCubit>().appendHistory(
-            recordCollaborationHistory(
+            context.read<CollaborationCubit>().buildHistoryEntry(
               id: 'history_${project.id}_link_${now.microsecondsSinceEpoch}',
               action: CollaborationAction.projectLinkShared,
               actorId: uid,
@@ -1205,7 +1205,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
     await context.read<CollaborationCubit>().applyHandover(plan);
     if (actorId != null && actorId != leavingMemberId) {
       await context.read<CollaborationCubit>().appendHistory(
-            recordCollaborationHistory(
+            context.read<CollaborationCubit>().buildHistoryEntry(
               id: 'history_${workspace.id}_${leavingMemberId}_removed_'
                   '${now.microsecondsSinceEpoch}',
               action: CollaborationAction.memberRemoved,
@@ -1242,7 +1242,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
     final now = DateTime.now();
     context.read<TaskBloc>().add(UpdateTasksEvemts(update: updated));
     await context.read<CollaborationCubit>().appendHistory(
-          recordCollaborationHistory(
+          context.read<CollaborationCubit>().buildHistoryEntry(
             id: 'history_${updated.id}_assign_${now.microsecondsSinceEpoch}',
             action: assigneeId == null
                 ? CollaborationAction.assigneeCleared
@@ -1280,7 +1280,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
     final now = DateTime.now();
     context.read<TaskBloc>().add(UpdateTasksEvemts(update: updated));
     await context.read<CollaborationCubit>().appendHistory(
-          recordCollaborationHistory(
+          context.read<CollaborationCubit>().buildHistoryEntry(
             id: 'history_${updated.id}_watch_${watcherId}_'
                 '${now.microsecondsSinceEpoch}',
             action: CollaborationAction.watcherAdded,
@@ -1315,7 +1315,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
     final now = DateTime.now();
     context.read<TaskBloc>().add(UpdateTasksEvemts(update: updated));
     await context.read<CollaborationCubit>().appendHistory(
-          recordCollaborationHistory(
+          context.read<CollaborationCubit>().buildHistoryEntry(
             id: 'history_${updated.id}_unwatch_${watcherId}_'
                 '${now.microsecondsSinceEpoch}',
             action: CollaborationAction.watcherRemoved,

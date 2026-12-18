@@ -7,7 +7,7 @@ import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/domain/entities/account/account_session.dart';
-import 'package:task_management/domain/usecases/account/import_guest_usecase.dart';
+import 'package:task_management/presentation/viewmodel/account/controller.dart';
 import 'package:task_management/presentation/utils/export_tasks.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/viewmodel/profile/settings_preferences.dart';
@@ -46,7 +46,7 @@ class SettingsSyncPage extends StatelessWidget {
   ) async {
     try {
       final count =
-          await const ImportGuestTasksUsecase()(params: session);
+          await context.read<AccountCubit>().importGuest(session);
       if (!context.mounted) return;
       if (count == 0) {
         DaylineSnackbar.show(

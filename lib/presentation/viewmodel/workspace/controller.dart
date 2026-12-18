@@ -276,6 +276,72 @@ class CollaborationCubit extends Cubit<CollaborationState> {
       _write(_applyHandover(params: plan));
 
   /// Appends one collaboration history entry.
+  /// Builds a validated workspace invite; persist with [saveInvite].
+  WorkspaceInvite buildInvite({
+    required String id,
+    required Workspace workspace,
+    required String actorId,
+    required WorkspaceRole role,
+    InviteScope scope = InviteScope.workspace,
+    String? targetId,
+    String? invitedEmail,
+    String? token,
+    DateTime? createdAt,
+    DateTime? expiresAt,
+  }) =>
+      createWorkspaceInvite(
+        id: id,
+        workspace: workspace,
+        actorId: actorId,
+        role: role,
+        scope: scope,
+        targetId: targetId,
+        invitedEmail: invitedEmail,
+        token: token,
+        createdAt: createdAt,
+        expiresAt: expiresAt,
+      );
+
+  /// Builds an authorized project link.
+  ProjectLink buildProjectLink({
+    required SharedProject project,
+    required Workspace workspace,
+    required String actorId,
+    required String token,
+    DateTime? createdAt,
+    DateTime? expiresAt,
+  }) =>
+      createProjectLink(
+        project: project,
+        workspace: workspace,
+        actorId: actorId,
+        token: token,
+        createdAt: createdAt,
+        expiresAt: expiresAt,
+      );
+
+  /// Builds a history entry; persist it with [appendHistory].
+  WorkspaceHistoryEntry buildHistoryEntry({
+    required String id,
+    required CollaborationAction action,
+    required String actorId,
+    String? targetId,
+    String? projectId,
+    String? taskId,
+    String? summary,
+    DateTime? at,
+  }) =>
+      recordCollaborationHistory(
+        id: id,
+        action: action,
+        actorId: actorId,
+        targetId: targetId,
+        projectId: projectId,
+        taskId: taskId,
+        summary: summary,
+        at: at,
+      );
+
   Future<void> appendHistory(WorkspaceHistoryEntry entry) =>
       _write(_repository.appendHistory(entry));
 

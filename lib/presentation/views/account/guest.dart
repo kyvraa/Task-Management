@@ -9,7 +9,7 @@ import 'package:task_management/presentation/components/snackbar/snackbar.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/domain/entities/account/account_session.dart';
-import 'package:task_management/domain/usecases/account/import_guest_usecase.dart';
+import 'package:task_management/presentation/viewmodel/account/controller.dart';
 import 'package:task_management/presentation/components/sheets/account_overlays.dart';
 import 'package:task_management/presentation/components/sheets/task_sheet_actions.dart';
 import 'package:task_management/presentation/components/sheets/workspace_sheets.dart';
@@ -99,7 +99,7 @@ class _GuestState extends State<GuestPage> {
 
   Future<void> _importGuest(BuildContext context) async {
     try {
-      final count = await const ImportGuestTasksUsecase()(params: s);
+      final count = await context.read<AccountCubit>().importGuest(s);
       if (!context.mounted) return;
       if (count == 0) {
         DaylineSnackbar.show(

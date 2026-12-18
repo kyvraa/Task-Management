@@ -8,7 +8,6 @@ import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/domain/entities/analytics/task_progress.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/task_actions.dart';
 import 'package:task_management/domain/entities/task/task_lifecycle.dart';
 import 'package:task_management/domain/entities/task/task_schedule.dart';
 import 'package:task_management/domain/entities/task/task_views.dart';
@@ -427,7 +426,8 @@ class _TaskViewsPageState extends State<TaskViewsPage> {
   void _createQuick(BuildContext context, String value) {
     if (value.trim().isEmpty) return;
     context.read<TaskBloc>().add(
-          AddTasksEvents(task: quickCreateTask(value)),
+          AddTasksEvents(
+              task: context.read<TaskBloc>().draftTask(value)),
         );
     _quickTitle.clear();
   }
@@ -662,7 +662,7 @@ class _TaskViewsPageState extends State<TaskViewsPage> {
         _cancel(context, task);
         break;
       case _TaskAction.archive:
-        _dispatch(context, archiveTask(task));
+        context.read<TaskBloc>().add(ArchiveTaskEvent(task));
         break;
       case _TaskAction.trash:
         final confirmed = await showTrashConfirmDialog(context);
@@ -733,11 +733,8 @@ class _TaskViewsPageState extends State<TaskViewsPage> {
   }
 
   void _bulkComplete(BuildContext context, List<TaskEntities> tasks) {
-    final results = bulkChangeStatus(tasks, TaskStatus.done);
+    final results = context.read<TaskBloc>().bulkComplete(tasks);
     final succeeded = results.where((result) => result.isSuccess).length;
-    for (final result in results) {
-      if (result.isSuccess) _dispatch(context, result.task!);
-    }
     DaylineSnackbar.show(
       context,
       message: '$succeeded dari ${results.length} task selesai; '

@@ -10,7 +10,6 @@ import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/entities/task/recurrence.dart';
 import 'package:task_management/domain/entities/task/reminder_types.dart';
-import 'package:task_management/domain/entities/task/task_actions.dart';
 import 'package:task_management/domain/entities/task/task_schedule.dart';
 import 'package:task_management/presentation/components/sheets/date_time_sheets.dart';
 import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
@@ -264,7 +263,7 @@ class _TaskFormState extends State<_TaskForm> {
         ),
       );
     } else {
-      final fresh = quickCreateTask(
+      final fresh = context.read<TaskBloc>().draftTask(
         title,
         priority: _priority,
         plannedAt: _plannedAt,

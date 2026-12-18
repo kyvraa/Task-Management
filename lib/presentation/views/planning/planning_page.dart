@@ -18,7 +18,6 @@ import 'package:task_management/domain/entities/workspace/workload.dart';
 import 'package:task_management/domain/entities/workspace/team_report.dart';
 import 'package:task_management/domain/entities/workspace/planning_snapshot.dart';
 import 'package:task_management/presentation/viewmodel/planning/controller.dart';
-import 'package:task_management/domain/usecases/planning/transition_milestone_usecase.dart';
 import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
@@ -620,7 +619,11 @@ class _PlanningPageState extends State<PlanningPage> {
         ),
       ];
     }
-    final impact = analyzeTaskDependencyImpact(current, tasks);
+    final planning = context.read<PlanningCubit>();
+    planning.requestDependencyImpact(current, tasks);
+    final impact = planning.state.impactTaskId == current.id
+        ? planning.state.impact
+        : null;
     final milestoneId = current.metadata.milestoneId;
     final milestoneValue =
         milestones.any((milestone) => milestone.id == milestoneId)
@@ -666,7 +669,7 @@ class _PlanningPageState extends State<PlanningPage> {
         ),
       ),
       const SizedBox(height: 12),
-      if (impact.warning != null)
+      if (impact?.warning != null)
         CorePanel(
           padding: const EdgeInsets.all(12),
           radius: 12,
@@ -817,7 +820,7 @@ class _PlanningPageState extends State<PlanningPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (impact.dependents.isEmpty)
+            if (impact == null || impact.dependents.isEmpty)
               const DaylineEmptyState(
                 title: 'Tidak menghambat task lain',
                 description:
@@ -828,7 +831,7 @@ class _PlanningPageState extends State<PlanningPage> {
             else
               DaylineGroupedCard(
                 children: [
-                  for (final id in impact.dependents)
+                  for (final id in impact!.dependents)
                     DaylineGroupedRow(
                       icon: LucideIcons.arrowRight,
                       title: _taskTitle(id, tasks),
