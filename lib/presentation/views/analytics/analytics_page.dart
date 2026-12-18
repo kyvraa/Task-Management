@@ -10,8 +10,7 @@ import 'package:task_management/presentation/viewmodel/analytics/controller.dart
 import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/entities/task/personal_projects.dart';
 import 'package:task_management/domain/entities/task/task_lifecycle.dart';
-import 'package:task_management/presentation/viewmodel/productivity/controller.dart';
-import 'package:task_management/presentation/views/productivity/page.dart';
+import 'package:task_management/presentation/viewmodel/journal/controller.dart';
 import 'package:task_management/presentation/viewmodel/projects/controller.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';

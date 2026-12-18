@@ -32,7 +32,7 @@ Status: foundation migration ready, project not created yet (needs user login).
 Tables per the migration plan (profiles, workspaces/members/invites,
 devices, projects/categories/tags/milestones, tasks + tags/checklist/
 dependencies/comments/activity/attachments, recurrence, reminders,
-notifications, focus/habits/goals/notes/templates), RLS on every table,
+notifications, templates), RLS on every table,
 `handle_new_user` profile trigger, storage buckets `avatars` (public read)
 and `task-attachments` (private), Realtime on tasks/comments/notifications/
 workspace_members.

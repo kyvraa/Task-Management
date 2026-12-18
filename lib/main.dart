@@ -1,11 +1,5 @@
 import 'package:task_management/data/datasources/local/session.dart';
 import 'package:task_management/domain/entities/account/account_session.dart';
-import 'package:task_management/presentation/viewmodel/eisenhower/controller.dart';
-import 'package:task_management/presentation/viewmodel/kanban/controller.dart';
-import 'package:task_management/presentation/viewmodel/notes/controller.dart';
-import 'package:task_management/presentation/viewmodel/goals/controller.dart';
-import 'package:task_management/presentation/viewmodel/habits/controller.dart';
-import 'package:task_management/presentation/viewmodel/pomodoro/controller.dart';
 import 'package:task_management/presentation/viewmodel/projects/controller.dart';
 import 'package:task_management/presentation/viewmodel/workspace/controller.dart';
 import 'package:task_management/presentation/viewmodel/planning/controller.dart';
@@ -182,12 +176,6 @@ class _MyAppState extends State<MyApp> {
         BlocProvider<TaskBloc>(
           create: (context) => ls<TaskBloc>()..add(GetTasksEvents()),
         ),
-        BlocProvider<PomodoroCubit>(create: (_) => ls<PomodoroCubit>()),
-        BlocProvider<HabitsCubit>(create: (_) => ls<HabitsCubit>()),
-        BlocProvider<GoalsCubit>(create: (_) => ls<GoalsCubit>()),
-        BlocProvider<NotesCubit>(create: (_) => ls<NotesCubit>()),
-        BlocProvider<KanbanCubit>(create: (_) => ls<KanbanCubit>()),
-        BlocProvider<EisenhowerCubit>(create: (_) => ls<EisenhowerCubit>()),
         BlocProvider<ProjectsCubit>(create: (_) => ls<ProjectsCubit>()),
         BlocProvider<TemplatesCubit>(create: (_) => ls<TemplatesCubit>()),
         BlocProvider<CollaborationCubit>(
@@ -198,9 +186,6 @@ class _MyAppState extends State<MyApp> {
         ),
         BlocProvider<AnalyticsCubit>(create: (_) => ls<AnalyticsCubit>()),
         BlocProvider<AccountCubit>(create: (_) => ls<AccountCubit>()),
-        BlocProvider<FocusCubit>(
-          create: (context) => FocusCubit(context.read<PomodoroCubit>()),
-        ),
       ],
       child: MaterialApp.router(
         theme: themeData(),

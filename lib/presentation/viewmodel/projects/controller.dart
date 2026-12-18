@@ -2,7 +2,7 @@ import 'package:injectable/injectable.dart';
 import 'package:task_management/domain/entities/task/personal_projects.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/usecases/task/apply_template_usecase.dart';
-import 'package:task_management/presentation/viewmodel/productivity/controller.dart';
+import 'package:task_management/presentation/viewmodel/journal/controller.dart';
 
 /// Coordinates live personal projects and writes.
 ///

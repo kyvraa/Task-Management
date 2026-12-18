@@ -17,19 +17,7 @@ import 'package:task_management/data/repositories/collaboration/collaboration_re
 import 'package:task_management/data/repositories/planning/planning_repository.dart' as _i1301;
 import 'package:task_management/data/repositories/projects/personal_projects_repository.dart' as _i920;
 import 'package:task_management/data/repositories/templates/task_templates_repository.dart' as _i921;
-import 'package:task_management/data/repositories/eisenhower/eisenhower_repository.dart' as _i808;
-import 'package:task_management/data/repositories/goals/goals_repository.dart' as _i431;
-import 'package:task_management/data/repositories/habits/habits_repository.dart' as _i938;
-import 'package:task_management/data/repositories/kanban/kanban_repository.dart' as _i694;
-import 'package:task_management/data/repositories/notes/notes_repository.dart' as _i336;
-import 'package:task_management/data/repositories/pomodoro/pomodoro_repository.dart' as _i1010;
 import 'package:task_management/data/repositories/task/tasks_repo_impl.dart' as _i505;
-import 'package:task_management/domain/entities/eisenhower/eisenhower.dart' as _i1032;
-import 'package:task_management/domain/entities/goals/goals.dart' as _i376;
-import 'package:task_management/domain/entities/habits/habits.dart' as _i757;
-import 'package:task_management/domain/entities/kanban/kanban.dart' as _i737;
-import 'package:task_management/domain/entities/notes/notes.dart' as _i642;
-import 'package:task_management/domain/entities/pomodoro/pomodoro.dart' as _i324;
 import 'package:task_management/domain/repositories/task/tasks_repository.dart'
     as _i95;
 import 'package:task_management/domain/services/reminder_preferences.dart'
@@ -57,13 +45,7 @@ import 'package:task_management/domain/usecases/task/toggle_checklist_usecase.da
 import 'package:task_management/domain/usecases/task/transition_task_usecase.dart' as _i2114;
 import 'package:task_management/domain/usecases/account/import_guest_usecase.dart' as _i2115;
 import 'package:task_management/domain/usecases/analytics/calculate_analytics_usecase.dart' as _i2116;
-import 'package:task_management/presentation/viewmodel/eisenhower/controller.dart'
     as _i323;
-import 'package:task_management/presentation/viewmodel/goals/controller.dart' as _i745;
-import 'package:task_management/presentation/viewmodel/habits/controller.dart' as _i395;
-import 'package:task_management/presentation/viewmodel/kanban/controller.dart' as _i713;
-import 'package:task_management/presentation/viewmodel/notes/controller.dart' as _i351;
-import 'package:task_management/presentation/viewmodel/pomodoro/controller.dart' as _i560;
 import 'package:task_management/presentation/viewmodel/projects/controller.dart' as _i923;
 import 'package:task_management/presentation/viewmodel/workspace/controller.dart' as _i1203;
 import 'package:task_management/presentation/viewmodel/planning/controller.dart' as _i1303;
@@ -89,10 +71,6 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i911.LocalReminderService());
     gh.singleton<_i913.ReminderPreferencesRepository>(
         () => _i912.ReminderPreferencesStore());
-    gh.lazySingleton<_i757.HabitsRepository>(() => _i938.FirestoreHabits());
-    gh.factory<_i395.HabitsCubit>(
-        () => _i395.HabitsCubit(gh<_i757.HabitsRepository>()));
-    gh.lazySingleton<_i376.GoalsRepository>(() => _i431.FirestoreGoals());
     gh.singleton<_i95.TaskRepository>(
         () => _i505.TasksRepositoryImpl(gh<_i74.DataServices>()));
     gh.singleton<_i20.AddTaskUsecaseImpl>(
@@ -103,7 +81,6 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i368.GetTaskUsecaseImpl(gh<_i95.TaskRepository>()));
     gh.singleton<_i1001.UpdateTaskUsecaseImpl>(
         () => _i1001.UpdateTaskUsecaseImpl(gh<_i95.TaskRepository>()));
-    gh.lazySingleton<_i642.NotesRepository>(() => _i336.FirestoreNotes());
     gh.factory<_i870.TaskBloc>(() => _i870.TaskBloc(
           gh<_i20.AddTaskUsecaseImpl>(),
           gh<_i368.GetTaskUsecaseImpl>(),
@@ -119,22 +96,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i2202.AccountCubit>(() => _i2202.AccountCubit(
           gh<_i2115.ImportGuestTasksUsecase>(),
         ));
-    gh.lazySingleton<_i324.PomodoroRepository>(
-        () => _i1010.FirestorePomodoro());
-    gh.factory<_i351.NotesCubit>(
-        () => _i351.NotesCubit(gh<_i642.NotesRepository>()));
-    gh.lazySingleton<_i1032.EisenhowerRepository>(
-        () => _i808.FirestoreEisenhower(gh<_i74.DataServices>()));
-    gh.factory<_i745.GoalsCubit>(
-        () => _i745.GoalsCubit(gh<_i376.GoalsRepository>()));
-    gh.factory<_i560.PomodoroCubit>(
-        () => _i560.PomodoroCubit(gh<_i324.PomodoroRepository>()));
-    gh.lazySingleton<_i737.KanbanRepository>(
-        () => _i694.FirestoreKanban(gh<_i74.DataServices>()));
-    gh.factory<_i323.EisenhowerCubit>(
-        () => _i323.EisenhowerCubit(gh<_i1032.EisenhowerRepository>()));
-    gh.factory<_i713.KanbanCubit>(
-        () => _i713.KanbanCubit(gh<_i737.KanbanRepository>()));
     gh.lazySingleton<_i922.PersonalProjectRepository>(
         () => _i920.FirestorePersonalProjects());
     gh.lazySingleton<_i922.TaskTemplateRepository>(

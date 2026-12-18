@@ -267,59 +267,6 @@ create table if not exists public.notifications (
   created_at timestamptz not null default now()
 );
 
-create table if not exists public.focus_sessions (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references public.profiles(id) on delete cascade,
-  task_id uuid references public.tasks(id) on delete set null,
-  started_at timestamptz not null,
-  ended_at timestamptz,
-  planned_minutes int not null default 25,
-  completed bool not null default false,
-  kind text not null default 'pomodoro' check (kind in ('pomodoro','short_break','long_break'))
-);
-
-create table if not exists public.habits (
-  id uuid primary key default gen_random_uuid(),
-  owner_id uuid not null references public.profiles(id) on delete cascade,
-  name text not null,
-  color text,
-  schedule jsonb not null default '{}'::jsonb,
-  archived_at timestamptz,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-
-create table if not exists public.habit_logs (
-  habit_id uuid not null references public.habits(id) on delete cascade,
-  log_date date not null,
-  count int not null default 1,
-  primary key (habit_id, log_date)
-);
-
-create table if not exists public.goals (
-  id uuid primary key default gen_random_uuid(),
-  owner_id uuid not null references public.profiles(id) on delete cascade,
-  workspace_id uuid references public.workspaces(id) on delete cascade,
-  title text not null,
-  target_date date,
-  status text not null default 'active',
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
-  deleted_at timestamptz
-);
-
-create table if not exists public.notes (
-  id uuid primary key default gen_random_uuid(),
-  owner_id uuid not null references public.profiles(id) on delete cascade,
-  workspace_id uuid references public.workspaces(id) on delete cascade,
-  title text not null default '',
-  body text not null default '',
-  pinned bool not null default false,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
-  deleted_at timestamptz
-);
-
 create table if not exists public.templates (
   id uuid primary key default gen_random_uuid(),
   owner_id uuid not null references public.profiles(id) on delete cascade,
@@ -394,11 +341,6 @@ alter table public.task_activity enable row level security;
 alter table public.attachments enable row level security;
 alter table public.reminders enable row level security;
 alter table public.notifications enable row level security;
-alter table public.focus_sessions enable row level security;
-alter table public.habits enable row level security;
-alter table public.habit_logs enable row level security;
-alter table public.goals enable row level security;
-alter table public.notes enable row level security;
 alter table public.templates enable row level security;
 
 drop policy if exists profiles_select on public.profiles;
@@ -461,7 +403,7 @@ create policy devices_own on public.devices for all
 do $$
 declare t text;
 begin
-  foreach t in array array['projects','categories','tags','goals','notes','templates']
+  foreach t in array array['projects','categories','tags','templates']
   loop
     execute format('drop policy if exists %I_all on public.%I', t, t);
     execute format('drop policy if exists %I_select on public.%I', t, t);
@@ -626,16 +568,6 @@ create policy reminders_own on public.reminders for all
 drop policy if exists notifications_own on public.notifications;
 create policy notifications_own on public.notifications for all
   using (user_id = auth.uid()) with check (user_id = auth.uid());
-drop policy if exists focus_sessions_own on public.focus_sessions;
-create policy focus_sessions_own on public.focus_sessions for all
-  using (user_id = auth.uid()) with check (user_id = auth.uid());
-drop policy if exists habits_own on public.habits;
-create policy habits_own on public.habits for all
-  using (owner_id = auth.uid()) with check (owner_id = auth.uid());
-drop policy if exists habit_logs_own on public.habit_logs;
-create policy habit_logs_own on public.habit_logs for all
-  using (exists (select 1 from public.habits h where h.id = habit_id and h.owner_id = auth.uid()))
-  with check (exists (select 1 from public.habits h where h.id = habit_id and h.owner_id = auth.uid()));
 
 -- Storage buckets (avatars public read, attachments private)
 insert into storage.buckets (id, name, public)

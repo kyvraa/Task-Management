@@ -12,7 +12,7 @@ import 'package:task_management/domain/entities/task/personal_projects.dart';
 import 'package:task_management/domain/entities/task/task_lifecycle.dart';
 import 'package:task_management/domain/entities/task/task_schedule.dart';
 import 'package:task_management/domain/entities/task/task_templates.dart';
-import 'package:task_management/presentation/viewmodel/productivity/controller.dart';
+import 'package:task_management/presentation/viewmodel/journal/controller.dart';
 import 'package:task_management/presentation/components/sheets/workspace_sheets.dart';
 import 'package:task_management/presentation/viewmodel/projects/controller.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';

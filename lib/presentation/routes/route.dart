@@ -4,15 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:task_management/presentation/components/bottom/bottom.dart';
 import 'package:task_management/presentation/views/analytics/analytics_page.dart';
 import 'package:task_management/presentation/views/calendar/calendar_page.dart';
-import 'package:task_management/presentation/views/eisenhower/page.dart';
 import 'package:task_management/presentation/views/focus/focus_page.dart';
-import 'package:task_management/presentation/views/goals/page.dart';
 import 'package:task_management/presentation/views/account/guest.dart';
-import 'package:task_management/presentation/views/habits/page.dart';
-import 'package:task_management/presentation/views/kanban/page.dart';
-import 'package:task_management/presentation/views/notes/page.dart';
 import 'package:task_management/presentation/views/planning/planning_page.dart';
-import 'package:task_management/presentation/views/pomodoro/page.dart';
 import 'package:task_management/presentation/views/profile/profile_page.dart';
 import 'package:task_management/presentation/views/profile/settings_appearance_page.dart';
 import 'package:task_management/presentation/views/profile/settings_help_page.dart';
@@ -103,10 +97,6 @@ GoRouter goRouter() {
         builder: (_, __) => const GuestPage(),
       ),
       GoRoute(
-        path: '/views',
-        builder: (_, __) => const TaskViewsPage(),
-      ),
-      GoRoute(
         path: '/search',
         builder: (_, __) => const SearchPage(),
       ),
@@ -183,30 +173,6 @@ GoRouter goRouter() {
       GoRoute(
         path: '/planning',
         builder: (_, __) => const PlanningPage(),
-      ),
-      GoRoute(
-        path: '/tools/focus',
-        builder: (_, __) => const PomodoroPage(),
-      ),
-      GoRoute(
-        path: '/tools/habits',
-        builder: (_, __) => const HabitsPage(),
-      ),
-      GoRoute(
-        path: '/tools/matrix',
-        builder: (_, __) => const EisenhowerPage(),
-      ),
-      GoRoute(
-        path: '/tools/kanban',
-        builder: (_, __) => const KanbanPage(),
-      ),
-      GoRoute(
-        path: '/tools/goals',
-        builder: (_, __) => const GoalsPage(),
-      ),
-      GoRoute(
-        path: '/tools/notes',
-        builder: (_, __) => const NotesPage(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) => BottomNav(

@@ -846,12 +846,6 @@ class _MenuEntry {
 
 const List<_MenuEntry> _coreMenuEntries = [
   _MenuEntry(
-    icon: LucideIcons.grid,
-    title: 'Semua tampilan',
-    subtitle: 'Inbox, hari ini, mendatang, dan aktivitas',
-    route: '/views',
-  ),
-  _MenuEntry(
     icon: LucideIcons.trendingUp,
     title: 'Insights',
     subtitle: 'Ringkasan penyelesaian dan rentetan',
@@ -889,43 +883,7 @@ const List<_MenuEntry> _coreMenuEntries = [
   ),
 ];
 
-const List<_MenuEntry> _productivityEntries = [
-  _MenuEntry(
-    icon: LucideIcons.timer,
-    title: 'Pomodoro',
-    subtitle: 'Sesi fokus dan jeda',
-    route: '/tools/focus',
-  ),
-  _MenuEntry(
-    icon: LucideIcons.checkCircle,
-    title: 'Kebiasaan',
-    subtitle: 'Kebiasaan harian mingguan',
-    route: '/tools/habits',
-  ),
-  _MenuEntry(
-    icon: LucideIcons.grid,
-    title: 'Matriks',
-    subtitle: 'Urgensi dan kepentingan',
-    route: '/tools/matrix',
-  ),
-  _MenuEntry(
-    icon: LucideIcons.squareKanban,
-    title: 'Kanban',
-    subtitle: 'Papan kerja per tahap',
-    route: '/tools/kanban',
-  ),
-  _MenuEntry(
-    icon: LucideIcons.flag,
-    title: 'Tujuan',
-    subtitle: 'Target mingguan dan bulanan',
-    route: '/tools/goals',
-  ),
-  _MenuEntry(
-    icon: LucideIcons.stickyNote,
-    title: 'Catatan',
-    subtitle: 'Catatan cepat untuk task',
-    route: '/tools/notes',
-  ),
+const List<_MenuEntry> _workspaceEntries = [
   _MenuEntry(
     icon: LucideIcons.users,
     title: 'Workspace',
@@ -1006,11 +964,11 @@ Future<void> showCoreMenu(BuildContext context) {
                 children: [for (final entry in _coreMenuEntries) row(entry)],
               ),
               const SizedBox(height: 16),
-              const DaylineSectionHeading(title: 'Alat produktivitas'),
+              const DaylineSectionHeading(title: 'Workspace & perencanaan'),
               const SizedBox(height: DaylineSpacing.sectionGap),
               DaylineGroupedCard(
                 children: [
-                  for (final entry in _productivityEntries) row(entry),
+                  for (final entry in _workspaceEntries) row(entry),
                 ],
               ),
               const SizedBox(height: 16),
