@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
-import 'package:task_management/presentation/components/snackbar/snackbar.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/domain/entities/calendar/task_calendar.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
@@ -197,7 +196,7 @@ class _CalendarState extends State<CalendarPage> {
         ),
         Expanded(
           child: Text(
-            formatMonthYear(context.l10n, _visibleMonth),
+            context.l10n.formatMonthYear(_visibleMonth),
             textAlign: TextAlign.center,
             style: DaylineTypography.section.copyWith(
               color: DaylineColors.text,

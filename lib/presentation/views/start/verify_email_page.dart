@@ -24,7 +24,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage>
     with WidgetsBindingObserver {
   late final AccountSessionView _session;
   late final TextEditingController _emailController;
-  final String _email;
+  late final String _email;
   bool _checking = false;
   bool _sending = false;
   String? _error;

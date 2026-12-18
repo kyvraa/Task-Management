@@ -1,5 +1,5 @@
 import 'package:task_management/domain/entities/task/ownership.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   const personal = TaskSpace('alice');

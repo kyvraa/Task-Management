@@ -6,8 +6,7 @@ part of 'task_models.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$TaskModelsImpl _$$TaskModelsImplFromJson(Map<String, dynamic> json) =>
-    _$TaskModelsImpl(
+_TaskModels _$TaskModelsFromJson(Map<String, dynamic> json) => _TaskModels(
       doing: json['doing'] as bool? ?? false,
       quadrant: $enumDecodeNullable(_$QuadrantEnumMap, json['quadrant'],
               unknownValue: Quadrant.neither) ??
@@ -20,11 +19,10 @@ _$TaskModelsImpl _$$TaskModelsImplFromJson(Map<String, dynamic> json) =>
       task: TaskModelsData.fromJson(json['task'] as Map<String, dynamic>),
       metadata: json['metadata'] == null
           ? const TaskMetadata()
-          : TaskMetadata.fromJson(
-              (json['metadata'] as Map).cast<String, dynamic>()),
+          : TaskMetadata.fromJson(json['metadata'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$$TaskModelsImplToJson(_$TaskModelsImpl instance) =>
+Map<String, dynamic> _$TaskModelsToJson(_TaskModels instance) =>
     <String, dynamic>{
       'doing': instance.doing,
       'quadrant': _$QuadrantEnumMap[instance.quadrant]!,
@@ -48,8 +46,8 @@ const _$PriorityEnumMap = {
   Priority.high: 'high',
 };
 
-_$TaskModelsDataImpl _$$TaskModelsDataImplFromJson(Map<String, dynamic> json) =>
-    _$TaskModelsDataImpl(
+_TaskModelsData _$TaskModelsDataFromJson(Map<String, dynamic> json) =>
+    _TaskModelsData(
       recurrence: $enumDecodeNullable(_$RecurrenceEnumMap, json['recurrence'],
           unknownValue: JsonKey.nullForUndefinedEnumValue),
       monthlyDay: (json['monthlyDay'] as num?)?.toInt(),
@@ -57,8 +55,7 @@ _$TaskModelsDataImpl _$$TaskModelsDataImplFromJson(Map<String, dynamic> json) =>
       dateTime: _decodeDate((json['dateTime'] as num?)?.toInt()),
     );
 
-Map<String, dynamic> _$$TaskModelsDataImplToJson(
-        _$TaskModelsDataImpl instance) =>
+Map<String, dynamic> _$TaskModelsDataToJson(_TaskModelsData instance) =>
     <String, dynamic>{
       'recurrence': _$RecurrenceEnumMap[instance.recurrence],
       'monthlyDay': instance.monthlyDay,

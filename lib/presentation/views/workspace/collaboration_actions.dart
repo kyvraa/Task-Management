@@ -3,7 +3,6 @@ part of 'collaboration_page.dart';
 // ignore_for_file: invalid_use_of_protected_member
 
 extension _CollaborationActions on _CollaborationPageState {
-
   Future<void> _createInvite(
     BuildContext context,
     Workspace workspace,
@@ -14,34 +13,35 @@ extension _CollaborationActions on _CollaborationPageState {
     final now = DateTime.now();
     try {
       final invite = context.read<CollaborationCubit>().buildInvite(
-        id: 'invite_${now.microsecondsSinceEpoch}',
-        workspace: workspace,
-        actorId: uid,
-        role: draft.role,
-        scope: draft.scope,
-        targetId: draft.targetId,
-        invitedEmail: draft.email.isEmpty ? null : draft.email,
-        token: 'token_${now.microsecondsSinceEpoch}',
-        createdAt: now,
-        expiresAt: now.add(const Duration(hours: 24)),
-      );
+            id: 'invite_${now.microsecondsSinceEpoch}',
+            workspace: workspace,
+            actorId: uid,
+            role: draft.role,
+            scope: draft.scope,
+            targetId: draft.targetId,
+            invitedEmail: draft.email.isEmpty ? null : draft.email,
+            token: 'token_${now.microsecondsSinceEpoch}',
+            createdAt: now,
+            expiresAt: now.add(const Duration(hours: 24)),
+          );
       final cubit = context.read<CollaborationCubit>();
       await cubit.saveInvite(invite);
       await cubit.appendHistory(
         context.read<CollaborationCubit>().buildHistoryEntry(
-          id: 'history_${invite.id}_created',
-          action: CollaborationAction.inviteCreated,
-          actorId: uid,
-          targetId: invite.id,
-          summary:
-              'Mengundang ${invite.role.label} untuk ${invite.scope.name}'
-              '${invite.targetId == null ? '' : ' ${invite.targetId}'}',
-          at: now,
-        ),
+              id: 'history_${invite.id}_created',
+              action: CollaborationAction.inviteCreated,
+              actorId: uid,
+              targetId: invite.id,
+              summary:
+                  'Mengundang ${invite.role.label} untuk ${invite.scope.name}'
+                  '${invite.targetId == null ? '' : ' ${invite.targetId}'}',
+              at: now,
+            ),
       );
       if (context.mounted) _snack(context, context.l10n.inviteSent);
     } catch (error) {
-      if (context.mounted) _snack(context, localizedErrorMessage(context.l10n, error.toString()));
+      if (context.mounted)
+        _snack(context, localizedErrorMessage(context.l10n, error.toString()));
     }
   }
 
@@ -65,11 +65,13 @@ extension _CollaborationActions on _CollaborationPageState {
               children: [
                 TextField(
                   controller: name,
-                  decoration: InputDecoration(labelText: context.l10n.projectName2),
+                  decoration:
+                      InputDecoration(labelText: context.l10n.projectName2),
                 ),
                 DropdownButtonFormField<String>(
                   value: leadId,
-                  decoration: InputDecoration(labelText: context.l10n.projectLead),
+                  decoration:
+                      InputDecoration(labelText: context.l10n.projectLead),
                   items: [
                     for (final member in workspace.members)
                       DropdownMenuItem(
@@ -139,14 +141,14 @@ extension _CollaborationActions on _CollaborationPageState {
     await cubit.saveProject(project);
     await cubit.appendHistory(
       context.read<CollaborationCubit>().buildHistoryEntry(
-        id: 'history_${project.id}_created',
-        action: CollaborationAction.projectCreated,
-        actorId: uid,
-        targetId: project.id,
-        projectId: project.id,
-        summary: 'Created ${isPrivate ? 'private' : 'workspace'} project',
-        at: now,
-      ),
+            id: 'history_${project.id}_created',
+            action: CollaborationAction.projectCreated,
+            actorId: uid,
+            targetId: project.id,
+            projectId: project.id,
+            summary: 'Created ${isPrivate ? 'private' : 'workspace'} project',
+            at: now,
+          ),
     );
   }
 
@@ -159,22 +161,22 @@ extension _CollaborationActions on _CollaborationPageState {
     final now = DateTime.now();
     try {
       final link = context.read<CollaborationCubit>().buildProjectLink(
-        project: project,
-        workspace: workspace,
-        actorId: uid,
-        token: 'link_${now.microsecondsSinceEpoch}',
-        createdAt: now,
-      );
+            project: project,
+            workspace: workspace,
+            actorId: uid,
+            token: 'link_${now.microsecondsSinceEpoch}',
+            createdAt: now,
+          );
       await context.read<CollaborationCubit>().appendHistory(
             context.read<CollaborationCubit>().buildHistoryEntry(
-              id: 'history_${project.id}_link_${now.microsecondsSinceEpoch}',
-              action: CollaborationAction.projectLinkShared,
-              actorId: uid,
-              targetId: project.id,
-              projectId: project.id,
-              summary: 'Shared project link (link alone grants no access)',
-              at: now,
-            ),
+                  id: 'history_${project.id}_link_${now.microsecondsSinceEpoch}',
+                  action: CollaborationAction.projectLinkShared,
+                  actorId: uid,
+                  targetId: project.id,
+                  projectId: project.id,
+                  summary: 'Shared project link (link alone grants no access)',
+                  at: now,
+                ),
           );
       if (!context.mounted) return;
       await showDialog<void>(
@@ -183,7 +185,7 @@ extension _CollaborationActions on _CollaborationPageState {
           title: Text(context.l10n.projectLink),
           content: Text(
             'task_management://workspace/${workspace.id}/projects/'
-            context.l10n.linkLinkOnlyIdentifiesProjectIt((project.id).toString(), (link.token).toString()),
+            '${context.l10n.linkLinkOnlyIdentifiesProjectIt((project.id).toString(), (link.token).toString())}',
           ),
           actions: [
             FilledButton(
@@ -194,7 +196,8 @@ extension _CollaborationActions on _CollaborationPageState {
         ),
       );
     } catch (error) {
-      if (context.mounted) _snack(context, localizedErrorMessage(context.l10n, error.toString()));
+      if (context.mounted)
+        _snack(context, localizedErrorMessage(context.l10n, error.toString()));
     }
   }
 
@@ -235,8 +238,7 @@ extension _CollaborationActions on _CollaborationPageState {
                         child: Text(member.displayName ?? member.uid),
                       ),
                   ],
-                  onChanged: (value) =>
-                      setState(() => successor = value),
+                  onChanged: (value) => setState(() => successor = value),
                 ),
               DropdownButtonFormField<String>(
                 value: taskReplacement,
@@ -313,22 +315,21 @@ extension _CollaborationActions on _CollaborationPageState {
     bool switchToPersonal = false,
   }) async {
     final taskState = context.read<TaskBloc>().state;
-    final tasks = taskState is TaskSuccess
-        ? taskState.task!
-        : const <TaskEntities>[];
+    final tasks =
+        taskState is TaskSuccess ? taskState.task! : const <TaskEntities>[];
     final now = DateTime.now();
     final MemberHandover plan;
     try {
       plan = await context.read<CollaborationCubit>().planHandover(
-        workspace: workspace,
-        leavingMemberId: leavingMemberId,
-        tasks: tasks,
-        projects: data.projects,
-        newOwnerId: newOwnerId,
-        taskReplacementId: taskReplacementId,
-        actorId: actorId ?? leavingMemberId,
-        at: now,
-      );
+            workspace: workspace,
+            leavingMemberId: leavingMemberId,
+            tasks: tasks,
+            projects: data.projects,
+            newOwnerId: newOwnerId,
+            taskReplacementId: taskReplacementId,
+            actorId: actorId ?? leavingMemberId,
+            at: now,
+          );
     } catch (error) {
       _snack(context, localizedErrorMessage(context.l10n, error.toString()));
       return;
@@ -341,14 +342,14 @@ extension _CollaborationActions on _CollaborationPageState {
     if (actorId != null && actorId != leavingMemberId) {
       await context.read<CollaborationCubit>().appendHistory(
             context.read<CollaborationCubit>().buildHistoryEntry(
-              id: 'history_${workspace.id}_${leavingMemberId}_removed_'
-                  '${now.microsecondsSinceEpoch}',
-              action: CollaborationAction.memberRemoved,
-              actorId: actorId,
-              targetId: leavingMemberId,
-              summary: '$leavingMemberId was removed with handover',
-              at: now,
-            ),
+                  id: 'history_${workspace.id}_${leavingMemberId}_removed_'
+                      '${now.microsecondsSinceEpoch}',
+                  action: CollaborationAction.memberRemoved,
+                  actorId: actorId,
+                  targetId: leavingMemberId,
+                  summary: '$leavingMemberId was removed with handover',
+                  at: now,
+                ),
           );
     }
     if (switchToPersonal) {
@@ -364,11 +365,11 @@ extension _CollaborationActions on _CollaborationPageState {
     String? assigneeId,
   ) async {
     final result = await context.read<CollaborationCubit>().assignTask(
-      task,
-      assigneeId: assigneeId,
-      workspace: workspace,
-      actorId: uid,
-    );
+          task,
+          assigneeId: assigneeId,
+          workspace: workspace,
+          actorId: uid,
+        );
     if (!result.isSuccess) {
       _snack(context, localizedErrorMessage(context.l10n, result.error!));
       return;
@@ -378,19 +379,19 @@ extension _CollaborationActions on _CollaborationPageState {
     context.read<TaskBloc>().add(UpdateTasksEvemts(update: updated));
     await context.read<CollaborationCubit>().appendHistory(
           context.read<CollaborationCubit>().buildHistoryEntry(
-            id: 'history_${updated.id}_assign_${now.microsecondsSinceEpoch}',
-            action: assigneeId == null
-                ? CollaborationAction.assigneeCleared
-                : CollaborationAction.taskAssigned,
-            actorId: uid,
-            targetId: updated.id,
-            projectId: updated.metadata.projectId,
-            taskId: updated.id,
-            summary: assigneeId == null
-                ? 'Cleared main assignee'
-                : 'Assigned task to $assigneeId',
-            at: now,
-          ),
+                id: 'history_${updated.id}_assign_${now.microsecondsSinceEpoch}',
+                action: assigneeId == null
+                    ? CollaborationAction.assigneeCleared
+                    : CollaborationAction.taskAssigned,
+                actorId: uid,
+                targetId: updated.id,
+                projectId: updated.metadata.projectId,
+                taskId: updated.id,
+                summary: assigneeId == null
+                    ? 'Cleared main assignee'
+                    : 'Assigned task to $assigneeId',
+                at: now,
+              ),
         );
   }
 
@@ -402,11 +403,11 @@ extension _CollaborationActions on _CollaborationPageState {
     String watcherId,
   ) async {
     final result = await context.read<CollaborationCubit>().addWatcher(
-      task,
-      watcherId: watcherId,
-      workspace: workspace,
-      actorId: uid,
-    );
+          task,
+          watcherId: watcherId,
+          workspace: workspace,
+          actorId: uid,
+        );
     if (!result.isSuccess) {
       _snack(context, localizedErrorMessage(context.l10n, result.error!));
       return;
@@ -416,16 +417,16 @@ extension _CollaborationActions on _CollaborationPageState {
     context.read<TaskBloc>().add(UpdateTasksEvemts(update: updated));
     await context.read<CollaborationCubit>().appendHistory(
           context.read<CollaborationCubit>().buildHistoryEntry(
-            id: 'history_${updated.id}_watch_${watcherId}_'
-                '${now.microsecondsSinceEpoch}',
-            action: CollaborationAction.watcherAdded,
-            actorId: uid,
-            targetId: updated.id,
-            projectId: updated.metadata.projectId,
-            taskId: updated.id,
-            summary: '$watcherId is watching the task',
-            at: now,
-          ),
+                id: 'history_${updated.id}_watch_${watcherId}_'
+                    '${now.microsecondsSinceEpoch}',
+                action: CollaborationAction.watcherAdded,
+                actorId: uid,
+                targetId: updated.id,
+                projectId: updated.metadata.projectId,
+                taskId: updated.id,
+                summary: '$watcherId is watching the task',
+                at: now,
+              ),
         );
   }
 
@@ -437,11 +438,11 @@ extension _CollaborationActions on _CollaborationPageState {
     String watcherId,
   ) async {
     final result = await context.read<CollaborationCubit>().removeWatcher(
-      task,
-      watcherId: watcherId,
-      workspace: workspace,
-      actorId: uid,
-    );
+          task,
+          watcherId: watcherId,
+          workspace: workspace,
+          actorId: uid,
+        );
     if (!result.isSuccess) {
       _snack(context, localizedErrorMessage(context.l10n, result.error!));
       return;
@@ -451,16 +452,16 @@ extension _CollaborationActions on _CollaborationPageState {
     context.read<TaskBloc>().add(UpdateTasksEvemts(update: updated));
     await context.read<CollaborationCubit>().appendHistory(
           context.read<CollaborationCubit>().buildHistoryEntry(
-            id: 'history_${updated.id}_unwatch_${watcherId}_'
-                '${now.microsecondsSinceEpoch}',
-            action: CollaborationAction.watcherRemoved,
-            actorId: uid,
-            targetId: updated.id,
-            projectId: updated.metadata.projectId,
-            taskId: updated.id,
-            summary: '$watcherId stopped watching the task',
-            at: now,
-          ),
+                id: 'history_${updated.id}_unwatch_${watcherId}_'
+                    '${now.microsecondsSinceEpoch}',
+                action: CollaborationAction.watcherRemoved,
+                actorId: uid,
+                targetId: updated.id,
+                projectId: updated.metadata.projectId,
+                taskId: updated.id,
+                summary: '$watcherId stopped watching the task',
+                at: now,
+              ),
         );
   }
 
@@ -479,7 +480,9 @@ extension _CollaborationActions on _CollaborationPageState {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(
-          task == null ? context.l10n.workspaceComment : context.l10n.commentOn((task.task.title).toString()),
+          task == null
+              ? context.l10n.workspaceComment
+              : context.l10n.commentOn((task.task.title).toString()),
         ),
         content: SingleChildScrollView(
           child: Column(

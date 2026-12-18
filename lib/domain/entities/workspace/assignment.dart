@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/entities/workspace/workspace.dart';
+import 'package:task_management/domain/entities/workspace/workspace_member.dart';
 
 /// Result of an assignment change.
 class TaskAssignmentResult extends Equatable {

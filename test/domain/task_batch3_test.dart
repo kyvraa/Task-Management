@@ -373,7 +373,10 @@ void main() {
       final overdue = recurring('overdue', DateTime(2026, 1, 1));
       final inProgress = recurring('progress', DateTime(2026, 2, 1))
           .copyWith(doing: true);
-      final today = recurring('today', DateTime(2026, 1, 2));
+      // Due later today: a timed deadline at midnight today is already
+      // overdue by noon, so it would sort with the overdue bucket instead
+      // of exercising the today bucket.
+      final today = recurring('today', DateTime(2026, 1, 2, 18));
       final done = completed(recurring('done', DateTime(2026, 1, 1)), now);
       final entries = focusTasks([today, done, inProgress, overdue], now);
       expect(entries.map((entry) => entry.task.id), [

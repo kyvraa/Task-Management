@@ -13,7 +13,10 @@ import 'package:task_management/presentation/viewmodel/task/task_state.dart';
 
 /// Supplies controlled task updates for BLoC tests.
 class FakeRepository implements TaskRepository {
-  final snapshots = StreamController<List<TaskEntities>>();
+  // Broadcast: tearDown awaits close(), and a single-subscription
+  // controller's close future never completes without a listener, which
+  // hung every test that never dispatched GetTasksEvents.
+  final snapshots = StreamController<List<TaskEntities>>.broadcast();
   DataState<void> result = const DataSuccess<void>(null);
   Object? input;
   int watches = 0;

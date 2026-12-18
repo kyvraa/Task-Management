@@ -14,7 +14,7 @@ int _encodeDate(DateTime value) => value.millisecondsSinceEpoch;
 
 /// Firestore representation of a task document.
 @freezed
-class TaskModels with _$TaskModels {
+abstract class TaskModels with _$TaskModels {
   const TaskModels._();
   const factory TaskModels({
     @Default(false) bool doing,
@@ -73,7 +73,7 @@ class TaskModels with _$TaskModels {
 
 /// Stored title, deadline and recurrence details.
 @freezed
-class TaskModelsData with _$TaskModelsData {
+abstract class TaskModelsData with _$TaskModelsData {
   const TaskModelsData._();
   const factory TaskModelsData({
     @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)

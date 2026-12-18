@@ -1,7 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/entities/task/recurrence.dart';
-import 'package:task_management/domain/entities/task/task_checklist.dart';
 import 'package:task_management/domain/entities/task/task_lifecycle.dart';
 import 'package:task_management/domain/entities/task/task_metadata.dart';
 import 'package:task_management/domain/entities/task/task_schedule.dart';

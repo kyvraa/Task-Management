@@ -112,7 +112,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
               ),
               const SizedBox(height: 4),
               Text(
-                impact.warning!,
+                impact!.warning!,
                 style: DaylineTypography.meta.copyWith(
                   color: DaylineColors.muted,
                 ),
@@ -256,7 +256,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
             else
               DaylineGroupedCard(
                 children: [
-                  for (final id in impact!.dependents)
+                  for (final id in impact.dependents)
                     DaylineGroupedRow(
                       icon: DaylineIcons.arrowRight,
                       title: _taskTitle(id, tasks),

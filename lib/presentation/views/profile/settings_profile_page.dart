@@ -26,7 +26,11 @@ class SettingsProfilePage extends StatelessWidget {
         .toUpperCase();
   }
 
-  String _emailLabel(AccountSessionView session, bool guest) {
+  String _emailLabel(
+    BuildContext context,
+    AccountSessionView session,
+    bool guest,
+  ) {
     if (guest) return context.l10n.notSignedIn;
     return session.label;
   }
@@ -132,7 +136,7 @@ class SettingsProfilePage extends StatelessWidget {
     final session = AccountSessionScope.instance.current!;
     final guest = session.space.uid == null;
     final initials = _initials(session.displayName);
-    final email = _emailLabel(session, guest);
+    final email = _emailLabel(context, session, guest);
     return SettingsPageScaffold(
       title: context.l10n.profile,
       subtitle: context.l10n.yourAccount,

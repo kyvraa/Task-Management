@@ -241,7 +241,7 @@ class _FollowUpSheetState extends State<_FollowUpSheet> {
         const SizedBox(height: 12),
         DaylineTapField(
           label: context.l10n.remindMeAgain,
-          value: _remindAt == null ? null : _dateTimeLabel(_remindAt!),
+          value: _remindAt == null ? null : _dateTimeLabel(context.l10n, _remindAt!),
           hintText: context.l10n.pickTime,
           onTap: _pickReminder,
         ),

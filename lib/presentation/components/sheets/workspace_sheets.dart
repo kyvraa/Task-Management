@@ -648,7 +648,7 @@ Future<void> showImportCompleteSheet(
         DaylineInfoCard(
           title: summary.importedCount == null
               ? context.l10n.tasksImported
-              : context.l10n.tasksImported2((summary.importedCount)),
+              : context.l10n.tasksImported2(summary.importedCount!),
           description: context.l10n.tasksAreAvailableInYourPersonal,
         ),
         if (summary.importedTitles.isNotEmpty) ...[

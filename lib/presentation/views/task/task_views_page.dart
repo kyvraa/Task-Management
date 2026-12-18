@@ -5,12 +5,9 @@ import 'package:task_management/presentation/components/add/add.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/domain/entities/analytics/task_progress.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/entities/task/task_lifecycle.dart';
 import 'package:task_management/domain/entities/task/task_schedule.dart';
 import 'package:task_management/domain/entities/task/task_views.dart';
-import 'package:task_management/presentation/components/sheets/task_sheet_actions.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
 import 'package:task_management/l10n/l10n_extension.dart';
@@ -137,7 +134,7 @@ class UpcomingPage extends StatelessWidget {
                       const CoreSyncBanner(),
                       for (final day in days)
                         CoreSection(
-                          title: _dayTitle(day, today),
+                          title: _dayTitle(context, day, today),
                           child: CoreTaskRows(
                             tasks: groups[day]!,
                             now: now,
@@ -154,12 +151,12 @@ class UpcomingPage extends StatelessWidget {
     );
   }
 
-  String _dayTitle(DateTime day, DateTime today) {
+  String _dayTitle(BuildContext context, DateTime day, DateTime today) {
     final tomorrow = DateTime(today.year, today.month, today.day + 1);
-    if (day == tomorrow) return context.l10n.tomorrow2((formatDayDate(context.l10n, day)).toString());
+    if (day == tomorrow) return context.l10n.tomorrow2(context.l10n.formatDayDate(day));
     final diff = day.difference(today).inDays;
-    if (diff >= 7) return context.l10n.nextWeek((formatShortDate(context.l10n, day)).toString());
-    return formatDayDate(context.l10n, day);
+    if (diff >= 7) return context.l10n.nextWeek(context.l10n.formatShortDate(day));
+    return context.l10n.formatDayDate(day);
   }
 }
 

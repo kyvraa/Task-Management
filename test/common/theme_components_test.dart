@@ -77,7 +77,7 @@ void main() {
     expect(theme.colorScheme.surface, DaylineColors.surface);
     expect(theme.colorScheme.primary, DaylineColors.primary);
     expect(theme.colorScheme.secondary, DaylineColors.accent);
-    expect(theme.fontFamily, 'Space Grotesk');
+    expect(theme.textTheme.bodyMedium?.fontFamily, 'Space Grotesk');
     expect(theme.textTheme.bodyMedium?.fontSize, 14);
     expect(theme.textTheme.bodyMedium?.height, closeTo(19 / 14, 0.0001));
     expect(theme.textTheme.displayLarge?.fontSize, 31);
@@ -89,6 +89,12 @@ void main() {
   testWidgets('core Dayline components render and expose expected copy', (
     tester,
   ) async {
+    // The showcase ListView is taller than the default 800x600 test
+    // viewport, so lower children (banner, avatar, task row, ...) are
+    // never built. Give it room instead of scrolling per assertion.
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('id'),

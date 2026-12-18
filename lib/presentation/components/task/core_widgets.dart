@@ -6,7 +6,6 @@ import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
-import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/entities/task/task_lifecycle.dart';
 import 'package:task_management/domain/entities/task/task_schedule.dart';

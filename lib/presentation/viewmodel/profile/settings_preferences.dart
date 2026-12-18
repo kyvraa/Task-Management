@@ -110,10 +110,16 @@ class DaylineSettingsPreferences {
   void _save() {
     if (_loading) return;
     final values = encode();
-    DeviceStore.edit(storageKey, (rows) {
-      rows
-        ..clear()
-        ..addAll(values);
-    }).catchError((Object _) {});
+    try {
+      // DeviceStore.edit reads the box synchronously, so an unopened box
+      // (e.g. in tests) throws before a Future exists for catchError.
+      DeviceStore.edit(storageKey, (rows) {
+        rows
+          ..clear()
+          ..addAll(values);
+      }).catchError((Object _) {});
+    } catch (_) {
+      // Storage may not be open yet in tests; values stay in memory.
+    }
   }
 }

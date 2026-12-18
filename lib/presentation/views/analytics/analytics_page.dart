@@ -14,6 +14,7 @@ import 'package:task_management/presentation/viewmodel/projects/controller.dart'
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
 import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:task_management/domain/entities/task/task_schedule.dart';
 
 /// Displays personal analytics derived from live task snapshots.
 ///
@@ -57,7 +58,6 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
                   CoreSyncBanner(),
-                  ActivityCard(),
                   CoreEmptyState(
                     title: context.l10n.noInsightsDataYet,
                     description:
@@ -82,10 +82,6 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
                 const CoreSyncBanner(),
-                const Padding(
-                  padding: EdgeInsets.only(bottom: 12),
-                  child: ActivityCard(),
-                ),
                 Wrap(
                   spacing: 8,
                   runSpacing: 4,

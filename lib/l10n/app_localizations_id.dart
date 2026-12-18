@@ -1,10 +1,10 @@
+// ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
 
-/// The translations for id.
+/// The translations for Indonesian (`id`).
 class AppLocalizationsId extends AppLocalizations {
   AppLocalizationsId([String locale = 'id']) : super(locale);
 
@@ -13,17 +13,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String acceptedBy(String value) {
-    return 'Diterima oleh ${value}';
+    return 'Diterima oleh $value';
   }
 
   @override
   String get access => 'Akses';
 
   @override
-  String get accessAppliesOnceInviteIsAccepted => 'Akses berlaku setelah undangan diterima';
+  String get accessAppliesOnceInviteIsAccepted =>
+      'Akses berlaku setelah undangan diterima';
 
   @override
-  String get accessibleWorkspaceTasksWillAppearHere => 'Task workspace yang bisa diakses akan muncul di sini untuk ditugaskan.';
+  String get accessibleWorkspaceTasksWillAppearHere =>
+      'Task workspace yang bisa diakses akan muncul di sini untuk ditugaskan.';
 
   @override
   String get account => 'Akun';
@@ -92,24 +94,33 @@ class AppLocalizationsId extends AppLocalizations {
   String get activateWorkspace => 'Aktifkan workspace';
 
   @override
-  String get activateWorkspaceOnMembersPageTo => 'Aktifkan workspace di halaman anggota untuk membuka project.';
+  String get activateWorkspaceOnMembersPageTo =>
+      'Aktifkan workspace di halaman anggota untuk membuka project.';
 
   @override
   String get active => 'Aktif';
 
   @override
-  String activeBlockedOverdueDone(String value, String value2, String value3, String value4, String value5) {
-    return '${value} · ${value2} aktif · ${value3} tertahan · ${value4} lewat tenggat · ${value5} selesai';
+  String activeBlockedOverdueDone(String value, String value2, String value3,
+      String value4, String value5) {
+    return '$value · $value2 aktif · $value3 tertahan · $value4 lewat tenggat · $value5 selesai';
   }
 
   @override
   String activeDone(String value, String value2) {
-    return '${value} aktif · ${value2} selesai';
+    return '$value aktif · $value2 selesai';
   }
 
   @override
-  String activeInProgressBlockedOverdueDone(String value, String value2, String value3, String value4, String value5, String value6, String value7) {
-    return '${value} · ${value2} aktif · ${value3} dikerjakan · ${value4} tertahan · ${value5} lewat tenggat · ${value6} selesai · ${value7} dibatalkan';
+  String activeInProgressBlockedOverdueDone(
+      String value,
+      String value2,
+      String value3,
+      String value4,
+      String value5,
+      String value6,
+      String value7) {
+    return '$value · $value2 aktif · $value3 dikerjakan · $value4 tertahan · $value5 lewat tenggat · $value6 selesai · $value7 dibatalkan';
   }
 
   @override
@@ -123,7 +134,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String activeUntil(String date) {
-    return 'Aktif sampai ${date}';
+    return 'Aktif sampai $date';
   }
 
   @override
@@ -136,7 +147,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get add => 'Tambah';
 
   @override
-  String get addNewTaskOrPlanOne => 'Tambahkan task baru atau rencanakan task dari Inbox. Cukup tulis judulnya, atur tanggalnya nanti.';
+  String get addNewTaskOrPlanOne =>
+      'Tambahkan task baru atau rencanakan task dari Inbox. Cukup tulis judulnya, atur tanggalnya nanti.';
 
   @override
   String get addPrerequisite => 'Tambah prasyarat';
@@ -148,10 +160,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get addTaskForToday => 'Tambah task untuk hari ini';
 
   @override
-  String get addTasksAndPickThisProject => 'Tambahkan task dan pilih project ini untuk memulai.';
+  String get addTasksAndPickThisProject =>
+      'Tambahkan task dan pilih project ini untuk memulai.';
 
   @override
-  String get addTasksToSeeCompletionAnd => 'Tambahkan task untuk melihat ringkasan penyelesaian dan rentetan.';
+  String get addTasksToSeeCompletionAnd =>
+      'Tambahkan task untuk melihat ringkasan penyelesaian dan rentetan.';
 
   @override
   String get addWorkspaceComment => 'Tambah komentar workspace';
@@ -170,7 +184,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String allTasks(String count) {
-    return 'Semua task · ${count}';
+    return 'Semua task · $count';
   }
 
   @override
@@ -198,12 +212,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get assignTo => 'Tugaskan ke';
 
   @override
-  String assignedActiveUnassignedWorkspaceDirectoryOrder(String value, String value2, String value3) {
-    return '${value} ditugaskan · ${value2} aktif · ${value3} belum ditugaskan. Urutan direktori workspace, bukan peringkat.';
+  String assignedActiveUnassignedWorkspaceDirectoryOrder(
+      String value, String value2, String value3) {
+    return '$value ditugaskan · $value2 aktif · $value3 belum ditugaskan. Urutan direktori workspace, bukan peringkat.';
   }
 
   @override
-  String get assignedTasksAndWatchedItemsWill => 'Task yang ditugaskan dan item yang dipantau akan dialihkan ke anggota lain yang tersisa.';
+  String get assignedTasksAndWatchedItemsWill =>
+      'Task yang ditugaskan dan item yang dipantau akan dialihkan ke anggota lain yang tersisa.';
 
   @override
   String get assignee => 'Penanggung jawab';
@@ -212,11 +228,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get assignmentAndWatchers => 'Penugasan & pengawas';
 
   @override
-  String get assignmentIsAvailableInWorkspace => 'Penugasan tersedia di workspace.';
+  String get assignmentIsAvailableInWorkspace =>
+      'Penugasan tersedia di workspace.';
 
   @override
   String at(String value) {
-    return 'Jam ${value}';
+    return 'Jam $value';
   }
 
   @override
@@ -287,7 +304,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String cancelled2(String value, String title) {
-    return '${value} membatalkan ${title}';
+    return '$value membatalkan $title';
   }
 
   @override
@@ -304,7 +321,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String changeRole2(String name) {
-    return 'Ubah role ${name}';
+    return 'Ubah role $name';
   }
 
   @override
@@ -312,7 +329,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String changesApplyToProject(String name) {
-    return 'Perubahan berlaku untuk project ${name}';
+    return 'Perubahan berlaku untuk project $name';
   }
 
   @override
@@ -322,10 +339,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get changesPending => 'Perubahan menunggu';
 
   @override
-  String get changesToThisProjectWillAppear => 'Perubahan project ini akan muncul di sini.';
+  String get changesToThisProjectWillAppear =>
+      'Perubahan project ini akan muncul di sini.';
 
   @override
-  String get checkOffFinishedWorkAndSchedule => 'Centang pekerjaan yang selesai dan jadwalkan pengingat untuk hal yang perlu ditindaklanjuti';
+  String get checkOffFinishedWorkAndSchedule =>
+      'Centang pekerjaan yang selesai dan jadwalkan pengingat untuk hal yang perlu ditindaklanjuti';
 
   @override
   String get checkYourEmail => 'Cek email';
@@ -335,22 +354,24 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String checklistItems(String value, String count, String name) {
-    return '${value} · ${count} checklist${name}';
+    return '$value · $count checklist$name';
   }
 
   @override
   String checklistOf(String value, String value2) {
-    return 'Checklist · ${value} dari ${value2}';
+    return 'Checklist · $value dari $value2';
   }
 
   @override
   String get choiceSavedOnThisDevice => 'Pilihan tersimpan di perangkat.';
 
   @override
-  String get chooseAppLanguageNamesAreShown => 'Pilih bahasa aplikasi. Nama ditampilkan dalam bahasa aslinya.';
+  String get chooseAppLanguageNamesAreShown =>
+      'Pilih bahasa aplikasi. Nama ditampilkan dalam bahasa aslinya.';
 
   @override
-  String get chooseNewOwnerOwnedProjectsAnd => 'Pilih pemilik baru. Project yang dimiliki dan task yang ditugaskan akan dialihkan.';
+  String get chooseNewOwnerOwnedProjectsAnd =>
+      'Pilih pemilik baru. Project yang dimiliki dan task yang ditugaskan akan dialihkan.';
 
   @override
   String get chooseYourDataDownloadFormat => 'Pilih format unduhan data kamu.';
@@ -384,7 +405,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String commentOn(String title) {
-    return 'Komentari ${title}';
+    return 'Komentari $title';
   }
 
   @override
@@ -394,11 +415,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get commentsAndAttachments => 'Komentar & lampiran';
 
   @override
-  String get commentsAndAttachmentsFollowWorkspaceAnd => 'Komentar dan lampiran mengikuti akses workspace dan project.';
+  String get commentsAndAttachmentsFollowWorkspaceAnd =>
+      'Komentar dan lampiran mengikuti akses workspace dan project.';
 
   @override
   String commentsOn(String title) {
-    return 'Komentar di ${title}';
+    return 'Komentar di $title';
   }
 
   @override
@@ -406,7 +428,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String complete(String title) {
-    return 'Selesaikan ${title}';
+    return 'Selesaikan $title';
   }
 
   @override
@@ -414,20 +436,23 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String completed(String value, String title) {
-    return '${value} menyelesaikan ${title}';
+    return '$value menyelesaikan $title';
   }
 
   @override
-  String get completingThisTaskWillWarnAbout => 'Menyelesaikan task ini akan memberi peringatan tentang task turunan yang belum selesai. Dependency melingkar ditolak.';
+  String get completingThisTaskWillWarnAbout =>
+      'Menyelesaikan task ini akan memberi peringatan tentang task turunan yang belum selesai. Dependency melingkar ditolak.';
 
   @override
-  String get completionAndStreakSummary => 'Ringkasan penyelesaian dan rentetan';
+  String get completionAndStreakSummary =>
+      'Ringkasan penyelesaian dan rentetan';
 
   @override
   String get completionRate => 'Tingkat penyelesaian';
 
   @override
-  String get completionUsesRecordedCompletionTimeNot => 'Penyelesaian memakai waktu selesai yang tercatat, bukan hari rencana. Task lama tanpa waktu selesai dihitung tanpa tanggal dan tidak masuk grafik atau rentetan. Rentetan adalah jumlah hari lokal berurutan dengan setidaknya satu penyelesaian tercatat dan bisa berakhir hari ini atau kemarin. Ini total pribadi; tidak ada peringkat anggota.';
+  String get completionUsesRecordedCompletionTimeNot =>
+      'Penyelesaian memakai waktu selesai yang tercatat, bukan hari rencana. Task lama tanpa waktu selesai dihitung tanpa tanggal dan tidak masuk grafik atau rentetan. Rentetan adalah jumlah hari lokal berurutan dengan setidaknya satu penyelesaian tercatat dan bisa berakhir hari ini atau kemarin. Ini total pribadi; tidak ada peringkat anggota.';
 
   @override
   String get connectedDevices => 'Perangkat terhubung';
@@ -436,10 +461,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get connectionLost => 'Koneksi terputus';
 
   @override
-  String get connectionLostUnsyncedTasksStaySaved => 'Koneksi terputus. Task yang belum tersinkron tetap tersimpan di perangkat ini.';
+  String get connectionLostUnsyncedTasksStaySaved =>
+      'Koneksi terputus. Task yang belum tersinkron tetap tersimpan di perangkat ini.';
 
   @override
-  String get consecutiveLocalDaysWithAtLeast => 'Hari lokal berurutan dengan setidaknya satu penyelesaian tercatat. Penyelesaian lama tanpa tanggal tidak menambah rentetan.';
+  String get consecutiveLocalDaysWithAtLeast =>
+      'Hari lokal berurutan dengan setidaknya satu penyelesaian tercatat. Penyelesaian lama tanpa tanggal tidak menambah rentetan.';
 
   @override
   String get contactSupport => 'Hubungi dukungan';
@@ -457,7 +484,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get copySummary => 'Salin ringkasan';
 
   @override
-  String get copyThisSummaryAndSendIt => 'Salin ringkasan ini lalu kirim ke dukungan beserta tangkapan layar. Balasan 1–2 hari kerja.';
+  String get copyThisSummaryAndSendIt =>
+      'Salin ringkasan ini lalu kirim ke dukungan beserta tangkapan layar. Balasan 1–2 hari kerja.';
 
   @override
   String get couldNotAcceptInvite => 'Tidak bisa menerima undangan';
@@ -478,19 +506,23 @@ class AppLocalizationsId extends AppLocalizations {
   String get couldNotSaveActivity => 'Tidak bisa menyimpan aktivitas';
 
   @override
-  String get couldNotSaveCollaborationChanges => 'Tidak bisa menyimpan perubahan kolaborasi';
+  String get couldNotSaveCollaborationChanges =>
+      'Tidak bisa menyimpan perubahan kolaborasi';
 
   @override
-  String get couldNotSavePlanningChanges => 'Tidak bisa menyimpan perubahan perencanaan';
+  String get couldNotSavePlanningChanges =>
+      'Tidak bisa menyimpan perubahan perencanaan';
 
   @override
-  String get couldNotSyncTasksCheckYour => 'Tidak bisa menyinkronkan task. Periksa koneksimu dan coba lagi.';
+  String get couldNotSyncTasksCheckYour =>
+      'Tidak bisa menyinkronkan task. Periksa koneksimu dan coba lagi.';
 
   @override
   String get couldnTChangeTaskStatus => 'Tidak dapat mengubah status task.';
 
   @override
-  String get couldnTCheckEmailStatusTry => 'Gagal memeriksa status email. Coba lagi.';
+  String get couldnTCheckEmailStatusTry =>
+      'Gagal memeriksa status email. Coba lagi.';
 
   @override
   String get couldnTCompleteTask => 'Tidak dapat menyelesaikan task.';
@@ -499,16 +531,20 @@ class AppLocalizationsId extends AppLocalizations {
   String get couldnTCreateAccountTryAgain => 'Gagal membuat akun. Coba lagi.';
 
   @override
-  String get couldnTDeleteAccountTryAgain => 'Tidak bisa menghapus akun. Coba lagi.';
+  String get couldnTDeleteAccountTryAgain =>
+      'Tidak bisa menghapus akun. Coba lagi.';
 
   @override
-  String get couldnTDeleteLocalDataTry => 'Tidak bisa menghapus data lokal. Coba lagi.';
+  String get couldnTDeleteLocalDataTry =>
+      'Tidak bisa menghapus data lokal. Coba lagi.';
 
   @override
-  String get couldnTFinishCheckYourConnection => 'Tidak bisa menyelesaikan. Periksa koneksi dan akses akun, lalu coba lagi.';
+  String get couldnTFinishCheckYourConnection =>
+      'Tidak bisa menyelesaikan. Periksa koneksi dan akses akun, lalu coba lagi.';
 
   @override
-  String get couldnTImportCheckYourConnection => 'Tidak bisa mengimpor. Periksa koneksi dan akses akun, lalu coba lagi.';
+  String get couldnTImportCheckYourConnection =>
+      'Tidak bisa mengimpor. Periksa koneksi dan akses akun, lalu coba lagi.';
 
   @override
   String get couldnTLoadFocus => 'Gagal memuat focus';
@@ -538,13 +574,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get couldnTMoveTaskToTrash => 'Tidak bisa memindahkan task ke Sampah';
 
   @override
-  String get couldnTProcessRequestTryAgain => 'Gagal memproses permintaan. Coba lagi.';
+  String get couldnTProcessRequestTryAgain =>
+      'Gagal memproses permintaan. Coba lagi.';
 
   @override
-  String get couldnTResendLinkTryAgain => 'Gagal mengirim ulang tautan. Coba lagi.';
+  String get couldnTResendLinkTryAgain =>
+      'Gagal mengirim ulang tautan. Coba lagi.';
 
   @override
-  String get couldnTResendVerificationEmailTry => 'Gagal mengirim ulang email verifikasi. Coba lagi.';
+  String get couldnTResendVerificationEmailTry =>
+      'Gagal mengirim ulang email verifikasi. Coba lagi.';
 
   @override
   String get couldnTSaveLanguageChoice => 'Gagal menyimpan pilihan bahasa.';
@@ -553,7 +592,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get couldnTSaveNameTryAgain => 'Tidak bisa menyimpan nama. Coba lagi.';
 
   @override
-  String get couldnTSendResetLinkTry => 'Gagal mengirim tautan reset. Coba lagi.';
+  String get couldnTSendResetLinkTry =>
+      'Gagal mengirim tautan reset. Coba lagi.';
 
   @override
   String get couldnTSignOutTryAgain => 'Tidak bisa keluar. Coba lagi.';
@@ -568,13 +608,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get createAccount => 'Buat akun';
 
   @override
-  String get createAccountToSyncAsGuest => 'Buat akun untuk sinkronisasi. Sebagai guest, task disimpan di perangkat ini dan bisa dipilih untuk diimpor setelah masuk.';
+  String get createAccountToSyncAsGuest =>
+      'Buat akun untuk sinkronisasi. Sebagai guest, task disimpan di perangkat ini dan bisa dipilih untuk diimpor setelah masuk.';
 
   @override
   String get createFromTemplate => 'Buat dari template';
 
   @override
-  String get createMilestonesToGroupTasksAround => 'Buat milestone untuk mengelompokkan task di sekitar target tanggal.';
+  String get createMilestonesToGroupTasksAround =>
+      'Buat milestone untuk mengelompokkan task di sekitar target tanggal.';
 
   @override
   String get createPassword => 'Buat kata sandi';
@@ -583,20 +625,23 @@ class AppLocalizationsId extends AppLocalizations {
   String get createProject => 'Buat project';
 
   @override
-  String get createProjectToGroupYourPersonal => 'Buat project untuk mengelompokkan task pribadimu.';
+  String get createProjectToGroupYourPersonal =>
+      'Buat project untuk mengelompokkan task pribadimu.';
 
   @override
-  String get createTaskFirstBeforeSavingTemplate => 'Buat task terlebih dahulu sebelum menyimpan template.';
+  String get createTaskFirstBeforeSavingTemplate =>
+      'Buat task terlebih dahulu sebelum menyimpan template.';
 
   @override
-  String get createTasksToSetUpMilestones => 'Buat task untuk mengatur milestone dan dependency.';
+  String get createTasksToSetUpMilestones =>
+      'Buat task untuk mengatur milestone dan dependency.';
 
   @override
   String get created => 'Dibuat';
 
   @override
   String currentRole(String value) {
-    return 'Role saat ini ${value}';
+    return 'Role saat ini $value';
   }
 
   @override
@@ -615,27 +660,33 @@ class AppLocalizationsId extends AppLocalizations {
   String get data => 'Data';
 
   @override
-  String get dateChangesOnBlockingTasksAre => 'Perubahan tanggal pada task penghambat ditinjau sebelum jadwal lain ikut berubah.';
+  String get dateChangesOnBlockingTasksAre =>
+      'Perubahan tanggal pada task penghambat ditinjau sebelum jadwal lain ikut berubah.';
 
   @override
-  String get dateOnlyRemindersUseFixedUtc => 'Pengingat date-only memakai offset UTC tetap.';
+  String get dateOnlyRemindersUseFixedUtc =>
+      'Pengingat date-only memakai offset UTC tetap.';
 
   @override
-  String get dateOnlyRemindersUseThisDevice => 'Pengingat date-only memakai zona waktu perangkat ini.';
+  String get dateOnlyRemindersUseThisDevice =>
+      'Pengingat date-only memakai zona waktu perangkat ini.';
 
   @override
-  String get datesFollowStartDateProgressAnd => 'Tanggal mengikuti tanggal mulai. Progres dan histori dimulai dari awal.';
+  String get datesFollowStartDateProgressAnd =>
+      'Tanggal mengikuti tanggal mulai. Progres dan histori dimulai dari awal.';
 
   @override
   String dayline100PlatformTopic(String name, String title) {
-    return 'Dayline 1.0.0\nPlatform: ${name}\nTopik: ${title}\nJelaskan masalah dan langkah reproduksinya di sini.';
+    return 'Dayline 1.0.0\nPlatform: $name\nTopik: $title\nJelaskan masalah dan langkah reproduksinya di sini.';
   }
 
   @override
-  String get daylineCanRemindYouBeforePlan => 'Dayline bisa mengingatkanmu sebelum rencana, sebelum tenggat, atau pada jam tertentu. Jam tenang bisa diatur nanti.';
+  String get daylineCanRemindYouBeforePlan =>
+      'Dayline bisa mengingatkanmu sebelum rencana, sebelum tenggat, atau pada jam tertentu. Jam tenang bisa diatur nanti.';
 
   @override
-  String get daylineClearPlansLighterDays => 'Dayline · Rencana yang jelas, hari yang ringan.';
+  String get daylineClearPlansLighterDays =>
+      'Dayline · Rencana yang jelas, hari yang ringan.';
 
   @override
   String get daylineReminders => 'Pengingat Dayline';
@@ -645,11 +696,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String daysInRow(int value) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       value,
-      other: '${value} hari beruntun',
       locale: localeName,
+      other: '$value hari beruntun',
     );
+    return '$_temp0';
   }
 
   @override
@@ -657,7 +709,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String deadline2(String date) {
-    return 'Tenggat · ${date}';
+    return 'Tenggat · $date';
   }
 
   @override
@@ -674,7 +726,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String deleteAllMembersLoseAccessData(String value) {
-    return 'Hapus ${value}? Semua anggota kehilangan akses. Data tetap tersimpan untuk pembersihan administratif. Task pribadi tetap aman.';
+    return 'Hapus $value? Semua anggota kehilangan akses. Data tetap tersimpan untuk pembersihan administratif. Task pribadi tetap aman.';
   }
 
   @override
@@ -684,17 +736,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get deleteLocalData2 => 'Hapus data lokal?';
 
   @override
-  String get dependenciesWorkloadAndTeamReports => 'Dependency, beban kerja, dan laporan tim';
+  String get dependenciesWorkloadAndTeamReports =>
+      'Dependency, beban kerja, dan laporan tim';
 
   @override
-  String get dependenciesWorkloadAndTeamReports2 => 'Dependensi, beban kerja, dan laporan tim';
+  String get dependenciesWorkloadAndTeamReports2 =>
+      'Dependensi, beban kerja, dan laporan tim';
 
   @override
   String get dependency => 'Dependensi';
 
   @override
   String dependencyAffects(String count, String names) {
-    return 'Mengubah task ini berdampak pada ${count} task turunan: ${names}.';
+    return 'Mengubah task ini berdampak pada $count task turunan: $names.';
   }
 
   @override
@@ -702,12 +756,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String dependencyImpact2(String value) {
-    return 'Dampak ketergantungan: ${value}';
+    return 'Dampak ketergantungan: $value';
   }
 
   @override
   String dependencyWaiting(String count, String names) {
-    return 'Menunggu ${count} prasyarat yang belum selesai: ${names}.';
+    return 'Menunggu $count prasyarat yang belum selesai: $names.';
   }
 
   @override
@@ -726,13 +780,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get deviceCalendar => 'Kalender perangkat';
 
   @override
-  String get deviceEventsAreShownInCalendar => 'Acara perangkat ditampilkan di agenda Kalender';
+  String get deviceEventsAreShownInCalendar =>
+      'Acara perangkat ditampilkan di agenda Kalender';
 
   @override
   String get deviceSession => 'Sesi perangkat';
 
   @override
-  String get displayAndNotificationChoicesFollowThis => 'Pilihan tampilan dan notifikasi mengikuti perangkat ini.';
+  String get displayAndNotificationChoicesFollowThis =>
+      'Pilihan tampilan dan notifikasi mengikuti perangkat ini.';
 
   @override
   String get displayName => 'Nama tampilan';
@@ -751,17 +807,18 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String done2(String date) {
-    return 'Selesai ${date}';
+    return 'Selesai $date';
   }
 
   @override
   String done3(String date, String value) {
-    return 'Selesai ${date}${value}';
+    return 'Selesai $date$value';
   }
 
   @override
-  String doneActiveOverdueCancelled(String value, String value2, String value3, String value4, String value5) {
-    return '${value}/${value2} selesai · ${value3} aktif · ${value4} terlambat · ${value5} dibatalkan';
+  String doneActiveOverdueCancelled(String value, String value2, String value3,
+      String value4, String value5) {
+    return '$value/$value2 selesai · $value3 aktif · $value4 terlambat · $value5 dibatalkan';
   }
 
   @override
@@ -775,17 +832,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String due(String date) {
-    return 'Tenggat ${date}';
+    return 'Tenggat $date';
   }
 
   @override
   String due2(String date, String date2) {
-    return 'Tenggat ${date} · ${date2}';
+    return 'Tenggat $date · $date2';
   }
 
   @override
   String due3(String value, String date, String value2) {
-    return '${value} · Tenggat ${date}${value2}';
+    return '$value · Tenggat $date$value2';
   }
 
   @override
@@ -817,7 +874,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String ends(String date) {
-    return 'Berakhir ${date}';
+    return 'Berakhir $date';
   }
 
   @override
@@ -827,7 +884,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get enterValidEmail => 'Masukkan email yang valid';
 
   @override
-  String get enterYourAccountEmailToRequest => 'Masukkan email akunmu untuk meminta tautan reset';
+  String get enterYourAccountEmailToRequest =>
+      'Masukkan email akunmu untuk meminta tautan reset';
 
   @override
   String get enterYourPassword => 'Masukkan kata sandi';
@@ -843,7 +901,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String everyDay2(String value) {
-    return '${value} setiap hari';
+    return '$value setiap hari';
   }
 
   @override
@@ -856,18 +914,20 @@ class AppLocalizationsId extends AppLocalizations {
   String get expired => 'Kedaluwarsa';
 
   @override
-  String get explicitMemberUidsCommaSeparated => 'UID anggota eksplisit (dipisahkan koma)';
+  String get explicitMemberUidsCommaSeparated =>
+      'UID anggota eksplisit (dipisahkan koma)';
 
   @override
   String get exportData => 'Ekspor data';
 
   @override
   String exportedTasksCopiedToClipboard(String value, String count) {
-    return 'Ekspor ${value} ${count} task disalin ke clipboard';
+    return 'Ekspor $value $count task disalin ke clipboard';
   }
 
   @override
-  String get fillInProjectOrTaskFor => 'Isi project atau task untuk akses terbatas.';
+  String get fillInProjectOrTaskFor =>
+      'Isi project atau task untuk akses terbatas.';
 
   @override
   String get filterAndSort => 'Filter & urutkan';
@@ -910,7 +970,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String followUpSavedFor(String value) {
-    return 'Follow-up disimpan untuk ${value}';
+    return 'Follow-up disimpan untuk $value';
   }
 
   @override
@@ -932,10 +992,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get getStarted => 'Mulai';
 
   @override
-  String get googleSignInIsWaitingOn => 'Masuk dengan Google menunggu konfigurasi OAuth.';
+  String get googleSignInIsWaitingOn =>
+      'Masuk dengan Google menunggu konfigurasi OAuth.';
 
   @override
-  String get groupTasksIntoProjectsToSee => 'Kelompokkan task ke project untuk melihat rinciannya.';
+  String get groupTasksIntoProjectsToSee =>
+      'Kelompokkan task ke project untuk melihat rinciannya.';
 
   @override
   String get guest => 'Tamu';
@@ -944,16 +1006,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get guestDeviceOnly => 'Guest · perangkat ini saja';
 
   @override
-  String get guestModeKeepsTasksOnThis => 'Mode guest menyimpan task di perangkat ini saja.';
+  String get guestModeKeepsTasksOnThis =>
+      'Mode guest menyimpan task di perangkat ini saja.';
 
   @override
-  String get guestModeKeepsTasksOnThis2 => 'Mode guest menyimpan task di perangkat ini. Masuk untuk sinkronisasi dan workspace.';
+  String get guestModeKeepsTasksOnThis2 =>
+      'Mode guest menyimpan task di perangkat ini. Masuk untuk sinkronisasi dan workspace.';
 
   @override
   String get guestTasksOnThisDevice => 'Task guest di perangkat ini';
 
   @override
-  String get guestTasksOnThisDeviceWill => 'Task guest di perangkat ini akan dihapus. Task akun dan workspace tidak ikut terhapus.';
+  String get guestTasksOnThisDeviceWill =>
+      'Task guest di perangkat ini akan dihapus. Task akun dan workspace tidak ikut terhapus.';
 
   @override
   String get guide => 'Panduan';
@@ -977,21 +1042,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get history => 'Riwayat';
 
   @override
-  String get historyCompletionAndArchiveStatusAren => 'Riwayat, penyelesaian, dan status arsip tidak ikut disalin.';
+  String get historyCompletionAndArchiveStatusAren =>
+      'Riwayat, penyelesaian, dan status arsip tidak ikut disalin.';
 
   @override
-  String get historyIsAppendOnlyPrivateProject => 'Riwayat hanya bisa ditambah. Aktivitas project privat hanya terlihat oleh anggota yang punya akses.';
+  String get historyIsAppendOnlyPrivateProject =>
+      'Riwayat hanya bisa ditambah. Aktivitas project privat hanya terlihat oleh anggota yang punya akses.';
 
   @override
   String get identity => 'Identitas';
 
   @override
   String identity2(String value) {
-    return 'Identitas ${value}';
+    return 'Identitas $value';
   }
 
   @override
-  String get ifThatEmailIsRegisteredReset => 'Jika email itu terdaftar, tautan reset akan dikirim. Periksa kotak masuk atau folder spam.';
+  String get ifThatEmailIsRegisteredReset =>
+      'Jika email itu terdaftar, tautan reset akan dikirim. Periksa kotak masuk atau folder spam.';
 
   @override
   String get importComplete => 'Impor selesai';
@@ -1016,7 +1084,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String inTrash(String value) {
-    return '${value} · Di sampah';
+    return '$value · Di sampah';
   }
 
   @override
@@ -1026,7 +1094,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get inbox => 'Kotak Masuk';
 
   @override
-  String get inboxHoldsTasksWithoutDatesPlan => 'Inbox menampung task tanpa tanggal. Rencanakan task dengan tanggal atau tenggat, lalu ikuti progresnya di hari ini dan Insights.';
+  String get inboxHoldsTasksWithoutDatesPlan =>
+      'Inbox menampung task tanpa tanggal. Rencanakan task dengan tanggal atau tenggat, lalu ikuti progresnya di hari ini dan Insights.';
 
   @override
   String get inboxIsEmpty => 'Inbox kosong';
@@ -1042,7 +1111,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String initials(String value) {
-    return 'Inisial ${value}';
+    return 'Inisial $value';
   }
 
   @override
@@ -1055,20 +1124,23 @@ class AppLocalizationsId extends AppLocalizations {
   String get inviteMembers => 'Undang anggota';
 
   @override
-  String get inviteMembersToSeeWorkload => 'Undang anggota untuk melihat beban kerja.';
+  String get inviteMembersToSeeWorkload =>
+      'Undang anggota untuk melihat beban kerja.';
 
   @override
-  String get inviteMembersToStartCollaborating => 'Undang anggota untuk mulai berkolaborasi.';
+  String get inviteMembersToStartCollaborating =>
+      'Undang anggota untuk mulai berkolaborasi.';
 
   @override
   String get inviteSent => 'Undangan dikirim';
 
   @override
-  String get invitesCanBeScopedToWorkspace => 'Undangan bisa dibatasi untuk workspace, satu project, atau satu task dan bisa dicabut sebelum dipakai.';
+  String get invitesCanBeScopedToWorkspace =>
+      'Undangan bisa dibatasi untuk workspace, satu project, atau satu task dan bisa dicabut sebelum dipakai.';
 
   @override
   String isBusiest(String name) {
-    return '${name} paling padat';
+    return '$name paling padat';
   }
 
   @override
@@ -1094,7 +1166,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String leadMembers(String value, String name, String count) {
-    return '${value} · Lead ${name} · ${count} anggota';
+    return '$value · Lead $name · $count anggota';
   }
 
   @override
@@ -1107,11 +1179,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get leaveWithHandover => 'Keluar dengan serah terima';
 
   @override
-  String get leaveWorkspaceWithHandover => 'Keluar workspace dengan serah terima';
+  String get leaveWorkspaceWithHandover =>
+      'Keluar workspace dengan serah terima';
 
   @override
   String leaveYouLoseAccessTasksStay(String value) {
-    return 'Keluar dari ${value}? Kamu kehilangan akses. Task tetap ada untuk anggota lain. Task pribadi tetap aman.';
+    return 'Keluar dari $value? Kamu kehilangan akses. Task tetap ada untuk anggota lain. Task pribadi tetap aman.';
   }
 
   @override
@@ -1122,7 +1195,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String linkLinkOnlyIdentifiesProjectIt(String value, String value2) {
-    return '${value}?link=${value2}\n\nTautan hanya menandai project. Tautan tidak pernah memberi akses ke project privat; penerima tetap membutuhkan keanggotaan workspace atau izin project eksplisit.';
+    return '$value?link=$value2\n\nTautan hanya menandai project. Tautan tidak pernah memberi akses ke project privat; penerima tetap membutuhkan keanggotaan workspace atau izin project eksplisit.';
   }
 
   @override
@@ -1148,12 +1221,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String markItDoneAnyway(String value) {
-    return '${value}\n\nTetap tandai selesai?';
+    return '$value\n\nTetap tandai selesai?';
   }
 
   @override
   String markedBlocked(String value, String title) {
-    return '${value} menandai ${title} tertahan';
+    return '$value menandai $title tertahan';
   }
 
   @override
@@ -1163,26 +1236,30 @@ class AppLocalizationsId extends AppLocalizations {
   String get member => 'Anggota';
 
   @override
-  String get memberProjectAndInviteChangesAppear => 'Perubahan anggota, project, dan undangan tampil di sini.';
+  String get memberProjectAndInviteChangesAppear =>
+      'Perubahan anggota, project, dan undangan tampil di sini.';
 
   @override
-  String membersActiveTasksSharedProjects(String value, String count, String value2, String count2) {
-    return '${value} · ${count} anggota · ${value2} task aktif · ${count2} project bersama';
+  String membersActiveTasksSharedProjects(
+      String value, String count, String value2, String count2) {
+    return '$value · $count anggota · $value2 task aktif · $count2 project bersama';
   }
 
   @override
   String get membersAndAccess => 'Anggota & akses';
 
   @override
-  String get mentionMemberUidsCommaSeparated => 'UID anggota yang disebut (dipisahkan koma)';
+  String get mentionMemberUidsCommaSeparated =>
+      'UID anggota yang disebut (dipisahkan koma)';
 
   @override
   String mentions(String name) {
-    return 'Sebutan: ${name}';
+    return 'Sebutan: $name';
   }
 
   @override
-  String get mentionsAreFilteredToUsersWith => 'Mention difilter hanya untuk pengguna yang punya akses.';
+  String get mentionsAreFilteredToUsersWith =>
+      'Mention difilter hanya untuk pengguna yang punya akses.';
 
   @override
   String get menu => 'Menu';
@@ -1200,14 +1277,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get milestonesAndPlanning => 'Milestone & perencanaan';
 
   @override
-  String get milestonesAreSharedInThisWorkspace => 'Milestone dibagikan di dalam workspace ini dan mengikuti akses project.';
+  String get milestonesAreSharedInThisWorkspace =>
+      'Milestone dibagikan di dalam workspace ini dan mengikuti akses project.';
 
   @override
-  String get milestonesDependenciesWorkloadAndTeamReports => 'Milestone, dependency, beban kerja, dan laporan tim tersedia di dalam workspace. Task pribadi tetap pribadi.';
+  String get milestonesDependenciesWorkloadAndTeamReports =>
+      'Milestone, dependency, beban kerja, dan laporan tim tersedia di dalam workspace. Task pribadi tetap pribadi.';
 
   @override
   String minute(String value) {
-    return 'Menit ${value}';
+    return 'Menit $value';
   }
 
   @override
@@ -1224,7 +1303,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String moveFromPersonalToAllCurrent(String value) {
-    return 'Pindahkan dari Personal ke ${value}? Semua anggota sekarang dan nanti bisa membaca, mengubah, dan membuang task ini. Task keluar dari daftar pribadimu.';
+    return 'Pindahkan dari Personal ke $value? Semua anggota sekarang dan nanti bisa membaca, mengubah, dan membuang task ini. Task keluar dari daftar pribadimu.';
   }
 
   @override
@@ -1265,7 +1344,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String newLabel(String value, String count) {
-    return '${value}, ${count} baru';
+    return '$value, $count baru';
   }
 
   @override
@@ -1300,7 +1379,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String nextWeek(String date) {
-    return 'Minggu depan · ${date}';
+    return 'Minggu depan · $date';
   }
 
   @override
@@ -1316,7 +1395,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get noDate => 'Tanpa tanggal';
 
   @override
-  String get noDependencyImpactOnThisTask => 'Tidak ada dampak dependency pada task ini.';
+  String get noDependencyImpactOnThisTask =>
+      'Tidak ada dampak dependency pada task ini.';
 
   @override
   String get noHistoryYet => 'Belum ada riwayat';
@@ -1346,13 +1426,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get noMilestonesYet => 'Belum ada milestone';
 
   @override
-  String get noNewGuestTasksToImport => 'Tidak ada task guest baru untuk diimpor';
+  String get noNewGuestTasksToImport =>
+      'Tidak ada task guest baru untuk diimpor';
 
   @override
   String get noOtherTasksAreAffected => 'Tidak ada task lain yang terdampak';
 
   @override
-  String get noPlansOrDeadlinesThisWeek => 'Belum ada rencana atau tenggat minggu ini';
+  String get noPlansOrDeadlinesThisWeek =>
+      'Belum ada rencana atau tenggat minggu ini';
 
   @override
   String get noPrerequisitesYet => 'Belum ada prasyarat';
@@ -1373,7 +1455,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get noSync => 'Tanpa sinkronisasi';
 
   @override
-  String get noTasksAssignedToThisMember => 'Belum ada task yang ditugaskan ke anggota ini.';
+  String get noTasksAssignedToThisMember =>
+      'Belum ada task yang ditugaskan ke anggota ini.';
 
   @override
   String get noTasksForTodayYet => 'Belum ada task untuk hari ini';
@@ -1449,43 +1532,46 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String occurrenceOf(String value, String count) {
-    return 'Kemunculan ${value} dari ${count}';
+    return 'Kemunculan $value dari $count';
   }
 
   @override
   String ofDone(String value, String value2) {
-    return '${value} dari ${value2} selesai';
+    return '$value dari $value2 selesai';
   }
 
   @override
   String ofLabel(String value, String count, String value2) {
-    return '${value} dari ${count} · ${value2}';
+    return '$value dari $count · $value2';
   }
 
   @override
   String ofTasks(String value, String value2) {
-    return '${value} dari ${value2} task';
+    return '$value dari $value2 task';
   }
 
   @override
   String ofTasksDone(String value, String value2) {
-    return '${value} dari ${value2} task selesai';
+    return '$value dari $value2 task selesai';
   }
 
   @override
   String get offline => 'Luring';
 
   @override
-  String get offlineChangesSavedOnThisDevice => 'Offline · perubahan tersimpan di perangkat ini';
+  String get offlineChangesSavedOnThisDevice =>
+      'Offline · perubahan tersimpan di perangkat ini';
 
   @override
-  String get olderCompletionDateUnknown => 'Selesai lama · tanggal tidak diketahui';
+  String get olderCompletionDateUnknown =>
+      'Selesai lama · tanggal tidak diketahui';
 
   @override
   String get onlyOneActiveTask => 'Hanya ada satu task aktif';
 
   @override
-  String get onlyOwnerAdminsLeadAndListed => 'Hanya owner, admin, lead, dan anggota terdaftar yang bisa membukanya.';
+  String get onlyOwnerAdminsLeadAndListed =>
+      'Hanya owner, admin, lead, dan anggota terdaftar yang bisa membukanya.';
 
   @override
   String get open => 'Terbuka';
@@ -1500,7 +1586,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get openInbox => 'Buka Inbox';
 
   @override
-  String get openLinkWeSentToActivate => 'Buka tautan yang dikirim untuk mengaktifkan akunmu';
+  String get openLinkWeSentToActivate =>
+      'Buka tautan yang dikirim untuk mengaktifkan akunmu';
 
   @override
   String get openMenu => 'Buka menu';
@@ -1515,7 +1602,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get openTaskDetails => 'Buka detail task';
 
   @override
-  String get openVerificationLinkInYourEmail => 'Buka tautan verifikasi di email, lalu kembali ke sini.';
+  String get openVerificationLinkInYourEmail =>
+      'Buka tautan verifikasi di email, lalu kembali ke sini.';
 
   @override
   String get openWorkspace => 'Buka workspace';
@@ -1530,7 +1618,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get order => 'Urutan';
 
   @override
-  String get otherAccountsDataAndRemindersStay => 'Data & pengingat akun lain terpisah';
+  String get otherAccountsDataAndRemindersStay =>
+      'Data & pengingat akun lain terpisah';
 
   @override
   String get overdue => 'Terlambat';
@@ -1554,7 +1643,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get passwordMustBeAtLeast6 => 'Kata sandi minimal 6 karakter';
 
   @override
-  String get pasteLinkOrTitleFromBrowser => 'Tempel tautan atau judul dari browser';
+  String get pasteLinkOrTitleFromBrowser =>
+      'Tempel tautan atau judul dari browser';
 
   @override
   String get pending => 'Menunggu';
@@ -1563,14 +1653,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get pendingInvites => 'Undangan menunggu';
 
   @override
-  String get pendingSyncChangesSavedOnThis => 'Menunggu sinkronisasi · perubahan tersimpan di perangkat ini';
+  String get pendingSyncChangesSavedOnThis =>
+      'Menunggu sinkronisasi · perubahan tersimpan di perangkat ini';
 
   @override
   String get perProjectAccess => 'Sesuai akses project';
 
   @override
   String percentDone(String percent) {
-    return '${percent} selesai';
+    return '$percent selesai';
   }
 
   @override
@@ -1581,14 +1672,15 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String personalAccount(String value) {
-    return 'Akun pribadi · ${value}';
+    return 'Akun pribadi · $value';
   }
 
   @override
   String get personalData => 'Data pribadi';
 
   @override
-  String get personalOnlyNotSharedWithWorkspace => 'Khusus pribadi. Tidak dibagikan ke anggota workspace.';
+  String get personalOnlyNotSharedWithWorkspace =>
+      'Khusus pribadi. Tidak dibagikan ke anggota workspace.';
 
   @override
   String get personalProjects => 'Project pribadi';
@@ -1597,24 +1689,27 @@ class AppLocalizationsId extends AppLocalizations {
   String get personalTasks => 'Task pribadi';
 
   @override
-  String get personalTasksAndActivityHistoryAre => 'Task pribadi dan riwayat aktivitas dihapus. Tindakan ini tidak bisa dibatalkan.';
+  String get personalTasksAndActivityHistoryAre =>
+      'Task pribadi dan riwayat aktivitas dihapus. Tindakan ini tidak bisa dibatalkan.';
 
   @override
   String get personalTasksOnDevice => 'Task pribadi di perangkat';
 
   @override
-  String get personalTasksStayPersonalAndAre => 'Task pribadi tetap pribadi dan tidak pernah dibagikan. Masuk dan pilih workspace untuk mengelola anggota.';
+  String get personalTasksStayPersonalAndAre =>
+      'Task pribadi tetap pribadi dan tidak pernah dibagikan. Masuk dan pilih workspace untuk mengelola anggota.';
 
   @override
   String pick(String name) {
-    return 'Pilih ${name}';
+    return 'Pilih $name';
   }
 
   @override
   String get pickAnotherActiveTask => 'Pilih task aktif lain';
 
   @override
-  String get pickAnotherDateOrAddNew => 'Pilih tanggal lain atau tambah task baru.';
+  String get pickAnotherDateOrAddNew =>
+      'Pilih tanggal lain atau tambah task baru.';
 
   @override
   String get pickDate => 'Pilih tanggal';
@@ -1672,17 +1767,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String plan2(String date) {
-    return 'Rencana · ${date}';
+    return 'Rencana · $date';
   }
 
   @override
   String get planAndDeadline => 'Rencana dan tenggat';
 
   @override
-  String get planAndDeadlineUsePlannedAnd => 'Rencana dan tenggat memakai hari rencana dan tenggat di dalam rentang. Selesai memakai waktu selesai yang tercatat; penyelesaian lama tanpa tanggal tetap dihitung tanpa tanggal. Laporan hanya agregat dan tidak pernah memberi peringkat anggota.';
+  String get planAndDeadlineUsePlannedAnd =>
+      'Rencana dan tenggat memakai hari rencana dan tenggat di dalam rentang. Selesai memakai waktu selesai yang tercatat; penyelesaian lama tanpa tanggal tetap dihitung tanpa tanggal. Laporan hanya agregat dan tidak pernah memberi peringkat anggota.';
 
   @override
-  String get planOrStartTasksToSee => 'Rencanakan atau mulai task untuk melihatnya di sini.';
+  String get planOrStartTasksToSee =>
+      'Rencanakan atau mulai task untuk melihatnya di sini.';
 
   @override
   String get planYourDay => 'Rencanakan harimu';
@@ -1692,12 +1789,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String planned2(String date) {
-    return 'Rencana ${date}';
+    return 'Rencana $date';
   }
 
   @override
   String planned3(String date, String date2) {
-    return 'Rencana ${date} · ${date2}';
+    return 'Rencana $date · $date2';
   }
 
   @override
@@ -1705,7 +1802,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String plannedDueDotsMarkDaysWith(String count, String count2) {
-    return '${count} rencana · ${count2} tenggat · titik menandai hari berisi task';
+    return '$count rencana · $count2 tenggat · titik menandai hari berisi task';
   }
 
   @override
@@ -1740,7 +1837,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String priority2(String value) {
-    return 'Prioritas · ${value}';
+    return 'Prioritas · $value';
   }
 
   @override
@@ -1756,13 +1853,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get privateProject => 'Project privat';
 
   @override
-  String get privateProjectLinkOnlyIdentifiesProject => 'Link project privat hanya menandai project. Akses tetap membutuhkan keanggotaan workspace atau izin project.';
+  String get privateProjectLinkOnlyIdentifiesProject =>
+      'Link project privat hanya menandai project. Akses tetap membutuhkan keanggotaan workspace atau izin project.';
 
   @override
-  String get privateProjectsAreOnlyVisibleTo => 'Project privat hanya terlihat oleh owner, admin, project lead, dan anggota yang diizinkan.';
+  String get privateProjectsAreOnlyVisibleTo =>
+      'Project privat hanya terlihat oleh owner, admin, project lead, dan anggota yang diizinkan.';
 
   @override
-  String get privateProjectsStayHiddenUnlessYou => 'Project privat tetap tersembunyi kecuali kamu pemilik, admin, project lead, atau anggota yang diundang.';
+  String get privateProjectsStayHiddenUnlessYou =>
+      'Project privat tetap tersembunyi kecuali kamu pemilik, admin, project lead, atau anggota yang diundang.';
 
   @override
   String get privateSignInRequired => 'PRIVAT · PERLU MASUK';
@@ -1798,7 +1898,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get projectLead => 'Ketua project';
 
   @override
-  String get projectLeadAndUpNotRanking => 'Project Lead ke atas · bukan peringkat';
+  String get projectLeadAndUpNotRanking =>
+      'Project Lead ke atas · bukan peringkat';
 
   @override
   String get projectLink => 'Tautan project';
@@ -1853,7 +1954,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String reminder(String name) {
-    return 'Pengingat ${name}';
+    return 'Pengingat $name';
   }
 
   @override
@@ -1878,10 +1979,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get remindersAndQuietHours => 'Pengingat dan jam tenang';
 
   @override
-  String get remindersAreHeldDuringTheseHours => 'Pengingat ditahan pada jam ini.';
+  String get remindersAreHeldDuringTheseHours =>
+      'Pengingat ditahan pada jam ini.';
 
   @override
-  String get remindersTimeZoneRestoreTasks => 'Pengingat, zona waktu, pulihkan task';
+  String get remindersTimeZoneRestoreTasks =>
+      'Pengingat, zona waktu, pulihkan task';
 
   @override
   String get removeFromWorkspace => 'Keluarkan dari workspace';
@@ -1894,7 +1997,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String reopen2(String title) {
-    return 'Buka kembali ${title}';
+    return 'Buka kembali $title';
   }
 
   @override
@@ -1902,7 +2005,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String reopened(String value, String title) {
-    return '${value} membuka kembali ${title}';
+    return '$value membuka kembali $title';
   }
 
   @override
@@ -1910,7 +2013,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String repeats(String name) {
-    return 'Berulang ${name}';
+    return 'Berulang $name';
   }
 
   @override
@@ -1953,24 +2056,27 @@ class AppLocalizationsId extends AppLocalizations {
   String get restoreDeletedTasks => 'Pulihkan task yang dihapus';
 
   @override
-  String get restoreTaskToItsOriginalProject => 'Pulihkan task ke project asal atau pilih tujuan baru jika project sudah dihapus';
+  String get restoreTaskToItsOriginalProject =>
+      'Pulihkan task ke project asal atau pilih tujuan baru jika project sudah dihapus';
 
   @override
   String restoreTasks(int count) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       count,
-      other: 'Pulihkan ${count} task',
       locale: localeName,
+      other: 'Pulihkan $count task',
     );
+    return '$_temp0';
   }
 
   @override
   String results(int count) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       count,
-      other: '${count} hasil',
       locale: localeName,
+      other: '$count hasil',
     );
+    return '$_temp0';
   }
 
   @override
@@ -1995,7 +2101,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get roleViewer => 'Pengamat';
 
   @override
-  String get rolesInvitesAndSharedProjects => 'Role, undangan, dan project bersama';
+  String get rolesInvitesAndSharedProjects =>
+      'Role, undangan, dan project bersama';
 
   @override
   String get roomierLineSpacing => 'Jarak baris lebih lega';
@@ -2019,7 +2126,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get saveFollowUp => 'Simpan follow-up';
 
   @override
-  String get saveFrequentlyUsedTasksToRecreate => 'Simpan task yang sering dipakai untuk membuat ulang tanpa riwayatnya.';
+  String get saveFrequentlyUsedTasksToRecreate =>
+      'Simpan task yang sering dipakai untuk membuat ulang tanpa riwayatnya.';
 
   @override
   String get saveFromShare => 'Simpan dari share';
@@ -2046,7 +2154,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get savedFilters => 'Filter tersimpan';
 
   @override
-  String get scheduleChangesApplyToThisTask => 'Perubahan jadwal hanya berlaku untuk task ini.';
+  String get scheduleChangesApplyToThisTask =>
+      'Perubahan jadwal hanya berlaku untuk task ini.';
 
   @override
   String get searchMembers => 'Cari anggota';
@@ -2097,7 +2206,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get setViaReminders => 'Diatur lewat pengingat';
 
   @override
-  String get setWhenTaskShouldBeWorked => 'Atur kapan task mau dikerjakan dan kapan harus selesai. Dua tanggal itu bisa berbeda.';
+  String get setWhenTaskShouldBeWorked =>
+      'Atur kapan task mau dikerjakan dan kapan harus selesai. Dua tanggal itu bisa berbeda.';
 
   @override
   String get settings => 'Pengaturan';
@@ -2127,7 +2237,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get signIn => 'Masuk';
 
   @override
-  String get signInAndPickWorkspaceTo => 'Masuk dan pilih workspace untuk membuka project bersama.';
+  String get signInAndPickWorkspaceTo =>
+      'Masuk dan pilih workspace untuk membuka project bersama.';
 
   @override
   String get signInFailedTryAgain => 'Gagal masuk. Coba lagi.';
@@ -2145,7 +2256,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get signInWithGoogle => 'Masuk dengan Google';
 
   @override
-  String get signInWorkspacesAndGuestTask => 'Masuk, workspace, dan impor task guest';
+  String get signInWorkspacesAndGuestTask =>
+      'Masuk, workspace, dan impor task guest';
 
   @override
   String get signOut => 'Keluar';
@@ -2185,11 +2297,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String snoozedUntil(String value) {
-    return 'Ditunda sampai ${value}';
+    return 'Ditunda sampai $value';
   }
 
   @override
-  String get snoozingOnlyMovesReminderDeadlineStays => 'Menunda hanya menggeser pengingat. Tenggat tetap di tempatnya. Task yang dibatalkan, selesai, diarsipkan, dan dibuang berhenti mengingatkan.';
+  String get snoozingOnlyMovesReminderDeadlineStays =>
+      'Menunda hanya menggeser pengingat. Tenggat tetap di tempatnya. Task yang dibatalkan, selesai, diarsipkan, dan dibuang berhenti mengingatkan.';
 
   @override
   String get sort => 'Urutkan';
@@ -2198,7 +2311,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get sourceTask => 'Task sumber';
 
   @override
-  String get spaceGroteskSilOpenFontLicense => 'Space Grotesk · SIL Open Font License. Ikon Lucide · ISC License.';
+  String get spaceGroteskSilOpenFontLicense =>
+      'Space Grotesk · SIL Open Font License. Ikon Lucide · ISC License.';
 
   @override
   String get specificProject => 'Project tertentu';
@@ -2220,7 +2334,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String started(String value, String title) {
-    return '${value} memulai ${title}';
+    return '$value memulai $title';
   }
 
   @override
@@ -2237,7 +2351,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String stopWatching2(String name) {
-    return 'Hentikan pantau ${name}';
+    return 'Hentikan pantau $name';
   }
 
   @override
@@ -2247,7 +2361,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get summary => 'Ringkasan';
 
   @override
-  String get summaryAndReminderPreferences => 'Ringkasan dan preferensi pengingat';
+  String get summaryAndReminderPreferences =>
+      'Ringkasan dan preferensi pengingat';
 
   @override
   String get summaryCopied => 'Ringkasan disalin';
@@ -2271,16 +2386,20 @@ class AppLocalizationsId extends AppLocalizations {
   String get syncOfflineCached => 'Offline · task tersimpan';
 
   @override
-  String get syncOfflineExplanation => 'Menampilkan snapshot tersimpan terakhir. Sambungkan lagi untuk menyegarkan dan mengirim perubahan yang antre.';
+  String get syncOfflineExplanation =>
+      'Menampilkan snapshot tersimpan terakhir. Sambungkan lagi untuk menyegarkan dan mengirim perubahan yang antre.';
 
   @override
-  String get syncPending => 'Menunggu sinkronisasi · tersimpan di perangkat ini';
+  String get syncPending =>
+      'Menunggu sinkronisasi · tersimpan di perangkat ini';
 
   @override
-  String get syncPendingExplanation => 'Perubahan antre lokal dan terunggah otomatis saat koneksi kembali. Perangkat lain mungkin belum melihatnya.';
+  String get syncPendingExplanation =>
+      'Perubahan antre lokal dan terunggah otomatis saat koneksi kembali. Perangkat lain mungkin belum melihatnya.';
 
   @override
-  String get syncPersonalTasksAndOpenWorkspaces => 'Sinkronkan task pribadi dan buka workspace. Task guest tidak berpindah sebelum kamu memilihnya untuk diimpor.';
+  String get syncPersonalTasksAndOpenWorkspaces =>
+      'Sinkronkan task pribadi dan buka workspace. Task guest tidak berpindah sebelum kamu memilihnya untuk diimpor.';
 
   @override
   String get syncSynced => 'Tersinkron';
@@ -2301,7 +2420,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get taskChangeHistory => 'Riwayat perubahan task';
 
   @override
-  String get taskConflictMessage => 'Task ini berubah di perangkat lain. Muat ulang task sebelum menyimpan agar pekerjaan yang lebih baru tidak tertimpa.';
+  String get taskConflictMessage =>
+      'Task ini berubah di perangkat lain. Muat ulang task sebelum menyimpan agar pekerjaan yang lebih baru tidak tertimpa.';
 
   @override
   String get taskDeleted => 'Task berhasil dihapus';
@@ -2319,13 +2439,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get taskHandoverOptional => 'Serah terima task (opsional)';
 
   @override
-  String get taskKeepsItsOriginalDeadlineThis => 'Task tetap punya tenggat aslinya. Pengingat ini khusus untuk tindak lanjut.';
+  String get taskKeepsItsOriginalDeadlineThis =>
+      'Task tetap punya tenggat aslinya. Pengingat ini khusus untuk tindak lanjut.';
 
   @override
   String get taskManagement => 'Task Management';
 
   @override
-  String get taskMayHaveBeenMovedOr => 'Task mungkin sudah dipindahkan atau tidak lagi tersedia.';
+  String get taskMayHaveBeenMovedOr =>
+      'Task mungkin sudah dipindahkan atau tidak lagi tersedia.';
 
   @override
   String get taskMovedToTrash => 'Task dipindahkan ke Sampah';
@@ -2346,7 +2468,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get taskStatusChangeHistory => 'Riwayat perubahan status task';
 
   @override
-  String get taskStatusChangesWillAppearHere => 'Perubahan status task akan muncul di sini.';
+  String get taskStatusChangesWillAppearHere =>
+      'Perubahan status task akan muncul di sini.';
 
   @override
   String get taskTitle => 'Judul task';
@@ -2358,33 +2481,38 @@ class AppLocalizationsId extends AppLocalizations {
   String get taskUpdated => 'Task berhasil diperbarui';
 
   @override
-  String get taskWillBeHiddenFromActive => 'Task akan disembunyikan dari daftar aktif. Kamu bisa memulihkannya dari Sampah.';
+  String get taskWillBeHiddenFromActive =>
+      'Task akan disembunyikan dari daftar aktif. Kamu bisa memulihkannya dari Sampah.';
 
   @override
   String tasks(int count) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       count,
-      other: '${count} task',
       locale: localeName,
+      other: '$count task',
     );
+    return '$_temp0';
   }
 
   @override
-  String get tasksAndProjectsHandedOverTo => 'Task dan project dialihkan ke anggota lain';
+  String get tasksAndProjectsHandedOverTo =>
+      'Task dan project dialihkan ke anggota lain';
 
   @override
   String get tasksAreAvailableInYourPersonal => 'Task tersedia di akun pribadi';
 
   @override
-  String get tasksAreSavedOnThisDevice => 'Task tersimpan di perangkat ini saja';
+  String get tasksAreSavedOnThisDevice =>
+      'Task tersimpan di perangkat ini saja';
 
   @override
   String tasksCanBeRestored(int count) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       count,
-      other: '${count} task · bisa dipulihkan',
       locale: localeName,
+      other: '$count task · bisa dipulihkan',
     );
+    return '$_temp0';
   }
 
   @override
@@ -2392,20 +2520,22 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String tasksImported2(int count) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       count,
-      other: '${count} task berhasil diimpor',
       locale: localeName,
+      other: '$count task berhasil diimpor',
     );
+    return '$_temp0';
   }
 
   @override
   String tasksNeedReview(int count) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       count,
-      other: '${count} tugas perlu ditinjau',
       locale: localeName,
+      other: '$count tugas perlu ditinjau',
     );
+    return '$_temp0';
   }
 
   @override
@@ -2413,21 +2543,25 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String tasksRestored(int value) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       value,
-      other: '${value} task dipulihkan.',
       locale: localeName,
+      other: '$value task dipulihkan.',
     );
+    return '$_temp0';
   }
 
   @override
-  String get tasksScheduledAfterTodayWillAppear => 'Task yang dijadwalkan setelah hari ini akan muncul di sini.';
+  String get tasksScheduledAfterTodayWillAppear =>
+      'Task yang dijadwalkan setelah hari ini akan muncul di sini.';
 
   @override
-  String get tasksUsingThisProjectWillAppear => 'Task yang memakai project ini akan muncul di sini.';
+  String get tasksUsingThisProjectWillAppear =>
+      'Task yang memakai project ini akan muncul di sini.';
 
   @override
-  String get tasksWithoutPlanOrDeadlineAppear => 'Task tanpa rencana dan tenggat akan muncul di sini. Cukup tulis judulnya, atur tanggalnya nanti.';
+  String get tasksWithoutPlanOrDeadlineAppear =>
+      'Task tanpa rencana dan tenggat akan muncul di sini. Cukup tulis judulnya, atur tanggalnya nanti.';
 
   @override
   String get teamReports => 'Laporan tim';
@@ -2439,7 +2573,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get teamWorkloadAndMilestones => 'Beban kerja & milestone tim';
 
   @override
-  String get templateCopiedToInboxWithoutIts => 'Template disalin ke Inbox tanpa riwayatnya.';
+  String get templateCopiedToInboxWithoutIts =>
+      'Template disalin ke Inbox tanpa riwayatnya.';
 
   @override
   String get templates => 'Template';
@@ -2449,14 +2584,15 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String text3Languages(String name) {
-    return '${name} · 3 bahasa';
+    return '$name · 3 bahasa';
   }
 
   @override
   String get textSize => 'Ukuran teks';
 
   @override
-  String get thatEmailIsAlreadyRegisteredTry => 'Email sudah terdaftar. Coba masuk.';
+  String get thatEmailIsAlreadyRegisteredTry =>
+      'Email sudah terdaftar. Coba masuk.';
 
   @override
   String get theme => 'Tema';
@@ -2466,18 +2602,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String themeAndTextSize2(String name) {
-    return 'Tema dan ukuran teks · ${name}';
+    return 'Tema dan ukuran teks · $name';
   }
 
   @override
-  String get themeAppliesImmediatelyOnThisDevice => 'Tema berlaku langsung di perangkat ini.';
+  String get themeAppliesImmediatelyOnThisDevice =>
+      'Tema berlaku langsung di perangkat ini.';
 
   @override
-  String get themeChoiceAppliesOnThisDevice => 'Pilihan tema berlaku di perangkat ini.';
+  String get themeChoiceAppliesOnThisDevice =>
+      'Pilihan tema berlaku di perangkat ini.';
 
   @override
   String themeSelected(String name) {
-    return 'Tema ${name} dipilih';
+    return 'Tema $name dipilih';
   }
 
   @override
@@ -2494,7 +2632,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String thisIsBusiest(String name) {
-    return '${name} ini paling padat';
+    return '$name ini paling padat';
   }
 
   @override
@@ -2504,13 +2642,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get thisOne => 'ini';
 
   @override
-  String get thisSeriesHasNoNextOccurrence => 'Rangkaian ini tidak punya kemunculan berikutnya.';
+  String get thisSeriesHasNoNextOccurrence =>
+      'Rangkaian ini tidak punya kemunculan berikutnya.';
 
   @override
   String get thisTaskCanTBeCompleted => 'Task belum bisa diselesaikan.';
 
   @override
-  String get thisTaskIsnTPrerequisiteFor => 'Task ini tidak menjadi prasyarat task lain.';
+  String get thisTaskIsnTPrerequisiteFor =>
+      'Task ini tidak menjadi prasyarat task lain.';
 
   @override
   String get thisTaskIsnTWaitingOn => 'Task ini tidak menunggu task lain.';
@@ -2538,15 +2678,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String tomorrow2(String date) {
-    return 'Besok · ${date}';
+    return 'Besok · $date';
   }
 
   @override
-  String get tooManyAttemptsTryAgainLater => 'Terlalu banyak percobaan. Coba lagi nanti.';
+  String get tooManyAttemptsTryAgainLater =>
+      'Terlalu banyak percobaan. Coba lagi nanti.';
 
   @override
   String total(String count) {
-    return 'Jumlah ${count}';
+    return 'Jumlah $count';
   }
 
   @override
@@ -2556,7 +2697,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get totalTasks => 'Total task';
 
   @override
-  String get totalVisibleWorkspacesPlannedDueAnd => 'Total workspace yang terlihat. Direncanakan, tenggat, dan selesai dihitung terpisah tanpa peringkat anggota.';
+  String get totalVisibleWorkspacesPlannedDueAnd =>
+      'Total workspace yang terlihat. Direncanakan, tenggat, dan selesai dihitung terpisah tanpa peringkat anggota.';
 
   @override
   String get trash => 'Sampah';
@@ -2568,13 +2710,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get trashedTasks => 'Task yang sudah dibuang';
 
   @override
-  String get trashedTasksAppearHereAndStay => 'Task yang dibuang akan muncul di sini dan tetap tersimpan sampai dipulihkan.';
+  String get trashedTasksAppearHereAndStay =>
+      'Task yang dibuang akan muncul di sini dan tetap tersimpan sampai dipulihkan.';
 
   @override
   String get tryAgain => 'Coba lagi';
 
   @override
-  String get tryAnotherKeywordOrChangeFilters => 'Coba kata kunci lain atau ubah filter.';
+  String get tryAnotherKeywordOrChangeFilters =>
+      'Coba kata kunci lain atau ubah filter.';
 
   @override
   String get turnOn => 'Aktifkan';
@@ -2595,17 +2739,20 @@ class AppLocalizationsId extends AppLocalizations {
   String get use => 'Pakai';
 
   @override
-  String get useAddButtonForQuickAdd => 'Gunakan tombol tambah untuk Quick Add, tombol cari untuk mencari task, dan menu untuk membuka alat produktivitas.';
+  String get useAddButtonForQuickAdd =>
+      'Gunakan tombol tambah untuk Quick Add, tombol cari untuk mencari task, dan menu untuk membuka alat produktivitas.';
 
   @override
-  String get useEmailToSaveTasksAnd => 'Gunakan email untuk menyimpan dan mengakses task dari perangkat lain';
+  String get useEmailToSaveTasksAnd =>
+      'Gunakan email untuk menyimpan dan mengakses task dari perangkat lain';
 
   @override
-  String get useNewOwnerFirstEligible => 'Pakai pemilik baru / yang pertama memenuhi syarat';
+  String get useNewOwnerFirstEligible =>
+      'Pakai pemilik baru / yang pertama memenuhi syarat';
 
   @override
   String utc(String value) {
-    return 'UTC${value}';
+    return 'UTC$value';
   }
 
   @override
@@ -2618,7 +2765,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get version100 => 'Versi 1.0.0';
 
   @override
-  String get version100ClearPlans => 'Versi 1.0.0 · Rencana yang jelas, hari yang ringan.';
+  String get version100ClearPlans =>
+      'Versi 1.0.0 · Rencana yang jelas, hari yang ringan.';
 
   @override
   String get waitingForReplyFrom => 'Menunggu balasan dari';
@@ -2628,7 +2776,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String watch(String name) {
-    return 'Pantau ${name}';
+    return 'Pantau $name';
   }
 
   @override
@@ -2648,11 +2796,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String willBeMovedFromTo(String title, String value, String value2) {
-    return '${title} akan dipindah dari ${value} ke ${value2}';
+    return '$title akan dipindah dari $value ke $value2';
   }
 
   @override
-  String get workOnSingleMostUrgentTask => 'Kerjakan satu task yang paling mendesak';
+  String get workOnSingleMostUrgentTask =>
+      'Kerjakan satu task yang paling mendesak';
 
   @override
   String get workload => 'Beban kerja';
@@ -2662,7 +2811,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String workspace2(String value, String value2) {
-    return 'Workspace ${value} · ${value2}';
+    return 'Workspace $value · $value2';
   }
 
   @override
@@ -2675,16 +2824,17 @@ class AppLocalizationsId extends AppLocalizations {
   String get workspaceComment => 'Komentar workspace';
 
   @override
-  String get workspaceDirectoryOrderNotRankingTeam => 'Urutan direktori workspace, bukan peringkat. Laporan tim memisahkan direncanakan, tenggat, dan selesai.';
+  String get workspaceDirectoryOrderNotRankingTeam =>
+      'Urutan direktori workspace, bukan peringkat. Laporan tim memisahkan direncanakan, tenggat, dan selesai.';
 
   @override
   String workspaceHasNoCollaborationProfileYet(String value) {
-    return 'Workspace ${value} belum punya profil kolaborasi. Aktifkan untuk mulai mengundang anggota.';
+    return 'Workspace $value belum punya profil kolaborasi. Aktifkan untuk mulai mengundang anggota.';
   }
 
   @override
   String workspaceHasNoPlanningProfileYet(String value) {
-    return 'Workspace ${value} belum punya profil perencanaan. Buka halaman anggota untuk mengaktifkan kolaborasi.';
+    return 'Workspace $value belum punya profil perencanaan. Buka halaman anggota untuk mengaktifkan kolaborasi.';
   }
 
   @override
@@ -2697,13 +2847,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get workspaceProject => 'Project workspace';
 
   @override
-  String get workspaceTasksStayInWorkspace => 'Task workspace tetap di workspace';
+  String get workspaceTasksStayInWorkspace =>
+      'Task workspace tetap di workspace';
 
   @override
-  String get workspaceTasksStayInWorkspaceGuest => 'Task workspace tetap di workspace. Task guest tetap di perangkat ini.';
+  String get workspaceTasksStayInWorkspaceGuest =>
+      'Task workspace tetap di workspace. Task guest tetap di perangkat ini.';
 
   @override
-  String get workspaceTasksStayInWorkspaceGuest2 => 'Task workspace tetap di workspace. Task guest tetap di perangkat sampai diimpor.';
+  String get workspaceTasksStayInWorkspaceGuest2 =>
+      'Task workspace tetap di workspace. Task guest tetap di perangkat sampai diimpor.';
 
   @override
   String get workspaces => 'Ruang kerja';
@@ -2715,7 +2868,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get writeTaskTitle => 'Tulis judul task';
 
   @override
-  String get writeTitleAndSaveItTo => 'Tulis judulnya dan simpan ke Inbox. Project, tanggal, dan prioritas bisa ditambahkan nanti.';
+  String get writeTitleAndSaveItTo =>
+      'Tulis judulnya dan simpan ke Inbox. Project, tanggal, dan prioritas bisa ditambahkan nanti.';
 
   @override
   String get yesterday => 'Kemarin';
@@ -2734,5 +2888,4 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get yourTaskChanges => 'Perubahan task kamu';
-
 }

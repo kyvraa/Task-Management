@@ -144,7 +144,7 @@ ThemeData themeData() {
         borderRadius: BorderRadius.circular(DaylineRadius.snackbar),
       ),
     ),
-    dialogTheme: DialogTheme(
+    dialogTheme: DialogThemeData(
       backgroundColor: DaylineColors.surface,
       surfaceTintColor: Colors.transparent,
       barrierColor: DaylineColors.scrim,

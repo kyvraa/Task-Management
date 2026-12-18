@@ -7,7 +7,6 @@ import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/entities/task/recurrence.dart';
 import 'package:task_management/domain/entities/task/reminder_types.dart';
-import 'package:task_management/domain/entities/task/task_checklist.dart';
 import 'package:task_management/domain/entities/task/task_lifecycle.dart';
 import 'package:task_management/domain/entities/task/task_recurrence.dart';
 import 'package:task_management/domain/entities/task/task_schedule.dart';
@@ -21,6 +20,7 @@ import 'package:task_management/presentation/viewmodel/planning/controller.dart'
 import 'package:task_management/presentation/viewmodel/workspace/controller.dart';
 import 'package:task_management/l10n/l10n_extension.dart';
 import 'package:task_management/l10n/labels.dart';
+import 'package:task_management/domain/entities/workspace/workspace_member.dart';
 
 /// Task detail with lifecycle, recurrence and reminder controls.
 ///

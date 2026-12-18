@@ -17,6 +17,7 @@ import 'package:task_management/domain/usecases/workspace/manage_task_watcher_us
 import 'package:task_management/domain/usecases/workspace/plan_handover_usecase.dart';
 import 'package:task_management/domain/usecases/workspace/revoke_invite_usecase.dart';
 import 'package:task_management/domain/repositories/workspace/collaboration_repository.dart';
+import 'package:task_management/domain/entities/workspace/workspace_member.dart';
 
 /// Live collaboration snapshot and write feedback.
 typedef CollaborationState = ({
@@ -72,9 +73,9 @@ class CollaborationCubit extends Cubit<CollaborationState> {
     );
   }
 
-  Future<void> _write(Future<void> operation) async {
+  Future<void> _write(Future<void> Function() operation) async {
     try {
-      await operation;
+      await operation();
     } catch (_) {
       if (!isClosed) {
         emit((
@@ -87,11 +88,11 @@ class CollaborationCubit extends Cubit<CollaborationState> {
 
   /// Persists the workspace directory and role map.
   Future<void> saveWorkspace(Workspace workspace) =>
-      _write(_repository.saveWorkspace(workspace));
+      _write(() => _repository.saveWorkspace(workspace));
 
   /// Persists a scoped invite.
   Future<void> saveInvite(WorkspaceInvite invite) =>
-      _write(_repository.saveInvite(invite));
+      _write(() => _repository.saveInvite(invite));
 
   /// Validates and accepts an invite through the domain usecase.
   Future<InviteAcceptanceResult> acceptInvite({
@@ -146,11 +147,11 @@ class CollaborationCubit extends Cubit<CollaborationState> {
 
   /// Persists a shared project.
   Future<void> saveProject(SharedProject project) =>
-      _write(_repository.saveProject(project));
+      _write(() => _repository.saveProject(project));
 
   /// Persists a comment.
   Future<void> saveComment(TaskComment comment) =>
-      _write(_repository.saveComment(comment));
+      _write(() => _repository.saveComment(comment));
 
   /// Validates, stores and records an access-bound comment.
   ///
@@ -274,7 +275,7 @@ class CollaborationCubit extends Cubit<CollaborationState> {
   /// Updated tasks are applied through the task BLoC so revision and recurrence
   /// handling stay in the existing task write path.
   Future<void> applyHandover(MemberHandover plan) =>
-      _write(_applyHandover(params: plan));
+      _write(() => _applyHandover(params: plan));
 
   /// Appends one collaboration history entry.
   /// Builds a validated workspace invite; persist with [saveInvite].
@@ -344,7 +345,7 @@ class CollaborationCubit extends Cubit<CollaborationState> {
       );
 
   Future<void> appendHistory(WorkspaceHistoryEntry entry) =>
-      _write(_repository.appendHistory(entry));
+      _write(() => _repository.appendHistory(entry));
 
   @override
   Future<void> close() async {

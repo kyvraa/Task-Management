@@ -25,7 +25,11 @@ void main() {
     () async {
       await store.editTasks((rows) => rows['a'] = taskDocument('a'));
       expect((await store.readTasks()).keys, ['a']);
-      final watched = store.watchTasks().first;
+      // Drift watch() emits the current snapshot on listen, then changes;
+      // wait for the post-edit emission instead of taking `.first`.
+      final watched = store
+          .watchTasks()
+          .firstWhere((rows) => rows['a']?['trashed'] == true);
       await store.editTasks((rows) => rows['a']!['trashed'] = true);
       expect((await watched)['a']?['trashed'], isTrue);
     },

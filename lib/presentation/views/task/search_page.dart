@@ -10,6 +10,7 @@ import 'package:task_management/presentation/components/sheets/task_sheet_action
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
 import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:task_management/domain/entities/task/task_schedule.dart';
 
 class _SavedFilter {
   const _SavedFilter({required this.name, required this.filter});
