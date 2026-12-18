@@ -44,6 +44,31 @@
   `lib/domain/task/task_sync.dart`, `lib/data/datasource/services.dart`,
   `test/domain/task_batch3_test.dart`.
 
+### 2026-12-16 — Personal project/template library and recorded-completion analytics for TASK-028 Batch 4
+
+- **Status:** accepted
+- **Context:** Projects could already be assigned by `metadata.projectId` but there was no
+  personal project registry, saved-template storage or usable project scope. Analytics
+  still grouped completed tasks by scheduled day and described completion timestamps as
+  absent, even though Batch 2 records `metadata.completedAt`. The product needs personal
+  (never member-ranked) reporting that separates planned, due and completed work.
+- **Decision:** Store personal projects and saved templates as journal entries in the active
+  personal productivity space (`personalProject`/`personalTemplate`), using the stable
+  project/template identity as the document ID and overriding `save` for upserts. Reuse
+  `TaskTemplate.fromTask`/`instantiateTemplate` so copying drops history, completion,
+  cancellation and archive state. Add `calculateTaskAnalyticsReport`, which dates the
+  completion chart from `metadata.completedAt`, reports legacy completions as unknown
+  rather than guessing the scheduled day, defines the streak over consecutive recorded
+  completion days, and exposes only aggregate personal totals. Keep the old
+  `CalculateTaskAnalytics` map for compatibility.
+- **Consequences:** Existing task documents and analytics tests keep working. Projects and
+  templates are never shared with other workspace members, and analytics cannot rank
+  members. The generated DI file was updated by hand; `build_runner` must regenerate it
+  when an SDK is available. Flutter, Firestore and chart behavior remain unverified here.
+- **Evidence:** `lib/domain/task/personal_projects.dart`,
+  `lib/domain/analytics/task_analytics.dart`, `lib/presentation/projects/projects_page.dart`,
+  `lib/data/personal_projects_repository.dart`, `test/domain/task_batch4_test.dart`.
+
 No other architecture decisions are recorded in the repository context available for this setup task.
 
 ## Decision record template

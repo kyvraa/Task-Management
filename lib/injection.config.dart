@@ -13,6 +13,8 @@ import 'package:injectable/injectable.dart' as _i526;
 import 'package:task_management/data/datasource/notifications.dart' as _i911;
 import 'package:task_management/data/datasource/services.dart' as _i74;
 import 'package:task_management/data/reminder_preferences_store.dart' as _i912;
+import 'package:task_management/data/personal_projects_repository.dart' as _i920;
+import 'package:task_management/data/task_templates_repository.dart' as _i921;
 import 'package:task_management/data/eisenhower_repository.dart' as _i808;
 import 'package:task_management/data/goals_repository.dart' as _i431;
 import 'package:task_management/data/habits_repository.dart' as _i938;
@@ -30,6 +32,7 @@ import 'package:task_management/domain/repository/tasks_repository.dart'
     as _i95;
 import 'package:task_management/domain/services/reminder_preferences.dart'
     as _i913;
+import 'package:task_management/domain/task/personal_projects.dart' as _i922;
 import 'package:task_management/domain/usecase/add_usecase.dart' as _i20;
 import 'package:task_management/domain/usecase/delete_usecase.dart' as _i529;
 import 'package:task_management/domain/usecase/get_usecase.dart' as _i368;
@@ -41,6 +44,7 @@ import 'package:task_management/presentation/habits/controller.dart' as _i395;
 import 'package:task_management/presentation/kanban/controller.dart' as _i713;
 import 'package:task_management/presentation/notes/controller.dart' as _i351;
 import 'package:task_management/presentation/pomodoro/controller.dart' as _i560;
+import 'package:task_management/presentation/projects/controller.dart' as _i923;
 import 'package:task_management/presentation/task/bloc/task_bloc.dart' as _i870;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -96,6 +100,14 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i323.EisenhowerCubit(gh<_i1032.EisenhowerRepository>()));
     gh.factory<_i713.KanbanCubit>(
         () => _i713.KanbanCubit(gh<_i737.KanbanRepository>()));
+    gh.lazySingleton<_i922.PersonalProjectRepository>(
+        () => _i920.FirestorePersonalProjects());
+    gh.lazySingleton<_i922.TaskTemplateRepository>(
+        () => _i921.FirestoreTaskTemplates());
+    gh.factory<_i923.ProjectsCubit>(
+        () => _i923.ProjectsCubit(gh<_i922.PersonalProjectRepository>()));
+    gh.factory<_i923.TemplatesCubit>(
+        () => _i923.TemplatesCubit(gh<_i922.TaskTemplateRepository>()));
     return this;
   }
 }

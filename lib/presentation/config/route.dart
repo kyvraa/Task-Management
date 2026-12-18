@@ -18,6 +18,7 @@ import 'package:task_management/presentation/task/pages/task_page.dart';
 import 'package:task_management/presentation/task/pages/task_views_page.dart';
 import 'package:task_management/presentation/task/pages/task_detail_page.dart';
 import 'package:task_management/presentation/focus/focus_page.dart';
+import 'package:task_management/presentation/projects/projects_page.dart';
 
 /// Builds the navigation shell and task routes.
 GoRouter goRouter() {
@@ -42,6 +43,10 @@ GoRouter goRouter() {
       GoRoute(
         path: '/focus',
         builder: (_, __) => const FocusPage(),
+      ),
+      GoRoute(
+        path: '/projects',
+        builder: (_, __) => const ProjectsPage(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) => BottomNav(

@@ -50,3 +50,12 @@ TASK-027 Batch 3 (2026-12-16) adds recurrence scheduling choices, occurrence ide
 - `TaskSyncState` explains pending local writes and cached offline snapshots. `updateTask` compares the expected revision with the stored revision and raises `TaskConflict` instead of silently overwriting newer work. Board moves still apply a domain change to the latest snapshot.
 
 `lib/presentation/focus/focus_page.dart` provides the `/focus` Focus View over the same `TaskBloc` snapshot, and detail/profile screens expose the new controls. Tests live in `test/domain/task_batch3_test.dart`; Flutter analysis and test execution remain unverified because the SDK is unavailable.
+
+TASK-028 Batch 4 (2026-12-16) adds personal projects, saved templates and a recorded-completion analytics report without changing the task document schema.
+
+- Personal projects are a name and archive flag keyed by `TaskEntities.metadata.projectId`; `projectIdFromName` normalizes display names. They are stored as `personalProject` entries in the active personal productivity collection, or in the member-private workspace productivity subcollection, so projects are never shared or used to rank members.
+- Templates are stored as `personalTemplate` entries. `TaskTemplate.fromTask` and `instantiateTemplate` still copy only reusable structure, reset checklist completion and drop history, completion, cancellation and archive state. JSON codecs were added so saved templates survive storage; the payload never contains lifecycle fields.
+- Focus accepts an optional project scope while keeping overdue, in-progress and today ordering.
+- `calculateTaskAnalyticsReport` separates planned-in-range, due-in-range and completed-in-range counts, builds the completion chart from `metadata.completedAt` (never the scheduled day), counts legacy completed tasks without a recorded time as unknown instead of dating them, and defines the streak as consecutive local days with at least one recorded completion ending today or yesterday. The report aggregates personal totals only and has no per-member breakdown.
+
+`/projects` renders the personal project and template library over the task BLoC plus the new project/template cubits. Tests live in `test/domain/task_batch4_test.dart`; Flutter analysis, dependency resolution and test execution remain unverified because the SDK is unavailable.

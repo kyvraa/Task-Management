@@ -109,6 +109,11 @@ class _TaskPageState extends State<TaskPage> {
           icon: const Icon(Icons.center_focus_strong),
         ),
         IconButton(
+          tooltip: 'Projects and templates',
+          onPressed: () => context.push('/projects'),
+          icon: const Icon(Icons.folder_copy_outlined),
+        ),
+        IconButton(
           tooltip: 'Inbox, Today and Upcoming',
           onPressed: () => context.push('/views'),
           icon: const Icon(Icons.view_agenda_outlined),
