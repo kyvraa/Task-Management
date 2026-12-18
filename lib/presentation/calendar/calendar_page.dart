@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/common/style/colors/colors.dart';
+import 'package:task_management/common/style/tokens/tokens.dart';
+import 'package:task_management/common/components/snackbar/snackbar.dart';
 import 'package:task_management/common/style/font/font.dart';
 import 'package:task_management/domain/calendar/task_calendar.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/task/task_lifecycle.dart';
 import 'package:task_management/domain/task/task_schedule.dart';
+import 'package:task_management/presentation/sheets/workspace_sheets.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 import 'package:task_management/presentation/task/widgets/core_widgets.dart';
 
@@ -21,6 +24,20 @@ class CalendarPage extends StatefulWidget {
 class _CalendarState extends State<CalendarPage> {
   late DateTime _selected;
   late DateTime _visibleMonth;
+  Set<String> _sourceIds = {'device', 'tasks'};
+
+  static const List<DaylineCalendarSource> _sources = [
+    DaylineCalendarSource(
+      id: 'device',
+      name: 'Kalender perangkat',
+      subtitle: 'Acara dari perangkat ini',
+    ),
+    DaylineCalendarSource(
+      id: 'tasks',
+      name: 'Task Dayline',
+      subtitle: 'Rencana dan tenggat task',
+    ),
+  ];
 
   @override
   void initState() {
@@ -28,6 +45,17 @@ class _CalendarState extends State<CalendarPage> {
     final now = DateTime.now();
     _selected = taskDay(now);
     _visibleMonth = DateTime(now.year, now.month, 1);
+  }
+
+  Future<void> _openSources() async {
+    final picked = await showCalendarSourcesSheet(
+      context,
+      sources: _sources,
+      selectedIds: _sourceIds,
+    );
+    if (picked == null || !mounted) return;
+    setState(() => _sourceIds = picked);
+    DaylineSnackbar.show(context, message: 'Sumber kalender diperbarui');
   }
 
   void _shiftMonth(int delta) {
@@ -53,9 +81,19 @@ class _CalendarState extends State<CalendarPage> {
         bottom: false,
         child: Column(
           children: [
-            const CoreRootHeader(
+            CoreRootHeader(
               title: 'Kalender',
-              actions: [CoreSearchButton(), CoreMenuButton()],
+              actions: [
+                const CoreSearchButton(),
+                DaylineSquareIconButton(
+                  icon: LucideIcons.settings,
+                  label: 'Sumber kalender',
+                  tooltip: 'Sumber kalender',
+                  radius: 14,
+                  onPressed: _openSources,
+                ),
+                const CoreAccountButton(),
+              ],
             ),
             Expanded(
               child: BlocBuilder<TaskBloc, TaskState>(

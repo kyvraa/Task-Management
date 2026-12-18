@@ -5,6 +5,7 @@ import 'package:task_management/domain/account_session.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/task/task_lifecycle.dart';
 import 'package:task_management/domain/workspace/collaboration.dart';
+import 'package:task_management/presentation/sheets/workspace_sheets.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 import 'package:task_management/presentation/workspace/controller.dart';
 
@@ -221,24 +222,16 @@ class _CollaborationPageState extends State<CollaborationPage> {
               trailing: canManage &&
                       member.role != WorkspaceRole.owner &&
                       member.uid != uid
-                  ? PopupMenuButton<WorkspaceRole>(
-                      tooltip: 'Change role',
+                  ? IconButton(
+                      tooltip: 'Ubah role',
                       icon: const Icon(Icons.manage_accounts_outlined),
-                      onSelected: (next) => _changeRole(
+                      onPressed: () => _promptRole(
                         context,
                         workspace,
                         uid,
                         member,
-                        next,
+                        data.projects.isEmpty ? null : data.projects.first.name,
                       ),
-                      itemBuilder: (_) => [
-                        for (final next in WorkspaceRole.values)
-                          if (next != WorkspaceRole.owner)
-                            PopupMenuItem(
-                              value: next,
-                              child: Text(next.label),
-                            ),
-                      ],
                     )
                   : null,
             ),
@@ -250,7 +243,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
               OutlinedButton.icon(
                 onPressed: () => _createInvite(context, workspace, uid),
                 icon: const Icon(Icons.person_add_alt),
-                label: const Text('Invite'),
+                label: const Text('Undang anggota'),
               ),
             if (workspace.roleOf(uid) != null)
               TextButton.icon(
@@ -276,6 +269,24 @@ class _CollaborationPageState extends State<CollaborationPage> {
         ),
       ],
     );
+  }
+
+  Future<void> _promptRole(
+    BuildContext context,
+    Workspace workspace,
+    String actorId,
+    WorkspaceMember member,
+    String? projectName,
+  ) async {
+    final picked = await showChangeRoleSheet(
+      context,
+      memberName: member.displayName ?? member.uid,
+      currentRole: member.role,
+      projectName: projectName,
+    );
+    if (picked == null || picked == member.role || !context.mounted) return;
+    await _changeRole(context, workspace, actorId, member, picked);
+    if (context.mounted) _snack(context, 'Role diperbarui');
   }
 
   Future<void> _changeRole(
@@ -663,107 +674,21 @@ class _CollaborationPageState extends State<CollaborationPage> {
     Workspace workspace,
     String uid,
   ) async {
-    var role = WorkspaceRole.member;
-    var scope = InviteScope.workspace;
-    final target = TextEditingController();
-    final email = TextEditingController();
-    final hours = TextEditingController(text: '24');
-    final created = await showDialog<bool>(
-      context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setState) => AlertDialog(
-          title: const Text('Create scoped invite'),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                DropdownButtonFormField<WorkspaceRole>(
-                  value: role,
-                  decoration: const InputDecoration(labelText: 'Role'),
-                  items: [
-                    for (final value in WorkspaceRole.values)
-                      if (value != WorkspaceRole.owner)
-                        DropdownMenuItem(
-                          value: value,
-                          child: Text(value.label),
-                        ),
-                  ],
-                  onChanged: (value) {
-                    if (value != null) setState(() => role = value);
-                  },
-                ),
-                DropdownButtonFormField<InviteScope>(
-                  value: scope,
-                  decoration: const InputDecoration(labelText: 'Scope'),
-                  items: [
-                    for (final value in InviteScope.values)
-                      DropdownMenuItem(
-                        value: value,
-                        child: Text(value.name),
-                      ),
-                  ],
-                  onChanged: (value) {
-                    if (value != null) setState(() => scope = value);
-                  },
-                ),
-                if (scope != InviteScope.workspace)
-                  TextField(
-                    controller: target,
-                    decoration: const InputDecoration(
-                      labelText: 'Project or task identity',
-                    ),
-                  ),
-                TextField(
-                  controller: email,
-                  decoration: const InputDecoration(
-                    labelText: 'Invitee email (optional)',
-                  ),
-                ),
-                TextField(
-                  controller: hours,
-                  keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: 'Expires in hours (0 = never)',
-                  ),
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('Create'),
-            ),
-          ],
-        ),
-      ),
-    );
-    final targetValue = target.text.trim();
-    final emailValue = email.text.trim();
-    final parsedHours = int.tryParse(hours.text.trim()) ?? 24;
-    target.dispose();
-    email.dispose();
-    hours.dispose();
-    if (created != true || !context.mounted) return;
+    final draft = await showInviteMemberSheet(context);
+    if (draft == null || !context.mounted) return;
     final now = DateTime.now();
     try {
       final invite = createWorkspaceInvite(
         id: 'invite_${now.microsecondsSinceEpoch}',
         workspace: workspace,
         actorId: uid,
-        role: role,
-        scope: scope,
-        targetId: scope == InviteScope.workspace ? null : targetValue,
-        invitedEmail: emailValue.isEmpty ? null : emailValue,
+        role: draft.role,
+        scope: draft.scope,
+        targetId: draft.targetId,
+        invitedEmail: draft.email.isEmpty ? null : draft.email,
         token: 'token_${now.microsecondsSinceEpoch}',
         createdAt: now,
-        expiresAt: parsedHours > 0
-            ? now.add(Duration(hours: parsedHours))
-            : null,
+        expiresAt: now.add(const Duration(hours: 24)),
       );
       final cubit = context.read<CollaborationCubit>();
       await cubit.saveInvite(invite);
@@ -774,11 +699,12 @@ class _CollaborationPageState extends State<CollaborationPage> {
           actorId: uid,
           targetId: invite.id,
           summary:
-              'Invited ${invite.role.label} for ${invite.scope.name}'
+              'Mengundang ${invite.role.label} untuk ${invite.scope.name}'
               '${invite.targetId == null ? '' : ' ${invite.targetId}'}',
           at: now,
         ),
       );
+      if (context.mounted) _snack(context, 'Undangan dikirim');
     } catch (error) {
       if (context.mounted) _snack(context, error.toString());
     }

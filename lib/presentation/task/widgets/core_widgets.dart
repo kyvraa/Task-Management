@@ -13,6 +13,8 @@ import 'package:task_management/domain/task/task_actions.dart';
 import 'package:task_management/domain/task/task_lifecycle.dart';
 import 'package:task_management/domain/task/task_schedule.dart';
 import 'package:task_management/domain/task/task_views.dart';
+import 'package:task_management/presentation/sheets/account_overlays.dart';
+import 'package:task_management/presentation/sheets/task_sheet_actions.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 
 const List<String> _weekdayNames = [
@@ -315,6 +317,14 @@ class CoreSearchButton extends StatelessWidget {
         tooltip: 'Cari task',
         onPressed: onPressed ?? () => context.push('/search'),
       );
+}
+
+/// Account avatar that opens the auth or guest account popper.
+class CoreAccountButton extends StatelessWidget {
+  const CoreAccountButton({super.key});
+
+  @override
+  Widget build(BuildContext context) => const DaylineAccountMenuButton();
 }
 
 /// Menu action that opens the core navigation sheet.
@@ -767,7 +777,14 @@ void toggleTaskCompletion(BuildContext context, TaskEntities task) {
     return;
   }
   if (task.id == null) return;
-  context.read<TaskBloc>().add(UpdateTasksEvemts(update: result.task!));
+  final bloc = context.read<TaskBloc>();
+  bloc.add(UpdateTasksEvemts(update: result.task!));
+  if (next == TaskStatus.done) {
+    showTaskCompleteSnackbar(
+      context,
+      onUndo: () => bloc.add(UpdateTasksEvemts(update: task)),
+    );
+  }
 }
 
 /// Grouped card of Dayline task rows wired to detail and completion.
@@ -932,9 +949,36 @@ const List<_MenuEntry> _productivityEntries = [
   ),
 ];
 
+Future<void> _openShareToTask(BuildContext context) async {
+  final state = context.read<TaskBloc>().state;
+  final ids = <String>{};
+  if (state is TaskSuccess) {
+    for (final task in state.task!) {
+      final id = task.metadata.projectId;
+      if (id != null && id.trim().isNotEmpty) ids.add(id);
+    }
+  }
+  final sorted = ids.toList()..sort();
+  final draft = await showShareToTaskSheet(
+    context,
+    projects: [
+      for (final id in sorted)
+        DaylineProjectOption(id: id, name: prettifyProjectId(id)),
+    ],
+  );
+  if (draft == null || !context.mounted) return;
+  final task = quickCreateTask(draft.title, projectId: draft.projectId);
+  context.read<TaskBloc>().add(AddTasksEvents(task: task));
+  DaylineSnackbar.show(
+    context,
+    message: 'Task disimpan ke Inbox',
+  );
+}
+
 /// Opens the shared Dayline navigation sheet.
 Future<void> showCoreMenu(BuildContext context) {
   final router = GoRouter.of(context);
+  final hostContext = context;
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -974,6 +1018,20 @@ Future<void> showCoreMenu(BuildContext context) {
               DaylineGroupedCard(
                 children: [
                   for (final entry in _productivityEntries) row(entry),
+                ],
+              ),
+              const SizedBox(height: 16),
+              DaylineGroupedCard(
+                children: [
+                  DaylineGroupedRow(
+                    icon: LucideIcons.share2,
+                    title: 'Simpan dari share',
+                    subtitle: 'Tempel tautan atau judul dari browser',
+                    onTap: () {
+                      Navigator.of(sheetContext).pop();
+                      _openShareToTask(hostContext);
+                    },
+                  ),
                 ],
               ),
             ],

@@ -185,20 +185,24 @@ class AccountSession implements AccountSessionView {
   }
 
   /// Copies each device task once even after a partial retry.
-  Future<void> importGuest() async {
+  Future<int> importGuest() async {
+    var imported = 0;
     for (final row in DeviceStore.read('tasks').entries) {
       if (row.value['trashed'] == true) continue;
       final receipt = _db.doc(space.receipt(row.key));
       final target = collection('tasks').doc();
-      await _db.runTransaction((tx) async {
-        if ((await tx.get(receipt)).exists) return;
+      final added = await _db.runTransaction<bool>((tx) async {
+        if ((await tx.get(receipt)).exists) return false;
         tx.set(target, <String, dynamic>{
           ...row.value as Map<String, dynamic>,
           ...space.fields,
         });
         tx.set(receipt, {'target': target.id});
+        return true;
       });
+      if (added) imported++;
     }
+    return imported;
   }
 
   /// Atomically moves the latest personal record to a new team identity.

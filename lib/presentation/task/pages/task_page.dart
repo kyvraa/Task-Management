@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/common/components/add/add.dart';
+import 'package:task_management/common/components/components.dart';
 import 'package:task_management/common/style/colors/colors.dart';
-import 'package:task_management/common/style/font/font.dart';
 import 'package:task_management/domain/analytics/task_progress.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
+import 'package:task_management/domain/task/task_actions.dart';
 import 'package:task_management/domain/task/task_lifecycle.dart';
 import 'package:task_management/domain/task/task_schedule.dart';
 import 'package:task_management/domain/task/task_views.dart';
+import 'package:task_management/presentation/sheets/task_sheet_actions.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 import 'package:task_management/presentation/task/widgets/core_widgets.dart';
 
@@ -29,7 +31,11 @@ class TaskPage extends StatelessWidget {
             CoreRootHeader(
               title: 'Hari ini',
               subtitle: formatDayDateId(now),
-              actions: const [CoreSearchButton(), CoreMenuButton()],
+              actions: const [
+                CoreSearchButton(),
+                CoreMenuButton(),
+                CoreAccountButton(),
+              ],
             ),
             Expanded(
               child: BlocBuilder<TaskBloc, TaskState>(
@@ -123,6 +129,20 @@ class TaskPage extends StatelessWidget {
             ],
           ),
         ),
+        if (overdue.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Wrap(
+              spacing: 8,
+              children: [
+                DaylineActionChip(
+                  label: 'Review Hari Ini',
+                  icon: LucideIcons.clipboardCheck,
+                  onTap: () => _review(context, visible, now),
+                ),
+              ],
+            ),
+          ),
         if (!hasSections)
           CoreEmptyState(
             title: 'Belum ada task untuk hari ini',
@@ -171,6 +191,68 @@ class TaskPage extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+
+  Future<void> _review(
+    BuildContext context,
+    List<TaskEntities> tasks,
+    DateTime now,
+  ) {
+    final overdue = tasks.where((task) => task.isOverdueAt(now)).toList()
+      ..sort(
+        (a, b) => (a.effectiveDeadline ?? a.task.dateTime)
+            .compareTo(b.effectiveDeadline ?? b.task.dateTime),
+      );
+    return showReviewTodaySheet(
+      context,
+      tasks: overdue,
+      now: now,
+      onApply: (task, resolution, date) {
+        if (!context.mounted) return;
+        final TaskEntities updated;
+        if (resolution == DaylineReviewResolution.done) {
+          final result = changeStatus(task, TaskStatus.done);
+          if (!result.isSuccess) {
+            DaylineSnackbar.show(
+              context,
+              message: result.error ?? 'Task belum bisa diselesaikan.',
+              showIcon: false,
+            );
+            return;
+          }
+          updated = result.task!;
+        } else if (resolution == DaylineReviewResolution.tomorrow) {
+          final base = task.effectivePlanned ?? task.effectiveDeadline ?? now;
+          final next = DateTime(
+            now.year,
+            now.month,
+            now.day + 1,
+            base.hour,
+            base.minute,
+          );
+          updated = task.copyWith(
+            metadata: task.metadata.copyWith(
+              plannedAt: next,
+              plannedDateOnly: base.hour == 0 && base.minute == 0,
+              dateless: false,
+            ),
+          );
+        } else {
+          final chosen = date;
+          if (chosen == null) return;
+          updated = task.copyWith(
+            metadata: task.metadata.copyWith(
+              plannedAt: chosen,
+              plannedDateOnly: chosen.hour == 0 && chosen.minute == 0,
+              dateless: false,
+            ),
+          );
+        }
+        if (updated.id != null) {
+          context.read<TaskBloc>().add(UpdateTasksEvemts(update: updated));
+        }
+      },
     );
   }
 }

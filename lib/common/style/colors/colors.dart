@@ -15,6 +15,10 @@ class DaylineColors {
   static const Color overdue = Color(0xFFA82319);
   static const Color success = Color(0xFF146344);
   static const Color selectedTint = Color(0xFFE6EDFF);
+  static const Color dial = Color(0xFFF2F4FA);
+  static const Color dangerSurface = Color(0xFFFFF1F0);
+  static const Color dangerSurfaceStrong = Color(0xFFF9DEDC);
+  static const Color dangerText = Color(0xFF8C3A32);
   static const Color white = Color(0xFFFFFFFF);
   static const Color scrim = Color(0x52000000);
 }

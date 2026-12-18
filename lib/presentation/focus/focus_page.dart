@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/common/components/components.dart';
 import 'package:task_management/common/style/colors/colors.dart';
+import 'package:task_management/common/style/tokens/tokens.dart';
 import 'package:task_management/common/style/font/font.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/task/focus.dart';
@@ -11,6 +12,7 @@ import 'package:task_management/domain/task/task_actions.dart';
 import 'package:task_management/domain/task/task_checklist.dart';
 import 'package:task_management/domain/task/task_lifecycle.dart';
 import 'package:task_management/domain/task/task_schedule.dart';
+import 'package:task_management/presentation/sheets/task_sheet_actions.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 import 'package:task_management/presentation/task/widgets/core_widgets.dart';
 
@@ -295,12 +297,17 @@ class _FocusPageState extends State<FocusPage> {
       );
       return;
     }
+    final bloc = context.read<TaskBloc>();
     if (task.id != null) {
-      context.read<TaskBloc>().add(
-            UpdateTasksEvemts(update: result.task!),
-          );
+      bloc.add(UpdateTasksEvemts(update: result.task!));
     }
     setState(() => _selectedId = null);
-    DaylineSnackbar.show(context, message: 'Task ditandai selesai.');
+    showTaskCompleteSnackbar(
+      context,
+      onUndo: () {
+        if (task.id == null) return;
+        bloc.add(UpdateTasksEvemts(update: task));
+      },
+    );
   }
 }

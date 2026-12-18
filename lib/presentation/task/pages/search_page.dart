@@ -3,12 +3,21 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/common/components/components.dart';
 import 'package:task_management/common/style/colors/colors.dart';
+import 'package:task_management/common/style/font/font.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/task/task_filter.dart';
+import 'package:task_management/presentation/sheets/filter_sheets.dart';
+import 'package:task_management/presentation/sheets/task_sheet_actions.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 import 'package:task_management/presentation/task/widgets/core_widgets.dart';
 
-/// Search page with a leading search icon and the existing filter logic.
+class _SavedFilter {
+  const _SavedFilter({required this.name, required this.filter});
+
+  final String name;
+  final DaylineFilterResult filter;
+}
+
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
 
@@ -18,10 +27,8 @@ class SearchPage extends StatefulWidget {
 
 class _SearchPageState extends State<SearchPage> {
   final TextEditingController _query = TextEditingController();
-  TaskFilterStatus _status = TaskFilterStatus.all;
-  Priority? _priority;
-  TaskSort _sort = TaskSort.due;
-  bool _overdueFirst = false;
+  DaylineFilterResult _filter = const DaylineFilterResult();
+  final List<_SavedFilter> _saved = [];
 
   @override
   void dispose() {
@@ -29,17 +36,55 @@ class _SearchPageState extends State<SearchPage> {
     super.dispose();
   }
 
-  String _statusLabel(TaskFilterStatus status) => switch (status) {
-        TaskFilterStatus.all => 'Semua',
-        TaskFilterStatus.pending => 'Aktif',
-        TaskFilterStatus.completed => 'Selesai',
-      };
+  List<DaylineProjectOption> _projectOptions(List<TaskEntities> tasks) {
+    final ids = <String>{};
+    for (final task in tasks) {
+      final id = task.metadata.projectId;
+      if (id != null && id.trim().isNotEmpty) ids.add(id);
+    }
+    final sorted = ids.toList()..sort();
+    return [
+      for (final id in sorted)
+        DaylineProjectOption(id: id, name: prettifyProjectId(id)),
+    ];
+  }
 
-  String _sortLabel(TaskSort sort) => switch (sort) {
-        TaskSort.due => 'Tenggat',
-        TaskSort.priority => 'Prioritas',
-        TaskSort.created => 'Dibuat',
-      };
+  String _projectSummary(List<DaylineProjectOption> projects) {
+    final id = _filter.projectId;
+    if (id == null) return 'Semua project';
+    if (id.isEmpty) return 'Tanpa project';
+    for (final project in projects) {
+      if (project.id == id) return project.name;
+    }
+    return prettifyProjectId(id);
+  }
+
+  Future<void> _openFilters(
+    List<DaylineProjectOption> projects,
+  ) async {
+    final result = await showFilterSortSheet(
+      context,
+      initial: _filter,
+      projects: projects,
+    );
+    if (result != null && mounted) setState(() => _filter = result);
+  }
+
+  Future<void> _saveFilter(
+    List<DaylineProjectOption> projects,
+  ) async {
+    final draft = await showSaveFilterSheet(
+      context,
+      filter: _filter,
+      projects: projects,
+    );
+    if (draft == null || !mounted) return;
+    setState(() {
+      _saved.removeWhere((item) => item.name == draft.name);
+      _saved.add(_SavedFilter(name: draft.name, filter: draft.filter));
+    });
+    DaylineSnackbar.show(context, message: 'Filter disimpan');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,14 +107,27 @@ class _SearchPageState extends State<SearchPage> {
           final now = DateTime.now();
           final visible =
               state.task!.where((task) => !task.isHidden).toList();
+          final projects = _projectOptions(visible);
+          var scoped = visible;
+          if (_filter.projectId != null) {
+            final projectId = _filter.projectId!;
+            scoped = visible
+                .where(
+                  (task) => projectId.isEmpty
+                      ? task.metadata.projectId == null ||
+                          task.metadata.projectId!.trim().isEmpty
+                      : task.metadata.projectId == projectId,
+                )
+                .toList();
+          }
           final matches = filterTasks(
-            visible,
+            scoped,
             now: now,
             query: _query.text,
-            status: _status,
-            priority: _priority,
-            sort: _sort,
-            overdueFirst: _overdueFirst,
+            status: _filter.status,
+            priority: _filter.priority,
+            sort: _filter.sort,
+            overdueFirst: _filter.overdueFirst,
           );
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -83,56 +141,61 @@ class _SearchPageState extends State<SearchPage> {
                 textInputAction: TextInputAction.search,
                 onChanged: (_) => setState(() {}),
               ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                children: [
-                  for (final status in TaskFilterStatus.values)
-                    DaylineActionChip(
-                      label: _statusLabel(status),
-                      selected: _status == status,
-                      onTap: () => setState(() => _status = status),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
                 runSpacing: 4,
                 children: [
                   DaylineActionChip(
-                    label: 'Semua prioritas',
-                    selected: _priority == null,
-                    onTap: () => setState(() => _priority = null),
+                    label: 'Filter & urutkan',
+                    icon: LucideIcons.slidersHorizontal,
+                    onTap: () => _openFilters(projects),
                   ),
-                  for (final priority in Priority.values)
-                    DaylineActionChip(
-                      label: priorityLabelId(priority),
-                      selected: _priority == priority,
-                      onTap: () => setState(() => _priority = priority),
-                    ),
+                  DaylineActionChip(
+                    label: 'Simpan filter',
+                    icon: LucideIcons.bookmark,
+                    onTap: () => _saveFilter(projects),
+                  ),
                 ],
               ),
               const SizedBox(height: 4),
-              Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                children: [
-                  for (final sort in TaskSort.values)
-                    DaylineActionChip(
-                      label: _sortLabel(sort),
-                      selected: _sort == sort,
-                      onTap: () => setState(() => _sort = sort),
-                    ),
-                  DaylineActionChip(
-                    label: 'Terlambat dulu',
-                    selected: _overdueFirst,
-                    onTap: () =>
-                        setState(() => _overdueFirst = !_overdueFirst),
-                  ),
-                ],
+              Text(
+                '${daylineStatusLabel(_filter.status)} · '
+                '${daylinePriorityFilterLabel(_filter.priority)} · '
+                '${_projectSummary(projects)} · '
+                '${daylineSortLabel(_filter.sort)}'
+                '${_filter.overdueFirst ? ' · Terlambat dulu' : ''}',
+                style: DaylineTypography.meta.copyWith(
+                  color: DaylineColors.muted,
+                ),
               ),
+              if (_saved.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                CoreSection(
+                  title: 'Filter tersimpan',
+                  child: DaylineGroupedCard(
+                    children: [
+                      for (final item in _saved)
+                        DaylineGroupedRow(
+                          icon: LucideIcons.bookmark,
+                          title: item.name,
+                          subtitle:
+                              '${daylineStatusLabel(item.filter.status)} · '
+                              '${daylinePriorityFilterLabel(item.filter.priority)} · '
+                              '${daylineSortLabel(item.filter.sort)}',
+                          showChevron: false,
+                          onTap: () =>
+                              setState(() => _filter = item.filter),
+                          trailing: TextButton(
+                            onPressed: () =>
+                                setState(() => _saved.remove(item)),
+                            child: const Text('Hapus'),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
               const SizedBox(height: 12),
               CoreSection(
                 title: _query.text.trim().isEmpty

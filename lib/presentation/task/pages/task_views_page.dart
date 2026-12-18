@@ -12,6 +12,7 @@ import 'package:task_management/domain/task/task_actions.dart';
 import 'package:task_management/domain/task/task_lifecycle.dart';
 import 'package:task_management/domain/task/task_schedule.dart';
 import 'package:task_management/domain/task/task_views.dart';
+import 'package:task_management/presentation/sheets/task_sheet_actions.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 import 'package:task_management/presentation/task/widgets/core_widgets.dart';
 
@@ -30,7 +31,11 @@ class InboxPage extends StatelessWidget {
           children: [
             const CoreRootHeader(
               title: 'Inbox',
-              actions: [CoreSearchButton(), CoreMenuButton()],
+              actions: [
+                CoreSearchButton(),
+                CoreMenuButton(),
+                CoreAccountButton(),
+              ],
             ),
             Expanded(
               child: BlocBuilder<TaskBloc, TaskState>(
@@ -99,7 +104,11 @@ class UpcomingPage extends StatelessWidget {
           children: [
             const CoreRootHeader(
               title: 'Mendatang',
-              actions: [CoreSearchButton(), CoreMenuButton()],
+              actions: [
+                CoreSearchButton(),
+                CoreMenuButton(),
+                CoreAccountButton(),
+              ],
             ),
             Expanded(
               child: BlocBuilder<TaskBloc, TaskState>(
@@ -631,7 +640,11 @@ class _TaskViewsPageState extends State<TaskViewsPage> {
     );
   }
 
-  void _apply(BuildContext context, TaskEntities task, _TaskAction action) {
+  Future<void> _apply(
+    BuildContext context,
+    TaskEntities task,
+    _TaskAction action,
+  ) async {
     switch (action) {
       case _TaskAction.inProgress:
         _change(context, task, TaskStatus.inProgress);
@@ -652,6 +665,8 @@ class _TaskViewsPageState extends State<TaskViewsPage> {
         _dispatch(context, archiveTask(task));
         break;
       case _TaskAction.trash:
+        final confirmed = await showTrashConfirmDialog(context);
+        if (!confirmed || !context.mounted) return;
         final id = task.id;
         if (id != null) {
           context.read<TaskBloc>().add(DeleteTasksEvents(id: id));

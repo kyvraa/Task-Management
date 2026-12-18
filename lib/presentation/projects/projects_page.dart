@@ -13,6 +13,7 @@ import 'package:task_management/domain/task/task_lifecycle.dart';
 import 'package:task_management/domain/task/task_schedule.dart';
 import 'package:task_management/domain/task/task_templates.dart';
 import 'package:task_management/presentation/productivity/controller.dart';
+import 'package:task_management/presentation/sheets/workspace_sheets.dart';
 import 'package:task_management/presentation/projects/controller.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 import 'package:task_management/presentation/task/widgets/core_widgets.dart';
@@ -36,7 +37,11 @@ class ProjectsPage extends StatelessWidget {
             children: [
               const CoreRootHeader(
                 title: 'Project',
-                actions: [CoreSearchButton(), CoreMenuButton()],
+                actions: [
+                  CoreSearchButton(),
+                  CoreMenuButton(),
+                  CoreAccountButton(),
+                ],
               ),
               Expanded(
                 child: BlocBuilder<TaskBloc, TaskState>(
@@ -113,6 +118,13 @@ class ProjectsPage extends StatelessWidget {
                                     label: 'Simpan template',
                                     onTap: () =>
                                         _saveTemplateFromDialog(context),
+                                  ),
+                                  DaylineActionChip(
+                                    label: 'Mulai dari template',
+                                    onTap: () => _startFromTemplate(
+                                      context,
+                                      templates,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -263,6 +275,53 @@ class ProjectsPage extends StatelessWidget {
     DaylineSnackbar.show(
       context,
       message: 'Template disalin ke Inbox tanpa riwayatnya.',
+    );
+  }
+
+  Future<void> _startFromTemplate(
+    BuildContext context,
+    List<StoredTemplate> templates,
+  ) async {
+    final result = await showTemplateStartSheet(
+      context,
+      templates: [
+        for (final stored in templates)
+          DaylineTemplateOption(
+            id: stored.template.id,
+            title: stored.template.title,
+          ),
+      ],
+    );
+    if (result == null || !context.mounted) return;
+    final stored = templates.firstWhere(
+      (item) => item.template.id == result.templateId,
+      orElse: () => templates.first,
+    );
+    final project = PersonalProject(
+      DateTime.now(),
+      id: projectIdFromName(result.name),
+      name: result.name,
+    );
+    await context.read<ProjectsCubit>().save(project);
+    if (!context.mounted) return;
+    final fresh = instantiatePersonalTemplate(
+      stored,
+      projectId: project.id,
+      plannedAt: result.startDate,
+      dateless: false,
+    );
+    final task = fresh.copyWith(
+      metadata: fresh.metadata.copyWith(
+        projectId: project.id,
+        plannedAt: result.startDate,
+        plannedDateOnly: true,
+        dateless: false,
+      ),
+    );
+    context.read<TaskBloc>().add(AddTasksEvents(task: task));
+    DaylineSnackbar.show(
+      context,
+      message: 'Project dibuat dari template',
     );
   }
 

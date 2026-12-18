@@ -52,8 +52,8 @@ abstract interface class AccountSessionView {
   /// Leaves or deletes a workspace membership.
   Future<void> remove(String team, bool delete);
 
-  /// Copies device-only tasks into the personal account.
-  Future<void> importGuest();
+  /// Copies device-only tasks into the personal account and returns the count.
+  Future<int> importGuest();
 
   /// Moves a personal task into a workspace.
   Future<void> move(String id, String team);

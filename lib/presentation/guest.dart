@@ -9,6 +9,9 @@ import 'package:task_management/common/components/snackbar/snackbar.dart';
 import 'package:task_management/common/style/colors/colors.dart';
 import 'package:task_management/common/style/font/font.dart';
 import 'package:task_management/domain/account_session.dart';
+import 'package:task_management/presentation/sheets/account_overlays.dart';
+import 'package:task_management/presentation/sheets/task_sheet_actions.dart';
+import 'package:task_management/presentation/sheets/workspace_sheets.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 
 /// Shows the current list and pending cloud changes.
@@ -93,6 +96,77 @@ class _GuestState extends State<GuestPage> {
     teams = s.teams();
   }
 
+  Future<void> _importGuest(BuildContext context) async {
+    try {
+      final count = await s.importGuest();
+      if (!context.mounted) return;
+      if (count == 0) {
+        DaylineSnackbar.show(
+          context,
+          message: 'Tidak ada task guest baru untuk diimpor',
+          showIcon: false,
+        );
+        return;
+      }
+      await showImportCompleteSheet(
+        context,
+        summary: DaylineImportSummary(importedCount: count),
+        onOpenInbox: () {
+          if (context.mounted) context.go('/inbox');
+        },
+      );
+    } catch (_) {
+      if (context.mounted) {
+        DaylineSnackbar.show(
+          context,
+          message:
+              'Tidak bisa menyelesaikan. Periksa koneksi dan akses akun, lalu coba lagi.',
+          showIcon: false,
+        );
+      }
+    }
+  }
+
+  Future<void> _logout(BuildContext context) async {
+    final confirmed = await showLogoutConfirmDialog(context);
+    if (!confirmed || !context.mounted) return;
+    try {
+      await s.logout();
+      if (context.mounted) {
+        DaylineSnackbar.show(context, message: 'Selesai');
+      }
+    } catch (_) {
+      if (context.mounted) {
+        DaylineSnackbar.show(
+          context,
+          message:
+              'Tidak bisa menyelesaikan. Periksa koneksi dan akses akun, lalu coba lagi.',
+          showIcon: false,
+        );
+      }
+    }
+  }
+
+  Future<void> _deleteAccount(BuildContext context) async {
+    final confirmed = await showDeleteAccountDialog(context);
+    if (!confirmed || !context.mounted) return;
+    try {
+      await s.deleteLogin();
+      if (context.mounted) {
+        DaylineSnackbar.show(context, message: 'Selesai');
+      }
+    } catch (_) {
+      if (context.mounted) {
+        DaylineSnackbar.show(
+          context,
+          message:
+              'Tidak bisa menyelesaikan. Periksa koneksi dan akses akun, lalu coba lagi.',
+          showIcon: false,
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -153,11 +227,7 @@ class _GuestState extends State<GuestPage> {
                   DaylineGroupedRow(
                     icon: LucideIcons.download,
                     title: 'Impor task guest',
-                    onTap: () => _run(
-                      context,
-                      s.importGuest,
-                      'Salin task guest yang aktif dari perangkat ini ke Personal untuk ${s.label}? Salinan guest tetap di sini. Task yang sudah pernah diimpor dilewati.',
-                    ),
+                    onTap: () => _importGuest(context),
                   ),
                 FutureBuilder<Map<String, bool>>(
                   future: teams,
@@ -217,20 +287,12 @@ class _GuestState extends State<GuestPage> {
                 DaylineGroupedRow(
                   icon: LucideIcons.logOut,
                   title: 'Keluar / ganti akun',
-                  onTap: () => _run(
-                    context,
-                    s.logout,
-                    'Kembali ke mode guest. Perubahan tertunda tetap bersama ${s.label}. Masuk lagi untuk melanjutkan sinkronisasi.',
-                  ),
+                  onTap: () => _logout(context),
                 ),
                 DaylineGroupedRow(
                   icon: LucideIcons.trash2,
                   title: 'Hapus akun',
-                  onTap: () => _run(
-                    context,
-                    s.deleteLogin,
-                    'Hapus permanen login ${s.label}? Data pribadi menjadi tidak bisa diakses dan tetap tersimpan. Data guest dan workspace tetap ada. Pindahkan kepemilikan workspace lebih dulu.',
-                  ),
+                  onTap: () => _deleteAccount(context),
                 ),
               ],
             ),
@@ -283,13 +345,22 @@ class SpaceActions extends StatelessWidget {
           ),
         TextButton(
           child: const Text('Buang ke sampah'),
-          onPressed: () => _run(
-            context,
-            () async {
+          onPressed: () async {
+            final confirmed = await showTrashConfirmDialog(context);
+            if (!confirmed || !context.mounted) return;
+            try {
               context.read<TaskBloc>().add(DeleteTasksEvents(id: id));
-            },
-            'Buang task ini dari daftar aktif dan pengingat untuk semua orang di ${s.space.workspace ?? s.label}? Data tetap ada di sampah.',
-          ),
+              DaylineSnackbar.show(context, message: 'Task dipindahkan ke Sampah');
+            } catch (_) {
+              if (context.mounted) {
+                DaylineSnackbar.show(
+                  context,
+                  message: 'Tidak bisa memindahkan task ke Sampah',
+                  showIcon: false,
+                );
+              }
+            }
+          },
         ),
       ],
     );
