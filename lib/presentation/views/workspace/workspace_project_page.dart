@@ -15,6 +15,7 @@ import 'package:task_management/domain/entities/workspace/milestone.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
 import 'package:task_management/presentation/viewmodel/workspace/controller.dart';
+import 'package:task_management/domain/repositories/account/account_session_service.dart';
 
 /// Shared workspace project with its accessible task list and activity.
 class WorkspaceProjectPage extends StatefulWidget {

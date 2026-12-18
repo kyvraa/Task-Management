@@ -8,6 +8,7 @@ import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/presentation/viewmodel/profile/settings_preferences.dart';
 import 'package:task_management/presentation/views/profile/settings_scaffold.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/domain/repositories/account/account_session_service.dart';
 
 /// Dayline settings root with grouped preference links.
 class ProfilePage extends StatelessWidget {

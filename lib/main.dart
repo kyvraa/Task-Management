@@ -9,7 +9,6 @@ import "package:task_management/domain/services/reminder_service.dart";
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:task_management/data/datasources/remote/messaging_service.dart';
 import 'package:task_management/data/datasources/remote/notifications.dart';
-import 'package:task_management/domain/services/reminder_preferences.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/entities/task/reminder_types.dart';
 import 'package:task_management/domain/repositories/task/tasks_repository.dart';
@@ -25,6 +24,8 @@ import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/routes/route.dart';
 import 'package:task_management/presentation/core/reminder_preferences_scope.dart';
 import 'package:task_management/presentation/viewmodel/profile/settings_preferences.dart';
+import 'package:task_management/domain/repositories/reminders/reminder_preferences_repository.dart';
+import 'package:task_management/domain/repositories/account/account_session_service.dart';
 
 /// Initializes Firebase and dependencies before mounting the app.
 void main(List<String> args) async {

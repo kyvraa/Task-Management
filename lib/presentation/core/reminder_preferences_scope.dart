@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:task_management/domain/services/reminder_preferences.dart';
+import 'package:task_management/domain/repositories/reminders/reminder_preferences_repository.dart';
 
 /// Provides reminder preferences to the presentation tree.
 ///

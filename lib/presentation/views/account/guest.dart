@@ -14,6 +14,7 @@ import 'package:task_management/presentation/components/sheets/account_overlays.
 import 'package:task_management/presentation/components/sheets/task_sheet_actions.dart';
 import 'package:task_management/presentation/components/sheets/workspace_sheets.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
+import 'package:task_management/domain/repositories/account/account_session_service.dart';
 
 /// Shows the current list and pending cloud changes.
 class SpaceTitle extends StatelessWidget {

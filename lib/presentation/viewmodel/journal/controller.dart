@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/domain/entities/activity/activity.dart';
+import 'package:task_management/domain/repositories/activity/activity_repository.dart';
 
 /// Live journal and synchronization feedback.
 typedef JournalState<T> = ({Map<String, T>? items, String? error});

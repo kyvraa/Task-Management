@@ -11,6 +11,7 @@ import 'package:task_management/presentation/views/profile/settings_scaffold.dar
 import 'package:task_management/presentation/components/sheets/account_overlays.dart';
 import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/domain/repositories/account/account_session_service.dart';
 
 /// Help, quick-start guidance, support and about settings.
 class SettingsHelpPage extends StatelessWidget {

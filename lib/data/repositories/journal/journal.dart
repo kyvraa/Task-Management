@@ -1,6 +1,7 @@
 import 'package:task_management/data/datasources/local/session.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:task_management/domain/entities/activity/activity.dart';
+import 'package:task_management/domain/repositories/activity/activity_repository.dart';
 
 /// Shared Firestore transport scoped to a single activity type.
 abstract class FirestoreJournal<T extends Entry>

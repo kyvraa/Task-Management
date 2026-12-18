@@ -14,12 +14,3 @@ class PlanningSnapshot extends Equatable {
   @override
   List<Object?> get props => [milestones];
 }
-
-/// Storage boundary for workspace planning records.
-abstract interface class PlanningRepository {
-  /// Streams milestones for the active workspace.
-  Stream<PlanningSnapshot> watch();
-
-  /// Saves or replaces one milestone.
-  Future<void> saveMilestone(Milestone milestone);
-}

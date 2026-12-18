@@ -13,6 +13,7 @@ import 'package:task_management/presentation/views/profile/settings_scaffold.dar
 import 'package:task_management/presentation/components/sheets/account_overlays.dart';
 import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/domain/repositories/account/account_session_service.dart';
 
 /// Privacy, data-download, device access and local-data controls.
 class SettingsPrivacyPage extends StatelessWidget {

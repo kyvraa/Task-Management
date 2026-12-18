@@ -8,6 +8,7 @@ import 'package:task_management/domain/entities/workspace/shared_project.dart';
 import 'package:task_management/domain/entities/workspace/task_comment.dart';
 import 'package:task_management/domain/entities/workspace/workspace_history.dart';
 import 'package:task_management/domain/entities/workspace/collaboration_snapshot.dart';
+import 'package:task_management/domain/repositories/workspace/collaboration_repository.dart';
 
 /// Firestore storage for workspace roles, scoped invites, shared projects,
 /// comments and collaboration history.

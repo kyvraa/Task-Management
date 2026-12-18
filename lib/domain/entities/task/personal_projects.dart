@@ -90,14 +90,6 @@ class StoredTemplate extends Entry with EquatableMixin {
   List<Object?> get props => [date, template];
 }
 
-/// Reusable recipes saved in the active personal space.
-abstract interface class TaskTemplateRepository
-    implements ActivityRepository<StoredTemplate> {}
-
-/// Personal project names saved in the active personal space.
-abstract interface class PersonalProjectRepository
-    implements ActivityRepository<PersonalProject> {}
-
 /// Normalizes a display name into a stable project identity.
 ///
 /// The result is lowercase, dash-separated and never empty, so a task can point

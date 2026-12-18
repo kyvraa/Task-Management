@@ -10,6 +10,7 @@ import 'package:task_management/domain/entities/workspace/workspace.dart';
 import 'package:task_management/domain/usecases/planning/create_milestone_usecase.dart';
 import 'package:task_management/domain/usecases/planning/task_dependency_usecase.dart';
 import 'package:task_management/domain/usecases/planning/transition_milestone_usecase.dart';
+import 'package:task_management/domain/repositories/planning/planning_repository.dart';
 
 /// Live planning snapshot and write feedback.
 typedef PlanningState = ({
