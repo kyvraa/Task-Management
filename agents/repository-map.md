@@ -1,5 +1,7 @@
 # Repository map
 
+> Superseded 2026-12-18: Kanban, Pomodoro, Habits, Eisenhower, Goals and Notes were removed because they have no Figma screens (see `docs/figma-match-audit.md`). Mentions of those tools below are historical. Focus View remains.
+
 | Path | Role |
 |---|---|
 | `README.md` | Repository-level project entry documentation |

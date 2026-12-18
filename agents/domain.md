@@ -1,5 +1,7 @@
 # Domain notes
 
+> Superseded 2026-12-18: Kanban, Pomodoro, Habits, Eisenhower, Goals and Notes were removed because they have no Figma screens (see `docs/figma-match-audit.md`). Mentions of those tools below are historical. Focus View remains.
+
 The product is a task-management app. The domain layer currently contains the task entity, repository contract, and task use cases for add, get, update, and delete operations.
 
 ## Data and synchronization

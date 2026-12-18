@@ -1,5 +1,7 @@
 # TASK-018 view coverage
 
+> Superseded 2026-12-18: Kanban, Pomodoro, Habits, Eisenhower, Goals and Notes were removed because they have no Figma screens (see `docs/figma-match-audit.md`). Mentions of those tools below are historical. Focus View remains.
+
 Implementation review only. All screens use the shared Material 3 theme; Dayline design tokens, Space Grotesk typography and reusable components now live under `lib/common/`, while page-level redesigns are still pending. Flutter visual and interaction checks remain pending.
 
 | View and entry | Redesign and refactor status | Check on device |
