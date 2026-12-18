@@ -119,6 +119,11 @@ class _TaskPageState extends State<TaskPage> {
           icon: const Icon(Icons.groups_outlined),
         ),
         IconButton(
+          tooltip: 'Milestones and team planning',
+          onPressed: () => context.push('/planning'),
+          icon: const Icon(Icons.flag_outlined),
+        ),
+        IconButton(
           tooltip: 'Inbox, Today and Upcoming',
           onPressed: () => context.push('/views'),
           icon: const Icon(Icons.view_agenda_outlined),

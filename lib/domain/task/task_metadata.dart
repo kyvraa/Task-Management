@@ -110,6 +110,18 @@ class TaskMetadata extends Equatable {
   /// Additional members watching the task without being its main assignee.
   final List<String> watcherIds;
 
+  /// The workspace milestone this task contributes to, when assigned.
+  ///
+  /// Milestones live in the workspace planning contract; tasks only keep the
+  /// additive identity so existing task documents decode unchanged.
+  final String? milestoneId;
+
+  /// Identities of tasks that must finish before this task.
+  ///
+  /// Dependency edits validate self-dependency, cycles and downstream impact
+  /// through the workspace planning helpers before the metadata is written.
+  final List<String> dependsOnTaskIds;
+
   const TaskMetadata({
     this.plannedAt,
     this.plannedDateOnly = false,
@@ -141,6 +153,8 @@ class TaskMetadata extends Equatable {
     this.updatedBy,
     this.assigneeId,
     this.watcherIds = const <String>[],
+    this.milestoneId,
+    this.dependsOnTaskIds = const <String>[],
   });
 
   static const Object _unset = Object();
@@ -180,6 +194,8 @@ class TaskMetadata extends Equatable {
     Object? updatedBy = _unset,
     Object? assigneeId = _unset,
     List<String>? watcherIds,
+    Object? milestoneId = _unset,
+    List<String>? dependsOnTaskIds,
   }) =>
       TaskMetadata(
         plannedAt:
@@ -235,6 +251,9 @@ class TaskMetadata extends Equatable {
         assigneeId:
             identical(assigneeId, _unset) ? this.assigneeId : assigneeId as String?,
         watcherIds: watcherIds ?? this.watcherIds,
+        milestoneId:
+            identical(milestoneId, _unset) ? this.milestoneId : milestoneId as String?,
+        dependsOnTaskIds: dependsOnTaskIds ?? this.dependsOnTaskIds,
       );
 
   /// Whether the task carries any explicit scheduling choice.
@@ -263,6 +282,7 @@ class TaskMetadata extends Equatable {
     }
     final rawOccurrence = json['occurrenceNumber'];
     final rawWatchers = json['watcherIds'];
+    final rawDependencies = json['dependsOnTaskIds'];
     return TaskMetadata(
       plannedAt: decodeTaskInstant(json['plannedAt']),
       plannedDateOnly: json['plannedDateOnly'] == true,
@@ -317,6 +337,14 @@ class TaskMetadata extends Equatable {
                   watcher.toString(),
             ]
           : const <String>[],
+      milestoneId: json['milestoneId'] as String?,
+      dependsOnTaskIds: rawDependencies is List
+          ? [
+              for (final dependency in rawDependencies)
+                if (dependency != null && dependency.toString().isNotEmpty)
+                  dependency.toString(),
+            ]
+          : const <String>[],
     );
   }
 
@@ -352,6 +380,8 @@ class TaskMetadata extends Equatable {
         'updatedBy': updatedBy,
         'assigneeId': assigneeId,
         'watcherIds': watcherIds,
+        'milestoneId': milestoneId,
+        'dependsOnTaskIds': dependsOnTaskIds,
       };
 
   @override
@@ -386,5 +416,7 @@ class TaskMetadata extends Equatable {
         updatedBy,
         assigneeId,
         watcherIds,
+        milestoneId,
+        dependsOnTaskIds,
       ];
 }

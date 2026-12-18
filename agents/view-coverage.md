@@ -17,4 +17,6 @@ Implementation review only. All screens use the shared Material 3 theme, Lexend 
 
 Focus View /focus is linked from Home and shows overdue, in-progress and today tasks in priority order. Projects & templates /projects is also linked from Home and shows personal project progress, archive/restore and reusable templates that copy without history.
 
+Milestones & team planning /planning is linked from Home and Profile and shows workspace milestones with progress, task prerequisites with impact warnings, workload per member in directory order and aggregate team reports for planned, due and completed work without member ranking. It requires a workspace; personal/guest spaces see an explanation.
+
 The four-tab shell remains in place. Home remains the startup destination. Onboarding has no first-run persistence. Category management, account preferences and editing existing task fields are outside these views.

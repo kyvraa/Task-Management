@@ -87,6 +87,9 @@ service cloud.firestore {
           || (resource.data.type == 'history' && (
             resource.data.projectId == null
             || canReadProjectById(resource.data.projectId)))
+          || (resource.data.type == 'milestone' && (
+            resource.data.projectId == null
+            || canReadProjectById(resource.data.projectId)))
         );
         allow create: if member(workspace())
           && request.resource.data.workspaceId == team
@@ -108,6 +111,11 @@ service cloud.firestore {
               && request.resource.data.actorId == request.auth.uid
               && (request.resource.data.projectId == null
                 || canReadProjectById(request.resource.data.projectId)))
+            || (request.resource.data.type == 'milestone'
+              && currentRole() in ['owner','admin','projectLead']
+              && request.resource.data.createdBy == request.auth.uid
+              && (request.resource.data.projectId == null
+                || canReadProjectById(request.resource.data.projectId)))
           );
         allow update: if member(workspace())
           && request.resource.data.workspaceId == team
@@ -123,6 +131,10 @@ service cloud.firestore {
               && currentRole() != 'viewer'
               && (resource.data.authorId == request.auth.uid
                 || currentRole() in ['owner','admin']))
+            || (resource.data.type == 'milestone' && request.resource.data.type == 'milestone'
+              && currentRole() in ['owner','admin','projectLead']
+              && (request.resource.data.projectId == null
+                || canReadProjectById(request.resource.data.projectId)))
           );
         allow delete: if false;
       }

@@ -31,6 +31,10 @@ TaskEntities quickCreateTask(
   int? recurrenceCount,
   ReminderSource reminderSource = ReminderSource.deadline,
   DateTime? reminderAt,
+  String? assigneeId,
+  List<String> watcherIds = const <String>[],
+  String? milestoneId,
+  List<String> dependsOnTaskIds = const <String>[],
   DateTime? at,
 }) {
   final now = at ?? DateTime.now();
@@ -58,6 +62,10 @@ TaskEntities quickCreateTask(
       recurrenceCount: recurrenceCount,
       reminderSource: reminderSource,
       reminderAt: reminderAt,
+      assigneeId: assigneeId,
+      watcherIds: watcherIds,
+      milestoneId: milestoneId,
+      dependsOnTaskIds: dependsOnTaskIds,
       history: [
         TaskHistoryEntry(status: TaskStatus.toDo, at: now),
       ],
