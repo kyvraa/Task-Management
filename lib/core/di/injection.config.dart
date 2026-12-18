@@ -54,6 +54,10 @@ import 'package:task_management/presentation/viewmodel/analytics/controller.dart
     as _i2201;
 import 'package:task_management/presentation/viewmodel/account/controller.dart'
     as _i2202;
+import 'package:task_management/data/repositories/cache/sqlite_derived_cache.dart'
+    as _i2203;
+import 'package:task_management/domain/repositories/cache/derived_cache_repository.dart'
+    as _i2204;
 
 extension GetItInjectableX on _i174.GetIt {
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -90,8 +94,11 @@ extension GetItInjectableX on _i174.GetIt {
           toggleChecklist: gh<_i2113.ToggleChecklistItemUsecase>(),
           skipOccurrence: gh<_i2112.SkipRecurrenceOccurrenceUsecase>(),
         ));
+    gh.lazySingleton<_i2204.DerivedCacheRepository>(
+        () => _i2203.SqliteDerivedCache());
     gh.factory<_i2201.AnalyticsCubit>(() => _i2201.AnalyticsCubit(
           gh<_i2116.CalculateTaskAnalyticsUsecase>(),
+          gh<_i2204.DerivedCacheRepository>(),
         ));
     gh.factory<_i2202.AccountCubit>(() => _i2202.AccountCubit(
           gh<_i2115.ImportGuestTasksUsecase>(),

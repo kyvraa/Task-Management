@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:injectable/injectable.dart';
 import 'package:task_management/data/repositories/journal/journal.dart';
+import 'package:task_management/data/datasources/local/guest_store.dart';
 import 'package:task_management/data/datasources/local/session.dart';
 import 'package:task_management/domain/entities/task/personal_projects.dart';
 import 'package:task_management/domain/repositories/templates/task_template_repository.dart';
@@ -32,7 +33,7 @@ class FirestoreTaskTemplates extends FirestoreJournal<StoredTemplate>
     };
     final id = item.template.id;
     if (session.space.uid == null) {
-      await DeviceStore.edit('activity', (rows) => rows[id] = data);
+      await GuestStore.instance.editActivity((rows) => rows[id] = data);
       return;
     }
     await items.doc(id).set(

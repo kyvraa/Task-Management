@@ -67,6 +67,9 @@ class DaylineAvatar extends StatelessWidget {
           width: size,
           height: size,
           fit: BoxFit.cover,
+          // Decode at display size; Flutter's image cache keeps it in memory.
+          cacheWidth: (size * 3).round(),
+          cacheHeight: (size * 3).round(),
           errorBuilder: (context, error, stackTrace) => _fallback(),
         ),
       );

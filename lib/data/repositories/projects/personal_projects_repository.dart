@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:injectable/injectable.dart';
 import 'package:task_management/data/repositories/journal/journal.dart';
+import 'package:task_management/data/datasources/local/guest_store.dart';
 import 'package:task_management/data/datasources/local/session.dart';
 import 'package:task_management/domain/entities/task/personal_projects.dart';
 import 'package:task_management/domain/repositories/projects/personal_project_repository.dart';
@@ -31,7 +32,7 @@ class FirestorePersonalProjects extends FirestoreJournal<PersonalProject>
       'type': type,
     };
     if (session.space.uid == null) {
-      await DeviceStore.edit('activity', (rows) => rows[item.id] = data);
+      await GuestStore.instance.editActivity((rows) => rows[item.id] = data);
       return;
     }
     await items.doc(item.id).set(
