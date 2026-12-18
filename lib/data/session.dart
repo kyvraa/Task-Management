@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:task_management/domain/account_session.dart';
 import 'package:task_management/domain/task/ownership.dart';
 
 /// Device-only documents, with synchronous edits before Hive flushes to disk.
@@ -39,14 +41,32 @@ class DeviceStore {
 }
 
 /// Captured by repositories for their entire lifetime.
-class AccountSession {
+class AccountSession implements AccountSessionView {
+  /// Active session observed by the composition root.
   static final active = ValueNotifier<AccountSession?>(null);
+  @override
   final TaskSpace space;
+  @override
   final String label;
-  final status = ValueNotifier('Connecting');
+  final ValueNotifier<String> _status = ValueNotifier('Connecting');
+  final StreamController<String> _statusEvents =
+      StreamController<String>.broadcast();
   AccountSession(this.space, this.label);
   static final _db = FirebaseFirestore.instance;
   static final _auth = FirebaseAuth.instance;
+
+  @override
+  String get status => _status.value;
+
+  @override
+  Stream<String> get statusChanges => _statusEvents.stream;
+
+  /// Updates the synchronization label and notifies listeners.
+  void updateStatus(String value) {
+    if (_status.value == value) return;
+    _status.value = value;
+    _statusEvents.add(value);
+  }
 
   /// Replaces all views on authentication changes.
   static void start() {
@@ -146,4 +166,19 @@ class AccountSession {
       tx.delete(source);
     });
   }
+}
+
+/// Binds Firebase and device storage to the domain session contract.
+class FirebaseAccountSessionService implements AccountSessionService {
+  @override
+  AccountSessionView? get current => AccountSession.active.value;
+
+  @override
+  Future<void> open() => DeviceStore.open();
+
+  @override
+  void start() => AccountSession.start();
+
+  @override
+  void select(String? team) => AccountSession.select(team);
 }

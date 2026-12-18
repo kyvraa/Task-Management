@@ -1,4 +1,5 @@
 import 'package:task_management/data/session.dart';
+import 'package:task_management/domain/account_session.dart';
 import 'package:task_management/presentation/eisenhower/controller.dart';
 import 'package:task_management/presentation/kanban/controller.dart';
 import 'package:task_management/presentation/notes/controller.dart';
@@ -29,8 +30,10 @@ void main(List<String> args) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   if (mobileMessaging)
     FirebaseMessaging.onBackgroundMessage(messagingBackgroundHandler);
-  await DeviceStore.open();
-  AccountSession.start();
+  final sessionService = FirebaseAccountSessionService();
+  AccountSessionScope.service = sessionService;
+  await sessionService.open();
+  sessionService.start();
 
   runApp(
     ValueListenableBuilder<AccountSession?>(

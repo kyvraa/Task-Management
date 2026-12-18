@@ -1,4 +1,4 @@
-import 'package:task_management/data/session.dart';
+import 'package:task_management/domain/account_session.dart';
 import "package:go_router/go_router.dart";
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,7 +17,7 @@ class ProfilePage extends StatelessWidget {
         Card(
           child: ListTile(
             leading: const CircleAvatar(child: Icon(Icons.person)),
-            title: Text(AccountSession.active.value!.label),
+            title: Text(AccountSessionScope.instance.current!.label),
             subtitle: const Text("Account access"),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push("/auth"),

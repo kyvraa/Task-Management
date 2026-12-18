@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task_management/data/session.dart';
+import 'package:task_management/domain/account_session.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 
 /// Shows the current list and pending cloud changes.
@@ -9,13 +9,14 @@ class SpaceTitle extends StatelessWidget {
   const SpaceTitle({super.key});
   @override
   Widget build(BuildContext context) {
-    final s = AccountSession.active.value!;
-    return ValueListenableBuilder<String>(
-      valueListenable: s.status,
-      builder: (_, status, __) => Text(
+    final s = AccountSessionScope.instance.current!;
+    return StreamBuilder<String>(
+      stream: s.statusChanges,
+      initialData: s.status,
+      builder: (_, snapshot) => Text(
         s.space.uid == null
             ? s.label
-            : '${s.space.workspace ?? "Personal"} · $status',
+            : '${s.space.workspace ?? "Personal"} · ${snapshot.data ?? s.status}',
         maxLines: 2,
         style: Theme.of(context).textTheme.bodyMedium,
       ),
@@ -75,7 +76,7 @@ class GuestPage extends StatefulWidget {
 
 class _GuestState extends State<GuestPage> {
   String email = '', password = '';
-  final s = AccountSession.active.value!;
+  final s = AccountSessionScope.instance.current!;
   late final teams = s.teams();
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -113,7 +114,7 @@ class _GuestState extends State<GuestPage> {
         ] else ...[
           ListTile(
             title: const Text('Personal tasks'),
-            onTap: () => AccountSession.select(null),
+            onTap: () => AccountSessionScope.instance.select(null),
           ),
           if (s.space.workspace == null)
             ListTile(
@@ -133,14 +134,14 @@ class _GuestState extends State<GuestPage> {
                     in result.data?.entries ?? const <MapEntry<String, bool>>[])
                   ListTile(
                     title: Text(team.key),
-                    onTap: () => AccountSession.select(team.key),
+                    onTap: () => AccountSessionScope.instance.select(team.key),
                     trailing: TextButton(
                       child: Text(team.value ? 'Delete workspace' : 'Leave'),
                       onPressed: () => _run(
                         context,
                         () async {
                           await s.remove(team.key, team.value);
-                          if (mounted) AccountSession.select(null);
+                          if (mounted) AccountSessionScope.instance.select(null);
                         },
                         team.value
                             ? 'Delete ${team.key}? Everyone loses access. Stored records remain for administrative cleanup. Personal tasks stay.'
@@ -179,7 +180,7 @@ class SpaceActions extends StatelessWidget {
   const SpaceActions(this.id, {super.key});
   @override
   Widget build(BuildContext context) {
-    final s = AccountSession.active.value!;
+    final s = AccountSessionScope.instance.current!;
     return Column(
       children: [
         const SpaceTitle(),

@@ -5,8 +5,8 @@ The Flutter package is the repository root. Its `lib/` tree is clean-architectur
 ## Current responsibilities
 
 - `data/`: data sources, models, and repository implementation.
-- `domain/`: task entity, repository contract, and task use cases.
-- `presentation/`: BLoC state/events, pages, views, routes, and presentation configuration.
+- `domain/`: task entity, repository contract, task use cases, and the presentation-facing account session contract (`account_session.dart`).
+- `presentation/`: BLoC state/events, pages, views, routes, and presentation configuration. Presentation reads account state through the domain session contract, never through `data/session.dart`.
 - `core/`: reusable data-state and use-case abstractions.
 - `common/` and `constant/`: shared widgets, styling, extensions, and constants.
 - `injection.dart`: Injectable entry point for generated GetIt registrations; `main.dart` starts the app; `observer.dart` defines BlocObserver integration.

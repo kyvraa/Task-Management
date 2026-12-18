@@ -97,8 +97,11 @@ GoRouter goRouter() {
         ),
       ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) =>
-            BottomNav(shellBranch: navigationShell),
+        builder: (context, state, navigationShell) => BottomNav(
+          shellBranch: navigationShell,
+          onCreate: (task) =>
+              context.read<TaskBloc>().add(AddTasksEvents(task: task)),
+        ),
         branches: <StatefulShellBranch>[
           StatefulShellBranch(
             routes: <RouteBase>[
