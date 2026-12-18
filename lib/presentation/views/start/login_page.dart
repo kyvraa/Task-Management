@@ -7,6 +7,7 @@ import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/presentation/components/start/start_widgets.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Email and password sign-in with loading, disabled, and error states.
 class LoginPage extends StatefulWidget {
@@ -45,10 +46,10 @@ class _LoginPageState extends State<LoginPage> {
     String? emailError;
     String? passwordError;
     if (email.isEmpty || !isValidEmail(email)) {
-      emailError = 'Masukkan email yang valid';
+      emailError = context.l10n.enterValidEmail;
     }
     if (password.isEmpty) {
-      passwordError = 'Masukkan kata sandi';
+      passwordError = context.l10n.enterYourPassword;
     }
     if (emailError != null || passwordError != null) {
       setState(() {
@@ -73,7 +74,7 @@ class _LoginPageState extends State<LoginPage> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = authFailureMessage(error, fallback: 'Gagal masuk. Coba lagi.');
+        _error = authFailureMessage(context.l10n, error, fallback: context.l10n.signInFailedTryAgain);
       });
     }
   }
@@ -89,14 +90,14 @@ class _LoginPageState extends State<LoginPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Masuk',
+            context.l10n.signIn,
             style: DaylineTypography.display.copyWith(
               color: DaylineColors.heading,
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            'Sinkronkan task pribadi dan buka workspace. Task guest tidak berpindah sebelum kamu memilihnya untuk diimpor.',
+            context.l10n.syncPersonalTasksAndOpenWorkspaces,
             style: DaylineTypography.body.copyWith(
               color: DaylineColors.muted,
             ),
@@ -110,8 +111,8 @@ class _LoginPageState extends State<LoginPage> {
           ],
           const SizedBox(height: 16),
           StartField(
-            label: 'Email',
-            hintText: 'nama@email.com',
+            label: context.l10n.email,
+            hintText: context.l10n.nameEmailCom,
             controller: _email,
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
@@ -126,8 +127,8 @@ class _LoginPageState extends State<LoginPage> {
           ),
           const SizedBox(height: 8),
           StartField(
-            label: 'Kata sandi',
-            hintText: 'Masukkan kata sandi',
+            label: context.l10n.password,
+            hintText: context.l10n.enterYourPassword,
             controller: _password,
             obscureText: true,
             textInputAction: TextInputAction.done,
@@ -146,18 +147,18 @@ class _LoginPageState extends State<LoginPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               StartTextLink(
-                label: 'Lupa kata sandi?',
+                label: context.l10n.forgotPassword2,
                 onTap: () => context.push('/forgot-password'),
               ),
               StartTextLink(
-                label: 'Buat akun',
+                label: context.l10n.createAccount,
                 onTap: () => context.push('/register'),
               ),
             ],
           ),
           const SizedBox(height: 8),
           DaylineButton(
-            label: _error != null ? 'Coba lagi' : 'Masuk',
+            label: _error != null ? context.l10n.tryAgain : context.l10n.signIn,
             expand: true,
             loading: _loading,
             onPressed: canSubmit ? _submit : null,
@@ -165,13 +166,13 @@ class _LoginPageState extends State<LoginPage> {
           const SizedBox(height: 16),
           const AuthDivider(),
           const SizedBox(height: 16),
-          const GoogleButton(
-            label: 'Masuk dengan Google',
+          GoogleButton(
+            label: context.l10n.signInWithGoogle,
             onPressed: null,
           ),
           const SizedBox(height: 8),
           Text(
-            'Masuk dengan Google menunggu konfigurasi OAuth.',
+            context.l10n.googleSignInIsWaitingOn,
             textAlign: TextAlign.center,
             style: DaylineTypography.meta.copyWith(
               color: DaylineColors.muted,

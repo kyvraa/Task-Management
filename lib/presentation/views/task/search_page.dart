@@ -10,6 +10,7 @@ import 'package:task_management/presentation/components/sheets/filter_sheets.dar
 import 'package:task_management/presentation/components/sheets/task_sheet_actions.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 class _SavedFilter {
   const _SavedFilter({required this.name, required this.filter});
@@ -45,18 +46,18 @@ class _SearchPageState extends State<SearchPage> {
     final sorted = ids.toList()..sort();
     return [
       for (final id in sorted)
-        DaylineProjectOption(id: id, name: prettifyProjectId(id)),
+        DaylineProjectOption(id: id, name: prettifyProject(context.l10n, id)),
     ];
   }
 
   String _projectSummary(List<DaylineProjectOption> projects) {
     final id = _filter.projectId;
-    if (id == null) return 'Semua project';
-    if (id.isEmpty) return 'Tanpa project';
+    if (id == null) return context.l10n.allProjects;
+    if (id.isEmpty) return context.l10n.noProject;
     for (final project in projects) {
       if (project.id == id) return project.name;
     }
-    return prettifyProjectId(id);
+    return prettifyProject(context.l10n, id);
   }
 
   Future<void> _openFilters(
@@ -83,15 +84,15 @@ class _SearchPageState extends State<SearchPage> {
       _saved.removeWhere((item) => item.name == draft.name);
       _saved.add(_SavedFilter(name: draft.name, filter: draft.filter));
     });
-    DaylineSnackbar.show(context, message: 'Filter disimpan');
+    DaylineSnackbar.show(context, message: context.l10n.filterSaved);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: DaylineColors.canvas,
-      appBar: const CoreAppBar(
-        title: 'Cari task',
+      appBar: CoreAppBar(
+        title: context.l10n.searchTasks,
         actions: [CoreMenuButton()],
       ),
       body: BlocBuilder<TaskBloc, TaskState>(
@@ -137,7 +138,7 @@ class _SearchPageState extends State<SearchPage> {
                 controller: _query,
                 search: true,
                 autofocus: true,
-                hintText: 'Cari judul task',
+                hintText: context.l10n.searchTaskTitles,
                 textInputAction: TextInputAction.search,
                 onChanged: (_) => setState(() {}),
               ),
@@ -147,12 +148,12 @@ class _SearchPageState extends State<SearchPage> {
                 runSpacing: 4,
                 children: [
                   DaylineActionChip(
-                    label: 'Filter & urutkan',
+                    label: context.l10n.filterAndSort,
                     icon: LucideIcons.slidersHorizontal,
                     onTap: () => _openFilters(projects),
                   ),
                   DaylineActionChip(
-                    label: 'Simpan filter',
+                    label: context.l10n.saveFilter,
                     icon: LucideIcons.bookmark,
                     onTap: () => _saveFilter(projects),
                   ),
@@ -160,11 +161,11 @@ class _SearchPageState extends State<SearchPage> {
               ),
               const SizedBox(height: 4),
               Text(
-                '${daylineStatusLabel(_filter.status)} · '
-                '${daylinePriorityFilterLabel(_filter.priority)} · '
+                '${daylineStatusLabel(context.l10n, _filter.status)} · '
+                '${daylinePriorityFilterLabel(context.l10n, _filter.priority)} · '
                 '${_projectSummary(projects)} · '
-                '${daylineSortLabel(_filter.sort)}'
-                '${_filter.overdueFirst ? ' · Terlambat dulu' : ''}',
+                '${daylineSortLabel(context.l10n, _filter.sort)}'
+                '${_filter.overdueFirst ? ' · ${context.l10n.overdueFirst}' : ''}',
                 style: DaylineTypography.meta.copyWith(
                   color: DaylineColors.muted,
                 ),
@@ -172,7 +173,7 @@ class _SearchPageState extends State<SearchPage> {
               if (_saved.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 CoreSection(
-                  title: 'Filter tersimpan',
+                  title: context.l10n.savedFilters,
                   child: DaylineGroupedCard(
                     children: [
                       for (final item in _saved)
@@ -180,16 +181,16 @@ class _SearchPageState extends State<SearchPage> {
                           icon: LucideIcons.bookmark,
                           title: item.name,
                           subtitle:
-                              '${daylineStatusLabel(item.filter.status)} · '
-                              '${daylinePriorityFilterLabel(item.filter.priority)} · '
-                              '${daylineSortLabel(item.filter.sort)}',
+                              '${daylineStatusLabel(context.l10n, item.filter.status)} · '
+                              '${daylinePriorityFilterLabel(context.l10n, item.filter.priority)} · '
+                              '${daylineSortLabel(context.l10n, item.filter.sort)}',
                           showChevron: false,
                           onTap: () =>
                               setState(() => _filter = item.filter),
                           trailing: TextButton(
                             onPressed: () =>
                                 setState(() => _saved.remove(item)),
-                            child: const Text('Hapus'),
+                            child: Text(context.l10n.delete),
                           ),
                         ),
                     ],
@@ -199,12 +200,12 @@ class _SearchPageState extends State<SearchPage> {
               const SizedBox(height: 12),
               CoreSection(
                 title: _query.text.trim().isEmpty
-                    ? 'Semua task · ${matches.length}'
-                    : '${matches.length} hasil',
+                    ? context.l10n.allTasks(context.l10n.formatNumber(matches.length))
+                    : context.l10n.results((matches.length)),
                 child: matches.isEmpty
-                    ? const DaylineEmptyState(
-                        title: 'Task tidak ditemukan',
-                        description: 'Coba kata kunci lain atau ubah filter.',
+                    ? DaylineEmptyState(
+                        title: context.l10n.taskNotFound,
+                        description: context.l10n.tryAnotherKeywordOrChangeFilters,
                         icon: LucideIcons.search,
                         padding: EdgeInsets.symmetric(vertical: 24),
                       )

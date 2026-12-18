@@ -75,9 +75,9 @@ class _AssigneeSheetState extends State<_AssigneeSheet> {
         )
         .toList(growable: false);
     return DaylineSheetShell(
-      title: 'Tugaskan ke',
+      title: context.l10n.assignTo,
       footer: DaylinePrimaryButton(
-        label: 'Simpan',
+        label: context.l10n.save,
         onPressed: () =>
             Navigator.of(context).pop(DaylineAssigneeChoice(_selected)),
       ),
@@ -85,14 +85,14 @@ class _AssigneeSheetState extends State<_AssigneeSheet> {
         DaylineTextField(
           controller: _query,
           search: true,
-          hintText: 'Cari anggota',
+          hintText: context.l10n.searchMembers,
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: 12),
         DaylineGroupedCard(
           children: [
             DaylineOptionRow(
-              title: 'Belum ditugaskan',
+              title: context.l10n.unassigned,
               selected: _selected == null,
               leading: Container(
                 width: 36,

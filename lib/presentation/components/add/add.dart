@@ -15,26 +15,12 @@ import 'package:task_management/presentation/components/sheets/date_time_sheets.
 import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
 import 'package:task_management/presentation/components/sheets/task_sheet_actions.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
+import 'package:task_management/l10n/app_localizations.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:task_management/l10n/labels.dart';
 
-const List<String> _monthShort = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'Mei',
-  'Jun',
-  'Jul',
-  'Agu',
-  'Sep',
-  'Okt',
-  'Nov',
-  'Des',
-];
-
-String _shortDate(DateTime value) {
-  final local = value.toLocal();
-  return '${local.day} ${_monthShort[local.month - 1]}';
-}
+String _shortDate(AppLocalizations l10n, DateTime value) =>
+    l10n.formatShortDate(value);
 
 String _projectLabelName(String id) => id
     .trim()
@@ -68,8 +54,8 @@ class AddButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DaylineFab(
-        tooltip: 'Tambah task',
-        semanticLabel: 'Tambah task',
+        tooltip: context.l10n.addTask,
+        semanticLabel: context.l10n.addTask,
         onPressed: () => showAddTaskSheet(context, onCreate),
       );
 }
@@ -128,9 +114,9 @@ class _TaskFormState extends State<_TaskForm> {
   }
 
   String _priorityLabel(Priority value) => switch (value) {
-        Priority.low => 'Rendah',
-        Priority.medium => 'Sedang',
-        Priority.high => 'Tinggi',
+        Priority.low => context.l10n.low,
+        Priority.medium => context.l10n.medium,
+        Priority.high => context.l10n.high,
       };
 
   List<DaylineProjectOption> _projects() {
@@ -151,7 +137,7 @@ class _TaskFormState extends State<_TaskForm> {
   }
 
   String get _projectName {
-    if (_projectId == null) return 'Project';
+    if (_projectId == null) return context.l10n.project;
     for (final project in _projects()) {
       if (project.id == _projectId) return project.name;
     }
@@ -162,7 +148,7 @@ class _TaskFormState extends State<_TaskForm> {
     final picked = await showDaylineSheet<Priority>(
       context,
       (sheetContext) => DaylineSheetShell(
-        title: 'Prioritas',
+        title: context.l10n.priority,
         children: [
           DaylineGroupedCard(
             children: [
@@ -183,7 +169,7 @@ class _TaskFormState extends State<_TaskForm> {
   Future<void> _pickPlanned() async {
     final picked = await showDueDateSheet(
       context,
-      title: 'Pilih rencana',
+      title: context.l10n.pickPlanDate,
       initial: _plannedAt,
       hasTime: _plannedHasTime,
       allowClear: true,
@@ -203,7 +189,7 @@ class _TaskFormState extends State<_TaskForm> {
   Future<void> _pickDeadline() async {
     final picked = await showDueDateSheet(
       context,
-      title: 'Pilih tenggat',
+      title: context.l10n.pickDeadline,
       initial: _deadline,
       hasTime: _deadlineHasTime,
       allowClear: true,
@@ -294,15 +280,15 @@ class _TaskFormState extends State<_TaskForm> {
     final noDates = _plannedAt == null && _deadline == null;
     final inbox = noDates && _projectId == null;
     final plannedLabel = _plannedAt == null
-        ? 'Rencana'
-        : 'Rencana · ${_shortDate(_plannedAt!)}';
+        ? context.l10n.plan
+        : context.l10n.plan2((_shortDate(context.l10n, _plannedAt!)).toString());
     final deadlineLabel = _deadline == null
-        ? 'Tenggat'
-        : 'Tenggat · ${_shortDate(_deadline!)}';
+        ? context.l10n.deadline
+        : context.l10n.deadline2((_shortDate(context.l10n, _deadline!)).toString());
     return DaylineSheetShell(
-      title: isEditing ? 'Edit task' : 'Tambah task',
+      title: isEditing ? context.l10n.editTask : context.l10n.addTask,
       footer: DaylineButton(
-        label: 'Simpan',
+        label: context.l10n.save,
         expand: true,
         onPressed: _title.text.trim().isEmpty ? null : _submit,
       ),
@@ -310,7 +296,7 @@ class _TaskFormState extends State<_TaskForm> {
         DaylineTextField(
           controller: _title,
           autofocus: true,
-          hintText: 'Tulis judul task',
+          hintText: context.l10n.writeTaskTitle,
           textInputAction: TextInputAction.done,
           onChanged: (_) => setState(() {}),
           onSubmitted: (_) => _submit(),
@@ -342,11 +328,11 @@ class _TaskFormState extends State<_TaskForm> {
           runSpacing: 4,
           children: [
             DaylineActionChip(
-              label: 'Prioritas · ${_priorityLabel(_priority)}',
+              label: context.l10n.priority2((_priorityLabel(_priority)).toString()),
               onTap: _pickPriority,
             ),
             DaylineActionChip(
-              label: 'Tanpa tanggal',
+              label: context.l10n.noDate,
               selected: noDates,
               onTap: () => setState(() {
                 _plannedAt = null;
@@ -356,7 +342,7 @@ class _TaskFormState extends State<_TaskForm> {
               }),
             ),
             DaylineActionChip(
-              label: 'Inbox',
+              label: context.l10n.inbox,
               selected: inbox,
               onTap: () => setState(() {
                 _projectId = null;
@@ -373,9 +359,9 @@ class _TaskFormState extends State<_TaskForm> {
             padding: const EdgeInsets.only(top: 4),
             child: Text(
               [
-                if (_repeat != null) 'Berulang ${_repeat!.name}',
+                if (_repeat != null) context.l10n.repeats((recurrenceLabel(context.l10n, _repeat)).toString()),
                 if (_reminderSource != ReminderSource.deadline)
-                  'Pengingat ${_reminderSource.name}',
+                  context.l10n.reminder((reminderSourceLabel(context.l10n, _reminderSource)).toString()),
               ].join(' · '),
               style: DaylineTypography.meta.copyWith(
                 color: DaylineColors.muted,

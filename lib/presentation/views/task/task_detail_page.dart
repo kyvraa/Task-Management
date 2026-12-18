@@ -20,6 +20,8 @@ import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
 import 'package:task_management/presentation/viewmodel/planning/controller.dart';
 import 'package:task_management/presentation/viewmodel/workspace/controller.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:task_management/l10n/labels.dart';
 
 /// Task detail with lifecycle, recurrence and reminder controls.
 ///
@@ -60,8 +62,8 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                 }
                 return DaylineSquareIconButton(
                   icon: LucideIcons.moreVertical,
-                  label: 'Menu tindakan',
-                  tooltip: 'Menu tindakan',
+                  label: context.l10n.actionMenu,
+                  tooltip: context.l10n.actionMenu,
                   radius: 14,
                   onPressed: task == null
                       ? null
@@ -75,7 +77,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
           builder: (context, state) {
             if (state is TaskFailed) {
               return CoreErrorState(
-                title: 'Gagal memuat task',
+                title: context.l10n.couldnTLoadTasks,
                 onRetry: () =>
                     context.read<TaskBloc>().add(GetTasksEvents()),
               );
@@ -86,10 +88,10 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
             final matches =
                 state.task!.where((task) => task.id == widget.taskId);
             if (matches.isEmpty) {
-              return const CoreEmptyState(
-                title: 'Task tidak ditemukan',
+              return CoreEmptyState(
+                title: context.l10n.taskNotFound,
                 description:
-                    'Task mungkin sudah dipindahkan atau tidak lagi tersedia.',
+                    context.l10n.taskMayHaveBeenMovedOr,
                 icon: LucideIcons.search,
               );
             }
@@ -123,11 +125,10 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     final planned = task.effectivePlanned;
     final deadline = task.effectiveDeadline;
     final statusMeta = task.metadata.cancelled
-        ? (task.metadata.cancelReason ?? 'Dibatalkan')
+        ? (task.metadata.cancelReason ?? context.l10n.cancelled)
         : task.metadata.completedAt != null
-            ? 'Selesai ${formatDayDateId(task.metadata.completedAt!.toLocal())}'
-                '${task.metadata.completedBy == null ? '' : ' · ${task.metadata.completedBy}'}'
-            : statusLabelId(task.status);
+            ? context.l10n.done3((formatDayDate(context.l10n, task.metadata.completedAt!.toLocal())).toString(), (task.metadata.completedBy == null ? '' : ' · ${task.metadata.completedBy}').toString())
+            : statusLabel(context.l10n, task.status);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -145,8 +146,8 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                   DaylineCheckbox(
                     value: task.complete,
                     semanticLabel: task.complete
-                        ? 'Buka kembali ${task.task.title}'
-                        : 'Selesaikan ${task.task.title}',
+                        ? context.l10n.reopen2((task.task.title).toString())
+                        : context.l10n.complete((task.task.title).toString()),
                     onChanged: (_) =>
                         _changeCompletion(context, task, allTasks),
                   ),
@@ -166,7 +167,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${projectLabel(task)} · ${statusLabelId(task.status)}',
+                          '${projectLabel(context.l10n, task)} · ${statusLabel(context.l10n, task.status)}',
                           style: DaylineTypography.meta.copyWith(
                             color: DaylineColors.muted,
                           ),
@@ -181,7 +182,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                 children: [
                   DaylineGroupedRow(
                     icon: LucideIcons.calendar,
-                    title: 'Rencana',
+                    title: context.l10n.plan,
                     subtitle: _formatSchedule(
                       planned,
                       task.metadata.plannedDateOnly,
@@ -190,7 +191,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                   ),
                   DaylineGroupedRow(
                     icon: LucideIcons.clock,
-                    title: 'Tenggat',
+                    title: context.l10n.deadline,
                     subtitle: _formatSchedule(
                       deadline,
                       task.metadata.deadlineDateOnly,
@@ -199,33 +200,33 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                   ),
                   DaylineGroupedRow(
                     icon: LucideIcons.flag,
-                    title: 'Prioritas',
-                    subtitle: priorityLabelId(task.priority),
+                    title: context.l10n.priority,
+                    subtitle: priorityLabel(context.l10n, task.priority),
                     showChevron: false,
                   ),
                   DaylineGroupedRow(
                     icon: LucideIcons.checkCircle,
-                    title: 'Status',
+                    title: context.l10n.status,
                     subtitle: statusMeta,
                     showChevron: false,
                   ),
                   DaylineGroupedRow(
                     icon: LucideIcons.bell,
-                    title: 'Pengingat & ulangi',
+                    title: context.l10n.reminderAndRepeat,
                     subtitle:
                         '${_reminderSummary(task)} · ${_repeatSummary(task)}',
                     onTap: () => _editReminderRepeat(context, task),
                   ),
                   DaylineGroupedRow(
                     icon: LucideIcons.user,
-                    title: 'Penanggung jawab',
-                    subtitle: task.metadata.assigneeId ?? 'Belum ditugaskan',
+                    title: context.l10n.assignee,
+                    subtitle: task.metadata.assigneeId ?? context.l10n.unassigned,
                     onTap: () => _pickAssignee(context, task),
                   ),
                   DaylineGroupedRow(
                     icon: LucideIcons.messageSquare,
-                    title: 'Follow-up',
-                    subtitle: 'Atur pengingat tindak lanjut',
+                    title: context.l10n.followUp,
+                    subtitle: context.l10n.setFollowUpReminder,
                     onTap: () => _editFollowUp(context, task),
                   ),
                 ],
@@ -238,12 +239,14 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
             padding: const EdgeInsets.only(bottom: 16),
             child: DaylineBanner(
               type: DaylineBannerType.error,
-              message: 'Dampak ketergantungan: ${dependencyImpact!.warning}',
+              message: context.l10n.dependencyImpact2(
+                    localizedDependencyWarning(
+                        context.l10n, dependencyImpact!.warning!)),
             ),
           ),
         if (task.metadata.checklist.isNotEmpty)
           CoreSection(
-            title: 'Checklist · $checklistDone dari $checklistTotal',
+            title: context.l10n.checklistOf((checklistDone).toString(), (checklistTotal).toString()),
             child: DaylineGroupedCard(
               children: [
                 for (final item in task.metadata.checklist)
@@ -251,9 +254,9 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                     title: item.title,
                     subtitle: item.required
                         ? (item.done
-                            ? 'Wajib · selesai'
-                            : 'Wajib sebelum task selesai')
-                        : (item.done ? 'Selesai' : 'Opsional'),
+                            ? context.l10n.requiredDone
+                            : context.l10n.requiredBeforeTaskCanBeCompleted)
+                        : (item.done ? context.l10n.done : context.l10n.optional),
                     completed: item.done,
                     showCheckbox: true,
                     onToggle: (_) async {
@@ -272,7 +275,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
         if (task.id != null) SpaceActions(task.id!),
         const SizedBox(height: 8),
         DaylineButton(
-          label: task.complete ? 'Buka kembali task' : 'Tandai selesai',
+          label: task.complete ? context.l10n.reopenTask : context.l10n.markDone,
           expand: true,
           onPressed: () => _changeCompletion(context, task, allTasks),
         ),
@@ -281,19 +284,19 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
   }
 
   String _formatSchedule(DateTime? value, bool dateOnly) {
-    if (value == null) return 'Belum diatur';
+    if (value == null) return context.l10n.notSet;
     final local = value.toLocal();
     final hasTime = !dateOnly && (local.hour != 0 || local.minute != 0);
     return hasTime
-        ? '${formatDayDateId(local)} · ${formatTimeId(local)}'
-        : formatDayDateId(local);
+        ? '${formatDayDate(context.l10n, local)} · ${formatTime(context.l10n, local)}'
+        : formatDayDate(context.l10n, local);
   }
 
   Widget _recurrenceSection(BuildContext context, TaskEntities task) {
     final settings = recurrenceSettingsOf(task);
     if (settings == null) return const SizedBox.shrink();
     return CoreSection(
-      title: 'Ulangi',
+      title: context.l10n.repeat,
       child: CorePanel(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -301,22 +304,21 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Kemunculan ${settings.occurrenceNumber} dari '
-              '${settings.count ?? '∞'}',
+              context.l10n.occurrenceOf((settings.occurrenceNumber).toString(), (settings.count ?? '∞').toString()),
               style: DaylineTypography.body.copyWith(
                 color: DaylineColors.text,
               ),
             ),
             const SizedBox(height: 4),
             Text(
-              'Identitas ${occurrenceIdentity(task)}',
+              context.l10n.identity2((occurrenceIdentity(task)).toString()),
               style: DaylineTypography.meta.copyWith(
                 color: DaylineColors.muted,
               ),
             ),
             const SizedBox(height: 12),
             Text(
-              'Jadwal berikutnya',
+              context.l10n.nextSchedule,
               style: DaylineTypography.label.copyWith(
                 color: DaylineColors.text,
               ),
@@ -329,8 +331,8 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                 for (final timing in RecurrenceTiming.values)
                   DaylineActionChip(
                     label: timing == RecurrenceTiming.scheduleFollowing
-                        ? 'Ikuti jadwal'
-                        : 'Setelah selesai',
+                        ? context.l10n.followSchedule
+                        : context.l10n.afterCompletion,
                     selected: settings.timing == timing,
                     onTap: () => _saveScoped(
                       context,
@@ -354,23 +356,23 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                   onPressed: () => _editEndDate(context, task),
                   child: Text(
                     settings.endsOn == null
-                        ? 'Atur tanggal akhir'
-                        : 'Berakhir ${formatShortDateId(settings.endsOn!.toLocal())}',
+                        ? context.l10n.setEndDate
+                        : context.l10n.ends((formatShortDate(context.l10n, settings.endsOn!.toLocal())).toString()),
                   ),
                 ),
                 TextButton(
                   onPressed: () => _editCount(context, task),
                   child: Text(
                     settings.count == null
-                        ? 'Atur jumlah kemunculan'
-                        : 'Jumlah ${settings.count}',
+                        ? context.l10n.setOccurrenceCount
+                        : context.l10n.total((settings.count).toString()),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 8),
             Text(
-              'Terapkan perubahan ke',
+              context.l10n.applyChangesTo,
               style: DaylineTypography.label.copyWith(
                 color: DaylineColors.text,
               ),
@@ -399,12 +401,12 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                         await context.read<TaskBloc>().skipOccurrence(task);
                     if (!context.mounted) return;
                     if (skipped == null) {
-                      _snack(context, 'Rangkaian ini tidak punya kemunculan berikutnya.');
+                      _snack(context, context.l10n.thisSeriesHasNoNextOccurrence);
                       return;
                     }
                     _dispatch(context, skipped);
                   },
-                  child: const Text('Lewati kemunculan'),
+                  child: Text(context.l10n.skipOccurrence),
                 ),
                 TextButton(
                   onPressed: () {
@@ -419,7 +421,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                       ),
                     );
                   },
-                  child: const Text('Hentikan rangkaian'),
+                  child: Text(context.l10n.stopSeries),
                 ),
               ],
             ),
@@ -434,7 +436,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     final snooze = meta.snoozedUntil;
     final snoozeActive = snooze != null && snooze.isAfter(DateTime.now());
     return CoreSection(
-      title: 'Pengingat',
+      title: context.l10n.reminders,
       child: CorePanel(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -457,9 +459,9 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
               const SizedBox(height: 8),
               DaylineGroupedRow(
                 icon: LucideIcons.bell,
-                title: 'Waktu pengingat',
+                title: context.l10n.reminderTime,
                 subtitle: meta.reminderAt == null
-                    ? 'Pilih waktu tertentu'
+                    ? context.l10n.pickSpecificTime
                     : _formatSchedule(meta.reminderAt, false),
                 showChevron: true,
                 onTap: () => _pickExplicitReminder(context, task),
@@ -469,15 +471,15 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
               const SizedBox(height: 8),
               DaylineGroupedRow(
                 icon: LucideIcons.clock,
-                title: 'Ditunda sampai ${_formatSchedule(snooze, false)}',
-                subtitle: 'Tenggat tidak berubah.',
+                title: context.l10n.snoozedUntil((_formatSchedule(snooze, false)).toString()),
+                subtitle: context.l10n.deadlineDoesnTChange,
                 showChevron: false,
                 trailing: TextButton(
                   onPressed: () =>
                       context
                           .read<TaskBloc>()
                           .add(ClearReminderSnoozeEvent(task)),
-                  child: const Text('Hapus'),
+                  child: Text(context.l10n.delete),
                 ),
               ),
             ],
@@ -487,7 +489,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
               runSpacing: 4,
               children: [
                 DaylineActionChip(
-                  label: 'Tunda 1 jam',
+                  label: context.l10n.snooze1Hour,
                   onTap: () => _snooze(
                     context,
                     task,
@@ -495,7 +497,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                   ),
                 ),
                 DaylineActionChip(
-                  label: 'Tunda 3 jam',
+                  label: context.l10n.snooze3Hours,
                   onTap: () => _snooze(
                     context,
                     task,
@@ -503,7 +505,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                   ),
                 ),
                 DaylineActionChip(
-                  label: 'Tunda 1 hari',
+                  label: context.l10n.snooze1Day,
                   onTap: () => _snooze(
                     context,
                     task,
@@ -550,23 +552,23 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     final value = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Jumlah kemunculan'),
+        title: Text(context.l10n.occurrenceCount),
         content: TextField(
           controller: controller,
           keyboardType: TextInputType.number,
-          decoration: const InputDecoration(
-            labelText: 'Total kemunculan',
-            helperText: 'Kosongkan untuk tanpa batas.',
+          decoration: InputDecoration(
+            labelText: context.l10n.totalOccurrences,
+            helperText: context.l10n.leaveEmptyForNoLimit,
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Batal'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Simpan'),
+            child: Text(context.l10n.save),
           ),
         ],
       ),
@@ -591,7 +593,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
   ) async {
     final picked = await showDueDateSheet(
       context,
-      title: 'Pilih waktu pengingat',
+      title: context.l10n.pickReminderTime,
       initial: task.metadata.reminderAt,
       hasTime: true,
       allowClear: false,
@@ -659,18 +661,18 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Dampak ketergantungan'),
+          title: Text(context.l10n.dependencyImpact),
           content: Text(
-            '${impact.warning}\n\nTetap tandai selesai?',
+            context.l10n.markItDoneAnyway((impact.warning).toString()),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Batal'),
+              child: Text(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Tetap selesai'),
+              child: Text(context.l10n.stayDone),
             ),
           ],
         ),
@@ -681,7 +683,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
         await context.read<TaskBloc>().transitionTask(task, next);
     if (!context.mounted) return;
     if (!result.isSuccess) {
-      if (context.mounted) _snack(context, result.error!);
+      if (context.mounted) _snack(context, localizedErrorMessage(context.l10n, result.error!));
       return;
     }
     final bloc = context.read<TaskBloc>();
@@ -698,17 +700,17 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     final meta = task.metadata;
     if (meta.reminderSource == ReminderSource.explicit) {
       return meta.reminderAt == null
-          ? 'Waktu tertentu'
+          ? context.l10n.specificTime
           : _formatSchedule(meta.reminderAt, false);
     }
     return meta.reminderSource == ReminderSource.planned
-        ? 'Saat rencana'
-        : 'Saat tenggat';
+        ? context.l10n.atPlanTime
+        : context.l10n.atDeadline;
   }
 
   String _repeatSummary(TaskEntities task) {
     final repeat = task.task.recurrence;
-    return repeat == null ? 'Tidak berulang' : repeat.name;
+    return repeat == null ? context.l10n.doesnTRepeat : repeat.name;
   }
 
   Future<void> _openActionMenu(
@@ -745,11 +747,11 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
       case DaylineTaskAction.duplicate:
         final copy = context.read<TaskBloc>().duplicateTask(task);
         context.read<TaskBloc>().add(AddTasksEvents(task: copy));
-        _snack(context, 'Task diduplikat');
+        _snack(context, context.l10n.taskDuplicated);
         break;
       case DaylineTaskAction.archive:
         context.read<TaskBloc>().add(ArchiveTaskEvent(task));
-        _snack(context, 'Task diarsipkan');
+        _snack(context, context.l10n.taskArchived);
         break;
       case DaylineTaskAction.delete:
         final confirmed = await showTrashConfirmDialog(context);
@@ -770,7 +772,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     final sorted = ids.toList()..sort();
     return [
       for (final id in sorted)
-        DaylineProjectOption(id: id, name: prettifyProjectId(id)),
+        DaylineProjectOption(id: id, name: prettifyProject(context.l10n, id)),
     ];
   }
 
@@ -789,7 +791,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
         (current.hour != 0 || current.minute != 0);
     final picked = await showDueDateSheet(
       context,
-      title: isDeadline ? 'Pilih tenggat' : 'Pilih rencana',
+      title: isDeadline ? context.l10n.pickDeadline : context.l10n.pickPlanDate,
       initial: current,
       hasTime: hasTime,
       allowClear: true,
@@ -808,12 +810,12 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
       ];
       final fromLabel = current == null ? 'sebelumnya' : _formatSchedule(current, dateOnly);
       final toLabel = picked.hasTime
-          ? '${formatDayDateId(nextDate)} · ${formatTimeId(nextDate)}'
-          : formatDayDateId(nextDate);
+          ? '${formatDayDate(context.l10n, nextDate)} · ${formatTime(context.l10n, nextDate)}'
+          : formatDayDate(context.l10n, nextDate);
       choice = await showScheduleImpactSheet(
         context,
         description:
-            '${task.task.title} akan dipindah dari $fromLabel ke $toLabel',
+            context.l10n.willBeMovedFromTo((task.task.title).toString(), (fromLabel).toString(), (toLabel).toString()),
         affectedTitles: affected,
       );
       if (choice == null || !mounted) return;
@@ -888,7 +890,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     final snapshot = context.read<CollaborationCubit>().state.snapshot;
     final workspace = snapshot?.workspace;
     if (workspace == null) {
-      _snack(context, 'Penugasan tersedia di workspace.');
+      _snack(context, context.l10n.assignmentIsAvailableInWorkspace);
       return;
     }
     final members = [
@@ -897,7 +899,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
           DaylineMember(
             id: member.uid,
             name: member.displayName ?? member.uid,
-            role: member.role.label,
+            role: member.role.localizedLabel(context.l10n),
           ),
     ];
     final picked = await showAssigneeSheet(
@@ -932,8 +934,8 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     _snack(
       context,
       result.contact.isEmpty
-          ? 'Follow-up disimpan'
-          : 'Follow-up disimpan untuk ${result.contact}',
+          ? context.l10n.followUpSaved
+          : context.l10n.followUpSavedFor((result.contact).toString()),
     );
   }
 
@@ -947,19 +949,18 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
   }
 
   String _scopeLabel(RecurrenceEditScope scope) => switch (scope) {
-        RecurrenceEditScope.thisOccurrence => 'Kemunculan ini',
-        RecurrenceEditScope.thisAndFuture => 'Ini dan berikutnya',
-        RecurrenceEditScope.stopSeries => 'Hentikan rangkaian',
+        RecurrenceEditScope.thisOccurrence => context.l10n.thisOccurrence,
+        RecurrenceEditScope.thisAndFuture => context.l10n.thisAndFollowing,
+        RecurrenceEditScope.stopSeries => context.l10n.stopSeries,
       };
 
   String _sourceLabel(ReminderSource source) => switch (source) {
-        ReminderSource.deadline => 'Tenggat',
-        ReminderSource.planned => 'Rencana',
-        ReminderSource.explicit => 'Waktu tertentu',
+        ReminderSource.deadline => context.l10n.deadline,
+        ReminderSource.planned => context.l10n.plan,
+        ReminderSource.explicit => context.l10n.specificTime,
       };
 
   /// Explains that snoozing does not move the deadline.
-  static const reminderSourceExplanation =
-      'Menunda hanya menggeser pengingat. Tenggat tetap di tempatnya. '
-      'Task yang dibatalkan, selesai, diarsipkan, dan dibuang berhenti mengingatkan.';
+  String get reminderSourceExplanation =>
+      context.l10n.snoozingOnlyMovesReminderDeadlineStays;
 }

@@ -9,6 +9,9 @@ import 'package:task_management/presentation/themes/tokens/tokens.dart';
 import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:task_management/l10n/app_localizations.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:task_management/l10n/labels.dart';
 
 class DaylineThemeOption {
   const DaylineThemeOption({
@@ -22,21 +25,22 @@ class DaylineThemeOption {
   final String description;
 }
 
-const List<DaylineThemeOption> daylineThemeOptions = [
+/// Theme choices with localized names for the active language.
+List<DaylineThemeOption> daylineThemeOptions(AppLocalizations l10n) => [
   DaylineThemeOption(
     id: 'terang',
-    name: 'Terang · riso',
-    description: 'Kertas hangat, biru dan pink',
+    name: l10n.lightRiso,
+    description: l10n.warmPaperBlueAndPink,
   ),
   DaylineThemeOption(
     id: 'gelap',
-    name: 'Gelap',
-    description: 'Kontras tinggi untuk malam',
+    name: l10n.dark,
+    description: l10n.highContrastForNight,
   ),
   DaylineThemeOption(
     id: 'sistem',
-    name: 'Ikuti sistem',
-    description: 'Mengikuti pengaturan perangkat',
+    name: l10n.followSystem,
+    description: l10n.followsDeviceSettings,
   ),
 ];
 
@@ -65,22 +69,22 @@ class _ThemeSheetState extends State<_ThemeSheet> {
   @override
   void initState() {
     super.initState();
-    _selected = daylineThemeOptions.any((option) => option.id == widget.current)
+    _selected = const ['terang', 'gelap', 'sistem'].contains(widget.current)
         ? widget.current
-        : daylineThemeOptions.first.id;
+        : 'terang';
   }
 
   @override
   Widget build(BuildContext context) {
     return DaylineSheetShell(
-      title: 'Pilih tema',
+      title: context.l10n.pickTheme,
       footer: DaylinePrimaryButton(
-        label: 'Simpan tema',
+        label: context.l10n.saveTheme,
         onPressed: () => Navigator.of(context).pop(_selected),
       ),
       children: [
         Text(
-          'Tema berlaku langsung di perangkat ini.',
+          context.l10n.themeAppliesImmediatelyOnThisDevice,
           style: DaylineTypography.body.copyWith(
             fontSize: 15,
             color: DaylineColors.muted,
@@ -89,13 +93,13 @@ class _ThemeSheetState extends State<_ThemeSheet> {
         const SizedBox(height: 16),
         Column(
           children: [
-            for (var i = 0; i < daylineThemeOptions.length; i++) ...[
+            for (var i = 0; i < daylineThemeOptions(context.l10n).length; i++) ...[
               if (i > 0) const SizedBox(height: 8),
               DaylineOptionRow(
-                title: daylineThemeOptions[i].name,
-                subtitle: daylineThemeOptions[i].description,
-                selected: _selected == daylineThemeOptions[i].id,
-                onTap: () => setState(() => _selected = daylineThemeOptions[i].id),
+                title: daylineThemeOptions(context.l10n)[i].name,
+                subtitle: daylineThemeOptions(context.l10n)[i].description,
+                selected: _selected == daylineThemeOptions(context.l10n)[i].id,
+                onTap: () => setState(() => _selected = daylineThemeOptions(context.l10n)[i].id),
               ),
             ],
           ],
@@ -174,9 +178,9 @@ class _QuietHoursSheetState extends State<_QuietHoursSheet> {
     final isFirst = _enabled && _start == 22 && _end == 7;
     final isSecond = _enabled && _start == 21 && _end == 6;
     return DaylineSheetShell(
-      title: 'Jam tenang',
+      title: context.l10n.quietHours,
       footer: DaylinePrimaryButton(
-        label: 'Simpan',
+        label: context.l10n.save,
         onPressed: () => Navigator.of(context).pop(
           DaylineQuietHoursResult(
             enabled: _enabled,
@@ -187,7 +191,7 @@ class _QuietHoursSheetState extends State<_QuietHoursSheet> {
       ),
       children: [
         Text(
-          'Pengingat ditahan pada jam ini.',
+          context.l10n.remindersAreHeldDuringTheseHours,
           style: DaylineTypography.body.copyWith(
             fontSize: 15,
             color: DaylineColors.muted,
@@ -197,22 +201,22 @@ class _QuietHoursSheetState extends State<_QuietHoursSheet> {
         Column(
           children: [
             DaylineOptionRow(
-              title: '22.00 – 07.00',
-              subtitle: 'Setiap hari',
+              title: context.l10n.formatHourRange(22, 7),
+              subtitle: context.l10n.everyDay,
               selected: isFirst,
               onTap: () => _select(true, 22, 7),
             ),
             const SizedBox(height: 8),
             DaylineOptionRow(
-              title: '21.00 – 06.00',
-              subtitle: 'Setiap hari',
+              title: context.l10n.formatHourRange(21, 6),
+              subtitle: context.l10n.everyDay,
               selected: isSecond,
               onTap: () => _select(true, 21, 6),
             ),
             const SizedBox(height: 8),
             DaylineOptionRow(
-              title: 'Nonaktif',
-              subtitle: 'Pengingat selalu masuk',
+              title: context.l10n.inactive,
+              subtitle: context.l10n.remindersAlwaysComeThrough,
               selected: !_enabled,
               onTap: () => _select(false, 22, 7),
             ),
@@ -227,19 +231,19 @@ Future<bool> showLogoutConfirmDialog(BuildContext context) async {
   final result = await showDaylineDialog<bool>(
     context,
     builder: (dialogContext) => DaylineDialogContent(
-      title: 'Keluar dari Dayline?',
+      title: context.l10n.signOutOfDayline,
       description:
-          'Task workspace tetap di workspace. Task guest tetap di perangkat ini.',
+          context.l10n.workspaceTasksStayInWorkspaceGuest,
       actions: [
         DaylineDialogActions(
           stack: true,
           children: [
             DaylinePrimaryButton(
-              label: 'Keluar',
+              label: context.l10n.signOut,
               onPressed: () => Navigator.of(dialogContext).pop(true),
             ),
             DaylineOutlineButton(
-              label: 'Batal',
+              label: context.l10n.cancel,
               onPressed: () => Navigator.of(dialogContext).pop(false),
             ),
           ],
@@ -254,19 +258,19 @@ Future<bool> showDeleteAccountDialog(BuildContext context) async {
   final result = await showDaylineDialog<bool>(
     context,
     builder: (dialogContext) => DaylineDialogContent(
-      title: 'Hapus akun permanen?',
+      title: context.l10n.deleteAccountPermanently,
       description:
-          'Task pribadi dan riwayat aktivitas dihapus. Tindakan ini tidak bisa dibatalkan.',
+          context.l10n.personalTasksAndActivityHistoryAre,
       actions: [
         DaylineDialogActions(
           stack: true,
           children: [
             _DangerButton(
-              label: 'Hapus akun',
+              label: context.l10n.deleteAccount,
               onPressed: () => Navigator.of(dialogContext).pop(true),
             ),
             DaylineOutlineButton(
-              label: 'Batal',
+              label: context.l10n.cancel,
               onPressed: () => Navigator.of(dialogContext).pop(false),
             ),
           ],
@@ -330,14 +334,14 @@ class _ExportDataSheetState extends State<_ExportDataSheet> {
   @override
   Widget build(BuildContext context) {
     return DaylineSheetShell(
-      title: 'Ekspor data',
+      title: context.l10n.exportData,
       footer: DaylinePrimaryButton(
-        label: 'Unduh',
+        label: context.l10n.download,
         onPressed: () => Navigator.of(context).pop(_format),
       ),
       children: [
         Text(
-          'Pilih format unduhan data kamu.',
+          context.l10n.chooseYourDataDownloadFormat,
           style: DaylineTypography.body.copyWith(
             fontSize: 15,
             color: DaylineColors.muted,
@@ -348,14 +352,14 @@ class _ExportDataSheetState extends State<_ExportDataSheet> {
           children: [
             DaylineOptionRow(
               title: 'JSON',
-              subtitle: 'Lengkap untuk impor ulang',
+              subtitle: context.l10n.completeForReImport,
               selected: _format == 'json',
               onTap: () => setState(() => _format = 'json'),
             ),
             const SizedBox(height: 8),
             DaylineOptionRow(
               title: 'CSV',
-              subtitle: 'Untuk spreadsheet',
+              subtitle: context.l10n.forSpreadsheets,
               selected: _format == 'csv',
               onTap: () => setState(() => _format = 'csv'),
             ),
@@ -368,7 +372,7 @@ class _ExportDataSheetState extends State<_ExportDataSheet> {
 
 Future<void> showAboutDaylineDialog(
   BuildContext context, {
-  String languageLabel = 'Indonesia',
+  String? languageLabel,
   VoidCallback? onOpenLanguage,
   VoidCallback? onOpenLicense,
 }) async {
@@ -381,24 +385,29 @@ Future<void> showAboutDaylineDialog(
       }
 
       return DaylineDialogContent(
-        title: 'Tentang Dayline',
-        description: 'Versi 1.0.0 · Rencana yang jelas, hari yang ringan.',
+        title: context.l10n.aboutDayline,
+        description: context.l10n.version100ClearPlans,
         children: [
           _AboutRow(
-            title: 'Bahasa',
-            subtitle: languageLabel,
+            title: context.l10n.language,
+            subtitle: languageLabel ??
+              switch (Localizations.localeOf(context).languageCode) {
+                'en' => 'English',
+                'ms' => 'Bahasa Melayu',
+                _ => 'Bahasa Indonesia',
+              },
             onTap: () => closeAnd(onOpenLanguage),
           ),
           const SizedBox(height: 8),
           _AboutRow(
-            title: 'Lisensi',
-            subtitle: 'Sumber terbuka',
+            title: context.l10n.licenses,
+            subtitle: context.l10n.openSource,
             onTap: () => closeAnd(onOpenLicense),
           ),
         ],
         actions: [
           DaylinePrimaryButton(
-            label: 'Tutup',
+            label: context.l10n.close2,
             onPressed: () => Navigator.of(dialogContext).pop(),
           ),
         ],
@@ -473,7 +482,7 @@ class DaylineAccountMenuButton extends StatelessWidget {
         : _initials(session.label);
     return Semantics(
       button: true,
-      label: 'Menu akun',
+      label: context.l10n.accountMenu,
       child: Material(
         color: DaylineColors.dayHighlight,
         shape: RoundedRectangleBorder(
@@ -520,7 +529,7 @@ Future<void> showAccountMenu(BuildContext context) async {
   await showGeneralDialog<void>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'Tutup menu akun',
+    barrierLabel: context.l10n.closeAccountMenu,
     barrierColor: DaylineColors.scrim,
     transitionDuration: const Duration(milliseconds: 140),
     pageBuilder: (dialogContext, _, __) {
@@ -610,10 +619,10 @@ class _AuthMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final workspace = session.space.workspace;
-    final badge = workspace == null ? 'PRIVAT · PRIBADI' : 'PRIVAT · WORKSPACE';
+    final badge = workspace == null ? context.l10n.privatePersonal : context.l10n.privateWorkspace;
     final subtitle = workspace == null
-        ? 'Akun pribadi · ${session.label}'
-        : 'Workspace $workspace · ${session.label}';
+        ? context.l10n.personalAccount(localizedSyncStatus(context.l10n, session.label))
+        : context.l10n.workspace2((workspace).toString(), localizedSyncStatus(context.l10n, session.label));
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -643,20 +652,20 @@ class _AuthMenu extends StatelessWidget {
         const SizedBox(height: 8),
         _AccountMenuRow(
           icon: LucideIcons.users,
-          title: 'Anggota & akses',
-          subtitle: 'Owner/Admin mengelola role',
+          title: context.l10n.membersAndAccess,
+          subtitle: context.l10n.ownerAdminsManageRoles,
           onTap: () => _navigateFromMenu(dialogContext, router, '/workspace'),
         ),
         _AccountMenuRow(
           icon: LucideIcons.briefcase,
-          title: 'Beban kerja tim',
-          subtitle: 'Project Lead ke atas · bukan peringkat',
+          title: context.l10n.teamWorkload,
+          subtitle: context.l10n.projectLeadAndUpNotRanking,
           onTap: () => _navigateFromMenu(dialogContext, router, '/planning'),
         ),
         _AccountMenuRow(
           icon: LucideIcons.flag,
-          title: 'Milestone & dependency',
-          subtitle: 'Sesuai akses project',
+          title: context.l10n.milestonesAndDependencies,
+          subtitle: context.l10n.perProjectAccess,
           onTap: () => _navigateFromMenu(dialogContext, router, '/planning'),
         ),
         const SizedBox(height: 8),
@@ -671,32 +680,32 @@ class _AuthMenu extends StatelessWidget {
         const SizedBox(height: 8),
         _AccountMenuRow(
           icon: LucideIcons.clock,
-          title: 'Aktivitas',
-          subtitle: 'Riwayat perubahan task',
+          title: context.l10n.activity,
+          subtitle: context.l10n.taskChangeHistory,
           onTap: () => _navigateFromMenu(dialogContext, router, '/activity'),
         ),
         _AccountMenuRow(
           icon: LucideIcons.trendingUp,
-          title: 'Insights',
-          subtitle: 'Direncanakan · tenggat · selesai',
+          title: context.l10n.insights,
+          subtitle: context.l10n.plannedDueDone,
           onTap: () => _navigateFromMenu(dialogContext, router, '/analytics'),
         ),
         _AccountMenuRow(
           icon: LucideIcons.settings,
-          title: 'Pengaturan & Sampah',
-          subtitle: 'Pengingat, zona waktu, pulihkan task',
+          title: context.l10n.settingsAndTrash,
+          subtitle: context.l10n.remindersTimeZoneRestoreTasks,
           onTap: () => _navigateFromMenu(dialogContext, router, '/profile'),
         ),
         _AccountMenuRow(
           icon: LucideIcons.refreshCw,
-          title: 'Ganti akun',
-          subtitle: 'Data & pengingat akun lain terpisah',
+          title: context.l10n.switchAccount,
+          subtitle: context.l10n.otherAccountsDataAndRemindersStay,
           onTap: () => _navigateFromMenu(dialogContext, router, '/account'),
         ),
         _AccountMenuRow(
           icon: LucideIcons.logOut,
-          title: 'Keluar',
-          subtitle: 'Task workspace tetap di workspace',
+          title: context.l10n.signOut,
+          subtitle: context.l10n.workspaceTasksStayInWorkspace,
           danger: true,
           onTap: () async {
             Navigator.of(dialogContext).pop();
@@ -722,7 +731,7 @@ class _GuestMenu extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Guest',
+          context.l10n.guest,
           style: DaylineTypography.label.copyWith(
             fontSize: 16,
             fontWeight: FontWeight.w700,
@@ -731,12 +740,12 @@ class _GuestMenu extends StatelessWidget {
         ),
         const SizedBox(height: 2),
         Text(
-          'Task tersimpan di perangkat ini saja',
+          context.l10n.tasksAreSavedOnThisDevice,
           style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
         ),
         const SizedBox(height: 8),
         Text(
-          'PUBLIK · TANPA AKUN',
+          context.l10n.publicNoAccount,
           style: DaylineTypography.meta.copyWith(
             fontSize: 11,
             fontWeight: FontWeight.w700,
@@ -746,20 +755,20 @@ class _GuestMenu extends StatelessWidget {
         const SizedBox(height: 8),
         _AccountMenuRow(
           icon: LucideIcons.sun,
-          title: 'Hari ini, Inbox, Mendatang',
-          subtitle: 'Task pribadi di perangkat',
+          title: context.l10n.todayInboxUpcoming,
+          subtitle: context.l10n.personalTasksOnDevice,
           highlighted: true,
           onTap: () => _navigateFromMenu(dialogContext, router, '/homepage'),
         ),
         _AccountMenuRow(
           icon: LucideIcons.calendar,
-          title: 'Kalender & Project pribadi',
-          subtitle: 'Tanpa sinkronisasi',
+          title: context.l10n.calendarAndPersonalProjects,
+          subtitle: context.l10n.noSync,
           onTap: () => _navigateFromMenu(dialogContext, router, '/calendar'),
         ),
         const SizedBox(height: 8),
         Text(
-          'PRIVAT · PERLU MASUK',
+          context.l10n.privateSignInRequired,
           style: DaylineTypography.meta.copyWith(
             fontSize: 11,
             fontWeight: FontWeight.w700,
@@ -769,22 +778,22 @@ class _GuestMenu extends StatelessWidget {
         const SizedBox(height: 8),
         _AccountMenuRow(
           icon: LucideIcons.lock,
-          title: 'Workspace & anggota',
-          subtitle: 'Masuk untuk membuka',
+          title: context.l10n.workspacesAndMembers,
+          subtitle: context.l10n.signInToOpen,
           locked: true,
           onTap: () => _navigateFromMenu(dialogContext, router, '/login'),
         ),
         _AccountMenuRow(
           icon: LucideIcons.lock,
-          title: 'Beban kerja & milestone tim',
-          subtitle: 'Masuk untuk membuka',
+          title: context.l10n.teamWorkloadAndMilestones,
+          subtitle: context.l10n.signInToOpen,
           locked: true,
           onTap: () => _navigateFromMenu(dialogContext, router, '/login'),
         ),
         _AccountMenuRow(
           icon: LucideIcons.lock,
-          title: 'Sinkronisasi antar perangkat',
-          subtitle: 'Masuk untuk membuka',
+          title: context.l10n.syncAcrossDevices,
+          subtitle: context.l10n.signInToOpen,
           locked: true,
           onTap: () => _navigateFromMenu(dialogContext, router, '/login'),
         ),
@@ -800,14 +809,14 @@ class _GuestMenu extends StatelessWidget {
         const SizedBox(height: 8),
         _AccountMenuRow(
           icon: LucideIcons.logIn,
-          title: 'Masuk',
-          subtitle: 'Pilih task guest yang diimpor',
+          title: context.l10n.signIn,
+          subtitle: context.l10n.pickGuestTasksToImport,
           onTap: () => _navigateFromMenu(dialogContext, router, '/login'),
         ),
         _AccountMenuRow(
           icon: LucideIcons.userPlus,
-          title: 'Buat akun',
-          subtitle: 'Simpan task dari perangkat lain',
+          title: context.l10n.createAccount,
+          subtitle: context.l10n.saveTasksFromOtherDevices,
           onTap: () => _navigateFromMenu(dialogContext, router, '/register'),
         ),
       ],

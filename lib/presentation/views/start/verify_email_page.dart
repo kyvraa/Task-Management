@@ -8,6 +8,7 @@ import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/presentation/components/start/start_widgets.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Email verification prompt with resend, refresh, and change-email actions.
 class VerifyEmailPage extends StatefulWidget {
@@ -70,7 +71,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage>
       if (showSnackbar) {
         DaylineSnackbar.show(
           context,
-          message: 'Buka tautan verifikasi di email, lalu kembali ke sini.',
+          message: context.l10n.openVerificationLinkInYourEmail,
           showIcon: false,
         );
       }
@@ -78,9 +79,9 @@ class _VerifyEmailPageState extends State<VerifyEmailPage>
       if (!mounted) return;
       setState(() {
         _checking = false;
-        _error = authFailureMessage(
+        _error = authFailureMessage(context.l10n, 
           error,
-          fallback: 'Gagal memeriksa status email. Coba lagi.',
+          fallback: context.l10n.couldnTCheckEmailStatusTry,
         );
       });
     }
@@ -98,15 +99,15 @@ class _VerifyEmailPageState extends State<VerifyEmailPage>
       setState(() => _sending = false);
       DaylineSnackbar.show(
         context,
-        message: 'Email verifikasi sudah dikirim ulang.',
+        message: context.l10n.verificationEmailResent,
       );
     } catch (error) {
       if (!mounted) return;
       setState(() {
         _sending = false;
-        _error = authFailureMessage(
+        _error = authFailureMessage(context.l10n, 
           error,
-          fallback: 'Gagal mengirim ulang email verifikasi. Coba lagi.',
+          fallback: context.l10n.couldnTResendVerificationEmailTry,
         );
       });
     }
@@ -130,14 +131,14 @@ class _VerifyEmailPageState extends State<VerifyEmailPage>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Verifikasi email',
+            context.l10n.verifyEmail,
             style: DaylineTypography.display.copyWith(
               color: DaylineColors.heading,
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            'Buka tautan yang dikirim untuk mengaktifkan akunmu',
+            context.l10n.openLinkWeSentToActivate,
             style: DaylineTypography.body.copyWith(
               color: DaylineColors.muted,
             ),
@@ -151,14 +152,14 @@ class _VerifyEmailPageState extends State<VerifyEmailPage>
           ],
           const SizedBox(height: 16),
           StartField(
-            label: 'Email tujuan',
+            label: context.l10n.recipientEmail,
             controller: _emailController,
             readOnly: true,
             keyboardType: TextInputType.emailAddress,
           ),
           const SizedBox(height: 16),
           DaylineButton(
-            label: 'Buka email',
+            label: context.l10n.openEmail,
             expand: true,
             loading: _checking,
             onPressed: _checking ? null : () => _checkVerified(showSnackbar: true),
@@ -167,14 +168,14 @@ class _VerifyEmailPageState extends State<VerifyEmailPage>
           Align(
             alignment: Alignment.centerLeft,
             child: StartTextLink(
-              label: _sending ? 'Mengirim...' : 'Kirim ulang email verifikasi',
+              label: _sending ? context.l10n.sending : context.l10n.resendVerificationEmail,
               onTap: _sending || _checking ? null : _resend,
             ),
           ),
           Align(
             alignment: Alignment.centerLeft,
             child: StartTextLink(
-              label: 'Ubah alamat email',
+              label: context.l10n.changeEmailAddress,
               onTap: _changeEmail,
             ),
           ),

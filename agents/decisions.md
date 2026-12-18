@@ -85,6 +85,15 @@
 - **Consequences:** Existing task documents and collaboration snapshots decode unchanged. Milestones are workspace-only; personal and guest spaces receive an empty planning snapshot. Firestore rules now allow role-gated milestone reads/writes, and the detail completion flow shows a warning confirmation rather than blocking completion. Flutter, Firestore emulator and rules validation remain unverified on this VM.
 - **Evidence:** `lib/domain/entities/workspace/planning.dart`, `lib/data/repositories/planning/planning_repository.dart`, `lib/presentation/views/planning/planning_page.dart`, `firestore.rules`, `test/domain/task_batch6_test.dart`.
 
+### 2026-12-18 — Full i18n with ARB/gen-l10n (id/en/ms)
+
+- **Status:** accepted
+- **Context:** The language picker persisted a Hive language code but `MaterialApp` had no locale, delegates, ARB files or `AppLocalizations`; UI copy was hardcoded and mixed Indonesian/English, with hardcoded month/weekday arrays.
+- **Decision:** Standard Flutter gen-l10n: `flutter_localizations` + `intl`, `flutter: generate: true`, `l10n.yaml`, ARB files in `lib/l10n/` with `app_id.arb` as template and identical keys in `app_en.arb`/`app_ms.arb`. `DaylineLocale` mirrors the stored Hive code (default `id`) so the picker re-renders the app immediately. Dates, times, numbers and percents format through `intl` with the active locale. Domain/data values (enum names, ids, routes, JSON keys, stored history summaries) are never localized; enum/error/sync labels are mapped to localized text in the presentation layer (`lib/l10n/labels.dart`).
+- **Consequences:** New UI strings must be added to all three ARB files with the same key/placeholders. Generated `app_localizations*.dart` files are checked in as gen-l10n-equivalent output because no Flutter SDK is available on the VM; run `flutter pub get` (gen-l10n), `flutter analyze` and `flutter test` on a machine with the SDK before merging.
+- **Evidence:** `l10n.yaml`, `lib/l10n/`, `lib/main.dart`, `lib/presentation/views/start/language_page.dart`, `test/l10n/app_localizations_test.dart`.
+
+
 No other architecture decisions are recorded in the repository context available for this setup task.
 
 ## Decision record template

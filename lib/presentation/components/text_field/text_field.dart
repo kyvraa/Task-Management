@@ -3,6 +3,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Dayline text field with a 56 dp height, optional search icon, and password
 /// visibility toggle. It intentionally has no riso effect.
@@ -125,8 +126,8 @@ class _DaylineTextFieldState extends State<DaylineTextField> {
                   minHeight: DaylineSpacing.touchTarget,
                 ),
                 tooltip: _obscured
-                    ? 'Tampilkan kata sandi'
-                    : 'Sembunyikan kata sandi',
+                    ? context.l10n.showPassword
+                    : context.l10n.hidePassword,
               )
             : widget.suffixIcon,
         suffixIconConstraints: hasSuffix

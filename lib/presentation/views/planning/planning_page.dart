@@ -23,6 +23,8 @@ import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
 import 'package:task_management/presentation/viewmodel/workspace/controller.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:task_management/l10n/labels.dart';
 
 part 'planning_milestones_section.dart';
 part 'planning_dependencies_section.dart';
@@ -54,8 +56,8 @@ class _PlanningPageState extends State<PlanningPage> {
     final session = AccountSessionScope.instance.current!;
     final uid = session.space.uid;
     final workspaceId = session.space.workspace;
-    const appBar = CoreAppBar(
-      title: 'Perencanaan',
+    final appBar = CoreAppBar(
+      title: context.l10n.planning,
       actions: [CoreAccountButton()],
     );
     if (uid == null || workspaceId == null) {
@@ -63,12 +65,12 @@ class _PlanningPageState extends State<PlanningPage> {
         backgroundColor: DaylineColors.canvas,
         appBar: appBar,
         body: CoreEmptyState(
-          title: 'Perencanaan khusus workspace',
+          title: context.l10n.planningIsWorkspaceOnly,
           description:
-              'Milestone, dependency, beban kerja, dan laporan tim tersedia di dalam workspace. Task pribadi tetap pribadi.',
+              context.l10n.milestonesDependenciesWorkloadAndTeamReports,
           icon: LucideIcons.flag,
           action: DaylineButton(
-            label: 'Buka akun & ruang',
+            label: context.l10n.openAccountAndSpaces,
             expand: true,
             onPressed: () => context.push('/account'),
           ),
@@ -90,13 +92,12 @@ class _PlanningPageState extends State<PlanningPage> {
           final workspace = collab.workspace;
           if (workspace == null) {
             return CoreEmptyState(
-              title: 'Workspace belum aktif',
+              title: context.l10n.workspaceNotActiveYet,
               description:
-                  'Workspace $workspaceId belum punya profil perencanaan. '
-                  'Buka halaman anggota untuk mengaktifkan kolaborasi.',
+                  context.l10n.workspaceHasNoPlanningProfileYet((workspaceId).toString()),
               icon: LucideIcons.users,
               action: DaylineButton(
-                label: 'Buka workspace',
+                label: context.l10n.openWorkspace,
                 expand: true,
                 onPressed: () => context.push('/workspace'),
               ),
@@ -115,7 +116,7 @@ class _PlanningPageState extends State<PlanningPage> {
                 builder: (context, taskState) {
                   if (taskState is TaskFailed) {
                     return CoreErrorState(
-                      title: 'Gagal memuat perencanaan',
+                      title: context.l10n.couldnTLoadPlanning,
                       onRetry: () =>
                           context.read<TaskBloc>().add(GetTasksEvents()),
                     );
@@ -142,11 +143,14 @@ class _PlanningPageState extends State<PlanningPage> {
                           padding: const EdgeInsets.only(bottom: 12),
                           child: DaylineBanner(
                             type: DaylineBannerType.error,
-                            message: planState.error ?? collabState.error!,
+                            message: localizedErrorMessage(
+                                  context.l10n,
+                                  planState.error ?? collabState.error!,
+                                ),
                           ),
                         ),
                       Text(
-                        'Perencanaan',
+                        context.l10n.planning,
                         style: DaylineTypography.display.copyWith(
                           color: DaylineColors.heading,
                         ),
@@ -164,22 +168,22 @@ class _PlanningPageState extends State<PlanningPage> {
                         runSpacing: 4,
                         children: [
                           DaylineActionChip(
-                            label: 'Milestone',
+                            label: context.l10n.milestone,
                             selected: _tab == 0,
                             onTap: () => setState(() => _tab = 0),
                           ),
                           DaylineActionChip(
-                            label: 'Dependency',
+                            label: context.l10n.dependency,
                             selected: _tab == 1,
                             onTap: () => setState(() => _tab = 1),
                           ),
                           DaylineActionChip(
-                            label: 'Beban kerja',
+                            label: context.l10n.workload,
                             selected: _tab == 2,
                             onTap: () => setState(() => _tab = 2),
                           ),
                           DaylineActionChip(
-                            label: 'Laporan',
+                            label: context.l10n.reports,
                             selected: _tab == 3,
                             onTap: () => setState(() => _tab = 3),
                           ),

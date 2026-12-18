@@ -4,6 +4,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// State for [DaylineBanner].
 enum DaylineBannerType { offline, error }
@@ -47,7 +48,7 @@ class DaylineBanner extends StatelessWidget {
               'assets/illustrations/offline-cloud.svg',
               width: 28,
               height: 22,
-              semanticsLabel: 'Offline',
+              semanticsLabel: context.l10n.offline,
             )
           else
             Icon(icon, size: 18, color: iconColor),

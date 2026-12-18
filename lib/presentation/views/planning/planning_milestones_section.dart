@@ -5,11 +5,11 @@ part of 'planning_page.dart';
 extension _PlanningMilestonesSection on _PlanningPageState {
 
   String _milestoneStatusLabel(MilestoneStatus status) => switch (status) {
-        MilestoneStatus.completed => 'Selesai',
-        MilestoneStatus.archived => 'Diarsipkan',
-        MilestoneStatus.overdue => 'Terlambat',
-        MilestoneStatus.dueSoon => 'Segera jatuh tempo',
-        MilestoneStatus.open => 'Terbuka',
+        MilestoneStatus.completed => context.l10n.done,
+        MilestoneStatus.archived => context.l10n.archived,
+        MilestoneStatus.overdue => context.l10n.overdue,
+        MilestoneStatus.dueSoon => context.l10n.dueSoon,
+        MilestoneStatus.open => context.l10n.open,
       };
 
   List<Widget> _milestonesContent(
@@ -33,7 +33,7 @@ extension _PlanningMilestonesSection on _PlanningPageState {
     return [
       if (role?.canManageMilestones == true) ...[
         DaylineButton(
-          label: 'Milestone baru',
+          label: context.l10n.newMilestone,
           icon: LucideIcons.plus,
           expand: true,
           onPressed: () => _createMilestone(
@@ -47,10 +47,10 @@ extension _PlanningMilestonesSection on _PlanningPageState {
         const SizedBox(height: 16),
       ],
       if (summaries.isEmpty)
-        const CoreEmptyState(
-          title: 'Belum ada milestone',
+        CoreEmptyState(
+          title: context.l10n.noMilestonesYet,
           description:
-              'Buat milestone untuk mengelompokkan task di sekitar target tanggal.',
+              context.l10n.createMilestonesToGroupTasksAround,
           icon: LucideIcons.flag,
           padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
         )
@@ -61,7 +61,7 @@ extension _PlanningMilestonesSection on _PlanningPageState {
             child: _milestoneCard(context, workspace, uid, summary, now),
           ),
       Text(
-        'Milestone dibagikan di dalam workspace ini dan mengikuti akses project.',
+        context.l10n.milestonesAreSharedInThisWorkspace,
         style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
       ),
     ];
@@ -106,17 +106,16 @@ extension _PlanningMilestonesSection on _PlanningPageState {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      '${milestone.name}'
-                      '${milestone.isCompleted ? '' : ' · ${(progress.ratio * 100).toStringAsFixed(0)}% selesai'}',
+                      milestone.isCompleted
+                          ? milestone.name
+                          : '${milestone.name} · ${context.l10n.percentDone(context.l10n.formatPercent(progress.ratio))}',
                       style: DaylineTypography.label.copyWith(
                         color: DaylineColors.text,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${_milestoneStatusLabel(summary.status)} · '
-                      'Tenggat ${formatDayDateId(milestone.dueAt.toLocal())}'
-                      '${milestone.projectId == null ? '' : ' · Project ${milestone.projectId}'}',
+                      context.l10n.due3((_milestoneStatusLabel(summary.status)).toString(), (formatDayDate(context.l10n, milestone.dueAt.toLocal())).toString(), (milestone.projectId == null ? '' : ' · ${context.l10n.project} ${milestone.projectId}').toString()),
                       style: DaylineTypography.meta.copyWith(
                         color: DaylineColors.muted,
                       ),
@@ -148,9 +147,7 @@ extension _PlanningMilestonesSection on _PlanningPageState {
           ),
           const SizedBox(height: 8),
           Text(
-            '${progress.done}/${progress.denominator} selesai · '
-            '${progress.open} aktif · ${progress.overdue} terlambat · '
-            '${progress.cancelled} dibatalkan',
+            context.l10n.doneActiveOverdueCancelled((progress.done).toString(), (progress.denominator).toString(), (progress.open).toString(), (progress.overdue).toString(), (progress.cancelled).toString()),
             style: DaylineTypography.meta.copyWith(
               color: DaylineColors.muted,
             ),
@@ -164,8 +161,8 @@ extension _PlanningMilestonesSection on _PlanningPageState {
                 if (!milestone.archived)
                   DaylineActionChip(
                     label: milestone.isCompleted
-                        ? 'Buka kembali'
-                        : 'Tandai selesai',
+                        ? context.l10n.reopen
+                        : context.l10n.markDone,
                     onTap: () => _setMilestoneCompletion(
                       context,
                       workspace,
@@ -175,7 +172,7 @@ extension _PlanningMilestonesSection on _PlanningPageState {
                     ),
                   ),
                 DaylineActionChip(
-                  label: milestone.archived ? 'Pulihkan' : 'Arsipkan',
+                  label: milestone.archived ? context.l10n.restore : context.l10n.archive,
                   onTap: () => _setMilestoneArchived(
                     context,
                     workspace,
@@ -225,30 +222,30 @@ extension _PlanningMilestonesSection on _PlanningPageState {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Milestone baru'),
+          title: Text(context.l10n.newMilestone),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 TextField(
                   controller: name,
-                  decoration: const InputDecoration(labelText: 'Nama'),
+                  decoration: InputDecoration(labelText: context.l10n.name),
                 ),
                 TextField(
                   controller: description,
                   maxLines: 2,
-                  decoration: const InputDecoration(
-                    labelText: 'Deskripsi (opsional)',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.descriptionOptional,
                   ),
                 ),
                 DropdownButtonFormField<String>(
                   value: projectId ?? '',
                   isExpanded: true,
-                  decoration: const InputDecoration(labelText: 'Project'),
+                  decoration: InputDecoration(labelText: context.l10n.project),
                   items: [
-                    const DropdownMenuItem(
+                    DropdownMenuItem(
                       value: '',
-                      child: Text('Seluruh workspace'),
+                      child: Text(context.l10n.wholeWorkspace),
                     ),
                     for (final project in accessibleProjects)
                       DropdownMenuItem(
@@ -264,8 +261,8 @@ extension _PlanningMilestonesSection on _PlanningPageState {
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const DaylineIconBox(icon: LucideIcons.calendar),
-                  title: const Text('Target tanggal'),
-                  subtitle: Text(formatDayDateId(dueAt)),
+                  title: Text(context.l10n.targetDate),
+                  subtitle: Text(formatDayDate(context.l10n, dueAt)),
                   onTap: () async {
                     final picked = await showDatePicker(
                       context: context,
@@ -290,11 +287,11 @@ extension _PlanningMilestonesSection on _PlanningPageState {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Batal'),
+              child: Text(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Buat'),
+              child: Text(context.l10n.create),
             ),
           ],
         ),
@@ -324,7 +321,7 @@ extension _PlanningMilestonesSection on _PlanningPageState {
         createdAt: now,
       );
     } catch (error) {
-      if (context.mounted) _snack(context, error.toString());
+      if (context.mounted) _snack(context, localizedErrorMessage(context.l10n, error.toString()));
     }
   }
 
@@ -343,7 +340,7 @@ extension _PlanningMilestonesSection on _PlanningPageState {
         actorId: uid,
       );
     } catch (error) {
-      if (context.mounted) _snack(context, error.toString());
+      if (context.mounted) _snack(context, localizedErrorMessage(context.l10n, error.toString()));
     }
   }
 
@@ -362,7 +359,7 @@ extension _PlanningMilestonesSection on _PlanningPageState {
         actorId: uid,
       );
     } catch (error) {
-      if (context.mounted) _snack(context, error.toString());
+      if (context.mounted) _snack(context, localizedErrorMessage(context.l10n, error.toString()));
     }
   }
 }

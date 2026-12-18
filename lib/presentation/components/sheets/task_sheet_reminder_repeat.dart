@@ -73,22 +73,22 @@ class _ReminderRepeatSheetState extends State<_ReminderRepeatSheet> {
   }
 
   String _sourceLabel(ReminderSource value) => switch (value) {
-        ReminderSource.deadline => 'Saat tenggat',
-        ReminderSource.planned => 'Saat rencana',
-        ReminderSource.explicit => 'Waktu tertentu',
+        ReminderSource.deadline => context.l10n.atDeadline,
+        ReminderSource.planned => context.l10n.atPlanTime,
+        ReminderSource.explicit => context.l10n.specificTime,
       };
 
   String _recurrenceLabel(Recurrence? value) => switch (value) {
-        null => 'Tidak berulang',
-        Recurrence.daily => 'Harian',
-        Recurrence.weekly => 'Mingguan',
-        Recurrence.monthly => 'Bulanan',
+        null => context.l10n.doesnTRepeat,
+        Recurrence.daily => context.l10n.daily,
+        Recurrence.weekly => context.l10n.weekly,
+        Recurrence.monthly => context.l10n.monthly,
       };
 
   String get _reminderSummary {
     if (_source == ReminderSource.explicit) {
-      if (_reminderAt == null) return 'Pilih waktu';
-      return _dateTimeLabel(_reminderAt!);
+      if (_reminderAt == null) return context.l10n.pickTime;
+      return _dateTimeLabel(context.l10n, _reminderAt!);
     }
     return _sourceLabel(_source);
   }
@@ -96,7 +96,7 @@ class _ReminderRepeatSheetState extends State<_ReminderRepeatSheet> {
   Future<void> _pickReminderTime() async {
     final picked = await showDueDateSheet(
       context,
-      title: 'Pilih waktu pengingat',
+      title: context.l10n.pickReminderTime,
       initial: _reminderAt,
       hasTime: true,
       allowClear: false,
@@ -110,9 +110,9 @@ class _ReminderRepeatSheetState extends State<_ReminderRepeatSheet> {
   @override
   Widget build(BuildContext context) {
     return DaylineSheetShell(
-      title: 'Pengingat dan ulangi',
+      title: context.l10n.reminderAndRepeat2,
       footer: DaylinePrimaryButton(
-        label: 'Simpan',
+        label: context.l10n.save,
         onPressed: () => Navigator.of(context).pop(
           DaylineReminderRepeatResult(
             source: _source,
@@ -128,20 +128,20 @@ class _ReminderRepeatSheetState extends State<_ReminderRepeatSheet> {
           children: [
             DaylineGroupedRow(
               icon: LucideIcons.bell,
-              title: 'Pengingat',
+              title: context.l10n.reminders,
               subtitle: _reminderSummary,
               showChevron: false,
             ),
             DaylineGroupedRow(
               icon: LucideIcons.repeat,
-              title: 'Ulangi',
+              title: context.l10n.repeat,
               subtitle: _recurrenceLabel(_recurrence),
               showChevron: false,
             ),
           ],
         ),
         const SizedBox(height: 16),
-        const DaylineSectionLabel('Sumber pengingat'),
+        DaylineSectionLabel(context.l10n.reminderSource),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -158,14 +158,14 @@ class _ReminderRepeatSheetState extends State<_ReminderRepeatSheet> {
         if (_source == ReminderSource.explicit) ...[
           const SizedBox(height: 12),
           DaylineTapField(
-            label: 'Waktu pengingat',
-            value: _reminderAt == null ? null : _dateTimeLabel(_reminderAt!),
-            hintText: 'Pilih waktu',
+            label: context.l10n.reminderTime,
+            value: _reminderAt == null ? null : _dateTimeLabel(context.l10n, _reminderAt!),
+            hintText: context.l10n.pickTime,
             onTap: _pickReminderTime,
           ),
         ],
         const SizedBox(height: 16),
-        const DaylineSectionLabel('Ulangi'),
+        DaylineSectionLabel(context.l10n.repeat),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -186,8 +186,8 @@ class _ReminderRepeatSheetState extends State<_ReminderRepeatSheet> {
               for (final value in RecurrenceTiming.values)
                 DaylineOptionRow(
                   title: value == RecurrenceTiming.scheduleFollowing
-                      ? 'Ikuti jadwal'
-                      : 'Setelah selesai',
+                      ? context.l10n.followSchedule
+                      : context.l10n.afterCompletion,
                   selected: _timing == value,
                   onTap: () => setState(() => _timing = value),
                 ),
@@ -196,7 +196,7 @@ class _ReminderRepeatSheetState extends State<_ReminderRepeatSheet> {
         ],
         if (_recurrence == Recurrence.weekly) ...[
           const SizedBox(height: 16),
-          const DaylineSectionLabel('Pilih hari'),
+          DaylineSectionLabel(context.l10n.pickDay),
           const SizedBox(height: 8),
           Wrap(
             spacing: 4,
@@ -204,7 +204,7 @@ class _ReminderRepeatSheetState extends State<_ReminderRepeatSheet> {
             children: [
               for (var day = 1; day <= 7; day++)
                 DaylineActionChip(
-                  label: _weekdayShort[day - 1],
+                  label: context.l10n.formatWeekdayShort(DateTime(2024, 1, day)),
                   selected: _weekdays.contains(day),
                   onTap: () => setState(() {
                     if (_weekdays.contains(day)) {

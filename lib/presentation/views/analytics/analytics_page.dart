@@ -14,6 +14,7 @@ import 'package:task_management/presentation/viewmodel/journal/controller.dart';
 import 'package:task_management/presentation/viewmodel/projects/controller.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Displays personal analytics derived from live task snapshots.
 ///
@@ -34,15 +35,15 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: DaylineColors.canvas,
-        appBar: const CoreAppBar(
-          title: 'Insights',
+        appBar: CoreAppBar(
+          title: context.l10n.insights,
           actions: [CoreMenuButton()],
         ),
         body: BlocBuilder<TaskBloc, TaskState>(
           builder: (context, state) {
             if (state is TaskFailed) {
               return CoreErrorState(
-                title: 'Gagal memuat insights',
+                title: context.l10n.couldnTLoadInsights,
                 onRetry: () =>
                     context.read<TaskBloc>().add(GetTasksEvents()),
               );
@@ -55,13 +56,13 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
             if (tasks.isEmpty) {
               return ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                children: const [
+                children: [
                   CoreSyncBanner(),
                   ActivityCard(),
                   CoreEmptyState(
-                    title: 'Belum ada data insights',
+                    title: context.l10n.noInsightsDataYet,
                     description:
-                        'Tambahkan task untuk melihat ringkasan penyelesaian dan rentetan.',
+                        context.l10n.addTasksToSeeCompletionAnd,
                     icon: LucideIcons.trendingUp,
                   ),
                 ],
@@ -91,12 +92,12 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                   runSpacing: 4,
                   children: [
                     DaylineActionChip(
-                      label: 'Minggu ini',
+                      label: context.l10n.thisWeek,
                       selected: days == 7,
                       onTap: () => setState(() => days = 7),
                     ),
                     DaylineActionChip(
-                      label: '30 hari',
+                      label: context.l10n.text30Days,
                       selected: days == 30,
                       onTap: () => setState(() => days = 30),
                     ),
@@ -109,24 +110,24 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                     children: [
                       Expanded(
                         child: CoreSummaryMetric(
-                          label: 'Selesai',
-                          value: '${report.completed}',
+                          label: context.l10n.done,
+                          value: context.l10n.formatNumber(report.completed),
                           valueColor: DaylineColors.success,
                         ),
                       ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: CoreSummaryMetric(
-                          label: 'Aktif',
-                          value: '${report.open}',
+                          label: context.l10n.active,
+                          value: context.l10n.formatNumber(report.open),
                           valueColor: DaylineColors.primary,
                         ),
                       ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: CoreSummaryMetric(
-                          label: 'Terlambat',
-                          value: '${report.overdue}',
+                          label: context.l10n.overdue,
+                          value: context.l10n.formatNumber(report.overdue),
                           valueColor: DaylineColors.overdue,
                         ),
                       ),
@@ -134,14 +135,14 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                   ),
                 ),
                 CoreSection(
-                  title: 'Penyelesaian harian',
+                  title: context.l10n.dailyCompletions,
                   child: CorePanel(
                     padding: const EdgeInsets.all(12),
                     child: _completionChart(report),
                   ),
                 ),
                 CoreSection(
-                  title: 'Tingkat penyelesaian',
+                  title: context.l10n.completionRate,
                   child: CorePanel(
                     padding: const EdgeInsets.all(16),
                     child: Column(
@@ -152,14 +153,14 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                           children: [
                             Expanded(
                               child: Text(
-                                '${(report.completionRate * 100).toStringAsFixed(0)}% selesai',
+                                context.l10n.percentDone(context.l10n.formatPercent(report.completionRate)),
                                 style: DaylineTypography.section.copyWith(
                                   color: DaylineColors.text,
                                 ),
                               ),
                             ),
                             Text(
-                              '${report.done} dari ${report.done + report.open} task',
+                              context.l10n.ofTasks((report.done).toString(), (report.done + report.open).toString()),
                               style: DaylineTypography.meta.copyWith(
                                 color: DaylineColors.muted,
                               ),
@@ -181,44 +182,41 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                   ),
                 ),
                 CoreSection(
-                  title: 'Rentetan',
+                  title: context.l10n.streak,
                   child: DaylineGroupedCard(
                     children: [
                       DaylineGroupedRow(
                         icon: LucideIcons.trendingUp,
-                        title: '${report.streak} hari beruntun',
+                        title: context.l10n.daysInRow((report.streak)),
                         subtitle:
-                            'Hari lokal berurutan dengan setidaknya satu penyelesaian tercatat. Penyelesaian lama tanpa tanggal tidak menambah rentetan.',
+                            context.l10n.consecutiveLocalDaysWithAtLeast,
                         showChevron: false,
                       ),
                     ],
                   ),
                 ),
                 CoreSection(
-                  title: 'Rincian',
+                  title: context.l10n.details,
                   child: DaylineGroupedCard(
                     children: [
-                      _metricRow('Rencana dalam rentang', report.planned),
-                      _metricRow('Tenggat dalam rentang', report.due),
-                      _metricRow('Selesai dalam rentang', report.completed),
+                      _metricRow(context.l10n.plannedInRange2, report.planned),
+                      _metricRow(context.l10n.dueInRange, report.due),
+                      _metricRow(context.l10n.doneInRange, report.completed),
                       _metricRow(
-                        'Selesai lama · tanggal tidak diketahui',
+                        context.l10n.olderCompletionDateUnknown,
                         report.unknownCompleted,
                       ),
-                      _metricRow('Terbuka sekarang', report.open),
-                      _metricRow('Terlambat sekarang', report.overdue),
+                      _metricRow(context.l10n.openNow, report.open),
+                      _metricRow(context.l10n.overdueNow, report.overdue),
                     ],
                   ),
                 ),
                 CoreSection(
-                  title: 'Per project',
+                  title: context.l10n.byProject,
                   child: _projectBreakdown(context, tasks),
                 ),
                 Text(
-                  'Penyelesaian memakai waktu selesai yang tercatat, bukan hari rencana. '
-                  'Task lama tanpa waktu selesai dihitung tanpa tanggal dan tidak masuk grafik atau rentetan. '
-                  'Rentetan adalah jumlah hari lokal berurutan dengan setidaknya satu penyelesaian tercatat dan bisa berakhir hari ini atau kemarin. '
-                  'Ini total pribadi; tidak ada peringkat anggota.',
+                  context.l10n.completionUsesRecordedCompletionTimeNot,
                   style: DaylineTypography.meta.copyWith(
                     color: DaylineColors.muted,
                   ),
@@ -262,7 +260,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Text(
-                      '${buckets[i].count}',
+                      context.l10n.formatNumber(buckets[i].count),
                       style: DaylineTypography.meta.copyWith(
                         fontSize: compact ? 9 : 11,
                         height: 1,
@@ -320,15 +318,15 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
         final keys = grouped.keys.toList()
           ..sort((a, b) {
             final nameA =
-                a == null ? 'Tanpa project' : (names[a] ?? prettifyProjectId(a));
+                a == null ? context.l10n.noProject : (names[a] ?? prettifyProject(context.l10n, a));
             final nameB =
-                b == null ? 'Tanpa project' : (names[b] ?? prettifyProjectId(b));
+                b == null ? context.l10n.noProject : (names[b] ?? prettifyProject(context.l10n, b));
             return nameA.compareTo(nameB);
           });
         if (keys.isEmpty) {
-          return const DaylineEmptyState(
-            title: 'Belum ada task',
-            description: 'Kelompokkan task ke project untuk melihat rinciannya.',
+          return DaylineEmptyState(
+            title: context.l10n.noTasksYet,
+            description: context.l10n.groupTasksIntoProjectsToSee,
             icon: LucideIcons.folder,
             padding: EdgeInsets.symmetric(vertical: 16),
           );
@@ -350,21 +348,19 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
     List<TaskEntities> projectTasks,
   ) {
     final name = id == null
-        ? 'Tanpa project'
-        : (names[id] ?? prettifyProjectId(id));
+        ? context.l10n.noProject
+        : (names[id] ?? prettifyProject(context.l10n, id));
     final denominator =
         projectTasks.where((task) => task.status != TaskStatus.cancelled).length;
     final done = projectTasks
         .where((task) => task.status == TaskStatus.done)
         .length;
-    final percent = denominator == 0
-        ? 0
-        : (done / denominator * 100).round();
+    final ratio = denominator == 0 ? 0.0 : done / denominator;
     return DaylineGroupedRow(
       title: name,
-      subtitle: '$done dari $denominator selesai',
+      subtitle: context.l10n.ofDone((done).toString(), (denominator).toString()),
       trailing: Text(
-        '$percent%',
+        context.l10n.formatPercent(ratio),
         style: DaylineTypography.meta.copyWith(
           color: DaylineColors.muted,
         ),

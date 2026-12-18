@@ -11,6 +11,7 @@ import 'package:task_management/presentation/components/sheets/account_overlays.
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Profile identity, security and account danger-zone settings.
 class SettingsProfilePage extends StatelessWidget {
@@ -27,7 +28,7 @@ class SettingsProfilePage extends StatelessWidget {
   }
 
   String _emailLabel(AccountSessionView session, bool guest) {
-    if (guest) return 'Belum masuk';
+    if (guest) return context.l10n.notSignedIn;
     return session.label;
   }
 
@@ -37,13 +38,13 @@ class SettingsProfilePage extends StatelessWidget {
     try {
       await session.logout();
       if (context.mounted) {
-        DaylineSnackbar.show(context, message: 'Berhasil keluar');
+        DaylineSnackbar.show(context, message: context.l10n.signedOut);
       }
     } catch (_) {
       if (context.mounted) {
         DaylineSnackbar.show(
           context,
-          message: 'Tidak bisa keluar. Coba lagi.',
+          message: context.l10n.couldnTSignOutTryAgain,
           showIcon: false,
         );
       }
@@ -59,13 +60,13 @@ class SettingsProfilePage extends StatelessWidget {
     try {
       await session.deleteLogin();
       if (context.mounted) {
-        DaylineSnackbar.show(context, message: 'Akun dihapus');
+        DaylineSnackbar.show(context, message: context.l10n.accountDeleted);
       }
     } catch (_) {
       if (context.mounted) {
         DaylineSnackbar.show(
           context,
-          message: 'Tidak bisa menghapus akun. Coba lagi.',
+          message: context.l10n.couldnTDeleteAccountTryAgain,
           showIcon: false,
         );
       }
@@ -80,23 +81,23 @@ class SettingsProfilePage extends StatelessWidget {
     final name = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Nama tampilan'),
+        title: Text(context.l10n.displayName),
         content: TextField(
           controller: controller,
           autofocus: true,
           textInputAction: TextInputAction.done,
-          decoration: const InputDecoration(labelText: 'Nama'),
+          decoration: InputDecoration(labelText: context.l10n.name),
           onSubmitted: (value) => Navigator.of(dialogContext).pop(value),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Batal'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () =>
                 Navigator.of(dialogContext).pop(controller.text),
-            child: const Text('Simpan'),
+            child: Text(context.l10n.save),
           ),
         ],
       ),
@@ -106,7 +107,7 @@ class SettingsProfilePage extends StatelessWidget {
     if (name.trim().isEmpty) {
       DaylineSnackbar.show(
         context,
-        message: 'Nama tidak boleh kosong',
+        message: context.l10n.nameMustNotBeEmpty,
         showIcon: false,
       );
       return;
@@ -114,13 +115,13 @@ class SettingsProfilePage extends StatelessWidget {
     try {
       await session.updateDisplayName(name);
       if (context.mounted) {
-        DaylineSnackbar.show(context, message: 'Nama disimpan');
+        DaylineSnackbar.show(context, message: context.l10n.nameSaved);
       }
     } catch (_) {
       if (context.mounted) {
         DaylineSnackbar.show(
           context,
-          message: 'Tidak bisa menyimpan nama. Coba lagi.',
+          message: context.l10n.couldnTSaveNameTryAgain,
           showIcon: false,
         );
       }
@@ -134,22 +135,22 @@ class SettingsProfilePage extends StatelessWidget {
     final initials = _initials(session.displayName);
     final email = _emailLabel(session, guest);
     return SettingsPageScaffold(
-      title: 'Profil',
-      subtitle: 'Akun kamu',
+      title: context.l10n.profile,
+      subtitle: context.l10n.yourAccount,
       children: [
         CoreSection(
-          title: 'Identitas',
+          title: context.l10n.identity,
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
                 leading: DaylineAvatar(name: session.displayName, size: 36),
-                title: 'Nama',
+                title: context.l10n.name,
                 subtitle: session.displayName,
                 onTap: () => _editName(context, session),
               ),
               DaylineGroupedRow(
                 icon: LucideIcons.mail,
-                title: 'Email',
+                title: context.l10n.email,
                 subtitle: email,
                 showChevron: false,
               ),
@@ -158,56 +159,56 @@ class SettingsProfilePage extends StatelessWidget {
                   name: session.displayName,
                   size: 36,
                 ),
-                title: 'Foto profil',
-                subtitle: 'Inisial $initials',
+                title: context.l10n.profilePhoto,
+                subtitle: context.l10n.initials((initials).toString()),
                 showChevron: false,
               ),
             ],
           ),
         ),
         CoreSection(
-          title: 'Keamanan',
+          title: context.l10n.security,
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
                 icon: LucideIcons.lock,
-                title: 'Kata sandi',
+                title: context.l10n.password,
                 subtitle: guest
-                    ? 'Masuk untuk mengatur'
-                    : 'Kirim tautan reset ke email',
+                    ? context.l10n.signInToSetUp
+                    : context.l10n.sendResetLinkToYourEmail,
                 onTap: () =>
                     context.push(guest ? '/login' : '/forgot-password'),
               ),
               DaylineGroupedRow(
                 icon: LucideIcons.refreshCw,
-                title: 'Sesi perangkat',
+                title: context.l10n.deviceSession,
                 subtitle: guest
-                    ? 'Perangkat ini saja'
-                    : 'Perangkat ini aktif',
+                    ? context.l10n.thisDeviceOnly
+                    : context.l10n.thisDeviceIsActive,
                 showChevron: false,
               ),
             ],
           ),
         ),
         CoreSection(
-          title: 'Zona berbahaya',
+          title: context.l10n.dangerZone,
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
                 icon: LucideIcons.logOut,
-                title: 'Keluar',
+                title: context.l10n.signOut,
                 subtitle: guest
-                    ? 'Belum masuk'
-                    : 'Task workspace tetap di workspace',
+                    ? context.l10n.notSignedIn
+                    : context.l10n.workspaceTasksStayInWorkspace,
                 showChevron: !guest,
                 onTap: guest ? null : () => _logout(context, session),
               ),
               DaylineGroupedRow(
                 icon: LucideIcons.trash2,
-                title: 'Hapus akun',
+                title: context.l10n.deleteAccount,
                 subtitle: guest
-                    ? 'Belum masuk'
-                    : 'Permanen, perlu konfirmasi',
+                    ? context.l10n.notSignedIn
+                    : context.l10n.permanentNeedsConfirmation,
                 showChevron: !guest,
                 onTap: guest ? null : () => _deleteAccount(context, session),
               ),
@@ -215,13 +216,13 @@ class SettingsProfilePage extends StatelessWidget {
           ),
         ),
         CoreSection(
-          title: 'Ringkasan',
+          title: context.l10n.summary,
           child: BlocBuilder<TaskBloc, TaskState>(
             builder: (context, state) {
               if (state is TaskFailed) {
-                return const DaylineBanner(
+                return DaylineBanner(
                   type: DaylineBannerType.error,
-                  message: 'Gagal memuat ringkasan task.',
+                  message: context.l10n.couldnTLoadTaskSummary,
                 );
               }
               if (state is! TaskSuccess) {
@@ -238,29 +239,31 @@ class SettingsProfilePage extends StatelessWidget {
                 children: [
                   DaylineGroupedRow(
                     icon: LucideIcons.list,
-                    title: 'Total task',
+                    title: context.l10n.totalTasks,
                     subtitle: tasks.isEmpty
-                        ? 'Belum ada task'
-                        : '${tasks.length} task',
+                        ? context.l10n.noTasksYet
+                        : context.l10n.tasks((tasks.length)),
                     showChevron: false,
                   ),
                   DaylineGroupedRow(
                     icon: LucideIcons.checkCircle,
-                    title: 'Selesai',
-                    subtitle: '${tasks.where((task) => task.complete).length}',
+                    title: context.l10n.done,
+                    subtitle: context.l10n.formatNumber(
+                        tasks.where((task) => task.complete).length),
                     showChevron: false,
                   ),
                   DaylineGroupedRow(
                     icon: LucideIcons.circle,
-                    title: 'Tertunda',
-                    subtitle: '${tasks.where((task) => !task.complete).length}',
+                    title: context.l10n.snoozed,
+                    subtitle: context.l10n.formatNumber(
+                        tasks.where((task) => !task.complete).length),
                     showChevron: false,
                   ),
                   DaylineGroupedRow(
                     icon: LucideIcons.alertTriangle,
-                    title: 'Terlambat',
-                    subtitle:
-                        '${tasks.where((task) => task.isOverdueAt(now)).length}',
+                    title: context.l10n.overdue,
+                    subtitle: context.l10n.formatNumber(
+                        tasks.where((task) => task.isOverdueAt(now)).length),
                     showChevron: false,
                   ),
                 ],

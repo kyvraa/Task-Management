@@ -1,78 +1,24 @@
 part of 'core_widgets.dart';
 
-const List<String> _weekdayNames = [
-  'Senin',
-  'Selasa',
-  'Rabu',
-  'Kamis',
-  'Jumat',
-  'Sabtu',
-  'Minggu',
-];
+/// Localized date/time/label helpers for task rows and detail surfaces.
+///
+/// Month and weekday names and clock patterns come from `intl` via
+/// [AppLocalizations] formatting extensions, never from hardcoded arrays.
 
-const List<String> _weekdayShortNames = [
-  'Sen',
-  'Sel',
-  'Rab',
-  'Kam',
-  'Jum',
-  'Sab',
-  'Min',
-];
+String weekdayName(AppLocalizations l10n, DateTime value) =>
+    l10n.formatWeekday(value);
 
-const List<String> _monthNames = [
-  'Januari',
-  'Februari',
-  'Maret',
-  'April',
-  'Mei',
-  'Juni',
-  'Juli',
-  'Agustus',
-  'September',
-  'Oktober',
-  'November',
-  'Desember',
-];
+String weekdayShortName(AppLocalizations l10n, DateTime value) =>
+    l10n.formatWeekdayShort(value);
 
-const List<String> _monthShortNames = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'Mei',
-  'Jun',
-  'Jul',
-  'Agu',
-  'Sep',
-  'Okt',
-  'Nov',
-  'Des',
-];
+String formatDayDate(AppLocalizations l10n, DateTime value) =>
+    l10n.formatDayDate(value);
 
-String weekdayName(DateTime value) => _weekdayNames[value.weekday - 1];
+String formatShortDate(AppLocalizations l10n, DateTime value) =>
+    l10n.formatShortDate(value);
 
-String weekdayShortName(DateTime value) =>
-    _weekdayShortNames[value.weekday - 1];
-
-String monthName(DateTime value) => _monthNames[value.month - 1];
-
-String monthShortName(DateTime value) => _monthShortNames[value.month - 1];
-
-String formatDayDateId(DateTime value) =>
-    '${weekdayName(value)}, ${value.day} ${monthName(value)}';
-
-String formatMonthYearId(DateTime value) =>
-    '${monthName(value)} ${value.year}';
-
-String formatShortDateId(DateTime value) =>
-    '${value.day} ${monthShortName(value)}';
-
-String formatTimeId(DateTime value) {
-  final local = value.toLocal();
-  return '${local.hour.toString().padLeft(2, '0')}.'
-      '${local.minute.toString().padLeft(2, '0')}';
-}
+String formatTime(AppLocalizations l10n, DateTime value) =>
+    l10n.formatTime(value);
 
 bool isSameLocalDay(DateTime? a, DateTime? b) {
   if (a == null || b == null) return false;
@@ -83,37 +29,37 @@ bool isSameLocalDay(DateTime? a, DateTime? b) {
       left.day == right.day;
 }
 
-String capitalizeId(String value) {
+String capitalize(String value) {
   final trimmed = value.trim();
   if (trimmed.isEmpty) return trimmed;
   return '${trimmed[0].toUpperCase()}${trimmed.substring(1)}';
 }
 
-String prettifyProjectId(String? id) {
-  if (id == null || id.trim().isEmpty) return 'Tanpa project';
+String prettifyProject(AppLocalizations l10n, String? id) {
+  if (id == null || id.trim().isEmpty) return l10n.noProject;
   final spaced = id.trim().replaceAll(RegExp(r'[-_]+'), ' ');
   return spaced
       .split(RegExp(r'\s+'))
       .where((part) => part.isNotEmpty)
-      .map(capitalizeId)
+      .map(capitalize)
       .join(' ');
 }
 
-String projectLabel(TaskEntities task) =>
-    prettifyProjectId(task.metadata.projectId);
+String projectLabel(AppLocalizations l10n, TaskEntities task) =>
+    prettifyProject(l10n, task.metadata.projectId);
 
-String priorityLabelId(Priority priority) => switch (priority) {
-      Priority.low => 'Rendah',
-      Priority.medium => 'Sedang',
-      Priority.high => 'Tinggi',
+String priorityLabel(AppLocalizations l10n, Priority priority) => switch (priority) {
+      Priority.low => l10n.low,
+      Priority.medium => l10n.medium,
+      Priority.high => l10n.high,
     };
 
-String statusLabelId(TaskStatus status) => switch (status) {
-      TaskStatus.toDo => 'Belum dikerjakan',
-      TaskStatus.inProgress => 'Sedang dikerjakan',
-      TaskStatus.blocked => 'Tertahan',
-      TaskStatus.done => 'Selesai',
-      TaskStatus.cancelled => 'Dibatalkan',
+String statusLabel(AppLocalizations l10n, TaskStatus status) => switch (status) {
+      TaskStatus.toDo => l10n.notStarted,
+      TaskStatus.inProgress => l10n.inProgress2,
+      TaskStatus.blocked => l10n.blocked,
+      TaskStatus.done => l10n.done,
+      TaskStatus.cancelled => l10n.cancelled,
     };
 
 bool _hasClockTime(DateTime value, {bool dateOnly = false}) {
@@ -122,11 +68,11 @@ bool _hasClockTime(DateTime value, {bool dateOnly = false}) {
   return local.hour != 0 || local.minute != 0;
 }
 
-String taskMetaLine(TaskEntities task, DateTime now) {
+String taskMetaLine(AppLocalizations l10n, TaskEntities task, DateTime now) {
   final parts = <String>[];
   if (task.metadata.projectId != null &&
       task.metadata.projectId!.trim().isNotEmpty) {
-    parts.add(projectLabel(task));
+    parts.add(projectLabel(l10n, task));
   }
   final planned = task.effectivePlanned;
   final deadline = task.effectiveDeadline;
@@ -135,32 +81,32 @@ String taskMetaLine(TaskEntities task, DateTime now) {
     if (completedAt != null) {
       parts.add(
         isSameLocalDay(completedAt, now)
-            ? 'Selesai ${formatTimeId(completedAt)}'
-            : 'Selesai ${formatShortDateId(completedAt)}',
+            ? l10n.done2((formatTime(l10n, completedAt)).toString())
+            : l10n.done2((formatShortDate(l10n, completedAt)).toString()),
       );
     } else {
-      parts.add('Selesai');
+      parts.add(l10n.done);
     }
   } else if (task.status == TaskStatus.cancelled) {
-    parts.add('Dibatalkan');
+    parts.add(l10n.cancelled);
   } else if (task.isOverdueAt(now) && deadline != null) {
     final yesterday = DateTime(now.year, now.month, now.day - 1);
     parts.add(
       isSameLocalDay(deadline, yesterday)
-          ? 'Tenggat kemarin'
-          : 'Tenggat ${formatShortDateId(deadline)}',
+          ? l10n.dueYesterday
+          : l10n.due((formatShortDate(l10n, deadline)).toString()),
     );
   } else if (planned != null && isSameLocalDay(planned, now)) {
     parts.add(
       _hasClockTime(planned, dateOnly: task.metadata.plannedDateOnly)
-          ? 'Rencana ${formatTimeId(planned)}'
-          : 'Rencana hari ini',
+          ? l10n.planned2((formatTime(l10n, planned)).toString())
+          : l10n.plannedToday,
     );
   } else if (deadline != null && isSameLocalDay(deadline, now)) {
     parts.add(
       _hasClockTime(deadline, dateOnly: task.metadata.deadlineDateOnly)
-          ? 'Tenggat ${formatTimeId(deadline)}'
-          : 'Tenggat hari ini',
+          ? l10n.due((formatTime(l10n, deadline)).toString())
+          : l10n.dueToday,
     );
   } else if (planned != null) {
     final sameTime = _hasClockTime(
@@ -169,8 +115,8 @@ String taskMetaLine(TaskEntities task, DateTime now) {
     );
     parts.add(
       sameTime
-          ? 'Rencana ${formatShortDateId(planned)} · ${formatTimeId(planned)}'
-          : 'Rencana ${formatShortDateId(planned)}',
+          ? l10n.planned3((formatShortDate(l10n, planned)).toString(), (formatTime(l10n, planned)).toString())
+          : l10n.planned2((formatShortDate(l10n, planned)).toString()),
     );
   } else if (deadline != null) {
     final sameTime = _hasClockTime(
@@ -179,35 +125,35 @@ String taskMetaLine(TaskEntities task, DateTime now) {
     );
     parts.add(
       sameTime
-          ? 'Tenggat ${formatShortDateId(deadline)} · ${formatTimeId(deadline)}'
-          : 'Tenggat ${formatShortDateId(deadline)}',
+          ? l10n.due2((formatShortDate(l10n, deadline)).toString(), (formatTime(l10n, deadline)).toString())
+          : l10n.due((formatShortDate(l10n, deadline)).toString()),
     );
   } else {
-    parts.add('Belum dijadwalkan');
+    parts.add(l10n.notScheduled);
   }
   if (task.metadata.blocked && task.status != TaskStatus.done) {
-    parts.add('Tertahan');
+    parts.add(l10n.blocked);
   }
-  return parts.isEmpty ? 'Belum dijadwalkan' : parts.join(' · ');
+  return parts.isEmpty ? l10n.notScheduled : parts.join(' · ');
 }
 
-String relativeDayLabel(DateTime day, DateTime now) {
+String relativeDayLabel(AppLocalizations l10n, DateTime day, DateTime now) {
   final today = taskDay(now);
   final target = taskDay(day);
-  if (target == today) return 'Hari ini';
+  if (target == today) return l10n.today;
   if (target == DateTime(today.year, today.month, today.day - 1)) {
-    return 'Kemarin';
+    return l10n.yesterday;
   }
   if (target == DateTime(today.year, today.month, today.day + 1)) {
-    return 'Besok';
+    return l10n.tomorrow;
   }
-  return formatDayDateId(target);
+  return formatDayDate(l10n, target);
 }
 
-String scheduleDescription(TaskEntities task) {
+String scheduleDescription(AppLocalizations l10n, TaskEntities task) {
   final planned = task.effectivePlanned;
   final deadline = task.effectiveDeadline;
-  if (planned == null && deadline == null) return 'Belum dijadwalkan';
+  if (planned == null && deadline == null) return l10n.notScheduled;
   final parts = <String>[];
   if (planned != null) {
     final time = _hasClockTime(
@@ -216,8 +162,8 @@ String scheduleDescription(TaskEntities task) {
     );
     parts.add(
       time
-          ? '${formatDayDateId(planned)} · ${formatTimeId(planned)}'
-          : formatDayDateId(planned),
+          ? '${formatDayDate(l10n, planned)} · ${formatTime(l10n, planned)}'
+          : formatDayDate(l10n, planned),
     );
   }
   if (deadline != null) {
@@ -227,8 +173,8 @@ String scheduleDescription(TaskEntities task) {
     );
     parts.add(
       time
-          ? '${formatDayDateId(deadline)} · ${formatTimeId(deadline)}'
-          : formatDayDateId(deadline),
+          ? '${formatDayDate(l10n, deadline)} · ${formatTime(l10n, deadline)}'
+          : formatDayDate(l10n, deadline),
     );
   }
   return parts.join(' · ');

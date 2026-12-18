@@ -13,6 +13,7 @@ import 'package:task_management/domain/entities/task/task_schedule.dart';
 import 'package:task_management/presentation/components/sheets/workspace_sheets.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Displays tasks by local calendar day with a week strip and peach selected day.
 class CalendarPage extends StatefulWidget {
@@ -27,16 +28,16 @@ class _CalendarState extends State<CalendarPage> {
   late DateTime _visibleMonth;
   Set<String> _sourceIds = {'device', 'tasks'};
 
-  static const List<DaylineCalendarSource> _sources = [
+  List<DaylineCalendarSource> get _sources => [
     DaylineCalendarSource(
       id: 'device',
-      name: 'Kalender perangkat',
-      subtitle: 'Acara dari perangkat ini',
+      name: context.l10n.deviceCalendar,
+      subtitle: context.l10n.eventsFromThisDevice,
     ),
     DaylineCalendarSource(
       id: 'tasks',
-      name: 'Task Dayline',
-      subtitle: 'Rencana dan tenggat task',
+      name: context.l10n.daylineTasks,
+      subtitle: context.l10n.taskPlanAndDeadline,
     ),
   ];
 
@@ -56,7 +57,7 @@ class _CalendarState extends State<CalendarPage> {
     );
     if (picked == null || !mounted) return;
     setState(() => _sourceIds = picked);
-    DaylineSnackbar.show(context, message: 'Sumber kalender diperbarui');
+    DaylineSnackbar.show(context, message: context.l10n.calendarSourcesUpdated);
   }
 
   void _shiftMonth(int delta) {
@@ -83,13 +84,13 @@ class _CalendarState extends State<CalendarPage> {
         child: Column(
           children: [
             CoreRootHeader(
-              title: 'Kalender',
+              title: context.l10n.calendar,
               actions: [
                 const CoreSearchButton(),
                 DaylineSquareIconButton(
                   icon: LucideIcons.settings,
-                  label: 'Sumber kalender',
-                  tooltip: 'Sumber kalender',
+                  label: context.l10n.calendarSources,
+                  tooltip: context.l10n.calendarSources,
                   radius: 14,
                   onPressed: _openSources,
                 ),
@@ -154,14 +155,13 @@ class _CalendarState extends State<CalendarPage> {
     }
 
     final highlightTitle = busiestDay == null
-        ? 'Minggu ini masih lega'
+        ? context.l10n.thisWeekIsStillLight
         : isSameLocalDay(busiestDay, today)
-            ? '${weekdayName(busiestDay)} ini paling padat'
-            : '${weekdayName(busiestDay)} paling padat';
+            ? context.l10n.thisIsBusiest((weekdayName(context.l10n, busiestDay)).toString())
+            : context.l10n.isBusiest((weekdayName(context.l10n, busiestDay)).toString());
     final highlightSubtitle = busiestDay == null
-        ? 'Belum ada rencana atau tenggat minggu ini'
-        : '$plannedCount rencana · $deadlineCount tenggat · '
-            'titik menandai hari berisi task';
+        ? context.l10n.noPlansOrDeadlinesThisWeek
+        : context.l10n.plannedDueDotsMarkDaysWith(context.l10n.formatNumber(plannedCount), context.l10n.formatNumber(deadlineCount));
 
     final planned = <TaskEntities>[];
     final deadlines = <TaskEntities>[];
@@ -187,7 +187,7 @@ class _CalendarState extends State<CalendarPage> {
     final monthRow = Row(
       children: [
         IconButton(
-          tooltip: 'Bulan sebelumnya',
+          tooltip: context.l10n.previousMonth,
           constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
           onPressed: () => _shiftMonth(-1),
           icon: const Icon(
@@ -198,7 +198,7 @@ class _CalendarState extends State<CalendarPage> {
         ),
         Expanded(
           child: Text(
-            formatMonthYearId(_visibleMonth),
+            formatMonthYear(context.l10n, _visibleMonth),
             textAlign: TextAlign.center,
             style: DaylineTypography.section.copyWith(
               color: DaylineColors.text,
@@ -206,7 +206,7 @@ class _CalendarState extends State<CalendarPage> {
           ),
         ),
         IconButton(
-          tooltip: 'Bulan berikutnya',
+          tooltip: context.l10n.nextMonth,
           constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
           onPressed: () => _shiftMonth(1),
           icon: const Icon(
@@ -277,22 +277,22 @@ class _CalendarState extends State<CalendarPage> {
         weekStrip,
         const SizedBox(height: 16),
         if (planned.isEmpty && deadlines.isEmpty)
-          const CoreEmptyState(
-            title: 'Tidak ada task pada hari ini',
-            description: 'Pilih tanggal lain atau tambah task baru.',
+          CoreEmptyState(
+            title: context.l10n.noTasksOnThisDay,
+            description: context.l10n.pickAnotherDateOrAddNew,
             icon: LucideIcons.calendar,
             padding: EdgeInsets.fromLTRB(0, 16, 0, 24),
           ),
         if (planned.isNotEmpty)
           CoreSection(
-            title: 'Rencana',
+            title: context.l10n.plan,
             child: CoreTaskRows(tasks: planned, now: now),
           ),
         if (deadlines.isNotEmpty)
           CoreSection(
             title: isSameLocalDay(_selected, today)
-                ? 'Tenggat hari ini'
-                : 'Tenggat ${formatDayDateId(_selected)}',
+                ? context.l10n.dueToday
+                : context.l10n.due((formatDayDate(context.l10n, _selected)).toString()),
             child: CoreTaskRows(tasks: deadlines, now: now),
           ),
       ],
@@ -321,7 +321,7 @@ class _WeekDayCell extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: formatDayDateId(day),
+      label: formatDayDate(context.l10n, day),
       child: Material(
         color: selected ? DaylineColors.dayHighlight : Colors.transparent,
         shape: RoundedRectangleBorder(
@@ -339,7 +339,7 @@ class _WeekDayCell extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  weekdayShortName(day),
+                  weekdayShortName(context.l10n, day),
                   style: DaylineTypography.meta.copyWith(
                     fontSize: 11,
                     height: 15 / 11,

@@ -9,6 +9,8 @@ import 'package:task_management/presentation/viewmodel/profile/settings_preferen
 import 'package:task_management/presentation/views/profile/settings_scaffold.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:task_management/l10n/app_localizations.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Dayline settings root with grouped preference links.
 class ProfilePage extends StatelessWidget {
@@ -17,13 +19,13 @@ class ProfilePage extends StatelessWidget {
   String _languageName(String code) => switch (code) {
         'en' => 'English',
         'ms' => 'Bahasa Melayu',
-        _ => 'Indonesia',
+        _ => 'Bahasa Indonesia',
       };
 
-  String _themeName(String id) => switch (id) {
-        'gelap' => 'Gelap',
-        'sistem' => 'Ikuti sistem',
-        _ => 'Terang · riso',
+  String _themeName(AppLocalizations l10n, String id) => switch (id) {
+        'gelap' => l10n.dark,
+        'sistem' => l10n.followSystem,
+        _ => l10n.lightRiso,
       };
 
   @override
@@ -32,99 +34,99 @@ class ProfilePage extends StatelessWidget {
     final languageCode = session?.languageCode ?? 'id';
     final preferences = DaylineSettingsPreferences.instance;
     return SettingsPageScaffold(
-      title: 'Pengaturan',
+      title: context.l10n.settings,
       children: [
         CoreSection(
-          title: 'Preferensi',
+          title: context.l10n.preferences,
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
                 icon: LucideIcons.user,
-                title: 'Akun',
-                subtitle: 'Profil dan sinkronisasi',
+                title: context.l10n.account,
+                subtitle: context.l10n.profileAndSync,
                 onTap: () => context.push('/settings/profile'),
               ),
               DaylineGroupedRow(
                 icon: LucideIcons.bell,
-                title: 'Pengingat',
-                subtitle: 'Notifikasi dan jam tenang',
+                title: context.l10n.reminders,
+                subtitle: context.l10n.notificationsAndQuietHours,
                 onTap: () => context.push('/settings/notifications'),
               ),
               DaylineGroupedRow(
                 icon: LucideIcons.clock,
-                title: 'Zona waktu',
-                subtitle: 'Rencana dan tenggat',
+                title: context.l10n.timeZone,
+                subtitle: context.l10n.planAndDeadline,
                 onTap: () => context.push('/settings/notifications'),
               ),
               ValueListenableBuilder<String>(
                 valueListenable: preferences.theme,
                 builder: (context, theme, _) => DaylineGroupedRow(
                   icon: LucideIcons.palette,
-                  title: 'Tampilan',
-                  subtitle: 'Tema dan ukuran teks · ${_themeName(theme)}',
+                  title: context.l10n.appearance,
+                  subtitle: context.l10n.themeAndTextSize2((_themeName(context.l10n, theme)).toString()),
                   onTap: () => context.push('/settings/appearance'),
                 ),
               ),
               DaylineGroupedRow(
                 icon: LucideIcons.list,
-                title: 'Aktivitas',
-                subtitle: 'Riwayat perubahan task',
+                title: context.l10n.activity,
+                subtitle: context.l10n.taskChangeHistory,
                 onTap: () => context.push('/activity'),
               ),
               DaylineGroupedRow(
                 icon: LucideIcons.trash2,
-                title: 'Sampah',
-                subtitle: 'Pulihkan task yang dihapus',
+                title: context.l10n.trash,
+                subtitle: context.l10n.restoreDeletedTasks,
                 onTap: () => context.push('/trash'),
               ),
               DaylineGroupedRow(
                 icon: LucideIcons.languages,
-                title: 'Bahasa',
-                subtitle: '${_languageName(languageCode)} · 3 bahasa',
+                title: context.l10n.language,
+                subtitle: context.l10n.text3Languages((_languageName(languageCode)).toString()),
                 onTap: () => context.push('/language'),
               ),
               DaylineGroupedRow(
                 icon: LucideIcons.refreshCw,
-                title: 'Sinkronisasi',
-                subtitle: 'Task di semua perangkat',
+                title: context.l10n.syncLabel,
+                subtitle: context.l10n.tasksOnAllDevices,
                 onTap: () => context.push('/settings/sync'),
               ),
               DaylineGroupedRow(
                 icon: LucideIcons.lock,
-                title: 'Privasi',
-                subtitle: 'Data dan akses kamu',
+                title: context.l10n.privacy,
+                subtitle: context.l10n.yourDataAndAccess,
                 onTap: () => context.push('/settings/privacy'),
               ),
               DaylineGroupedRow(
                 icon: LucideIcons.info,
-                title: 'Bantuan',
-                subtitle: 'Panduan dan dukungan',
+                title: context.l10n.help,
+                subtitle: context.l10n.guideAndSupport,
                 onTap: () => context.push('/settings/help'),
               ),
             ],
           ),
         ),
         CoreSection(
-          title: 'Ruang kerja',
+          title: context.l10n.workspaces,
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
                 icon: LucideIcons.users,
-                title: 'Anggota & akses',
-                subtitle: 'Role, undangan, dan project bersama',
+                title: context.l10n.membersAndAccess,
+                subtitle: context.l10n.rolesInvitesAndSharedProjects,
                 onTap: () => context.push('/workspace'),
               ),
               DaylineGroupedRow(
                 icon: LucideIcons.briefcase,
-                title: 'Milestone & perencanaan',
-                subtitle: 'Dependency, beban kerja, dan laporan tim',
+                title: context.l10n.milestonesAndPlanning,
+                subtitle: context.l10n.dependenciesWorkloadAndTeamReports,
                 onTap: () => context.push('/planning'),
               ),
             ],
           ),
         ),
         Text(
-          'Pilihan tampilan dan notifikasi mengikuti perangkat ini.',
+          context.l10n.displayAndNotificationChoicesFollowThis,
           style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
         ),
       ],

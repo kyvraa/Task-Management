@@ -32,7 +32,8 @@ class DaylineSettingsPreferences {
   /// Storage key inside the device-only Hive box.
   static const String storageKey = 'dayline_settings';
 
-  static const List<String> textSizes = ['Kecil', 'Sedang', 'Besar'];
+  /// Number of text-size steps; labels are localized in the UI layer.
+  static const int textSizeCount = 3;
 
   final ValueNotifier<String> theme = ValueNotifier('terang');
   final ValueNotifier<bool> followSystem = ValueNotifier(false);
@@ -44,8 +45,6 @@ class DaylineSettingsPreferences {
   final ValueNotifier<bool> quietWeekends = ValueNotifier(false);
   final ValueNotifier<bool> autoSync = ValueNotifier(true);
   final ValueNotifier<bool> wifiOnly = ValueNotifier(false);
-
-  String get textSize => textSizes[textSizeIndex.value];
 
   /// Text scale factor for the selected text size.
   double get textScale => switch (textSizeIndex.value) {
@@ -84,7 +83,7 @@ class DaylineSettingsPreferences {
     followSystem.value = flag('followSystem', followSystem.value);
     final size = rows['textSizeIndex'];
     if (size is num) {
-      textSizeIndex.value = size.toInt().clamp(0, textSizes.length - 1);
+      textSizeIndex.value = size.toInt().clamp(0, textSizeCount - 1);
     }
     listDensity.value = text('listDensity', listDensity.value);
     reduceMotion.value = flag('reduceMotion', reduceMotion.value);

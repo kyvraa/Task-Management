@@ -7,6 +7,9 @@ import 'package:task_management/domain/entities/workspace/workspace_member.dart'
 import 'package:task_management/domain/entities/workspace/workspace_invite.dart';
 import 'package:task_management/presentation/components/sheets/date_time_sheets.dart';
 import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
+import 'package:task_management/l10n/app_localizations.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:task_management/l10n/labels.dart';
 
 class DaylineCalendarSource {
   const DaylineCalendarSource({
@@ -59,14 +62,14 @@ class _CalendarSourcesSheetState extends State<_CalendarSourcesSheet> {
   @override
   Widget build(BuildContext context) {
     return DaylineSheetShell(
-      title: 'Sumber kalender',
+      title: context.l10n.calendarSources,
       footer: DaylinePrimaryButton(
-        label: 'Terapkan',
+        label: context.l10n.apply,
         onPressed: () => Navigator.of(context).pop({..._selected}),
       ),
       children: [
         Text(
-          'Acara perangkat ditampilkan di agenda Kalender',
+          context.l10n.deviceEventsAreShownInCalendar,
           style: DaylineTypography.body.copyWith(color: DaylineColors.muted),
         ),
         const SizedBox(height: 12),
@@ -140,7 +143,7 @@ class _SourceRow extends StatelessWidget {
               const SizedBox(width: 8),
               DaylineCheckbox(
                 value: selected,
-                semanticLabel: 'Pilih ${source.name}',
+                semanticLabel: context.l10n.pick((source.name).toString()),
                 onChanged: (_) => onToggle(),
               ),
             ],
@@ -214,10 +217,10 @@ Future<T?> _chooseOption<T>(
   );
 }
 
-String _scopeLabel(InviteScope scope) => switch (scope) {
-      InviteScope.workspace => 'Seluruh workspace',
-      InviteScope.project => 'Project tertentu',
-      InviteScope.task => 'Task tertentu',
+String _scopeLabel(AppLocalizations l10n, InviteScope scope) => switch (scope) {
+      InviteScope.workspace => l10n.wholeWorkspace,
+      InviteScope.project => l10n.specificProject,
+      InviteScope.task => l10n.specificTask,
     };
 
 class _InviteMemberSheet extends StatefulWidget {
@@ -259,12 +262,12 @@ class _InviteMemberSheetState extends State<_InviteMemberSheet> {
   Future<void> _pickRole() async {
     final picked = await _chooseOption<WorkspaceRole>(
       context,
-      title: 'Role',
+      title: context.l10n.role,
       current: _role,
       options: [
         for (final role in WorkspaceRole.values)
           if (role != WorkspaceRole.owner)
-            _ChoiceOption(role, role.label),
+            _ChoiceOption(role, role.localizedLabel(context.l10n)),
       ],
     );
     if (picked != null && mounted) setState(() => _role = picked);
@@ -273,11 +276,11 @@ class _InviteMemberSheetState extends State<_InviteMemberSheet> {
   Future<void> _pickScope() async {
     final picked = await _chooseOption<InviteScope>(
       context,
-      title: 'Akses project',
+      title: context.l10n.projectAccess,
       current: _scope,
       options: [
         for (final scope in InviteScope.values)
-          _ChoiceOption(scope, _scopeLabel(scope)),
+          _ChoiceOption(scope, _scopeLabel(context.l10n, scope)),
       ],
     );
     if (picked != null && mounted) setState(() => _scope = picked);
@@ -286,9 +289,9 @@ class _InviteMemberSheetState extends State<_InviteMemberSheet> {
   @override
   Widget build(BuildContext context) {
     return DaylineSheetShell(
-      title: 'Undang anggota',
+      title: context.l10n.inviteMembers,
       footer: DaylinePrimaryButton(
-        label: 'Kirim undangan',
+        label: context.l10n.sendInvite,
         onPressed: _email.text.trim().isEmpty
             ? null
             : () {
@@ -296,7 +299,7 @@ class _InviteMemberSheetState extends State<_InviteMemberSheet> {
                     _target.text.trim().isEmpty) {
                   DaylineSnackbar.show(
                     context,
-                    message: 'Isi project atau task untuk akses terbatas.',
+                    message: context.l10n.fillInProjectOrTaskFor,
                     showIcon: false,
                   );
                   return;
@@ -314,38 +317,38 @@ class _InviteMemberSheetState extends State<_InviteMemberSheet> {
       ),
       children: [
         DaylineLabeledField(
-          label: 'Email',
+          label: context.l10n.email,
           controller: _email,
-          hintText: 'nama@contoh.com',
+          hintText: context.l10n.nameExampleCom,
           keyboardType: TextInputType.emailAddress,
           textInputAction: TextInputAction.next,
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: 12),
         DaylineTapField(
-          label: 'Role',
-          value: _role.label,
+          label: context.l10n.role,
+          value: _role.localizedLabel(context.l10n),
           onTap: _pickRole,
         ),
         const SizedBox(height: 12),
         DaylineTapField(
-          label: 'Akses project',
-          value: _scopeLabel(_scope),
+          label: context.l10n.projectAccess,
+          value: _scopeLabel(context.l10n, _scope),
           onTap: _pickScope,
         ),
         if (_scope != InviteScope.workspace) ...[
           const SizedBox(height: 12),
           DaylineLabeledField(
-            label: _scope == InviteScope.project ? 'Project' : 'Task',
+            label: _scope == InviteScope.project ? context.l10n.project : context.l10n.task,
             controller: _target,
             hintText: _scope == InviteScope.project
-                ? 'Nama atau ID project'
-                : 'Judul atau ID task',
+                ? context.l10n.projectNameOrId
+                : context.l10n.taskTitleOrId,
           ),
         ],
         const SizedBox(height: 12),
         Text(
-          'Akses berlaku setelah undangan diterima',
+          context.l10n.accessAppliesOnceInviteIsAccepted,
           style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
         ),
       ],
@@ -396,9 +399,9 @@ class _ChangeRoleSheetState extends State<_ChangeRoleSheet> {
   @override
   Widget build(BuildContext context) {
     return DaylineSheetShell(
-      title: 'Ubah role ${widget.memberName}',
+      title: context.l10n.changeRole2((widget.memberName).toString()),
       footer: DaylinePrimaryButton(
-        label: 'Simpan role',
+        label: context.l10n.saveRole,
         onPressed: () => Navigator.of(context).pop(_role),
       ),
       children: [
@@ -407,7 +410,7 @@ class _ChangeRoleSheetState extends State<_ChangeRoleSheet> {
             for (final role in WorkspaceRole.values)
               if (role != WorkspaceRole.owner)
                 DaylineOptionRow(
-                  title: role.label,
+                  title: role.localizedLabel(context.l10n),
                   selected: _role == role,
                   onTap: () => setState(() => _role = role),
                 ),
@@ -415,7 +418,7 @@ class _ChangeRoleSheetState extends State<_ChangeRoleSheet> {
         ),
         const SizedBox(height: 12),
         Text(
-          'Perubahan berlaku untuk project ${widget.projectName ?? 'ini'}',
+          context.l10n.changesApplyToProject((widget.projectName ?? context.l10n.thisOne).toString()),
           style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
         ),
       ],
@@ -482,14 +485,14 @@ class _TemplateStartSheetState extends State<_TemplateStartSheet> {
 
   String get _dateLabel {
     final date = _startDate;
-    if (date == null) return 'Pilih tanggal';
-    return '${date.day}/${date.month}/${date.year}';
+    if (date == null) return context.l10n.pickDate;
+    return context.l10n.formatShortDateYear(date);
   }
 
   Future<void> _pickDate() async {
     final picked = await showDueDateSheet(
       context,
-      title: 'Pilih tanggal mulai',
+      title: context.l10n.pickStartDate,
       initial: _startDate,
       allowClear: false,
     );
@@ -506,9 +509,9 @@ class _TemplateStartSheetState extends State<_TemplateStartSheet> {
         _startDate != null &&
         selected.isNotEmpty;
     return DaylineSheetShell(
-      title: 'Buat dari template',
+      title: context.l10n.createFromTemplate,
       footer: DaylinePrimaryButton(
-        label: 'Buat project',
+        label: context.l10n.createProject,
         onPressed: canSubmit
             ? () => Navigator.of(context).pop(
                   DaylineTemplateStartResult(
@@ -521,20 +524,20 @@ class _TemplateStartSheetState extends State<_TemplateStartSheet> {
       ),
       children: [
         DaylineLabeledField(
-          label: 'Nama project',
+          label: context.l10n.projectName,
           controller: _name,
-          hintText: 'Nama project baru',
+          hintText: context.l10n.newProjectName,
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: 12),
         DaylineTapField(
-          label: 'Tanggal mulai',
+          label: context.l10n.startDate,
           value: _dateLabel,
           onTap: _pickDate,
         ),
         const SizedBox(height: 12),
         if (widget.templates.isNotEmpty) ...[
-          const DaylineSectionLabel('Template'),
+          DaylineSectionLabel(context.l10n.templates),
           const SizedBox(height: 8),
           DaylineGroupedCard(
             children: [
@@ -550,10 +553,10 @@ class _TemplateStartSheetState extends State<_TemplateStartSheet> {
         ],
         DaylineInfoCard(
           title: selected.isEmpty
-              ? 'Belum ada template'
+              ? context.l10n.noTemplatesYet
               : selected.first.title,
           description:
-              'Tanggal mengikuti tanggal mulai. Progres dan histori dimulai dari awal.',
+              context.l10n.datesFollowStartDateProgressAnd,
         ),
       ],
     );
@@ -570,18 +573,18 @@ Future<DaylineScheduleImpactChoice?> showScheduleImpactSheet(
   return showDaylineSheet<DaylineScheduleImpactChoice>(
     context,
     (_) => DaylineSheetShell(
-      title: 'Tinjau dampak jadwal',
+      title: context.l10n.reviewScheduleImpact,
       footer: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           DaylinePrimaryButton(
-            label: 'Ubah task ini saja',
+            label: context.l10n.changeThisTaskOnly,
             onPressed: () => Navigator.of(context)
                 .pop(DaylineScheduleImpactChoice.single),
           ),
           const SizedBox(height: 12),
           DaylineOutlineButton(
-            label: 'Atur ulang yang terdampak',
+            label: context.l10n.rescheduleAffectedTasks,
             onPressed: () => Navigator.of(context)
                 .pop(DaylineScheduleImpactChoice.rescheduleAll),
           ),
@@ -593,12 +596,12 @@ Future<DaylineScheduleImpactChoice?> showScheduleImpactSheet(
           style: DaylineTypography.body.copyWith(color: DaylineColors.muted),
         ),
         const SizedBox(height: 16),
-        const DaylineSectionLabel('Terdampak'),
+        DaylineSectionLabel(context.l10n.affected),
         const SizedBox(height: 12),
         if (affectedTitles.isEmpty)
           DaylineInfoCard(
-            title: 'Tidak ada task lain yang terdampak',
-            description: 'Perubahan jadwal hanya berlaku untuk task ini.',
+            title: context.l10n.noOtherTasksAreAffected,
+            description: context.l10n.scheduleChangesApplyToThisTask,
           )
         else
           DaylineGroupedCard(
@@ -634,9 +637,9 @@ Future<void> showImportCompleteSheet(
   await showDaylineSheet<void>(
     context,
     (sheetContext) => DaylineSheetShell(
-      title: 'Impor selesai',
+      title: context.l10n.importComplete,
       footer: DaylinePrimaryButton(
-        label: 'Buka Inbox',
+        label: context.l10n.openInbox,
         onPressed: () {
           Navigator.of(sheetContext).pop();
           onOpenInbox?.call();
@@ -645,13 +648,13 @@ Future<void> showImportCompleteSheet(
       children: [
         DaylineInfoCard(
           title: summary.importedCount == null
-              ? 'Task berhasil diimpor'
-              : '${summary.importedCount} task berhasil diimpor',
-          description: 'Task tersedia di akun pribadi',
+              ? context.l10n.tasksImported
+              : context.l10n.tasksImported2((summary.importedCount)),
+          description: context.l10n.tasksAreAvailableInYourPersonal,
         ),
         if (summary.importedTitles.isNotEmpty) ...[
           const SizedBox(height: 16),
-          const DaylineSectionLabel('Task diimpor'),
+          DaylineSectionLabel(context.l10n.importedTasks),
           const SizedBox(height: 12),
           DaylineGroupedCard(
             children: [

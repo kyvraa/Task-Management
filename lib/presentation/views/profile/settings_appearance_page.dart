@@ -8,18 +8,26 @@ import 'package:task_management/presentation/views/profile/settings_scaffold.dar
 import 'package:task_management/presentation/components/sheets/account_overlays.dart';
 import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/l10n/app_localizations.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Appearance settings for theme, readability and motion.
 class SettingsAppearancePage extends StatelessWidget {
   const SettingsAppearancePage({super.key});
 
-  String _themeName(String id) => switch (id) {
-        'gelap' => 'Gelap',
-        'sistem' => 'Ikuti sistem',
-        _ => 'Terang · riso',
+  String _themeName(AppLocalizations l10n, String id) => switch (id) {
+        'gelap' => l10n.dark,
+        'sistem' => l10n.followSystem,
+        _ => l10n.lightRiso,
       };
 
-  String _densityName(String id) => id == 'rapat' ? 'Rapat' : 'Nyaman';
+  String _densityName(AppLocalizations l10n, String id) => id == 'rapat' ? l10n.compact : l10n.comfortable;
+
+  String _textSizeName(AppLocalizations l10n, int index) => switch (index) {
+        0 => l10n.small,
+        2 => l10n.large,
+        _ => l10n.medium,
+      };
 
   Future<void> _pickTheme(BuildContext context) async {
     final settings = DaylineSettingsPreferences.instance;
@@ -31,7 +39,7 @@ class SettingsAppearancePage extends StatelessWidget {
     settings.theme.value = picked;
     DaylineSnackbar.show(
       context,
-      message: 'Tema ${_themeName(picked)} dipilih',
+      message: context.l10n.themeSelected((_themeName(context.l10n, picked)).toString()),
     );
   }
 
@@ -40,13 +48,13 @@ class SettingsAppearancePage extends StatelessWidget {
     final picked = await showDaylineSheet<int>(
       context,
       (sheetContext) => DaylineSheetShell(
-        title: 'Ukuran teks',
+        title: context.l10n.textSize,
         children: [
           DaylineGroupedCard(
             children: [
-              for (var i = 0; i < DaylineSettingsPreferences.textSizes.length; i++)
+              for (var i = 0; i < DaylineSettingsPreferences.textSizeCount; i++)
                 DaylineOptionRow(
-                  title: DaylineSettingsPreferences.textSizes[i],
+                  title: _textSizeName(context.l10n, i),
                   selected: settings.textSizeIndex.value == i,
                   onTap: () => Navigator.of(sheetContext).pop(i),
                 ),
@@ -63,19 +71,19 @@ class SettingsAppearancePage extends StatelessWidget {
     final picked = await showDaylineSheet<String>(
       context,
       (sheetContext) => DaylineSheetShell(
-        title: 'Kepadatan daftar',
+        title: context.l10n.listDensity,
         children: [
           DaylineGroupedCard(
             children: [
               DaylineOptionRow(
-                title: 'Nyaman',
-                subtitle: 'Jarak baris lebih lega',
+                title: context.l10n.comfortable,
+                subtitle: context.l10n.roomierLineSpacing,
                 selected: settings.listDensity.value == 'nyaman',
                 onTap: () => Navigator.of(sheetContext).pop('nyaman'),
               ),
               DaylineOptionRow(
-                title: 'Rapat',
-                subtitle: 'Lebih banyak task sekaligus',
+                title: context.l10n.compact,
+                subtitle: context.l10n.moreTasksAtOnce,
                 selected: settings.listDensity.value == 'rapat',
                 onTap: () => Navigator.of(sheetContext).pop('rapat'),
               ),
@@ -91,19 +99,19 @@ class SettingsAppearancePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final settings = DaylineSettingsPreferences.instance;
     return SettingsPageScaffold(
-      title: 'Tampilan',
-      subtitle: 'Tema dan ukuran teks',
+      title: context.l10n.appearance,
+      subtitle: context.l10n.themeAndTextSize,
       children: [
         CoreSection(
-          title: 'Tema',
+          title: context.l10n.theme,
           child: DaylineGroupedCard(
             children: [
               ValueListenableBuilder<String>(
                 valueListenable: settings.theme,
                 builder: (context, theme, _) => DaylineGroupedRow(
                   icon: LucideIcons.palette,
-                  title: 'Tema',
-                  subtitle: _themeName(theme),
+                  title: context.l10n.theme,
+                  subtitle: _themeName(context.l10n, theme),
                   onTap: () => _pickTheme(context),
                 ),
               ),
@@ -111,12 +119,12 @@ class SettingsAppearancePage extends StatelessWidget {
                 valueListenable: settings.followSystem,
                 builder: (context, enabled, _) => DaylineGroupedRow(
                   icon: LucideIcons.sun,
-                  title: 'Ikuti sistem',
-                  subtitle: enabled ? 'Otomatis gelap malam hari' : 'Nonaktif',
+                  title: context.l10n.followSystem,
+                  subtitle: enabled ? context.l10n.automaticallyDarkAtNight : context.l10n.inactive,
                   showChevron: false,
                   trailing: DaylineSwitch(
                     value: enabled,
-                    semanticLabel: 'Ikuti sistem',
+                    semanticLabel: context.l10n.followSystem,
                     onChanged: (value) => settings.followSystem.value = value,
                   ),
                 ),
@@ -125,15 +133,15 @@ class SettingsAppearancePage extends StatelessWidget {
           ),
         ),
         CoreSection(
-          title: 'Keterbacaan',
+          title: context.l10n.readability,
           child: DaylineGroupedCard(
             children: [
               ValueListenableBuilder<int>(
                 valueListenable: settings.textSizeIndex,
                 builder: (context, _, __) => DaylineGroupedRow(
                   icon: LucideIcons.info,
-                  title: 'Ukuran teks',
-                  subtitle: settings.textSize,
+                  title: context.l10n.textSize,
+                  subtitle: _textSizeName(context.l10n, settings.textSizeIndex.value),
                   onTap: () => _pickTextSize(context),
                 ),
               ),
@@ -141,8 +149,8 @@ class SettingsAppearancePage extends StatelessWidget {
                 valueListenable: settings.listDensity,
                 builder: (context, density, _) => DaylineGroupedRow(
                   icon: LucideIcons.list,
-                  title: 'Kepadatan daftar',
-                  subtitle: _densityName(density),
+                  title: context.l10n.listDensity,
+                  subtitle: _densityName(context.l10n, density),
                   onTap: () => _pickDensity(context),
                 ),
               ),
@@ -150,12 +158,12 @@ class SettingsAppearancePage extends StatelessWidget {
                 valueListenable: settings.reduceMotion,
                 builder: (context, enabled, _) => DaylineGroupedRow(
                   icon: LucideIcons.refreshCw,
-                  title: 'Kurangi animasi',
-                  subtitle: enabled ? 'Transisi lebih singkat' : 'Nonaktif',
+                  title: context.l10n.reduceMotion,
+                  subtitle: enabled ? context.l10n.shorterTransitions : context.l10n.inactive,
                   showChevron: false,
                   trailing: DaylineSwitch(
                     value: enabled,
-                    semanticLabel: 'Kurangi animasi',
+                    semanticLabel: context.l10n.reduceMotion,
                     onChanged: (value) => settings.reduceMotion.value = value,
                   ),
                 ),
@@ -164,7 +172,7 @@ class SettingsAppearancePage extends StatelessWidget {
           ),
         ),
         Text(
-          'Pilihan tema berlaku di perangkat ini.',
+          context.l10n.themeChoiceAppliesOnThisDevice,
           style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
         ),
       ],

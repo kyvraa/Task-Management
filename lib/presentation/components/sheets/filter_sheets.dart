@@ -4,24 +4,26 @@ import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/entities/task/task_filter.dart';
 import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
 import 'package:task_management/presentation/components/sheets/task_sheet_actions.dart';
+import 'package:task_management/l10n/app_localizations.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
-String daylineStatusLabel(TaskFilterStatus status) => switch (status) {
-      TaskFilterStatus.all => 'Semua',
-      TaskFilterStatus.pending => 'Aktif',
-      TaskFilterStatus.completed => 'Selesai',
+String daylineStatusLabel(AppLocalizations l10n, TaskFilterStatus status) => switch (status) {
+      TaskFilterStatus.all => l10n.all,
+      TaskFilterStatus.pending => l10n.active,
+      TaskFilterStatus.completed => l10n.done,
     };
 
-String daylinePriorityFilterLabel(Priority? priority) => switch (priority) {
-      null => 'Semua',
-      Priority.low => 'Rendah',
-      Priority.medium => 'Sedang',
-      Priority.high => 'Tinggi',
+String daylinePriorityFilterLabel(AppLocalizations l10n, Priority? priority) => switch (priority) {
+      null => l10n.all,
+      Priority.low => l10n.low,
+      Priority.medium => l10n.medium,
+      Priority.high => l10n.high,
     };
 
-String daylineSortLabel(TaskSort sort) => switch (sort) {
-      TaskSort.due => 'Tenggat terdekat',
-      TaskSort.priority => 'Prioritas',
-      TaskSort.created => 'Dibuat',
+String daylineSortLabel(AppLocalizations l10n, TaskSort sort) => switch (sort) {
+      TaskSort.due => l10n.nearestDeadline,
+      TaskSort.priority => l10n.priority,
+      TaskSort.created => l10n.created,
     };
 
 class DaylineFilterResult {
@@ -62,9 +64,9 @@ class DaylineFilterResult {
   static const Object _unset = Object();
 }
 
-String _projectName(DaylineFilterResult filter, List<DaylineProjectOption> projects) {
-  if (filter.projectId == null) return 'Semua project';
-  if (filter.projectId == '') return 'Tanpa project';
+String _projectName(AppLocalizations l10n, DaylineFilterResult filter, List<DaylineProjectOption> projects) {
+  if (filter.projectId == null) return l10n.allProjects;
+  if (filter.projectId == '') return l10n.noProject;
   for (final project in projects) {
     if (project.id == filter.projectId) return project.name;
   }
@@ -104,12 +106,12 @@ class _FilterSortSheetState extends State<_FilterSortSheet> {
   @override
   Widget build(BuildContext context) {
     return DaylineSheetShell(
-      title: 'Filter & urutkan',
+      title: context.l10n.filterAndSort,
       footer: Row(
         children: [
           Expanded(
             child: DaylineOutlineButton(
-              label: 'Reset',
+              label: context.l10n.reset,
               onPressed: () => setState(() {
                 _filter = const DaylineFilterResult();
               }),
@@ -118,14 +120,14 @@ class _FilterSortSheetState extends State<_FilterSortSheet> {
           const SizedBox(width: 12),
           Expanded(
             child: DaylinePrimaryButton(
-              label: 'Terapkan',
+              label: context.l10n.apply,
               onPressed: () => Navigator.of(context).pop(_filter),
             ),
           ),
         ],
       ),
       children: [
-        const DaylineSectionLabel('Status'),
+        DaylineSectionLabel(context.l10n.status),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -133,28 +135,28 @@ class _FilterSortSheetState extends State<_FilterSortSheet> {
           children: [
             for (final status in TaskFilterStatus.values)
               DaylineActionChip(
-                label: daylineStatusLabel(status),
+                label: daylineStatusLabel(context.l10n, status),
                 selected: _filter.status == status,
                 onTap: () => setState(() => _filter = _filter.copyWith(status: status)),
               ),
           ],
         ),
         const SizedBox(height: 16),
-        const DaylineSectionLabel('Prioritas'),
+        DaylineSectionLabel(context.l10n.priority),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           runSpacing: 4,
           children: [
             DaylineActionChip(
-              label: 'Semua',
+              label: context.l10n.all,
               selected: _filter.priority == null,
               onTap: () =>
                   setState(() => _filter = _filter.copyWith(priority: null)),
             ),
             for (final priority in Priority.values.reversed)
               DaylineActionChip(
-                label: daylinePriorityFilterLabel(priority),
+                label: daylinePriorityFilterLabel(context.l10n, priority),
                 selected: _filter.priority == priority,
                 onTap: () => setState(
                   () => _filter = _filter.copyWith(priority: priority),
@@ -163,20 +165,20 @@ class _FilterSortSheetState extends State<_FilterSortSheet> {
           ],
         ),
         const SizedBox(height: 16),
-        const DaylineSectionLabel('Project'),
+        DaylineSectionLabel(context.l10n.project),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           runSpacing: 4,
           children: [
             DaylineActionChip(
-              label: 'Semua project',
+              label: context.l10n.allProjects,
               selected: _filter.projectId == null,
               onTap: () =>
                   setState(() => _filter = _filter.copyWith(projectId: null)),
             ),
             DaylineActionChip(
-              label: 'Tanpa project',
+              label: context.l10n.noProject,
               selected: _filter.projectId == '',
               onTap: () =>
                   setState(() => _filter = _filter.copyWith(projectId: '')),
@@ -193,7 +195,7 @@ class _FilterSortSheetState extends State<_FilterSortSheet> {
           ],
         ),
         const SizedBox(height: 16),
-        const DaylineSectionLabel('Urutkan'),
+        DaylineSectionLabel(context.l10n.sort),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -201,12 +203,12 @@ class _FilterSortSheetState extends State<_FilterSortSheet> {
           children: [
             for (final sort in TaskSort.values)
               DaylineActionChip(
-                label: daylineSortLabel(sort),
+                label: daylineSortLabel(context.l10n, sort),
                 selected: _filter.sort == sort,
                 onTap: () => setState(() => _filter = _filter.copyWith(sort: sort)),
               ),
             DaylineActionChip(
-              label: 'Terlambat dulu',
+              label: context.l10n.overdueFirst,
               selected: _filter.overdueFirst,
               onTap: () => setState(
                 () => _filter = _filter.copyWith(
@@ -262,9 +264,9 @@ class _SaveFilterSheetState extends State<_SaveFilterSheet> {
   Widget build(BuildContext context) {
     final filter = widget.filter;
     return DaylineSheetShell(
-      title: 'Simpan filter',
+      title: context.l10n.saveFilter,
       footer: DaylinePrimaryButton(
-        label: 'Simpan filter',
+        label: context.l10n.saveFilter,
         onPressed: _name.text.trim().isEmpty
             ? null
             : () => Navigator.of(context).pop(
@@ -276,35 +278,35 @@ class _SaveFilterSheetState extends State<_SaveFilterSheet> {
       ),
       children: [
         DaylineLabeledField(
-          label: 'Nama filter',
+          label: context.l10n.filterName,
           controller: _name,
-          hintText: 'Contoh: Tenggat minggu ini',
+          hintText: context.l10n.exampleDueThisWeek,
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: 16),
-        const DaylineSectionLabel('Aturan filter'),
+        DaylineSectionLabel(context.l10n.filterRules),
         const SizedBox(height: 12),
         DaylineGroupedCard(
           children: [
             DaylineGroupedRow(
-              title: 'Status',
-              subtitle: daylineStatusLabel(filter.status),
+              title: context.l10n.status,
+              subtitle: daylineStatusLabel(context.l10n, filter.status),
               showChevron: false,
             ),
             DaylineGroupedRow(
-              title: 'Prioritas',
-              subtitle: daylinePriorityFilterLabel(filter.priority),
+              title: context.l10n.priority,
+              subtitle: daylinePriorityFilterLabel(context.l10n, filter.priority),
               showChevron: false,
             ),
             DaylineGroupedRow(
-              title: 'Project',
-              subtitle: _projectName(filter, widget.projects),
+              title: context.l10n.project,
+              subtitle: _projectName(context.l10n, filter, widget.projects),
               showChevron: false,
             ),
             DaylineGroupedRow(
-              title: 'Urutan',
+              title: context.l10n.order,
               subtitle:
-                  '${daylineSortLabel(filter.sort)}${filter.overdueFirst ? ' · Terlambat dulu' : ''}',
+                  '${daylineSortLabel(context.l10n, filter.sort)}${filter.overdueFirst ? ' · ${context.l10n.overdueFirst}' : ''}',
               showChevron: false,
             ),
           ],

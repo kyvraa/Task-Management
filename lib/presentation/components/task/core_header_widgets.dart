@@ -62,8 +62,8 @@ class CoreSearchButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DaylineSquareIconButton(
         icon: LucideIcons.search,
-        label: 'Cari task',
-        tooltip: 'Cari task',
+        label: context.l10n.searchTasks,
+        tooltip: context.l10n.searchTasks,
         onPressed: onPressed ?? () => context.push('/search'),
       );
 }
@@ -85,8 +85,8 @@ class CoreMenuButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DaylineSquareIconButton(
         icon: LucideIcons.list,
-        label: 'Buka menu',
-        tooltip: 'Buka menu',
+        label: context.l10n.openMenu,
+        tooltip: context.l10n.openMenu,
         radius: 14,
         onPressed: onPressed ?? () => showCoreMenu(context),
       );
@@ -185,8 +185,8 @@ class CoreAppBar extends StatelessWidget implements PreferredSizeWidget {
           ? Center(
               child: DaylineSquareIconButton(
                 icon: LucideIcons.arrowLeft,
-                label: 'Kembali',
-                tooltip: 'Kembali',
+                label: context.l10n.back,
+                tooltip: context.l10n.back,
                 radius: 16,
                 onPressed: onBack ??
                     () {
@@ -245,8 +245,8 @@ class CoreSyncBanner extends StatelessWidget {
         final offline = status.contains('offline') || status.contains('cache');
         if (!pending && !offline) return const SizedBox.shrink();
         final message = pending
-            ? 'Menunggu sinkronisasi · perubahan tersimpan di perangkat ini'
-            : 'Offline · perubahan tersimpan di perangkat ini';
+            ? context.l10n.pendingSyncChangesSavedOnThis
+            : context.l10n.offlineChangesSavedOnThisDevice;
         return Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: DaylineBanner(message: message),

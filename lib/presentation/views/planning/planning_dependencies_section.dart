@@ -34,11 +34,11 @@ extension _PlanningDependenciesSection on _PlanningPageState {
     );
     final canEdit = workspace.roleOf(uid)?.canEditTasks == true;
     if (current == null) {
-      return const [
+      return [
         CoreEmptyState(
-          title: 'Belum ada task workspace',
+          title: context.l10n.noWorkspaceTasksYet,
           description:
-              'Buat task untuk mengatur milestone dan dependency.',
+              context.l10n.createTasksToSetUpMilestones,
           icon: LucideIcons.gitBranch,
           padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
         ),
@@ -72,7 +72,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
         child: DropdownButtonFormField<String>(
           value: current.id,
           isExpanded: true,
-          decoration: const InputDecoration(labelText: 'Task'),
+          decoration: InputDecoration(labelText: context.l10n.task),
           items: [
             for (final task in tasksWithIds)
               DropdownMenuItem(
@@ -105,7 +105,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Tertahan',
+                context.l10n.blocked,
                 style: DaylineTypography.label.copyWith(
                   color: DaylineColors.heading,
                 ),
@@ -133,7 +133,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'Tidak ada dampak dependency pada task ini.',
+                  context.l10n.noDependencyImpactOnThisTask,
                   style: DaylineTypography.body.copyWith(
                     color: DaylineColors.text,
                   ),
@@ -144,15 +144,15 @@ extension _PlanningDependenciesSection on _PlanningPageState {
         ),
       const SizedBox(height: 16),
       CoreSection(
-        title: 'Milestone',
+        title: context.l10n.milestone,
         child: DaylineGroupedCard(
           children: [
             DaylineGroupedRow(
               icon: LucideIcons.flag,
               title: milestoneName.isEmpty
-                  ? 'Belum ada milestone'
+                  ? context.l10n.noMilestonesYet
                   : milestoneName,
-              subtitle: 'Milestone task',
+              subtitle: context.l10n.milestoneTasks,
               showChevron: false,
               trailing: canEdit
                   ? SizedBox(
@@ -163,10 +163,10 @@ extension _PlanningDependenciesSection on _PlanningPageState {
                         isExpanded: true,
                         underline: const SizedBox.shrink(),
                         items: [
-                          const DropdownMenuItem(
+                          DropdownMenuItem(
                             value: '',
                             child: Text(
-                              'Tanpa milestone',
+                              context.l10n.noMilestone,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -192,14 +192,14 @@ extension _PlanningDependenciesSection on _PlanningPageState {
         ),
       ),
       CoreSection(
-        title: 'Menunggu',
+        title: context.l10n.pending,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (dependencyIds.isEmpty)
-              const DaylineEmptyState(
-                title: 'Belum ada prasyarat',
-                description: 'Task ini tidak menunggu task lain.',
+              DaylineEmptyState(
+                title: context.l10n.noPrerequisitesYet,
+                description: context.l10n.thisTaskIsnTWaitingOn,
                 icon: LucideIcons.list,
                 padding: EdgeInsets.symmetric(vertical: 16),
               )
@@ -210,13 +210,13 @@ extension _PlanningDependenciesSection on _PlanningPageState {
                     DaylineGroupedRow(
                       icon: LucideIcons.list,
                       title: _taskTitle(id, tasks),
-                      subtitle: 'Prasyarat',
+                      subtitle: context.l10n.prerequisites,
                       showChevron: false,
                       trailing: canEdit
                           ? DaylineSquareIconButton(
                               icon: LucideIcons.trash2,
-                              label: 'Hapus prasyarat',
-                              tooltip: 'Hapus prasyarat',
+                              label: context.l10n.removePrerequisite,
+                              tooltip: context.l10n.removePrerequisite,
                               radius: 12,
                               onPressed: () =>
                                   _removeDependency(context, current, id, tasks),
@@ -231,7 +231,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
                 alignment: Alignment.centerLeft,
                 child: DaylineActionChip(
                   icon: LucideIcons.link,
-                  label: 'Tambah prasyarat',
+                  label: context.l10n.addPrerequisite,
                   onTap: () =>
                       _addDependency(context, current, others, tasks),
                 ),
@@ -241,15 +241,15 @@ extension _PlanningDependenciesSection on _PlanningPageState {
         ),
       ),
       CoreSection(
-        title: 'Menghambat',
+        title: context.l10n.blocking,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (impact == null || impact.dependents.isEmpty)
-              const DaylineEmptyState(
-                title: 'Tidak menghambat task lain',
+              DaylineEmptyState(
+                title: context.l10n.doesnTBlockOtherTasks,
                 description:
-                    'Task ini tidak menjadi prasyarat task lain.',
+                    context.l10n.thisTaskIsnTPrerequisiteFor,
                 icon: LucideIcons.gitBranch,
                 padding: EdgeInsets.symmetric(vertical: 16),
               )
@@ -260,14 +260,14 @@ extension _PlanningDependenciesSection on _PlanningPageState {
                     DaylineGroupedRow(
                       icon: LucideIcons.arrowRight,
                       title: _taskTitle(id, tasks),
-                      subtitle: 'Task yang bergantung',
+                      subtitle: context.l10n.dependentTasks,
                       showChevron: false,
                     ),
                 ],
               ),
             const SizedBox(height: 8),
             Text(
-              'Perubahan tanggal pada task penghambat ditinjau sebelum jadwal lain ikut berubah.',
+              context.l10n.dateChangesOnBlockingTasksAre,
               style: DaylineTypography.meta.copyWith(
                 color: DaylineColors.muted,
               ),
@@ -307,14 +307,14 @@ extension _PlanningDependenciesSection on _PlanningPageState {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Tambah prasyarat'),
+          title: Text(context.l10n.addPrerequisite),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               DropdownButtonFormField<String>(
                 value: selectedId,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Task'),
+                decoration: InputDecoration(labelText: context.l10n.task),
                 items: [
                   for (final candidate in others)
                     DropdownMenuItem(
@@ -329,19 +329,19 @@ extension _PlanningDependenciesSection on _PlanningPageState {
                 },
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Menyelesaikan task ini akan memberi peringatan tentang task turunan yang belum selesai. Dependency melingkar ditolak.',
+              Text(
+                context.l10n.completingThisTaskWillWarnAbout,
               ),
             ],
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Batal'),
+              child: Text(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, selectedId),
-              child: const Text('Tambah'),
+              child: Text(context.l10n.add),
             ),
           ],
         ),
@@ -356,7 +356,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
     );
     if (!context.mounted) return;
     if (!result.isSuccess) {
-      _snack(context, result.error!);
+      _snack(context, localizedErrorMessage(context.l10n, result.error!));
       return;
     }
     context.read<TaskBloc>().add(UpdateTasksEvemts(update: result.task!));

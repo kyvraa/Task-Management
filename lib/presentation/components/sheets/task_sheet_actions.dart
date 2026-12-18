@@ -13,6 +13,8 @@ import 'package:task_management/domain/entities/task/reminder_types.dart';
 import 'package:task_management/domain/entities/task/task_schedule.dart';
 import 'package:task_management/presentation/components/sheets/date_time_sheets.dart';
 import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
+import 'package:task_management/l10n/app_localizations.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 part 'task_sheet_project_picker.dart';
 part 'task_sheet_task_actions.dart';

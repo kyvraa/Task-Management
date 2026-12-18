@@ -8,6 +8,7 @@ import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/presentation/components/start/start_widgets.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Requests a password-reset link for the entered email address.
 class ForgotPasswordPage extends StatefulWidget {
@@ -41,7 +42,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
     final email = _email.text.trim();
     if (email.isEmpty || !isValidEmail(email)) {
       setState(() {
-        _emailError = 'Masukkan email yang valid';
+        _emailError = context.l10n.enterValidEmail;
         _error = null;
       });
       return;
@@ -60,9 +61,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = authFailureMessage(
+        _error = authFailureMessage(context.l10n, 
           error,
-          fallback: 'Gagal mengirim tautan reset. Coba lagi.',
+          fallback: context.l10n.couldnTSendResetLinkTry,
         );
       });
     }
@@ -77,14 +78,14 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Lupa kata sandi',
+            context.l10n.forgotPassword,
             style: DaylineTypography.display.copyWith(
               color: DaylineColors.heading,
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            'Masukkan email akunmu untuk meminta tautan reset',
+            context.l10n.enterYourAccountEmailToRequest,
             style: DaylineTypography.body.copyWith(
               color: DaylineColors.muted,
             ),
@@ -98,8 +99,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
           ],
           const SizedBox(height: 16),
           StartField(
-            label: 'Email',
-            hintText: 'nama@email.com',
+            label: context.l10n.email,
+            hintText: context.l10n.nameEmailCom,
             controller: _email,
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.done,
@@ -115,7 +116,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
           ),
           const SizedBox(height: 16),
           DaylineButton(
-            label: 'Kirim tautan reset',
+            label: context.l10n.sendResetLink,
             expand: true,
             loading: _loading,
             onPressed: canSubmit ? _submit : null,
@@ -124,7 +125,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
           Align(
             alignment: Alignment.centerLeft,
             child: StartTextLink(
-              label: 'Kembali ke masuk',
+              label: context.l10n.backToSignIn,
               onTap: () => context.go('/login'),
             ),
           ),
@@ -170,7 +171,7 @@ class _ResetEmailSentPageState extends State<ResetEmailSentPage> {
   Future<void> _resend() async {
     if (_sending) return;
     if (!isValidEmail(_email)) {
-      setState(() => _error = 'Masukkan email yang valid');
+      setState(() => _error = context.l10n.enterValidEmail);
       return;
     }
     setState(() {
@@ -183,15 +184,15 @@ class _ResetEmailSentPageState extends State<ResetEmailSentPage> {
       setState(() => _sending = false);
       DaylineSnackbar.show(
         context,
-        message: 'Tautan reset sudah dikirim ulang.',
+        message: context.l10n.resetLinkResent,
       );
     } catch (error) {
       if (!mounted) return;
       setState(() {
         _sending = false;
-        _error = authFailureMessage(
+        _error = authFailureMessage(context.l10n, 
           error,
-          fallback: 'Gagal mengirim ulang tautan. Coba lagi.',
+          fallback: context.l10n.couldnTResendLinkTryAgain,
         );
       });
     }
@@ -205,14 +206,14 @@ class _ResetEmailSentPageState extends State<ResetEmailSentPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Cek email',
+            context.l10n.checkYourEmail,
             style: DaylineTypography.display.copyWith(
               color: DaylineColors.heading,
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            'Jika email itu terdaftar, tautan reset akan dikirim. Periksa kotak masuk atau folder spam.',
+            context.l10n.ifThatEmailIsRegisteredReset,
             style: DaylineTypography.body.copyWith(
               color: DaylineColors.muted,
             ),
@@ -226,14 +227,14 @@ class _ResetEmailSentPageState extends State<ResetEmailSentPage> {
           ],
           const SizedBox(height: 16),
           StartField(
-            label: 'Email tujuan',
+            label: context.l10n.recipientEmail,
             controller: _emailController,
             readOnly: true,
             keyboardType: TextInputType.emailAddress,
           ),
           const SizedBox(height: 16),
           DaylineButton(
-            label: 'Kembali ke masuk',
+            label: context.l10n.backToSignIn,
             expand: true,
             onPressed: () => context.go('/login'),
           ),
@@ -241,7 +242,7 @@ class _ResetEmailSentPageState extends State<ResetEmailSentPage> {
           Align(
             alignment: Alignment.centerLeft,
             child: StartTextLink(
-              label: _sending ? 'Mengirim...' : 'Kirim ulang tautan',
+              label: _sending ? context.l10n.sending : context.l10n.resendLink,
               onTap: _sending ? null : _resend,
             ),
           ),

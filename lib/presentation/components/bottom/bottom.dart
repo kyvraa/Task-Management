@@ -8,6 +8,7 @@ import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/entities/task/task_views.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Five-tab Dayline shell with a shared pink Quick Add FAB.
 class BottomNav extends StatelessWidget {
@@ -30,20 +31,20 @@ class BottomNav extends StatelessWidget {
               state is TaskSuccess ? state.task! : const <TaskEntities>[];
           final inboxCount = inboxTasks(tasks).length;
           final items = <DaylineTabItem>[
-            const DaylineTabItem(icon: LucideIcons.sun, label: 'Hari ini'),
+            DaylineTabItem(icon: LucideIcons.sun, label: context.l10n.today),
             DaylineTabItem(
               icon: LucideIcons.inbox,
-              label: 'Inbox',
+              label: context.l10n.inbox,
               badgeCount: inboxCount > 0 ? inboxCount : null,
             ),
-            const DaylineTabItem(
+            DaylineTabItem(
               icon: LucideIcons.calendar,
-              label: 'Kalender',
+              label: context.l10n.calendar,
             ),
-            const DaylineTabItem(icon: LucideIcons.folder, label: 'Project'),
-            const DaylineTabItem(
+            DaylineTabItem(icon: LucideIcons.folder, label: context.l10n.project),
+            DaylineTabItem(
               icon: LucideIcons.clock,
-              label: 'Mendatang',
+              label: context.l10n.upcoming,
             ),
           ];
           return Scaffold(

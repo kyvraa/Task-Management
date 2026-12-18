@@ -24,6 +24,7 @@ import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/theme/theme.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
+import 'package:task_management/l10n/app_localizations.dart';
 
 void main() {
   test('Dayline tokens match the design contract', () {
@@ -90,6 +91,9 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('id'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
         theme: themeData(),
         home: Scaffold(
           appBar: const DaylineAppBar(title: Text('Pengaturan')),
@@ -209,6 +213,9 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('id'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
         theme: themeData(),
         home: const Scaffold(
           body: Center(
@@ -234,6 +241,9 @@ void main() {
   testWidgets('AddButton renders the pink Dayline FAB', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('id'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
         theme: themeData(),
         home: Scaffold(
           body: AddButton(onCreate: (_) {}),

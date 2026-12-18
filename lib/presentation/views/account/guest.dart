@@ -15,6 +15,8 @@ import 'package:task_management/presentation/components/sheets/task_sheet_action
 import 'package:task_management/presentation/components/sheets/workspace_sheets.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:task_management/l10n/labels.dart';
 
 /// Shows the current list and pending cloud changes.
 class SpaceTitle extends StatelessWidget {
@@ -28,7 +30,7 @@ class SpaceTitle extends StatelessWidget {
       builder: (_, snapshot) => Text(
         s.space.uid == null
             ? s.label
-            : '${s.space.workspace ?? "Personal"} · ${snapshot.data ?? s.status}',
+            : '${s.space.workspace ?? context.l10n.personal} · ${localizedSyncStatus(context.l10n, snapshot.data ?? s.status)}',
         maxLines: 2,
         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: DaylineColors.muted,
@@ -51,11 +53,11 @@ Future<void> _run(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c),
-            child: const Text('Batal'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Lanjutkan'),
+            child: Text(context.l10n.continueLabel),
           ),
         ],
       ),
@@ -65,14 +67,14 @@ Future<void> _run(
   try {
     await action();
     if (context.mounted) {
-      DaylineSnackbar.show(context, message: 'Selesai');
+      DaylineSnackbar.show(context, message: context.l10n.done);
     }
   } catch (_) {
     if (context.mounted) {
       DaylineSnackbar.show(
         context,
         message:
-            'Tidak bisa menyelesaikan. Periksa koneksi dan akses akun, lalu coba lagi.',
+            context.l10n.couldnTFinishCheckYourConnection,
         showIcon: false,
       );
     }
@@ -105,7 +107,7 @@ class _GuestState extends State<GuestPage> {
       if (count == 0) {
         DaylineSnackbar.show(
           context,
-          message: 'Tidak ada task guest baru untuk diimpor',
+          message: context.l10n.noNewGuestTasksToImport,
           showIcon: false,
         );
         return;
@@ -122,7 +124,7 @@ class _GuestState extends State<GuestPage> {
         DaylineSnackbar.show(
           context,
           message:
-              'Tidak bisa menyelesaikan. Periksa koneksi dan akses akun, lalu coba lagi.',
+              context.l10n.couldnTFinishCheckYourConnection,
           showIcon: false,
         );
       }
@@ -135,14 +137,14 @@ class _GuestState extends State<GuestPage> {
     try {
       await s.logout();
       if (context.mounted) {
-        DaylineSnackbar.show(context, message: 'Selesai');
+        DaylineSnackbar.show(context, message: context.l10n.done);
       }
     } catch (_) {
       if (context.mounted) {
         DaylineSnackbar.show(
           context,
           message:
-              'Tidak bisa menyelesaikan. Periksa koneksi dan akses akun, lalu coba lagi.',
+              context.l10n.couldnTFinishCheckYourConnection,
           showIcon: false,
         );
       }
@@ -155,14 +157,14 @@ class _GuestState extends State<GuestPage> {
     try {
       await s.deleteLogin();
       if (context.mounted) {
-        DaylineSnackbar.show(context, message: 'Selesai');
+        DaylineSnackbar.show(context, message: context.l10n.done);
       }
     } catch (_) {
       if (context.mounted) {
         DaylineSnackbar.show(
           context,
           message:
-              'Tidak bisa menyelesaikan. Periksa koneksi dan akses akun, lalu coba lagi.',
+              context.l10n.couldnTFinishCheckYourConnection,
           showIcon: false,
         );
       }
@@ -173,7 +175,7 @@ class _GuestState extends State<GuestPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: DaylineAppBar(
-        title: Text(widget.welcome ? 'Mulai' : 'Akun & ruang'),
+        title: Text(widget.welcome ? context.l10n.getStarted : context.l10n.accountAndSpaces),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
@@ -189,7 +191,7 @@ class _GuestState extends State<GuestPage> {
           const SizedBox(height: 16),
           if (s.space.uid == null) ...[
             Text(
-              'Mode guest menyimpan task di perangkat ini. Masuk untuk sinkronisasi dan workspace.',
+              context.l10n.guestModeKeepsTasksOnThis2,
               style: DaylineTypography.body.copyWith(
                 color: DaylineColors.muted,
               ),
@@ -199,52 +201,52 @@ class _GuestState extends State<GuestPage> {
               children: [
                 DaylineGroupedRow(
                   icon: LucideIcons.logIn,
-                  title: 'Masuk',
+                  title: context.l10n.signIn,
                   onTap: () => context.push('/login'),
                 ),
                 DaylineGroupedRow(
                   icon: LucideIcons.userPlus,
-                  title: 'Buat akun',
+                  title: context.l10n.createAccount,
                   onTap: () => context.push('/register'),
                 ),
                 DaylineGroupedRow(
                   icon: LucideIcons.arrowRight,
-                  title: 'Lanjut sebagai guest',
+                  title: context.l10n.continueAsGuest,
                   onTap: () => context.go('/homepage'),
                 ),
               ],
             ),
           ] else ...[
-            const DaylineSectionHeading(title: 'Ruang kerja'),
+            DaylineSectionHeading(title: context.l10n.workspaces),
             const SizedBox(height: 12),
             DaylineGroupedCard(
               children: [
                 DaylineGroupedRow(
                   icon: LucideIcons.user,
-                  title: 'Task pribadi',
-                  subtitle: 'Personal',
+                  title: context.l10n.personalTasks,
+                  subtitle: context.l10n.personal,
                   onTap: () => AccountSessionScope.instance.select(null),
                 ),
                 if (s.space.workspace == null)
                   DaylineGroupedRow(
                     icon: LucideIcons.download,
-                    title: 'Impor task guest',
+                    title: context.l10n.importGuestTasks,
                     onTap: () => _importGuest(context),
                   ),
                 FutureBuilder<Map<String, bool>>(
                   future: teams,
                   builder: (_, result) {
                     if (result.hasError) {
-                      return const DaylineGroupedRow(
-                        title: 'Daftar workspace tidak tersedia',
+                      return DaylineGroupedRow(
+                        title: context.l10n.workspaceListUnavailable,
                         showChevron: false,
                       );
                     }
                     final entries = result.data?.entries.toList() ??
                         const <MapEntry<String, bool>>[];
                     if (entries.isEmpty) {
-                      return const DaylineGroupedRow(
-                        title: 'Belum ada workspace',
+                      return DaylineGroupedRow(
+                        title: context.l10n.noWorkspacesYet,
                         showChevron: false,
                       );
                     }
@@ -255,12 +257,12 @@ class _GuestState extends State<GuestPage> {
                           DaylineGroupedRow(
                             icon: LucideIcons.users,
                             title: team.key,
-                            subtitle: team.value ? 'Pemilik' : 'Anggota',
+                            subtitle: team.value ? context.l10n.owner : context.l10n.member,
                             showChevron: false,
                             onTap: () =>
                                 AccountSessionScope.instance.select(team.key),
                             trailing: TextButton(
-                              child: Text(team.value ? 'Hapus' : 'Keluar'),
+                              child: Text(team.value ? context.l10n.delete : context.l10n.signOut),
                               onPressed: () => _run(
                                 context,
                                 () async {
@@ -270,8 +272,8 @@ class _GuestState extends State<GuestPage> {
                                   }
                                 },
                                 team.value
-                                    ? 'Hapus ${team.key}? Semua anggota kehilangan akses. Data tetap tersimpan untuk pembersihan administratif. Task pribadi tetap aman.'
-                                    : 'Keluar dari ${team.key}? Kamu kehilangan akses. Task tetap ada untuk anggota lain. Task pribadi tetap aman.',
+                                    ? context.l10n.deleteAllMembersLoseAccessData((team.key).toString())
+                                    : context.l10n.leaveYouLoseAccessTasksStay((team.key).toString()),
                               ),
                             ),
                           ),
@@ -282,18 +284,18 @@ class _GuestState extends State<GuestPage> {
               ],
             ),
             const SizedBox(height: 16),
-            const DaylineSectionHeading(title: 'Akun'),
+            DaylineSectionHeading(title: context.l10n.account),
             const SizedBox(height: 12),
             DaylineGroupedCard(
               children: [
                 DaylineGroupedRow(
                   icon: LucideIcons.logOut,
-                  title: 'Keluar / ganti akun',
+                  title: context.l10n.signOutSwitchAccount,
                   onTap: () => _logout(context),
                 ),
                 DaylineGroupedRow(
                   icon: LucideIcons.trash2,
-                  title: 'Hapus akun',
+                  title: context.l10n.deleteAccount,
                   onTap: () => _deleteAccount(context),
                 ),
               ],
@@ -317,7 +319,7 @@ class SpaceActions extends StatelessWidget {
         const SpaceTitle(),
         if (s.space.uid != null && s.space.workspace == null)
           TextButton(
-            child: const Text('Pindah ke workspace'),
+            child: Text(context.l10n.moveToWorkspace),
             onPressed: () => _run(context, () async {
               final teams = await s.teams();
               if (!context.mounted) return;
@@ -325,7 +327,7 @@ class SpaceActions extends StatelessWidget {
                 context: context,
                 builder: (c) => SimpleDialog(
                   title: Text(
-                    teams.isEmpty ? 'Belum ada workspace' : 'Pilih workspace',
+                    teams.isEmpty ? context.l10n.noWorkspacesYet : context.l10n.pickWorkspace,
                   ),
                   children: [
                     for (final name in teams.keys)
@@ -340,24 +342,24 @@ class SpaceActions extends StatelessWidget {
                 await _run(
                   context,
                   () => s.move(id, team),
-                  'Pindahkan dari Personal ke $team? Semua anggota sekarang dan nanti bisa membaca, mengubah, dan membuang task ini. Task keluar dari daftar pribadimu.',
+                  context.l10n.moveFromPersonalToAllCurrent((team).toString()),
                 );
               }
             }),
           ),
         TextButton(
-          child: const Text('Buang ke sampah'),
+          child: Text(context.l10n.moveToTrash),
           onPressed: () async {
             final confirmed = await showTrashConfirmDialog(context);
             if (!confirmed || !context.mounted) return;
             try {
               context.read<TaskBloc>().add(DeleteTasksEvents(id: id));
-              DaylineSnackbar.show(context, message: 'Task dipindahkan ke Sampah');
+              DaylineSnackbar.show(context, message: context.l10n.taskMovedToTrash);
             } catch (_) {
               if (context.mounted) {
                 DaylineSnackbar.show(
                   context,
-                  message: 'Tidak bisa memindahkan task ke Sampah',
+                  message: context.l10n.couldnTMoveTaskToTrash,
                   showIcon: false,
                 );
               }

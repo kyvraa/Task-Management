@@ -1,0 +1,1618 @@
+{
+  "@@locale": "en",
+  "aboutDayline": "About Dayline",
+  "acceptedBy": "Accepted by {value}",
+  "@acceptedBy": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "access": "Access",
+  "accessAppliesOnceInviteIsAccepted": "Access applies once the invite is accepted",
+  "accessibleWorkspaceTasksWillAppearHere": "Accessible workspace tasks will appear here for assignment.",
+  "account": "Account",
+  "accountAndSpaces": "Account & spaces",
+  "accountDeleted": "Account deleted",
+  "accountMenu": "Account menu",
+  "actionAssigneeCleared": "Assignee cleared",
+  "actionCommentAdded": "Comment added",
+  "actionInviteAccepted": "Invite accepted",
+  "actionInviteCreated": "Invite created",
+  "actionInviteRevoked": "Invite revoked",
+  "actionMemberAdded": "Member added",
+  "actionMemberLeft": "Member left",
+  "actionMemberRemoved": "Member removed",
+  "actionMemberRoleChanged": "Member role changed",
+  "actionMenu": "Action menu",
+  "actionOwnershipTransferred": "Ownership transferred",
+  "actionProjectCreated": "Project created",
+  "actionProjectLinkShared": "Project link shared",
+  "actionProjectUpdated": "Project updated",
+  "actionTaskAssigned": "Task assigned",
+  "actionWatcherAdded": "Watcher added",
+  "actionWatcherRemoved": "Watcher removed",
+  "activateWorkspace": "Activate workspace",
+  "activateWorkspaceOnMembersPageTo": "Activate the workspace on the members page to open projects.",
+  "active": "Active",
+  "activeBlockedOverdueDone": "{value} · {value2} active · {value3} blocked · {value4} overdue · {value5} done",
+  "@activeBlockedOverdueDone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "value3": {
+        "type": "String"
+      },
+      "value4": {
+        "type": "String"
+      },
+      "value5": {
+        "type": "String"
+      }
+    }
+  },
+  "activeDone": "{value} active · {value2} done",
+  "@activeDone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "activeInProgressBlockedOverdueDone": "{value} · {value2} active · {value3} in progress · {value4} blocked · {value5} overdue · {value6} done · {value7} cancelled",
+  "@activeInProgressBlockedOverdueDone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "value3": {
+        "type": "String"
+      },
+      "value4": {
+        "type": "String"
+      },
+      "value5": {
+        "type": "String"
+      },
+      "value6": {
+        "type": "String"
+      },
+      "value7": {
+        "type": "String"
+      }
+    }
+  },
+  "activeMembers": "Active members",
+  "activeProjectsMoving": "Active projects moving",
+  "activeTasksPerAssignee": "Active tasks per assignee",
+  "activeUntil": "Active until {date}",
+  "@activeUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "activity": "Activity",
+  "activityHistory": "Activity history",
+  "add": "Add",
+  "addNewTaskOrPlanOne": "Add a new task or plan one from Inbox. Just write the title; set the date later.",
+  "addPrerequisite": "Add prerequisite",
+  "addTask": "Add task",
+  "addTaskForToday": "Add a task for today",
+  "addTasksAndPickThisProject": "Add tasks and pick this project to get started.",
+  "addTasksToSeeCompletionAnd": "Add tasks to see completion and streak summaries.",
+  "addWorkspaceComment": "Add a workspace comment",
+  "affected": "Affected",
+  "afterCompletion": "After completion",
+  "all": "All",
+  "allProjects": "All projects",
+  "allTasks": "All tasks · {count}",
+  "@allTasks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "allTasksAndActivity": "All tasks and activity",
+  "appearance": "Appearance",
+  "apply": "Apply",
+  "applyChangesTo": "Apply changes to",
+  "archive": "Archive",
+  "archived": "Archived",
+  "asDeadlineApproaches": "As the deadline approaches",
+  "assignTo": "Assign to",
+  "assignedActiveUnassignedWorkspaceDirectoryOrder": "{value} assigned · {value2} active · {value3} unassigned. Workspace directory order, not a ranking.",
+  "@assignedActiveUnassignedWorkspaceDirectoryOrder": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "value3": {
+        "type": "String"
+      }
+    }
+  },
+  "assignedTasksAndWatchedItemsWill": "Assigned tasks and watched items will be handed over to a remaining member.",
+  "assignee": "Assignee",
+  "assignmentAndWatchers": "Assignment & watchers",
+  "assignmentIsAvailableInWorkspace": "Assignment is available in a workspace.",
+  "at": "At {value}",
+  "@at": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "atDeadline": "At deadline",
+  "atPlanTime": "At plan time",
+  "attachedLink": "Attached link",
+  "attachmentNameOptional": "Attachment name (optional)",
+  "attachmentUrlOrStoragePath": "Attachment URL or storage path",
+  "autoSync": "Auto-sync",
+  "automatic": "Automatic",
+  "automaticallyDarkAtNight": "Automatically dark at night",
+  "availableInYourPersonalSpace": "Available in your personal space",
+  "avatar": "Avatar",
+  "back": "Back",
+  "backToSignIn": "Back to sign in",
+  "blocked": "Blocked",
+  "blocking": "Blocking",
+  "byProject": "By project",
+  "calendar": "Calendar",
+  "calendarAndPersonalProjects": "Calendar & personal projects",
+  "calendarSources": "Calendar sources",
+  "calendarSourcesUpdated": "Calendar sources updated",
+  "cancel": "Cancel",
+  "cancel2": "Cancel",
+  "cancelled": "Cancelled",
+  "cancelled2": "{value} cancelled {title}",
+  "@cancelled2": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "captureItBeforeYouForget": "Capture it before you forget",
+  "changeEmailAddress": "Change email address",
+  "changeFocusTask": "Change focus task",
+  "changeRole": "Change role",
+  "changeRole2": "Change role {name}",
+  "@changeRole2": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changeThisTaskOnly": "Change this task only",
+  "changesApplyToProject": "Changes apply to project {name}",
+  "@changesApplyToProject": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changesAreWaiting": "Changes are waiting",
+  "changesPending": "Changes pending",
+  "changesToThisProjectWillAppear": "Changes to this project will appear here.",
+  "checkOffFinishedWorkAndSchedule": "Check off finished work and schedule reminders for things that need follow-up",
+  "checkYourEmail": "Check your email",
+  "checklist": "Checklist",
+  "checklistItems": "{value} · {count} checklist items{name}",
+  "@checklistItems": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "checklistOf": "Checklist · {value} of {value2}",
+  "@checklistOf": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "choiceSavedOnThisDevice": "Choice saved on this device.",
+  "chooseAppLanguageNamesAreShown": "Choose the app language. Names are shown in their native language.",
+  "chooseNewOwnerOwnedProjectsAnd": "Choose the new owner. Owned projects and assigned tasks will be handed over.",
+  "chooseYourDataDownloadFormat": "Choose your data download format.",
+  "clearDate": "Clear date",
+  "close": "Close",
+  "close2": "Close",
+  "closeAccountMenu": "Close account menu",
+  "closeActionMenu": "Close action menu",
+  "collaborationIsWorkspaceOnly": "Collaboration is workspace-only",
+  "collaborationRolesAndInvites": "Collaboration, roles, and invites",
+  "comfortable": "Comfortable",
+  "comment": "Comment",
+  "commentOn": "Comment on {title}",
+  "@commentOn": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsAndAssignments": "Comments and assignments",
+  "commentsAndAttachments": "Comments & attachments",
+  "commentsAndAttachmentsFollowWorkspaceAnd": "Comments and attachments follow workspace and project access.",
+  "commentsOn": "Comments on {title}",
+  "@commentsOn": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "compact": "Compact",
+  "complete": "Complete {title}",
+  "@complete": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "completeForReImport": "Complete for re-import",
+  "completed": "{value} completed {title}",
+  "@completed": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "completingThisTaskWillWarnAbout": "Completing this task will warn about unfinished dependent tasks. Circular dependencies are rejected.",
+  "completionAndStreakSummary": "Completion and streak summary",
+  "completionRate": "Completion rate",
+  "completionUsesRecordedCompletionTimeNot": "Completion uses the recorded completion time, not the planned day. Older tasks without a completion time count as undated and don't enter the chart or streak. A streak is consecutive local days with at least one recorded completion and can end today or yesterday. These are personal totals; there is no member ranking.",
+  "connectedDevices": "Connected devices",
+  "connectionLost": "Connection lost",
+  "connectionLostUnsyncedTasksStaySaved": "Connection lost. Unsynced tasks stay saved on this device.",
+  "consecutiveLocalDaysWithAtLeast": "Consecutive local days with at least one recorded completion. Older undated completions don't extend the streak.",
+  "contactSupport": "Contact support",
+  "continueAsGuest": "Continue as guest",
+  "continueLabel": "Continue",
+  "controls": "Controls",
+  "copySummary": "Copy summary",
+  "copyThisSummaryAndSendIt": "Copy this summary and send it to support with a screenshot. Replies in 1–2 business days.",
+  "couldNotAcceptInvite": "Could not accept invite",
+  "couldNotAddComment": "Could not add comment",
+  "couldNotLoadActivity": "Could not load activity",
+  "couldNotLoadCollaboration": "Could not load collaboration",
+  "couldNotLoadPlanning": "Could not load planning",
+  "couldNotSaveActivity": "Could not save activity",
+  "couldNotSaveCollaborationChanges": "Could not save collaboration changes",
+  "couldNotSavePlanningChanges": "Could not save planning changes",
+  "couldNotSyncTasksCheckYour": "Could not sync tasks. Check your connection and try again.",
+  "couldnTChangeTaskStatus": "Couldn't change the task status.",
+  "couldnTCheckEmailStatusTry": "Couldn't check email status. Try again.",
+  "couldnTCompleteTask": "Couldn't complete the task.",
+  "couldnTCreateAccountTryAgain": "Couldn't create the account. Try again.",
+  "couldnTDeleteAccountTryAgain": "Couldn't delete the account. Try again.",
+  "couldnTDeleteLocalDataTry": "Couldn't delete local data. Try again.",
+  "couldnTFinishCheckYourConnection": "Couldn't finish. Check your connection and account access, then try again.",
+  "couldnTImportCheckYourConnection": "Couldn't import. Check your connection and account access, then try again.",
+  "couldnTLoadFocus": "Couldn't load Focus",
+  "couldnTLoadInsights": "Couldn't load Insights",
+  "couldnTLoadPlanning": "Couldn't load planning",
+  "couldnTLoadProjects": "Couldn't load projects",
+  "couldnTLoadTaskSummary": "Couldn't load the task summary.",
+  "couldnTLoadTasks": "Couldn't load tasks",
+  "couldnTLoadTrash": "Couldn't load Trash",
+  "couldnTLoadWorkspaceTasks": "Couldn't load workspace tasks.",
+  "couldnTMoveTaskToTrash": "Couldn't move the task to Trash",
+  "couldnTProcessRequestTryAgain": "Couldn't process the request. Try again.",
+  "couldnTResendLinkTryAgain": "Couldn't resend the link. Try again.",
+  "couldnTResendVerificationEmailTry": "Couldn't resend the verification email. Try again.",
+  "couldnTSaveLanguageChoice": "Couldn't save the language choice.",
+  "couldnTSaveNameTryAgain": "Couldn't save the name. Try again.",
+  "couldnTSendResetLinkTry": "Couldn't send the reset link. Try again.",
+  "couldnTSignOutTryAgain": "Couldn't sign out. Try again.",
+  "create": "Create",
+  "create2": "Create",
+  "createAccount": "Create account",
+  "createAccountToSyncAsGuest": "Create an account to sync. As a guest, tasks stay on this device and can be imported after you sign in.",
+  "createFromTemplate": "Create from template",
+  "createMilestonesToGroupTasksAround": "Create milestones to group tasks around target dates.",
+  "createPassword": "Create a password",
+  "createProject": "Create project",
+  "createProjectToGroupYourPersonal": "Create a project to group your personal tasks.",
+  "createTaskFirstBeforeSavingTemplate": "Create a task first before saving a template.",
+  "createTasksToSetUpMilestones": "Create tasks to set up milestones and dependencies.",
+  "created": "Created",
+  "currentRole": "Current role {value}",
+  "@currentRole": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "daily": "Daily",
+  "dailyCompletions": "Daily completions",
+  "dangerZone": "Danger zone",
+  "dark": "Dark",
+  "data": "Data",
+  "dateChangesOnBlockingTasksAre": "Date changes on blocking tasks are reviewed before other schedules move.",
+  "dateOnlyRemindersUseFixedUtc": "Date-only reminders use a fixed UTC offset.",
+  "dateOnlyRemindersUseThisDevice": "Date-only reminders use this device's time zone.",
+  "datesFollowStartDateProgressAnd": "Dates follow the start date. Progress and history start fresh.",
+  "dayline100PlatformTopic": "Dayline 1.0.0\nPlatform: {name}\nTopic: {title}\nDescribe the problem and steps to reproduce it here.",
+  "@dayline100PlatformTopic": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "daylineCanRemindYouBeforePlan": "Dayline can remind you before a plan, before a deadline, or at a specific time. Quiet hours can be set later.",
+  "daylineClearPlansLighterDays": "Dayline · Clear plans, lighter days.",
+  "daylineReminders": "Dayline reminders",
+  "daylineTasks": "Dayline tasks",
+  "daysInRow": "{value, plural, =1{1 day in a row} other{{value} days in a row}}",
+  "@daysInRow": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "deadline": "Deadline",
+  "deadline2": "Deadline · {date}",
+  "@deadline2": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deadlineDoesnTChange": "The deadline doesn't change.",
+  "delete": "Delete",
+  "deleteAccount": "Delete account",
+  "deleteAccountPermanently": "Delete account permanently?",
+  "deleteAllMembersLoseAccessData": "Delete {value}? All members lose access. Data stays stored for administrative cleanup. Personal tasks stay safe.",
+  "@deleteAllMembersLoseAccessData": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteLocalData": "Delete local data",
+  "deleteLocalData2": "Delete local data?",
+  "dependenciesWorkloadAndTeamReports": "Dependencies, workload, and team reports",
+  "dependenciesWorkloadAndTeamReports2": "Dependencies, workload, and team reports",
+  "dependency": "Dependency",
+  "dependencyAffects": "Changing this task affects {count} dependent task(s): {names}.",
+  "@dependencyAffects": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "dependencyImpact": "Dependency impact",
+  "dependencyImpact2": "Dependency impact: {value}",
+  "@dependencyImpact2": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dependencyWaiting": "Waiting on {count} incomplete prerequisite(s): {names}.",
+  "@dependencyWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "dependentTasks": "Dependent tasks",
+  "descriptionOptional": "Description (optional)",
+  "destination": "Destination",
+  "details": "Details",
+  "deviceCalendar": "Device calendar",
+  "deviceEventsAreShownInCalendar": "Device events are shown in the Calendar agenda",
+  "deviceSession": "Device session",
+  "displayAndNotificationChoicesFollowThis": "Display and notification choices follow this device.",
+  "displayName": "Display name",
+  "doItTomorrow": "Do it tomorrow",
+  "doesnTBlockOtherTasks": "Doesn't block other tasks",
+  "doesnTRepeat": "Doesn't repeat",
+  "done": "Done",
+  "done2": "Done {date}",
+  "@done2": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "done3": "Done {date}{value}",
+  "@done3": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "doneActiveOverdueCancelled": "{value}/{value2} done · {value3} active · {value4} overdue · {value5} cancelled",
+  "@doneActiveOverdueCancelled": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "value3": {
+        "type": "String"
+      },
+      "value4": {
+        "type": "String"
+      },
+      "value5": {
+        "type": "String"
+      }
+    }
+  },
+  "doneInRange": "Done in range",
+  "download": "Download",
+  "downloadMyData": "Download my data",
+  "due": "Due {date}",
+  "@due": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "due2": "Due {date} · {date2}",
+  "@due2": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "date2": {
+        "type": "String"
+      }
+    }
+  },
+  "due3": "{value} · Due {date}{value2}",
+  "@due3": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "dueInRange": "Due in range",
+  "dueSoon": "Due soon",
+  "dueToday": "Due today",
+  "dueYesterday": "Due yesterday",
+  "duplicate": "Duplicate",
+  "edit": "Edit",
+  "editTask": "Edit task",
+  "email": "Email",
+  "emailOrPasswordDoesnTMatch": "Email or password doesn't match",
+  "ends": "Ends {date}",
+  "@ends": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "enterName": "Enter a name",
+  "enterValidEmail": "Enter a valid email",
+  "enterYourAccountEmailToRequest": "Enter your account email to request a reset link",
+  "enterYourPassword": "Enter your password",
+  "errorRequiredChecklist": "Required checklist items are incomplete",
+  "eventsFromThisDevice": "Events from this device",
+  "everyDay": "Every day",
+  "everyDay2": "{value} every day",
+  "@everyDay2": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "exampleDueThisWeek": "Example: Due this week",
+  "exitFocus": "Exit focus",
+  "expired": "Expired",
+  "explicitMemberUidsCommaSeparated": "Explicit member uids (comma separated)",
+  "exportData": "Export data",
+  "exportedTasksCopiedToClipboard": "Exported {value} {count} tasks copied to clipboard",
+  "@exportedTasksCopiedToClipboard": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "fillInProjectOrTaskFor": "Fill in a project or task for limited access.",
+  "filterAndSort": "Filter & sort",
+  "filterName": "Filter name",
+  "filterRules": "Filter rules",
+  "filterSaved": "Filter saved",
+  "fixedTimeZone": "Fixed time zone",
+  "focus": "Focus",
+  "focusSteps": "Focus steps",
+  "focusView": "Focus View",
+  "followSchedule": "Follow schedule",
+  "followSystem": "Follow system",
+  "followThisDevice": "Follow this device",
+  "followUp": "Follow-up",
+  "followUpSaved": "Follow-up saved",
+  "followUpSavedFor": "Follow-up saved for {value}",
+  "@followUpSavedFor": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "followsDeviceSettings": "Follows device settings",
+  "forSpreadsheets": "For spreadsheets",
+  "forgotPassword": "Forgot password",
+  "forgotPassword2": "Forgot password?",
+  "fromGuestTasksOnThisDevice": "From guest tasks on this device",
+  "getStarted": "Get started",
+  "googleSignInIsWaitingOn": "Google sign-in is waiting on OAuth configuration.",
+  "groupTasksIntoProjectsToSee": "Group tasks into projects to see the details.",
+  "guest": "Guest",
+  "guestDeviceOnly": "Guest · device only",
+  "guestModeKeepsTasksOnThis": "Guest mode keeps tasks on this device only.",
+  "guestModeKeepsTasksOnThis2": "Guest mode keeps tasks on this device. Sign in for sync and workspaces.",
+  "guestTasksOnThisDevice": "Guest tasks on this device",
+  "guestTasksOnThisDeviceWill": "Guest tasks on this device will be deleted. Account and workspace tasks are not deleted.",
+  "guide": "Guide",
+  "guideAndSupport": "Guide and support",
+  "help": "Help",
+  "hidePassword": "Hide password",
+  "high": "High",
+  "highContrastForNight": "High contrast for night",
+  "history": "History",
+  "historyCompletionAndArchiveStatusAren": "History, completion, and archive status aren't copied.",
+  "historyIsAppendOnlyPrivateProject": "History is append-only. Private project activity is only visible to members with access.",
+  "identity": "Identity",
+  "identity2": "Identity {value}",
+  "@identity2": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "ifThatEmailIsRegisteredReset": "If that email is registered, a reset link will be sent. Check your inbox or spam folder.",
+  "importComplete": "Import complete",
+  "importGuestTasks": "Import guest tasks",
+  "importOlderTasks": "Import older tasks",
+  "importedTasks": "Imported tasks",
+  "inAppCalendarSources": "In-app calendar sources",
+  "inProgress": "In progress",
+  "inProgress2": "In progress",
+  "inTrash": "{value} · In trash",
+  "@inTrash": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "inactive": "Inactive",
+  "inbox": "Inbox",
+  "inboxHoldsTasksWithoutDatesPlan": "Inbox holds tasks without dates. Plan tasks with a date or deadline, then follow progress in Today and Insights.",
+  "inboxIsEmpty": "Inbox is empty",
+  "inboxPlansProgress": "Inbox, plans, progress",
+  "includeScreenshot": "Include a screenshot",
+  "indonesia": "Indonesia",
+  "initials": "Initials {value}",
+  "@initials": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "insights": "Insights",
+  "invalidEmailFormat": "Invalid email format",
+  "inviteMembers": "Invite members",
+  "inviteMembersToSeeWorkload": "Invite members to see workload.",
+  "inviteMembersToStartCollaborating": "Invite members to start collaborating.",
+  "inviteSent": "Invite sent",
+  "invitesCanBeScopedToWorkspace": "Invites can be scoped to a workspace, one project, or one task and can be revoked before use.",
+  "isBusiest": "{name} is the busiest",
+  "@isBusiest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "jsonAndCsv": "JSON and CSV",
+  "language": "Language",
+  "large": "Large",
+  "last30Days": "Last 30 days",
+  "last7Days": "Last 7 days",
+  "lastSynced": "Last synced",
+  "later": "Later",
+  "leadMembers": "{value} · Lead {name} · {count} members",
+  "@leadMembers": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveAndHandOver": "Leave and hand over",
+  "leaveEmptyForNoLimit": "Leave empty for no limit.",
+  "leaveWithHandover": "Leave with handover",
+  "leaveWorkspaceWithHandover": "Leave workspace with handover",
+  "leaveYouLoseAccessTasksStay": "Leave {value}? You lose access. Tasks stay for other members. Personal tasks stay safe.",
+  "@leaveYouLoseAccessTasksStay": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "licenses": "Licenses",
+  "lightRiso": "Light · riso",
+  "linkLinkOnlyIdentifiesProjectIt": "{value}?link={value2}\n\nThe link only identifies the project. It never grants access to a private project; recipients still need workspace membership or an explicit project grant.",
+  "@linkLinkOnlyIdentifiesProjectIt": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "listDensity": "List density",
+  "loading": "Loading",
+  "localGuestDataDeleted": "Local guest data deleted",
+  "low": "Low",
+  "mainAssignee": "Main assignee",
+  "manual": "Manual",
+  "markDone": "Mark done",
+  "markItDoneAnyway": "{value}\n\nMark it done anyway?",
+  "@markItDoneAnyway": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "markedBlocked": "{value} marked {title} blocked",
+  "@markedBlocked": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "medium": "Medium",
+  "member": "Member",
+  "memberProjectAndInviteChangesAppear": "Member, project, and invite changes appear here.",
+  "membersActiveTasksSharedProjects": "{value} · {count} members · {value2} active tasks · {count2} shared projects",
+  "@membersActiveTasksSharedProjects": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "count2": {
+        "type": "String"
+      }
+    }
+  },
+  "membersAndAccess": "Members & access",
+  "mentionMemberUidsCommaSeparated": "Mention member uids (comma separated)",
+  "mentions": "Mentions: {name}",
+  "@mentions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mentionsAreFilteredToUsersWith": "Mentions are filtered to users with access.",
+  "menu": "Menu",
+  "milestone": "Milestone",
+  "milestoneTasks": "Milestone tasks",
+  "milestonesAndDependencies": "Milestones & dependencies",
+  "milestonesAndPlanning": "Milestones & planning",
+  "milestonesAreSharedInThisWorkspace": "Milestones are shared in this workspace and follow project access.",
+  "milestonesDependenciesWorkloadAndTeamReports": "Milestones, dependencies, workload, and team reports live in a workspace. Personal tasks stay personal.",
+  "minute": "Minute {value}",
+  "@minute": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "monthly": "Monthly",
+  "moreTasksAtOnce": "More tasks at once",
+  "morningSummary": "Morning summary",
+  "move": "Move",
+  "moveFromPersonalToAllCurrent": "Move from Personal to {value}? All current and future members can read, edit, and trash this task. It leaves your personal list.",
+  "@moveFromPersonalToAllCurrent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "moveToProject": "Move to project",
+  "moveToTrash": "Move to trash",
+  "moveToTrash2": "Move to Trash?",
+  "moveToWorkspace": "Move to workspace",
+  "name": "Name",
+  "nameEmailCom": "name@email.com",
+  "nameExampleCom": "name@example.com",
+  "nameMustNotBeEmpty": "Name must not be empty",
+  "nameOrEmail": "Name or email",
+  "nameSaved": "Name saved",
+  "nearestDeadline": "Nearest deadline",
+  "needsHandover": "Needs handover",
+  "newLabel": "{value}, {count} new",
+  "@newLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newMilestone": "New milestone",
+  "newOwner": "New owner",
+  "newPersonalProject": "New personal project",
+  "newProject": "New project",
+  "newProjectName": "New project name",
+  "newSharedProject": "New shared project",
+  "next": "Next",
+  "nextMonth": "Next month",
+  "nextSchedule": "Next schedule",
+  "nextSteps": "Next steps",
+  "nextWeek": "Next week · {date}",
+  "@nextWeek": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noActivityYet": "No activity yet",
+  "noChanges": "No changes",
+  "noCommentsYet": "No comments yet",
+  "noDate": "No date",
+  "noDependencyImpactOnThisTask": "No dependency impact on this task.",
+  "noHistoryYet": "No history yet",
+  "noInsightsDataYet": "No insights data yet",
+  "noInternetConnection": "No internet connection",
+  "noInvitesYet": "No invites yet",
+  "noLimit": "no limit",
+  "noLink": "No link",
+  "noMembersYet": "No members yet",
+  "noMilestone": "No milestone",
+  "noMilestonesYet": "No milestones yet",
+  "noNewGuestTasksToImport": "No new guest tasks to import",
+  "noOtherTasksAreAffected": "No other tasks are affected",
+  "noPlansOrDeadlinesThisWeek": "No plans or deadlines this week",
+  "noPrerequisitesYet": "No prerequisites yet",
+  "noProject": "No project",
+  "noProjectsYet": "No projects yet",
+  "noRole": "No role",
+  "noSharedProjectsYet": "No shared projects yet",
+  "noSync": "No sync",
+  "noTasksAssignedToThisMember": "No tasks assigned to this member yet.",
+  "noTasksForTodayYet": "No tasks for today yet",
+  "noTasksInThisProjectYet": "No tasks in this project yet",
+  "noTasksOnThisDay": "No tasks on this day",
+  "noTasksYet": "No tasks yet",
+  "noTemplatesYet": "No templates yet",
+  "noTime": "No time",
+  "noUpcomingTasksYet": "No upcoming tasks yet",
+  "noWorkspaceTasksYet": "No workspace tasks yet",
+  "noWorkspacesYet": "No workspaces yet",
+  "notScheduled": "Not scheduled",
+  "notSet": "Not set",
+  "notSignedIn": "Not signed in",
+  "notStarted": "Not started",
+  "notStartedYet": "Not started yet",
+  "nothingNeedsFocus": "Nothing needs focus",
+  "notificationChannelName": "Task reminders",
+  "notificationPermission": "Notification permission",
+  "notificationTaskDueBody": "A task is due.",
+  "notificationTaskDueTitle": "Task due",
+  "notificationTaskReminderBody": "A task needs your attention.",
+  "notificationTaskReminderTitle": "Task reminder",
+  "notifications": "Notifications",
+  "notificationsAndQuietHours": "Notifications and quiet hours",
+  "occurrenceCount": "Occurrence count",
+  "occurrenceOf": "Occurrence {value} of {count}",
+  "@occurrenceOf": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ofDone": "{value} of {value2} done",
+  "@ofDone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "ofLabel": "{value} of {count} · {value2}",
+  "@ofLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "ofTasks": "{value} of {value2} tasks",
+  "@ofTasks": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "ofTasksDone": "{value} of {value2} tasks done",
+  "@ofTasksDone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "offline": "Offline",
+  "offlineChangesSavedOnThisDevice": "Offline · changes saved on this device",
+  "olderCompletionDateUnknown": "Older completion · date unknown",
+  "onlyOneActiveTask": "Only one active task",
+  "onlyOwnerAdminsLeadAndListed": "Only owner, admins, lead and listed members can open it.",
+  "open": "Open",
+  "openAccountAndSpaces": "Open account & spaces",
+  "openEmail": "Open email",
+  "openInbox": "Open Inbox",
+  "openLinkWeSentToActivate": "Open the link we sent to activate your account",
+  "openMenu": "Open menu",
+  "openNow": "Open now",
+  "openSource": "Open source",
+  "openTaskDetails": "Open task details",
+  "openVerificationLinkInYourEmail": "Open the verification link in your email, then come back here.",
+  "openWorkspace": "Open workspace",
+  "optional": "Optional",
+  "or": "or",
+  "order": "Order",
+  "otherAccountsDataAndRemindersStay": "Other accounts' data & reminders stay separate",
+  "overdue": "Overdue",
+  "overdueFirst": "Overdue first",
+  "overdueNow": "Overdue now",
+  "owner": "Owner",
+  "ownerAdminsManageRoles": "Owner/Admins manage roles",
+  "password": "Password",
+  "passwordMustBeAtLeast6": "Password must be at least 6 characters",
+  "pasteLinkOrTitleFromBrowser": "Paste a link or title from the browser",
+  "pending": "Pending",
+  "pendingInvites": "Pending invites",
+  "pendingSyncChangesSavedOnThis": "Pending sync · changes saved on this device",
+  "perProjectAccess": "Per project access",
+  "percentDone": "{percent} done",
+  "@percentDone": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "permanentNeedsConfirmation": "Permanent, needs confirmation",
+  "personal": "Personal",
+  "personalAccount": "Personal account · {value}",
+  "@personalAccount": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "personalData": "Personal data",
+  "personalOnlyNotSharedWithWorkspace": "Personal only. Not shared with workspace members.",
+  "personalProjects": "Personal projects",
+  "personalTasks": "Personal tasks",
+  "personalTasksAndActivityHistoryAre": "Personal tasks and activity history are deleted. This can't be undone.",
+  "personalTasksOnDevice": "Personal tasks on device",
+  "personalTasksStayPersonalAndAre": "Personal tasks stay personal and are never shared. Sign in and pick a workspace to manage members.",
+  "pick": "Pick {name}",
+  "@pick": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pickAnotherActiveTask": "Pick another active task",
+  "pickAnotherDateOrAddNew": "Pick another date or add a new task.",
+  "pickDate": "Pick a date",
+  "pickDay": "Pick a day",
+  "pickDeadline": "Pick a deadline",
+  "pickDestination": "Pick a destination",
+  "pickFocusTask": "Pick a focus task",
+  "pickGuestTasksToImport": "Pick guest tasks to import",
+  "pickHour": "Pick an hour",
+  "pickMinutes": "Pick minutes",
+  "pickPlanDate": "Pick a plan date",
+  "pickProject": "Pick a project",
+  "pickReminderTime": "Pick a reminder time",
+  "pickSpecificTime": "Pick a specific time",
+  "pickStartDate": "Pick a start date",
+  "pickTask": "Pick a task",
+  "pickTheme": "Pick a theme",
+  "pickTime": "Pick a time",
+  "pickWorkspace": "Pick a workspace",
+  "plan": "Plan",
+  "plan2": "Plan · {date}",
+  "@plan2": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planAndDeadline": "Plan and deadline",
+  "planAndDeadlineUsePlannedAnd": "Plan and deadline use the planned and due days inside the range. Done uses the recorded completion time; older undated completions still count as undated. Reports are aggregates only and never rank members.",
+  "planOrStartTasksToSee": "Plan or start tasks to see them here.",
+  "planYourDay": "Plan your day",
+  "planned": "Planned",
+  "planned2": "Planned {date}",
+  "@planned2": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planned3": "Planned {date} · {date2}",
+  "@planned3": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "date2": {
+        "type": "String"
+      }
+    }
+  },
+  "plannedDueDone": "Planned · due · done",
+  "plannedDueDotsMarkDaysWith": "{count} planned · {count2} due · dots mark days with tasks",
+  "@plannedDueDotsMarkDaysWith": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "count2": {
+        "type": "String"
+      }
+    }
+  },
+  "plannedInRange": "Planned in range",
+  "plannedInRange2": "Planned in range",
+  "plannedToday": "Planned today",
+  "planning": "Planning",
+  "planningIsWorkspaceOnly": "Planning is workspace-only",
+  "post": "Post",
+  "preferences": "Preferences",
+  "prerequisites": "Prerequisites",
+  "previousMonth": "Previous month",
+  "priority": "Priority",
+  "priority2": "Priority · {value}",
+  "@priority2": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "privacy": "Privacy",
+  "privateLabel": "Private",
+  "privatePersonal": "PRIVATE · PERSONAL",
+  "privateProject": "Private project",
+  "privateProjectLinkOnlyIdentifiesProject": "A private project link only identifies the project. Access still needs workspace membership or a project grant.",
+  "privateProjectsAreOnlyVisibleTo": "Private projects are only visible to the owner, admins, project leads, and allowed members.",
+  "privateProjectsStayHiddenUnlessYou": "Private projects stay hidden unless you're the owner, an admin, a project lead, or an invited member.",
+  "privateSignInRequired": "PRIVATE · SIGN-IN REQUIRED",
+  "privateWorkspace": "PRIVATE · WORKSPACE",
+  "profile": "Profile",
+  "profileAndSettings": "Profile & settings",
+  "profileAndSync": "Profile and sync",
+  "profilePhoto": "Profile photo",
+  "project": "Project",
+  "projectAccess": "Project access",
+  "projectActivity": "Project activity",
+  "projectCreatedFromTemplate": "Project created from template",
+  "projectLead": "Project lead",
+  "projectLeadAndUpNotRanking": "Project Lead and up · not a ranking",
+  "projectLink": "Project link",
+  "projectName": "Project name",
+  "projectName2": "Project name",
+  "projectNameOrId": "Project name or ID",
+  "projectNameRequired": "Project name required",
+  "projectUnavailable": "Project unavailable",
+  "projectsAreWorkspaceOnly": "Projects are workspace-only",
+  "publicNoAccount": "PUBLIC · NO ACCOUNT",
+  "quickAddAndSearch": "Quick Add and search",
+  "quickStart": "Quick start",
+  "quietDays": "Quiet days",
+  "quietHours": "Quiet hours",
+  "quietHoursSaved": "Quiet hours saved",
+  "readability": "Readability",
+  "recipientEmail": "Recipient email",
+  "reduceMotion": "Reduce motion",
+  "remindMeAgain": "Remind me again",
+  "reminder": "Reminder {name}",
+  "@reminder": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderAndRepeat": "Reminder & repeat",
+  "reminderAndRepeat2": "Reminder and repeat",
+  "reminderSource": "Reminder source",
+  "reminderTime": "Reminder time",
+  "reminders": "Reminders",
+  "remindersAlwaysComeThrough": "Reminders always come through",
+  "remindersAndQuietHours": "Reminders and quiet hours",
+  "remindersAreHeldDuringTheseHours": "Reminders are held during these hours.",
+  "remindersTimeZoneRestoreTasks": "Reminders, time zone, restore tasks",
+  "removeFromWorkspace": "Remove from workspace",
+  "removePrerequisite": "Remove prerequisite",
+  "reopen": "Reopen",
+  "reopen2": "Reopen {title}",
+  "@reopen2": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reopenTask": "Reopen task",
+  "reopened": "{value} reopened {title}",
+  "@reopened": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "repeat": "Repeat",
+  "repeats": "Repeats {name}",
+  "@repeats": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "repliesIn12BusinessDays": "Replies in 1–2 business days",
+  "reportProblem": "Report a problem",
+  "reports": "Reports",
+  "requiredBeforeTaskCanBeCompleted": "Required before the task can be completed",
+  "requiredDone": "Required · done",
+  "requiredLabel": "Required",
+  "rescheduleAffectedTasks": "Reschedule affected tasks",
+  "resendLink": "Resend link",
+  "resendVerificationEmail": "Resend verification email",
+  "reset": "Reset",
+  "resetLinkResent": "Reset link resent.",
+  "restore": "Restore",
+  "restoreDeletedTasks": "Restore deleted tasks",
+  "restoreTaskToItsOriginalProject": "Restore the task to its original project or pick a new destination if the project was deleted",
+  "restoreTasks": "{count, plural, =1{Restore 1 task} other{Restore {count} tasks}}",
+  "@restoreTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "results": "{count, plural, =1{1 result} other{{count} results}}",
+  "@results": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewScheduleImpact": "Review schedule impact",
+  "revoke": "Revoke",
+  "revoked": "Revoked",
+  "role": "Role",
+  "roleAdmin": "Admin",
+  "roleUpdated": "Role updated",
+  "roleViewer": "Viewer",
+  "rolesInvitesAndSharedProjects": "Roles, invites, and shared projects",
+  "roomierLineSpacing": "Roomier line spacing",
+  "saturdayAndSunday": "Saturday and Sunday",
+  "save": "Save",
+  "saveAsTask": "Save as task",
+  "saveAsTemplate": "Save as template",
+  "saveFilter": "Save filter",
+  "saveFollowUp": "Save follow-up",
+  "saveFrequentlyUsedTasksToRecreate": "Save frequently used tasks to recreate them without their history.",
+  "saveFromShare": "Save from share",
+  "saveMobileData": "Save mobile data",
+  "saveRole": "Save role",
+  "saveTask": "Save task",
+  "saveTasksFromOtherDevices": "Save tasks from other devices",
+  "saveTemplate": "Save template",
+  "saveTheme": "Save theme",
+  "savedFilters": "Saved filters",
+  "scheduleChangesApplyToThisTask": "Schedule changes apply to this task only.",
+  "searchMembers": "Search members",
+  "searchTaskTitles": "Search task titles",
+  "searchTasks": "Search tasks",
+  "security": "Security",
+  "seeAllSettings": "See all settings",
+  "seeYourProgress": "See your progress",
+  "sendInvite": "Send invite",
+  "sendResetLink": "Send reset link",
+  "sendResetLinkToYourEmail": "Send a reset link to your email",
+  "sending": "Sending...",
+  "setEndDate": "Set end date",
+  "setFollowUp": "Set follow-up",
+  "setFollowUpReminder": "Set follow-up reminder",
+  "setOccurrenceCount": "Set occurrence count",
+  "setTime": "Set time",
+  "setViaReminders": "Set via reminders",
+  "setWhenTaskShouldBeWorked": "Set when a task should be worked on and when it must be done. The two dates can differ.",
+  "settings": "Settings",
+  "settingsAndTrash": "Settings & Trash",
+  "shareProjectLink": "Share project link",
+  "sharedFromBrowser": "Shared from browser",
+  "sharedProjects": "Shared projects",
+  "shortcuts": "Shortcuts",
+  "shorterTransitions": "Shorter transitions",
+  "showPassword": "Show password",
+  "signIn": "Sign in",
+  "signInAndPickWorkspaceTo": "Sign in and pick a workspace to open shared projects.",
+  "signInFailedTryAgain": "Sign-in failed. Try again.",
+  "signInToImport": "Sign in to import",
+  "signInToOpen": "Sign in to open",
+  "signInToSetUp": "Sign in to set up",
+  "signInWithGoogle": "Sign in with Google",
+  "signInWorkspacesAndGuestTask": "Sign-in, workspaces, and guest task import",
+  "signOut": "Sign out",
+  "signOutOfDayline": "Sign out of Dayline?",
+  "signOutSwitchAccount": "Sign out / switch account",
+  "signUp": "Sign up",
+  "signedOut": "Signed out",
+  "skip": "Skip",
+  "skipOccurrence": "Skip occurrence",
+  "small": "Small",
+  "snooze1Day": "Snooze 1 day",
+  "snooze1Hour": "Snooze 1 hour",
+  "snooze3Hours": "Snooze 3 hours",
+  "snoozed": "Snoozed",
+  "snoozedUntil": "Snoozed until {value}",
+  "@snoozedUntil": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "snoozingOnlyMovesReminderDeadlineStays": "Snoozing only moves the reminder. The deadline stays put. Cancelled, completed, archived, and trashed tasks stop reminding.",
+  "sort": "Sort",
+  "sourceTask": "Source task",
+  "spaceGroteskSilOpenFontLicense": "Space Grotesk · SIL Open Font License. Lucide icons · ISC License.",
+  "specificProject": "A specific project",
+  "specificTask": "A specific task",
+  "specificTime": "Specific time",
+  "startDate": "Start date",
+  "startFromTemplate": "Start from a template",
+  "startUsingDayline": "Start using Dayline",
+  "started": "{value} started {title}",
+  "@started": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "status": "Status",
+  "stayDone": "Stay done",
+  "stopSeries": "Stop the series",
+  "stopWatching": "Stop watching",
+  "stopWatching2": "Stop watching {name}",
+  "@stopWatching2": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "streak": "Streak",
+  "summary": "Summary",
+  "summaryAndReminderPreferences": "Summary and reminder preferences",
+  "summaryCopied": "Summary copied",
+  "support": "Support",
+  "switchAccount": "Switch account",
+  "syncAcrossDevices": "Sync across devices",
+  "syncConnecting": "Connecting",
+  "syncLabel": "Sync",
+  "syncOfflineCached": "Offline · cached tasks",
+  "syncOfflineExplanation": "Showing the last cached snapshot. Reconnect to refresh and to send any queued changes.",
+  "syncPending": "Pending sync · saved on this device",
+  "syncPendingExplanation": "Changes are queued locally and upload automatically when the connection returns. Other devices may not see them yet.",
+  "syncPersonalTasksAndOpenWorkspaces": "Sync personal tasks and open workspaces. Guest tasks don't move until you choose to import them.",
+  "syncSynced": "Synced",
+  "targetDate": "Target date",
+  "task": "Task",
+  "taskAdded": "Task added",
+  "taskArchived": "Task archived",
+  "taskChangeHistory": "Task change history",
+  "taskConflictMessage": "This task changed on another device. Reload the task before saving so newer work is not overwritten.",
+  "taskDeleted": "Task deleted",
+  "taskDeleted2": "Task deleted",
+  "taskDone": "Task done",
+  "taskDuplicated": "Task duplicated",
+  "taskHandoverOptional": "Task handover (optional)",
+  "taskKeepsItsOriginalDeadlineThis": "The task keeps its original deadline. This reminder is only for follow-up.",
+  "taskManagement": "Task Management",
+  "taskMayHaveBeenMovedOr": "The task may have been moved or is no longer available.",
+  "taskMovedToTrash": "Task moved to Trash",
+  "taskNotFound": "Task not found",
+  "taskPlanAndDeadline": "Task plan and deadline",
+  "taskReminders": "Task reminders",
+  "taskSavedToInbox": "Task saved to Inbox",
+  "taskStatusChangeHistory": "Task status change history",
+  "taskStatusChangesWillAppearHere": "Task status changes will appear here.",
+  "taskTitle": "Task title",
+  "taskTitleOrId": "Task title or ID",
+  "taskUpdated": "Task updated",
+  "taskWillBeHiddenFromActive": "The task will be hidden from active lists. You can restore it from Trash.",
+  "tasks": "{count, plural, =1{1 task} other{{count} tasks}}",
+  "@tasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksAndProjectsHandedOverTo": "Tasks and projects handed over to another member",
+  "tasksAreAvailableInYourPersonal": "Tasks are available in your personal account",
+  "tasksAreSavedOnThisDevice": "Tasks are saved on this device only",
+  "tasksCanBeRestored": "{count, plural, =1{1 task · can be restored} other{{count} tasks · can be restored}}",
+  "@tasksCanBeRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksImported": "Tasks imported",
+  "tasksImported2": "{count, plural, =1{1 task imported} other{{count} tasks imported}}",
+  "@tasksImported2": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksNeedReview": "{count, plural, =1{1 task needs review} other{{count} tasks need review}}",
+  "@tasksNeedReview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksOnAllDevices": "Tasks on all devices",
+  "tasksRestored": "{value, plural, =1{1 task restored.} other{{value} tasks restored.}}",
+  "@tasksRestored": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksScheduledAfterTodayWillAppear": "Tasks scheduled after today will appear here.",
+  "tasksUsingThisProjectWillAppear": "Tasks using this project will appear here.",
+  "tasksWithoutPlanOrDeadlineAppear": "Tasks without a plan or deadline appear here. Just write the title; set the date later.",
+  "teamReports": "Team reports",
+  "teamWorkload": "Team workload",
+  "teamWorkloadAndMilestones": "Team workload & milestones",
+  "templateCopiedToInboxWithoutIts": "Template copied to Inbox without its history.",
+  "templates": "Templates",
+  "text30Days": "30 days",
+  "text3Languages": "{name} · 3 languages",
+  "@text3Languages": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "textSize": "Text size",
+  "thatEmailIsAlreadyRegisteredTry": "That email is already registered. Try signing in.",
+  "theme": "Theme",
+  "themeAndTextSize": "Theme and text size",
+  "themeAndTextSize2": "Theme and text size · {name}",
+  "@themeAndTextSize2": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "themeAppliesImmediatelyOnThisDevice": "Theme applies immediately on this device.",
+  "themeChoiceAppliesOnThisDevice": "Theme choice applies on this device.",
+  "themeSelected": "Theme {name} selected",
+  "@themeSelected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "thisAccountIsDisabled": "This account is disabled",
+  "thisAndFollowing": "This and following",
+  "thisDeviceIsActive": "This device is active",
+  "thisDeviceOnly": "This device only",
+  "thisIsBusiest": "This {name} is the busiest",
+  "@thisIsBusiest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "thisOccurrence": "This occurrence",
+  "thisOne": "this",
+  "thisSeriesHasNoNextOccurrence": "This series has no next occurrence.",
+  "thisTaskCanTBeCompleted": "This task can't be completed yet.",
+  "thisTaskIsnTPrerequisiteFor": "This task isn't a prerequisite for any other task.",
+  "thisTaskIsnTWaitingOn": "This task isn't waiting on any other task.",
+  "thisWeek": "This week",
+  "thisWeekIsStillLight": "This week is still light",
+  "timeZone": "Time zone",
+  "today": "Today",
+  "todayInboxUpcoming": "Today, Inbox, Upcoming",
+  "todayReview": "Today Review",
+  "tomorrow": "Tomorrow",
+  "tomorrow2": "Tomorrow · {date}",
+  "@tomorrow2": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tooManyAttemptsTryAgainLater": "Too many attempts. Try again later.",
+  "total": "Total {count}",
+  "@total": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "totalOccurrences": "Total occurrences",
+  "totalTasks": "Total tasks",
+  "totalVisibleWorkspacesPlannedDueAnd": "Total visible workspaces. Planned, due, and done are counted separately without member ranking.",
+  "trash": "Trash",
+  "trashIsEmpty": "Trash is empty",
+  "trashedTasks": "Trashed tasks",
+  "trashedTasksAppearHereAndStay": "Trashed tasks appear here and stay stored until restored.",
+  "tryAgain": "Try again",
+  "tryAnotherKeywordOrChangeFilters": "Try another keyword or change the filters.",
+  "turnOn": "Turn on",
+  "turnOnReminders": "Turn on reminders?",
+  "unassigned": "Unassigned",
+  "undo": "Undo",
+  "upcoming": "Upcoming",
+  "use": "Use",
+  "useAddButtonForQuickAdd": "Use the add button for Quick Add, the search button to find tasks, and the menu to open productivity tools.",
+  "useEmailToSaveTasksAnd": "Use email to save tasks and access them from other devices",
+  "useNewOwnerFirstEligible": "Use new owner / first eligible",
+  "utc": "UTC{value}",
+  "@utc": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationEmailResent": "Verification email resent.",
+  "verifyEmail": "Verify email",
+  "version100": "Version 1.0.0",
+  "version100ClearPlans": "Version 1.0.0 · Clear plans, lighter days.",
+  "waitingForReplyFrom": "Waiting for a reply from",
+  "warmPaperBlueAndPink": "Warm paper, blue and pink",
+  "watch": "Watch {name}",
+  "@watch": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "watchers": "Watchers",
+  "weekly": "Weekly",
+  "whenOnline": "When online",
+  "wholeWorkspace": "Whole workspace",
+  "wiFiOnly": "Wi-Fi only",
+  "willBeMovedFromTo": "{title} will be moved from {value} to {value2}",
+  "@willBeMovedFromTo": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "workOnSingleMostUrgentTask": "Work on the single most urgent task",
+  "workload": "Workload",
+  "workspace": "Workspace",
+  "workspace2": "Workspace {value} · {value2}",
+  "@workspace2": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceActivity": "Workspace activity",
+  "workspaceAndPlanning": "Workspace & planning",
+  "workspaceComment": "Workspace comment",
+  "workspaceDirectoryOrderNotRankingTeam": "Workspace directory order, not a ranking. Team reports separate planned, due, and done.",
+  "workspaceHasNoCollaborationProfileYet": "Workspace {value} has no collaboration profile yet. Activate it to start inviting members.",
+  "@workspaceHasNoCollaborationProfileYet": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceHasNoPlanningProfileYet": "Workspace {value} has no planning profile yet. Open the members page to activate collaboration.",
+  "@workspaceHasNoPlanningProfileYet": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceListUnavailable": "Workspace list unavailable",
+  "workspaceNotActiveYet": "Workspace not active yet",
+  "workspaceProject": "Workspace project",
+  "workspaceTasksStayInWorkspace": "Workspace tasks stay in the workspace",
+  "workspaceTasksStayInWorkspaceGuest": "Workspace tasks stay in the workspace. Guest tasks stay on this device.",
+  "workspaceTasksStayInWorkspaceGuest2": "Workspace tasks stay in the workspace. Guest tasks stay on this device until imported.",
+  "workspaces": "Workspaces",
+  "workspacesAndMembers": "Workspaces & members",
+  "writeTaskTitle": "Write a task title",
+  "writeTitleAndSaveItTo": "Write the title and save it to Inbox. Project, date, and priority can be added later.",
+  "yesterday": "Yesterday",
+  "you": "You",
+  "yourAccount": "Your account",
+  "yourDataAndAccess": "Your data and access",
+  "yourName": "Your name",
+  "yourTaskChanges": "Your task changes"
+}

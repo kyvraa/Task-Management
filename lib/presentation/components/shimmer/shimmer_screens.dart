@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:task_management/presentation/components/shimmer/shimmer.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Named loading skeletons from the Dayline Shimmer page.
 enum DaylineShimmerKind {
@@ -37,7 +38,7 @@ class DaylineShimmerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Memuat',
+      label: context.l10n.loading,
       child: SingleChildScrollView(
         padding: padding,
         child: Column(

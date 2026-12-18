@@ -6,32 +6,16 @@ import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
-
-const List<String> _monthNames = [
-  'Januari',
-  'Februari',
-  'Maret',
-  'April',
-  'Mei',
-  'Juni',
-  'Juli',
-  'Agustus',
-  'September',
-  'Oktober',
-  'November',
-  'Desember',
-];
-
-const List<String> _weekdayShort = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+import 'package:task_management/l10n/app_localizations.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 DateTime _dayOnly(DateTime value) {
   final local = value.toLocal();
   return DateTime(local.year, local.month, local.day);
 }
 
-String _timeLabel(TimeOfDay value) =>
-    '${value.hour.toString().padLeft(2, '0')}.'
-    '${value.minute.toString().padLeft(2, '0')}';
+String _timeLabel(AppLocalizations l10n, TimeOfDay value) =>
+    l10n.formatHourMinute(value.hour, value.minute);
 
 class DaylineScheduleChoice {
   const DaylineScheduleChoice({
@@ -115,7 +99,12 @@ class _DueDateSheetState extends State<_DueDateSheet> {
   @override
   Widget build(BuildContext context) {
     final today = _dayOnly(DateTime.now());
-    final yearMonthTitle = '${_monthNames[_month.month - 1]} ${_month.year}';
+    final yearMonthTitle = context.l10n.formatMonthYear(_month);
+    // 2024-01-01 is a Monday; intl renders each short weekday name.
+    final weekdayNames = [
+      for (var weekday = 1; weekday <= 7; weekday++)
+        context.l10n.formatWeekdayShort(DateTime(2024, 1, weekday)),
+    ];
     final daysInMonth = DateTime(_month.year, _month.month + 1, 0).day;
     final leading = _month.weekday - 1;
     final cells = <DateTime?>[
@@ -140,7 +129,7 @@ class _DueDateSheetState extends State<_DueDateSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           DaylinePrimaryButton(
-            label: 'Simpan',
+            label: context.l10n.save,
             onPressed: () {
               final chosen = _time == null
                   ? _selected
@@ -164,7 +153,7 @@ class _DueDateSheetState extends State<_DueDateSheet> {
               onPressed: () => Navigator.of(context).pop(
                 const DaylineScheduleChoice(cleared: true),
               ),
-              child: const Text('Hapus tanggal'),
+              child: Text(context.l10n.clearDate),
             ),
         ],
       ),
@@ -174,14 +163,14 @@ class _DueDateSheetState extends State<_DueDateSheet> {
           runSpacing: 4,
           children: [
             DaylineActionChip(
-              label: 'Hari ini',
+              label: context.l10n.today,
               onTap: () => setState(() {
                 _selected = relativeToday;
                 _month = DateTime(relativeToday.year, relativeToday.month, 1);
               }),
             ),
             DaylineActionChip(
-              label: 'Besok',
+              label: context.l10n.tomorrow,
               onTap: () => setState(() {
                 _selected = relativeTomorrow;
                 _month = DateTime(
@@ -197,7 +186,7 @@ class _DueDateSheetState extends State<_DueDateSheet> {
         Row(
           children: [
             IconButton(
-              tooltip: 'Bulan sebelumnya',
+              tooltip: context.l10n.previousMonth,
               constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
               onPressed: () => _shiftMonth(-1),
               icon: const Icon(
@@ -216,7 +205,7 @@ class _DueDateSheetState extends State<_DueDateSheet> {
               ),
             ),
             IconButton(
-              tooltip: 'Bulan berikutnya',
+              tooltip: context.l10n.nextMonth,
               constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
               onPressed: () => _shiftMonth(1),
               icon: const Icon(
@@ -230,7 +219,7 @@ class _DueDateSheetState extends State<_DueDateSheet> {
         const SizedBox(height: 4),
         Row(
           children: [
-            for (final name in _weekdayShort)
+            for (final name in weekdayNames)
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
@@ -268,8 +257,8 @@ class _DueDateSheetState extends State<_DueDateSheet> {
           children: [
             DaylineGroupedRow(
               icon: LucideIcons.clock,
-              title: 'Atur jam',
-              subtitle: _time == null ? 'Tanpa jam' : _timeLabel(_time!),
+              title: context.l10n.setTime,
+              subtitle: _time == null ? context.l10n.noTime : _timeLabel(context.l10n, _time!),
               onTap: _pickTime,
             ),
           ],
@@ -297,7 +286,7 @@ class _DateCell extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: '${day.day} ${_monthNames[day.month - 1]} ${day.year}',
+      label: context.l10n.formatLongDate(day),
       child: SizedBox(
         height: 48,
         child: Center(
@@ -397,7 +386,7 @@ class _ClockPickerDialogState extends State<_ClockPickerDialog> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Pilih waktu',
+            context.l10n.pickTime,
             style: DaylineTypography.body.copyWith(
               color: DaylineColors.muted,
               fontWeight: FontWeight.w500,
@@ -410,7 +399,7 @@ class _ClockPickerDialogState extends State<_ClockPickerDialog> {
               _TimeValueBox(
                 text: hourLabel,
                 selected: !_selectMinute,
-                semanticLabel: 'Jam $hourLabel',
+                semanticLabel: context.l10n.at((hourLabel).toString()),
                 onTap: () => setState(() => _selectMinute = false),
               ),
               const Padding(
@@ -428,7 +417,7 @@ class _ClockPickerDialogState extends State<_ClockPickerDialog> {
               _TimeValueBox(
                 text: minuteLabel,
                 selected: _selectMinute,
-                semanticLabel: 'Menit $minuteLabel',
+                semanticLabel: context.l10n.minute((minuteLabel).toString()),
                 onTap: () => setState(() => _selectMinute = true),
               ),
             ],
@@ -436,7 +425,7 @@ class _ClockPickerDialogState extends State<_ClockPickerDialog> {
           const SizedBox(height: 16),
           Center(
             child: Semantics(
-              label: _selectMinute ? 'Pilih menit' : 'Pilih jam',
+              label: _selectMinute ? context.l10n.pickMinutes : context.l10n.pickHour,
               value: _selectMinute ? minuteLabel : hourLabel,
               child: SizedBox(
                 width: diameter,
@@ -462,11 +451,11 @@ class _ClockPickerDialogState extends State<_ClockPickerDialog> {
           DaylineDialogActions(
             children: [
               DaylineOutlineButton(
-                label: 'Batal',
+                label: context.l10n.cancel,
                 onPressed: () => Navigator.of(context).pop(),
               ),
               DaylinePrimaryButton(
-                label: 'Simpan',
+                label: context.l10n.save,
                 onPressed: () => Navigator.of(context).pop(
                   TimeOfDay(hour: _hour, minute: _minute),
                 ),

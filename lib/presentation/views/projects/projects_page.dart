@@ -17,6 +17,8 @@ import 'package:task_management/presentation/components/sheets/workspace_sheets.
 import 'package:task_management/presentation/viewmodel/projects/controller.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:task_management/l10n/labels.dart';
 
 /// Personal projects and reusable task templates.
 ///
@@ -35,8 +37,8 @@ class ProjectsPage extends StatelessWidget {
           bottom: false,
           child: Column(
             children: [
-              const CoreRootHeader(
-                title: 'Project',
+              CoreRootHeader(
+                title: context.l10n.project,
                 actions: [
                   CoreSearchButton(),
                   CoreMenuButton(),
@@ -48,7 +50,7 @@ class ProjectsPage extends StatelessWidget {
                   builder: (context, taskState) {
                     if (taskState is TaskFailed) {
                       return CoreErrorState(
-                        title: 'Gagal memuat project',
+                        title: context.l10n.couldnTLoadProjects,
                         onRetry: () =>
                             context.read<TaskBloc>().add(GetTasksEvents()),
                       );
@@ -91,7 +93,7 @@ class ProjectsPage extends StatelessWidget {
                                   padding: const EdgeInsets.only(bottom: 12),
                                   child: DaylineBanner(
                                     type: DaylineBannerType.error,
-                                    message: projectState.error!,
+                                    message: localizedErrorMessage(context.l10n, projectState.error!),
                                   ),
                                 ),
                               if (templateState.error != null)
@@ -99,7 +101,7 @@ class ProjectsPage extends StatelessWidget {
                                   padding: const EdgeInsets.only(bottom: 12),
                                   child: DaylineBanner(
                                     type: DaylineBannerType.error,
-                                    message: templateState.error!,
+                                    message: localizedErrorMessage(context.l10n, templateState.error!),
                                   ),
                                 ),
                               if (active.isNotEmpty) ...[
@@ -111,16 +113,16 @@ class ProjectsPage extends StatelessWidget {
                                 runSpacing: 4,
                                 children: [
                                   DaylineActionChip(
-                                    label: 'Project baru',
+                                    label: context.l10n.newProject,
                                     onTap: () => _createProject(context),
                                   ),
                                   DaylineActionChip(
-                                    label: 'Simpan template',
+                                    label: context.l10n.saveTemplate,
                                     onTap: () =>
                                         _saveTemplateFromDialog(context),
                                   ),
                                   DaylineActionChip(
-                                    label: 'Mulai dari template',
+                                    label: context.l10n.startFromTemplate,
                                     onTap: () => _startFromTemplate(
                                       context,
                                       templates,
@@ -130,12 +132,12 @@ class ProjectsPage extends StatelessWidget {
                               ),
                               const SizedBox(height: 16),
                               CoreSection(
-                                title: 'Project pribadi',
+                                title: context.l10n.personalProjects,
                                 child: active.isEmpty
-                                    ? const DaylineEmptyState(
-                                        title: 'Belum ada project',
+                                    ? DaylineEmptyState(
+                                        title: context.l10n.noProjectsYet,
                                         description:
-                                            'Buat project untuk mengelompokkan task pribadimu.',
+                                            context.l10n.createProjectToGroupYourPersonal,
                                         icon: LucideIcons.folder,
                                         padding: EdgeInsets.symmetric(
                                           vertical: 16,
@@ -149,12 +151,12 @@ class ProjectsPage extends StatelessWidget {
                                       ),
                               ),
                               CoreSection(
-                                title: 'Template',
+                                title: context.l10n.templates,
                                 child: templates.isEmpty
-                                    ? const DaylineEmptyState(
-                                        title: 'Belum ada template',
+                                    ? DaylineEmptyState(
+                                        title: context.l10n.noTemplatesYet,
                                         description:
-                                            'Simpan task yang sering dipakai untuk membuat ulang tanpa riwayatnya.',
+                                            context.l10n.saveFrequentlyUsedTasksToRecreate,
                                         icon: LucideIcons.stickyNote,
                                         padding: EdgeInsets.symmetric(
                                           vertical: 16,
@@ -169,7 +171,7 @@ class ProjectsPage extends StatelessWidget {
                               ),
                               if (archived.isNotEmpty)
                                 CoreSection(
-                                  title: 'Diarsipkan',
+                                  title: context.l10n.archived,
                                   child: DaylineGroupedCard(
                                     children: [
                                       for (final summary in archived)
@@ -199,7 +201,7 @@ class ProjectsPage extends StatelessWidget {
     final summary = top
         .map(
           (item) => '${item.project.name} '
-              '${(item.progress.ratio * 100).toStringAsFixed(0)}%',
+              context.l10n.formatPercent(item.progress.ratio),
         )
         .join(' · ');
     return CorePanel(
@@ -211,7 +213,7 @@ class ProjectsPage extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'Project aktif bergerak',
+            context.l10n.activeProjectsMoving,
             style: DaylineTypography.body.copyWith(
               fontWeight: FontWeight.w700,
               color: DaylineColors.heading,
@@ -237,8 +239,8 @@ class ProjectsPage extends StatelessWidget {
       icon: archived ? LucideIcons.archive : LucideIcons.folder,
       title: summary.project.name,
       subtitle: archived
-          ? '${summary.tasks.length} task · bisa dipulihkan'
-          : '${progress.open} aktif · ${progress.done} selesai',
+          ? context.l10n.tasksCanBeRestored((summary.tasks.length))
+          : context.l10n.activeDone((progress.open).toString(), (progress.done).toString()),
       onTap: archived
           ? null
           : () => context.push(
@@ -248,7 +250,7 @@ class ProjectsPage extends StatelessWidget {
         onPressed: () => context
             .read<ProjectsCubit>()
             .setArchived(summary.project, !archived),
-        child: Text(archived ? 'Pulihkan' : 'Arsipkan'),
+        child: Text(archived ? context.l10n.restore : context.l10n.archive),
       ),
     );
   }
@@ -258,13 +260,11 @@ class ProjectsPage extends StatelessWidget {
     return DaylineGroupedRow(
       icon: LucideIcons.stickyNote,
       title: template.title,
-      subtitle: '${priorityLabelId(template.priority)} · '
-          '${template.checklist.length} checklist'
-          '${template.recurrence == null ? '' : ' · ${template.recurrence!.name}'}',
+      subtitle: context.l10n.checklistItems((priorityLabel(context.l10n, template.priority)).toString(), context.l10n.formatNumber(template.checklist.length), (template.recurrence == null ? '' : ' · ${recurrenceLabel(context.l10n, template.recurrence)}').toString()),
       showChevron: false,
       trailing: TextButton(
         onPressed: () => _useTemplate(context, stored),
-        child: const Text('Pakai'),
+        child: Text(context.l10n.use),
       ),
     );
   }
@@ -275,7 +275,7 @@ class ProjectsPage extends StatelessWidget {
     context.read<TaskBloc>().add(AddTasksEvents(task: fresh));
     DaylineSnackbar.show(
       context,
-      message: 'Template disalin ke Inbox tanpa riwayatnya.',
+      message: context.l10n.templateCopiedToInboxWithoutIts,
     );
   }
 
@@ -323,15 +323,15 @@ class ProjectsPage extends StatelessWidget {
     context.read<TaskBloc>().add(AddTasksEvents(task: task));
     DaylineSnackbar.show(
       context,
-      message: 'Project dibuat dari template',
+      message: context.l10n.projectCreatedFromTemplate,
     );
   }
 
   Future<void> _createProject(BuildContext context) async {
     final name = await _askName(
       context,
-      title: 'Project pribadi baru',
-      hint: 'Nama project',
+      title: context.l10n.newPersonalProject,
+      hint: context.l10n.projectName,
     );
     if (name == null || !context.mounted) return;
     await context.read<ProjectsCubit>().save(
@@ -352,7 +352,7 @@ class ProjectsPage extends StatelessWidget {
     if (candidates.isEmpty) {
       DaylineSnackbar.show(
         context,
-        message: 'Buat task terlebih dahulu sebelum menyimpan template.',
+        message: context.l10n.createTaskFirstBeforeSavingTemplate,
         showIcon: false,
       );
       return;
@@ -383,18 +383,18 @@ class ProjectsPage extends StatelessWidget {
           autofocus: true,
           decoration: InputDecoration(
             labelText: hint,
-            helperText: 'Khusus pribadi. Tidak dibagikan ke anggota workspace.',
+            helperText: context.l10n.personalOnlyNotSharedWithWorkspace,
           ),
           onSubmitted: (value) => Navigator.pop(context, value.trim()),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Batal'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Buat'),
+            child: Text(context.l10n.create),
           ),
         ],
       ),
@@ -413,13 +413,13 @@ class ProjectsPage extends StatelessWidget {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-          title: const Text('Simpan sebagai template'),
+          title: Text(context.l10n.saveAsTemplate),
           content: DropdownButtonFormField<String>(
             value: selected,
-            decoration: const InputDecoration(
-              labelText: 'Task sumber',
+            decoration: InputDecoration(
+              labelText: context.l10n.sourceTask,
               helperText:
-                  'Riwayat, penyelesaian, dan status arsip tidak ikut disalin.',
+                  context.l10n.historyCompletionAndArchiveStatusAren,
             ),
             items: [
               for (final task in tasks)
@@ -433,11 +433,11 @@ class ProjectsPage extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Batal'),
+              child: Text(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, selected),
-              child: const Text('Simpan'),
+              child: Text(context.l10n.save),
             ),
           ],
         ),
@@ -466,7 +466,7 @@ class ProjectDetailPage extends StatelessWidget {
         builder: (context, taskState) {
           if (taskState is TaskFailed) {
             return CoreErrorState(
-              title: 'Gagal memuat project',
+              title: context.l10n.couldnTLoadProjects,
               onRetry: () =>
                   context.read<TaskBloc>().add(GetTasksEvents()),
             );
@@ -486,7 +486,7 @@ class ProjectDetailPage extends StatelessWidget {
                   break;
                 }
               }
-              final name = registeredName ?? prettifyProjectId(projectId);
+              final name = registeredName ?? prettifyProject(context.l10n, projectId);
               final now = DateTime.now();
               final tasks = taskState.task!;
               final scoped = tasks
@@ -543,7 +543,7 @@ class ProjectDetailPage extends StatelessWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          '${progress.done} dari ${progress.denominator} task selesai',
+                          context.l10n.ofTasksDone((progress.done).toString(), (progress.denominator).toString()),
                           style: DaylineTypography.body.copyWith(
                             color: DaylineColors.muted,
                           ),
@@ -562,26 +562,26 @@ class ProjectDetailPage extends StatelessWidget {
                     ),
                   ),
                   if (scoped.isEmpty)
-                    const CoreEmptyState(
-                      title: 'Belum ada task di project ini',
+                    CoreEmptyState(
+                      title: context.l10n.noTasksInThisProjectYet,
                       description:
-                          'Tambahkan task dan pilih project ini untuk memulai.',
+                          context.l10n.addTasksAndPickThisProject,
                       icon: LucideIcons.folder,
                       padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
                     ),
                   if (working.isNotEmpty)
                     CoreSection(
-                      title: 'Dikerjakan',
+                      title: context.l10n.inProgress,
                       child: CoreTaskRows(tasks: working, now: now),
                     ),
                   if (notStarted.isNotEmpty)
                     CoreSection(
-                      title: 'Belum dimulai',
+                      title: context.l10n.notStartedYet,
                       child: CoreTaskRows(tasks: notStarted, now: now),
                     ),
                   if (done.isNotEmpty)
                     CoreSection(
-                      title: 'Selesai',
+                      title: context.l10n.done,
                       child: CoreTaskRows(tasks: done, now: now),
                     ),
                 ],

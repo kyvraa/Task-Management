@@ -9,6 +9,7 @@ import 'package:task_management/presentation/views/profile/settings_scaffold.dar
 import 'package:task_management/presentation/core/reminder_preferences_scope.dart';
 import 'package:task_management/presentation/components/sheets/account_overlays.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Reminder, notification and quiet-hours settings.
 class SettingsNotificationsPage extends StatelessWidget {
@@ -32,11 +33,12 @@ class SettingsNotificationsPage extends StatelessWidget {
       ),
     );
     if (context.mounted) {
-      DaylineSnackbar.show(context, message: 'Jam tenang disimpan');
+      DaylineSnackbar.show(context, message: context.l10n.quietHoursSaved);
     }
   }
 
-  static String _hour(int hour) => '${hour.toString().padLeft(2, '0')}.00';
+  String _hour(BuildContext context, int hour) =>
+      context.l10n.formatHourMinute(hour, 0);
 
   static String _offset(int minutes) {
     final sign = minutes < 0 ? '-' : '+';
@@ -46,13 +48,13 @@ class SettingsNotificationsPage extends StatelessWidget {
     return '$sign$hours${rest == 0 ? '' : ':${rest.toString().padLeft(2, '0')}'}';
   }
 
-  String _quietSummary(ReminderPreferences preferences) {
-    if (!preferences.quietHoursEnabled) return 'Nonaktif';
-    return '${_hour(preferences.quietStartHour)} – '
-        '${_hour(preferences.quietEndHour)}';
+  String _quietSummary(BuildContext context, ReminderPreferences preferences) {
+    if (!preferences.quietHoursEnabled) return context.l10n.inactive;
+    return context.l10n
+        .formatHourRange(preferences.quietStartHour, preferences.quietEndHour);
   }
 
-  Widget _hourDropdown({
+  Widget _hourDropdown(BuildContext context, {
     required String label,
     required int value,
     required void Function(int) onChanged,
@@ -63,7 +65,7 @@ class SettingsNotificationsPage extends StatelessWidget {
         underline: const SizedBox.shrink(),
         items: [
           for (var hour = 0; hour < 24; hour++)
-            DropdownMenuItem(value: hour, child: Text('$label ${_hour(hour)}')),
+            DropdownMenuItem(value: hour, child: Text('$label ${_hour(context, hour)}')),
         ],
         onChanged: (hour) {
           if (hour != null) onChanged(hour);
@@ -75,8 +77,8 @@ class SettingsNotificationsPage extends StatelessWidget {
     final repository = ReminderPreferencesScope.of(context);
     final settings = DaylineSettingsPreferences.instance;
     return SettingsPageScaffold(
-      title: 'Notifikasi',
-      subtitle: 'Pengingat dan jam tenang',
+      title: context.l10n.notifications,
+      subtitle: context.l10n.remindersAndQuietHours,
       children: [
         StreamBuilder<ReminderPreferences>(
           stream: repository.changes,
@@ -87,20 +89,20 @@ class SettingsNotificationsPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 CoreSection(
-                  title: 'Pengingat',
+                  title: context.l10n.reminders,
                   child: DaylineGroupedCard(
                     children: [
                       ValueListenableBuilder<bool>(
                         valueListenable: settings.taskReminders,
                         builder: (context, enabled, _) => DaylineGroupedRow(
                           icon: LucideIcons.bell,
-                          title: 'Pengingat task',
+                          title: context.l10n.taskReminders,
                           subtitle:
-                              enabled ? 'Saat tenggat mendekat' : 'Nonaktif',
+                              enabled ? context.l10n.asDeadlineApproaches : context.l10n.inactive,
                           showChevron: false,
                           trailing: DaylineSwitch(
                             value: enabled,
-                            semanticLabel: 'Pengingat task',
+                            semanticLabel: context.l10n.taskReminders,
                             onChanged: (value) =>
                                 settings.taskReminders.value = value,
                           ),
@@ -108,14 +110,14 @@ class SettingsNotificationsPage extends StatelessWidget {
                       ),
                       DaylineGroupedRow(
                         icon: LucideIcons.sun,
-                        title: 'Ringkasan pagi',
+                        title: context.l10n.morningSummary,
                         subtitle: preferences.dailySummaryEnabled
-                            ? '${_hour(preferences.dailySummaryHour)} setiap hari'
-                            : 'Nonaktif',
+                            ? context.l10n.everyDay2((_hour(context, preferences.dailySummaryHour)).toString())
+                            : context.l10n.inactive,
                         showChevron: false,
                         trailing: DaylineSwitch(
                           value: preferences.dailySummaryEnabled,
-                          semanticLabel: 'Ringkasan pagi',
+                          semanticLabel: context.l10n.morningSummary,
                           onChanged: (value) => repository.save(
                             preferences.copyWith(dailySummaryEnabled: value),
                           ),
@@ -125,14 +127,14 @@ class SettingsNotificationsPage extends StatelessWidget {
                         valueListenable: settings.workspaceActivity,
                         builder: (context, enabled, _) => DaylineGroupedRow(
                           icon: LucideIcons.list,
-                          title: 'Aktivitas workspace',
+                          title: context.l10n.workspaceActivity,
                           subtitle: enabled
-                              ? 'Komentar dan penugasan'
-                              : 'Nonaktif',
+                              ? context.l10n.commentsAndAssignments
+                              : context.l10n.inactive,
                           showChevron: false,
                           trailing: DaylineSwitch(
                             value: enabled,
-                            semanticLabel: 'Aktivitas workspace',
+                            semanticLabel: context.l10n.workspaceActivity,
                             onChanged: (value) =>
                                 settings.workspaceActivity.value = value,
                           ),
@@ -142,7 +144,7 @@ class SettingsNotificationsPage extends StatelessWidget {
                   ),
                 ),
                 CoreSection(
-                  title: 'Jam tenang',
+                  title: context.l10n.quietHours,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -150,12 +152,12 @@ class SettingsNotificationsPage extends StatelessWidget {
                         children: [
                           DaylineGroupedRow(
                             icon: LucideIcons.moon,
-                            title: 'Jam tenang',
-                            subtitle: _quietSummary(preferences),
+                            title: context.l10n.quietHours,
+                            subtitle: _quietSummary(context, preferences),
                             onTap: () => _editQuietHours(context),
                             trailing: DaylineSwitch(
                               value: preferences.quietHoursEnabled,
-                              semanticLabel: 'Jam tenang',
+                              semanticLabel: context.l10n.quietHours,
                               onChanged: (value) => repository.save(
                                 preferences.copyWith(
                                   quietHoursEnabled: value,
@@ -168,13 +170,13 @@ class SettingsNotificationsPage extends StatelessWidget {
                             builder: (context, enabled, _) =>
                                 DaylineGroupedRow(
                               icon: LucideIcons.calendar,
-                              title: 'Hari tenang',
+                              title: context.l10n.quietDays,
                               subtitle:
-                                  enabled ? 'Sabtu dan Minggu' : 'Nonaktif',
+                                  enabled ? context.l10n.saturdayAndSunday : context.l10n.inactive,
                               showChevron: false,
                               trailing: DaylineSwitch(
                                 value: enabled,
-                                semanticLabel: 'Hari tenang',
+                                semanticLabel: context.l10n.quietDays,
                                 onChanged: (value) =>
                                     settings.quietWeekends.value = value,
                               ),
@@ -191,14 +193,16 @@ class SettingsNotificationsPage extends StatelessWidget {
                             runSpacing: 8,
                             children: [
                               _hourDropdown(
-                                label: 'Mulai',
+                                context,
+                                label: context.l10n.getStarted,
                                 value: preferences.quietStartHour,
                                 onChanged: (hour) => repository.save(
                                   preferences.copyWith(quietStartHour: hour),
                                 ),
                               ),
                               _hourDropdown(
-                                label: 'Selesai',
+                                context,
+                                label: context.l10n.done,
                                 value: preferences.quietEndHour,
                                 onChanged: (hour) => repository.save(
                                   preferences.copyWith(quietEndHour: hour),
@@ -212,7 +216,7 @@ class SettingsNotificationsPage extends StatelessWidget {
                   ),
                 ),
                 CoreSection(
-                  title: 'Zona waktu',
+                  title: context.l10n.timeZone,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -220,14 +224,14 @@ class SettingsNotificationsPage extends StatelessWidget {
                         children: [
                           DaylineGroupedRow(
                             icon: LucideIcons.clock,
-                            title: 'Zona waktu tetap',
+                            title: context.l10n.fixedTimeZone,
                             subtitle: preferences.zone == ReminderZone.fixed
-                                ? 'UTC${_offset(preferences.fixedOffsetMinutes)}'
-                                : 'Ikuti perangkat ini',
+                                ? context.l10n.utc((_offset(preferences.fixedOffsetMinutes)).toString())
+                                : context.l10n.followThisDevice,
                             showChevron: false,
                             trailing: DaylineSwitch(
                               value: preferences.zone == ReminderZone.fixed,
-                              semanticLabel: 'Zona waktu tetap',
+                              semanticLabel: context.l10n.fixedTimeZone,
                               onChanged: (value) => repository.save(
                                 preferences.copyWith(
                                   zone: value
@@ -263,7 +267,7 @@ class SettingsNotificationsPage extends StatelessWidget {
                               ])
                                 DropdownMenuItem(
                                   value: offset,
-                                  child: Text('UTC${_offset(offset)}'),
+                                  child: Text(context.l10n.utc((_offset(offset)).toString())),
                                 ),
                             ],
                             onChanged: (offset) {
@@ -282,8 +286,8 @@ class SettingsNotificationsPage extends StatelessWidget {
                 ),
                 Text(
                   preferences.zone == ReminderZone.local
-                      ? 'Pengingat date-only memakai zona waktu perangkat ini.'
-                      : 'Pengingat date-only memakai offset UTC tetap.',
+                      ? context.l10n.dateOnlyRemindersUseThisDevice
+                      : context.l10n.dateOnlyRemindersUseFixedUtc,
                   style: DaylineTypography.meta.copyWith(
                     color: DaylineColors.muted,
                   ),

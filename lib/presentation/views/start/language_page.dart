@@ -8,6 +8,8 @@ import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/presentation/components/start/start_widgets.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:task_management/l10n/app_locale.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 class _LanguageOption {
   const _LanguageOption({
@@ -69,13 +71,16 @@ class _LanguagePageState extends State<LanguagePage> {
   Future<void> _select(String code) async {
     if (code == _code) return;
     setState(() => _code = code);
+    // Re-render the whole app in the new language immediately, then persist
+    // the choice in Hive through the existing session API.
+    DaylineLocale.setCode(code);
     try {
       await _session.setLanguage(code);
     } catch (_) {
       if (!mounted) return;
       DaylineSnackbar.show(
         context,
-        message: 'Gagal menyimpan pilihan bahasa.',
+        message: context.l10n.couldnTSaveLanguageChoice,
         showIcon: false,
       );
     }
@@ -101,14 +106,14 @@ class _LanguagePageState extends State<LanguagePage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'Bahasa',
+                      context.l10n.language,
                       style: DaylineTypography.display.copyWith(
                         color: DaylineColors.heading,
                       ),
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Pilih bahasa aplikasi. Nama ditampilkan dalam bahasa aslinya.',
+                      context.l10n.chooseAppLanguageNamesAreShown,
                       style: DaylineTypography.body.copyWith(
                         color: DaylineColors.muted,
                       ),
@@ -126,7 +131,7 @@ class _LanguagePageState extends State<LanguagePage> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Pilihan tersimpan di perangkat.',
+                      context.l10n.choiceSavedOnThisDevice,
                       style: DaylineTypography.meta.copyWith(
                         color: DaylineColors.muted,
                       ),

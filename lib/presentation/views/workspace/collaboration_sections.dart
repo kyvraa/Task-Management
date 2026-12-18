@@ -14,12 +14,12 @@ extension _CollaborationSections on _CollaborationPageState {
     final canManage = role?.canManageInvites == true;
     final now = DateTime.now();
     return CoreSection(
-      title: 'Undangan menunggu',
+      title: context.l10n.pendingInvites,
       child: data.invites.isEmpty
-          ? const DaylineEmptyState(
-              title: 'Belum ada undangan',
+          ? DaylineEmptyState(
+              title: context.l10n.noInvitesYet,
               description:
-                  'Undangan bisa dibatasi untuk workspace, satu project, atau satu task dan bisa dicabut sebelum dipakai.',
+                  context.l10n.invitesCanBeScopedToWorkspace,
               icon: LucideIcons.mail,
               padding: EdgeInsets.symmetric(vertical: 16),
             )
@@ -31,20 +31,19 @@ extension _CollaborationSections on _CollaborationPageState {
                         ? LucideIcons.mail
                         : LucideIcons.ban,
                     title:
-                        '${invite.role.label} · ${_inviteScopeName(invite.scope)}'
+                        '${invite.role.localizedLabel(context.l10n)} · ${_inviteScopeName(invite.scope)}'
                         '${invite.targetId == null ? '' : ' · ${invite.targetId}'}',
                     subtitle: invite.isRevoked
-                        ? 'Dicabut'
+                        ? context.l10n.revoked
                         : invite.isAccepted
-                            ? 'Diterima oleh ${invite.acceptedBy}'
+                            ? context.l10n.acceptedBy((invite.acceptedBy).toString())
                             : invite.isExpiredAt(now)
-                                ? 'Kedaluwarsa'
-                                : 'Aktif sampai '
-                                    '${invite.expiresAt == null ? 'tanpa batas' : _shortMoment(invite.expiresAt!)}',
+                                ? context.l10n.expired
+                                : context.l10n.activeUntil((invite.expiresAt == null ? context.l10n.noLimit : _shortMoment(invite.expiresAt!)).toString()),
                     showChevron: false,
                     trailing: canManage && invite.isActiveAt(now)
                         ? DaylineActionChip(
-                            label: 'Cabut',
+                            label: context.l10n.revoke,
                             onTap: () => context
                                 .read<CollaborationCubit>()
                                 .revokeInvite(
@@ -77,19 +76,19 @@ extension _CollaborationSections on _CollaborationPageState {
           project,
     ];
     return CoreSection(
-      title: 'Project bersama',
+      title: context.l10n.sharedProjects,
       trailing: role?.canManageProjects == true
           ? DaylineActionChip(
-              label: 'Project baru',
+              label: context.l10n.newProject,
               icon: LucideIcons.plus,
               onTap: () => _createProject(context, workspace, uid),
             )
           : null,
       child: projects.isEmpty
-          ? const DaylineEmptyState(
-              title: 'Belum ada project bersama',
+          ? DaylineEmptyState(
+              title: context.l10n.noSharedProjectsYet,
               description:
-                  'Project privat tetap tersembunyi kecuali kamu pemilik, admin, project lead, atau anggota yang diundang.',
+                  context.l10n.privateProjectsStayHiddenUnlessYou,
               icon: LucideIcons.folder,
               padding: EdgeInsets.symmetric(vertical: 16),
             )
@@ -102,17 +101,15 @@ extension _CollaborationSections on _CollaborationPageState {
                         : LucideIcons.folder,
                     title: project.name,
                     subtitle:
-                        '${project.isPrivate ? 'Privat' : 'Workspace'} · '
-                        'Lead ${_memberName(workspace, project.leadId)} · '
-                        '${project.memberIds.length} anggota',
+                        context.l10n.leadMembers((project.isPrivate ? context.l10n.privateLabel : context.l10n.workspace).toString(), (_memberName(workspace, project.leadId)).toString(), context.l10n.formatNumber(project.memberIds.length)),
                     onTap: () => context.push(
                       '/workspace/project/'
                       '${Uri.encodeComponent(project.id)}',
                     ),
                     trailing: DaylineSquareIconButton(
                       icon: LucideIcons.link,
-                      label: 'Bagikan tautan project',
-                      tooltip: 'Bagikan tautan project',
+                      label: context.l10n.shareProjectLink,
+                      tooltip: context.l10n.shareProjectLink,
                       radius: 12,
                       onPressed: () =>
                           _shareProject(context, workspace, uid, project),
@@ -144,12 +141,12 @@ extension _CollaborationSections on _CollaborationPageState {
         ? currentAssignee!
         : '';
     return CoreSection(
-      title: 'Penugasan & pengawas',
+      title: context.l10n.assignmentAndWatchers,
       child: tasks.isEmpty
-          ? const DaylineEmptyState(
-              title: 'Belum ada task',
+          ? DaylineEmptyState(
+              title: context.l10n.noTasksYet,
               description:
-                  'Task workspace yang bisa diakses akan muncul di sini untuk ditugaskan.',
+                  context.l10n.accessibleWorkspaceTasksWillAppearHere,
               icon: LucideIcons.user,
               padding: EdgeInsets.symmetric(vertical: 16),
             )
@@ -161,7 +158,7 @@ extension _CollaborationSections on _CollaborationPageState {
                   child: DropdownButtonFormField<String>(
                     value: selected?.id,
                     isExpanded: true,
-                    decoration: const InputDecoration(labelText: 'Task'),
+                    decoration: InputDecoration(labelText: context.l10n.task),
                     items: [
                       for (final task in tasks)
                         if (task.id != null)
@@ -183,10 +180,10 @@ extension _CollaborationSections on _CollaborationPageState {
                     children: [
                       DaylineGroupedRow(
                         icon: LucideIcons.user,
-                        title: 'Penanggung jawab utama',
+                        title: context.l10n.mainAssignee,
                         subtitle: currentAssignee == null ||
                                 currentAssignee.isEmpty
-                            ? 'Belum ditugaskan'
+                            ? context.l10n.unassigned
                             : _memberName(workspace, currentAssignee),
                         showChevron: false,
                         trailing: role?.canEditTasks == true
@@ -197,10 +194,10 @@ extension _CollaborationSections on _CollaborationPageState {
                                   isExpanded: true,
                                   underline: const SizedBox.shrink(),
                                   items: [
-                                    const DropdownMenuItem(
+                                    DropdownMenuItem(
                                       value: '',
                                       child: Text(
-                                        'Belum ditugaskan',
+                                        context.l10n.unassigned,
                                         overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
@@ -230,13 +227,13 @@ extension _CollaborationSections on _CollaborationPageState {
                         for (final watcher in selected.metadata.watcherIds)
                           DaylineMemberRow(
                             title: _memberName(workspace, watcher),
-                            subtitle: 'Pengawas',
+                            subtitle: context.l10n.watchers,
                             trailing: role?.canEditTasks == true
                                 ? DaylineSquareIconButton(
                                     icon: LucideIcons.trash2,
                                     label:
-                                        'Hentikan pantau ${_memberName(workspace, watcher)}',
-                                    tooltip: 'Hentikan pantau',
+                                        context.l10n.stopWatching2((_memberName(workspace, watcher)).toString()),
+                                    tooltip: context.l10n.stopWatching,
                                     radius: 12,
                                     onPressed: () => _removeWatcher(
                                       context,
@@ -266,7 +263,7 @@ extension _CollaborationSections on _CollaborationPageState {
                               DaylineActionChip(
                                 icon: LucideIcons.eye,
                                 label:
-                                    'Pantau ${member.displayName ?? member.uid}',
+                                    context.l10n.watch((member.displayName ?? member.uid).toString()),
                                 onTap: () => _addWatcher(
                                   context,
                                   workspace,
@@ -301,15 +298,15 @@ extension _CollaborationSections on _CollaborationPageState {
       projects: data.projects,
     );
     return CoreSection(
-      title: 'Komentar & lampiran',
+      title: context.l10n.commentsAndAttachments,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (role?.canComment == true) ...[
             DaylineButton(
               label: selected == null
-                  ? 'Tambah komentar workspace'
-                  : 'Komentar di ${selected.task.title}',
+                  ? context.l10n.addWorkspaceComment
+                  : context.l10n.commentsOn((selected.task.title).toString()),
               icon: LucideIcons.messageSquare,
               variant: DaylineButtonVariant.outline,
               expand: true,
@@ -319,10 +316,10 @@ extension _CollaborationSections on _CollaborationPageState {
             const SizedBox(height: 12),
           ],
           if (comments.isEmpty)
-            const DaylineEmptyState(
-              title: 'Belum ada komentar',
+            DaylineEmptyState(
+              title: context.l10n.noCommentsYet,
               description:
-                  'Komentar dan lampiran mengikuti akses workspace dan project.',
+                  context.l10n.commentsAndAttachmentsFollowWorkspaceAnd,
               icon: LucideIcons.messageSquare,
               padding: EdgeInsets.symmetric(vertical: 16),
             )
@@ -353,11 +350,11 @@ extension _CollaborationSections on _CollaborationPageState {
                         if (comment.mentions.isNotEmpty) ...[
                           const SizedBox(height: 6),
                           Text(
-                            'Sebutan: ${accessibleCommentMentions(
+                            context.l10n.mentions((accessibleCommentMentions(
                               comment: comment,
                               workspace: workspace,
                               projects: data.projects,
-                            ).map((id) => _memberName(workspace, id)).join(', ')}',
+                            ).map((id) => _memberName(workspace, id)).join(', ')).toString()),
                             style: DaylineTypography.meta.copyWith(
                               color: DaylineColors.muted,
                             ),
@@ -430,11 +427,11 @@ extension _CollaborationSections on _CollaborationPageState {
       projects: data.projects,
     );
     return CoreSection(
-      title: 'Riwayat',
+      title: context.l10n.history,
       child: history.isEmpty
-          ? const DaylineEmptyState(
-              title: 'Belum ada riwayat',
-              description: 'Perubahan anggota, project, dan undangan tampil di sini.',
+          ? DaylineEmptyState(
+              title: context.l10n.noHistoryYet,
+              description: context.l10n.memberProjectAndInviteChangesAppear,
               icon: LucideIcons.clock,
               padding: EdgeInsets.symmetric(vertical: 16),
             )
@@ -443,7 +440,7 @@ extension _CollaborationSections on _CollaborationPageState {
                 for (final entry in history)
                   DaylineGroupedRow(
                     icon: LucideIcons.clock,
-                    title: entry.summary ?? entry.action.name,
+                    title: entry.summary ?? entry.action.localizedLabel(context.l10n),
                     subtitle:
                         '${_memberName(workspace, entry.actorId)} · '
                         '${_shortMoment(entry.at)}',

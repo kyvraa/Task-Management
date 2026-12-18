@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:task_management/presentation/components/checkbox/checkbox.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Dayline task list row with checkbox, title, and optional metadata.
 class DaylineTaskRow extends StatelessWidget {
@@ -54,7 +55,7 @@ class DaylineTaskRow extends StatelessWidget {
                     onChanged: onToggle == null
                         ? null
                         : (_) => onToggle!(!completed),
-                    semanticLabel: 'Selesaikan $title',
+                    semanticLabel: context.l10n.complete((title).toString()),
                   ),
                   const SizedBox(width: 4),
                 ],

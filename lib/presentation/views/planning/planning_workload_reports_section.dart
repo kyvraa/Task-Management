@@ -24,10 +24,7 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                '${overview.assignedTotal} ditugaskan · '
-                '${overview.openTotal} aktif · '
-                '${overview.unassignedOpen} belum ditugaskan. '
-                'Urutan direktori workspace, bukan peringkat.',
+                context.l10n.assignedActiveUnassignedWorkspaceDirectoryOrder((overview.assignedTotal).toString(), (overview.openTotal).toString(), (overview.unassignedOpen).toString()),
                 style: DaylineTypography.body.copyWith(
                   color: DaylineColors.text,
                 ),
@@ -38,11 +35,11 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
       ),
       const SizedBox(height: 16),
       CoreSection(
-        title: 'Task aktif per penanggung jawab',
+        title: context.l10n.activeTasksPerAssignee,
         child: overview.members.isEmpty
-            ? const DaylineEmptyState(
-                title: 'Belum ada anggota',
-                description: 'Undang anggota untuk melihat beban kerja.',
+            ? DaylineEmptyState(
+                title: context.l10n.noMembersYet,
+                description: context.l10n.inviteMembersToSeeWorkload,
                 icon: LucideIcons.users,
                 padding: EdgeInsets.symmetric(vertical: 16),
               )
@@ -52,9 +49,7 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
                     DaylineMemberRow(
                       title: entry.displayName ?? entry.memberId,
                       subtitle:
-                          '${entry.role.label} · ${entry.open} aktif · '
-                          '${entry.blocked} tertahan · ${entry.overdue} lewat tenggat · '
-                          '${entry.done} selesai',
+                          context.l10n.activeBlockedOverdueDone((entry.role.localizedLabel(context.l10n)).toString(), (entry.open).toString(), (entry.blocked).toString(), (entry.overdue).toString(), (entry.done).toString()),
                       showChevron: true,
                       onTap: () => _showMemberWorkload(context, entry),
                     ),
@@ -63,12 +58,12 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
       ),
       const SizedBox(height: 8),
       Text(
-        'Urutan direktori workspace, bukan peringkat. Laporan tim memisahkan direncanakan, tenggat, dan selesai.',
+        context.l10n.workspaceDirectoryOrderNotRankingTeam,
         style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
       ),
       if (overview.unassigned.isNotEmpty)
         CoreSection(
-          title: 'Perlu dialihkan',
+          title: context.l10n.needsHandover,
           child: CoreTaskRows(
             tasks: overview.unassigned.take(10).toList(),
             now: now,
@@ -87,19 +82,16 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
         title: entry.displayName ?? entry.memberId,
         children: [
           Text(
-            '${entry.role.label} · ${entry.open} aktif · '
-            '${entry.inProgress} dikerjakan · ${entry.blocked} tertahan · '
-            '${entry.overdue} lewat tenggat · ${entry.done} selesai · '
-            '${entry.cancelled} dibatalkan',
+            context.l10n.activeInProgressBlockedOverdueDone((entry.role.localizedLabel(context.l10n)).toString(), (entry.open).toString(), (entry.inProgress).toString(), (entry.blocked).toString(), (entry.overdue).toString(), (entry.done).toString(), (entry.cancelled).toString()),
             style: DaylineTypography.body.copyWith(
               color: DaylineColors.muted,
             ),
           ),
           const SizedBox(height: 12),
           if (entry.tasks.isEmpty)
-            const DaylineEmptyState(
-              title: 'Belum ada task',
-              description: 'Belum ada task yang ditugaskan ke anggota ini.',
+            DaylineEmptyState(
+              title: context.l10n.noTasksYet,
+              description: context.l10n.noTasksAssignedToThisMember,
               icon: LucideIcons.user,
               padding: EdgeInsets.symmetric(vertical: 16),
             )
@@ -112,7 +104,7 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
                         ? LucideIcons.checkCircle
                         : LucideIcons.circle,
                     title: task.task.title,
-                    subtitle: statusLabelId(task.status),
+                    subtitle: statusLabel(context.l10n, task.status),
                     onTap: task.id == null
                         ? null
                         : () {
@@ -141,12 +133,12 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
         runSpacing: 4,
         children: [
           DaylineActionChip(
-            label: '7 hari terakhir',
+            label: context.l10n.last7Days,
             selected: _reportDays == 7,
             onTap: () => setState(() => _reportDays = 7),
           ),
           DaylineActionChip(
-            label: '30 hari terakhir',
+            label: context.l10n.last30Days,
             selected: _reportDays == 30,
             onTap: () => setState(() => _reportDays = 30),
           ),
@@ -165,7 +157,7 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                'Total workspace yang terlihat. Direncanakan, tenggat, dan selesai dihitung terpisah tanpa peringkat anggota.',
+                context.l10n.totalVisibleWorkspacesPlannedDueAnd,
                 style: DaylineTypography.body.copyWith(
                   color: DaylineColors.text,
                 ),
@@ -179,8 +171,8 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
         children: [
           Expanded(
             child: CoreSummaryMetric(
-              label: 'Direncanakan',
-              value: '${report.planned}',
+              label: context.l10n.planned,
+              value: context.l10n.formatNumber(report.planned),
               valueColor: DaylineColors.primary,
               backgroundColor: DaylineColors.selectedTint,
             ),
@@ -188,16 +180,16 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
           const SizedBox(width: 8),
           Expanded(
             child: CoreSummaryMetric(
-              label: 'Tenggat',
-              value: '${report.due}',
+              label: context.l10n.deadline,
+              value: context.l10n.formatNumber(report.due),
               valueColor: DaylineColors.heading,
             ),
           ),
           const SizedBox(width: 8),
           Expanded(
             child: CoreSummaryMetric(
-              label: 'Selesai',
-              value: '${report.completed}',
+              label: context.l10n.done,
+              value: context.l10n.formatNumber(report.completed),
               valueColor: DaylineColors.success,
             ),
           ),
@@ -205,25 +197,25 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
       ),
       const SizedBox(height: 16),
       CoreSection(
-        title: 'Laporan tim',
+        title: context.l10n.teamReports,
         child: DaylineGroupedCard(
           children: [
-            _metric('Direncanakan dalam rentang', report.planned,
+            _metric(context.l10n.plannedInRange, report.planned,
                 LucideIcons.calendar),
-            _metric('Tenggat dalam rentang', report.due, LucideIcons.timer),
-            _metric('Selesai dalam rentang', report.completed,
+            _metric(context.l10n.dueInRange, report.due, LucideIcons.timer),
+            _metric(context.l10n.doneInRange, report.completed,
                 LucideIcons.checkCircle),
-            _metric('Selesai lama · tanggal tidak diketahui',
+            _metric(context.l10n.olderCompletionDateUnknown,
                 report.unknownCompleted, LucideIcons.clock),
-            _metric('Terbuka sekarang', report.open, LucideIcons.circle),
-            _metric('Terlambat sekarang', report.overdue,
+            _metric(context.l10n.openNow, report.open, LucideIcons.circle),
+            _metric(context.l10n.overdueNow, report.overdue,
                 LucideIcons.alertTriangle),
-            _metric('Dibatalkan', report.cancelled, LucideIcons.ban),
+            _metric(context.l10n.cancelled, report.cancelled, LucideIcons.ban),
           ],
         ),
       ),
       CoreSection(
-        title: 'Tingkat penyelesaian',
+        title: context.l10n.completionRate,
         child: CorePanel(
           padding: const EdgeInsets.all(16),
           child: Column(
@@ -234,14 +226,14 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
                 children: [
                   Expanded(
                     child: Text(
-                      '${(report.completionRate * 100).toStringAsFixed(0)}% selesai',
+                      context.l10n.percentDone(context.l10n.formatPercent(report.completionRate)),
                       style: DaylineTypography.section.copyWith(
                         color: DaylineColors.text,
                       ),
                     ),
                   ),
                   Text(
-                    '${report.done} dari ${report.done + report.open} task',
+                    context.l10n.ofTasks((report.done).toString(), (report.done + report.open).toString()),
                     style: DaylineTypography.meta.copyWith(
                       color: DaylineColors.muted,
                     ),
@@ -263,9 +255,7 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
         ),
       ),
       Text(
-        'Rencana dan tenggat memakai hari rencana dan tenggat di dalam rentang. '
-        'Selesai memakai waktu selesai yang tercatat; penyelesaian lama tanpa tanggal tetap dihitung tanpa tanggal. '
-        'Laporan hanya agregat dan tidak pernah memberi peringkat anggota.',
+        context.l10n.planAndDeadlineUsePlannedAnd,
         style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
       ),
     ];

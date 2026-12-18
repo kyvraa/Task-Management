@@ -1,0 +1,1618 @@
+{
+  "@@locale": "id",
+  "aboutDayline": "Tentang Dayline",
+  "acceptedBy": "Diterima oleh {value}",
+  "@acceptedBy": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "access": "Akses",
+  "accessAppliesOnceInviteIsAccepted": "Akses berlaku setelah undangan diterima",
+  "accessibleWorkspaceTasksWillAppearHere": "Task workspace yang bisa diakses akan muncul di sini untuk ditugaskan.",
+  "account": "Akun",
+  "accountAndSpaces": "Akun & ruang",
+  "accountDeleted": "Akun dihapus",
+  "accountMenu": "Menu akun",
+  "actionAssigneeCleared": "Penanggung jawab dikosongkan",
+  "actionCommentAdded": "Komentar ditambahkan",
+  "actionInviteAccepted": "Undangan diterima",
+  "actionInviteCreated": "Undangan dibuat",
+  "actionInviteRevoked": "Undangan dicabut",
+  "actionMemberAdded": "Anggota ditambahkan",
+  "actionMemberLeft": "Anggota keluar",
+  "actionMemberRemoved": "Anggota dikeluarkan",
+  "actionMemberRoleChanged": "Role anggota diubah",
+  "actionMenu": "Menu tindakan",
+  "actionOwnershipTransferred": "Kepemilikan dialihkan",
+  "actionProjectCreated": "Project dibuat",
+  "actionProjectLinkShared": "Tautan project dibagikan",
+  "actionProjectUpdated": "Project diperbarui",
+  "actionTaskAssigned": "Task ditugaskan",
+  "actionWatcherAdded": "Pengawas ditambahkan",
+  "actionWatcherRemoved": "Pengawas dikeluarkan",
+  "activateWorkspace": "Aktifkan workspace",
+  "activateWorkspaceOnMembersPageTo": "Aktifkan workspace di halaman anggota untuk membuka project.",
+  "active": "Aktif",
+  "activeBlockedOverdueDone": "{value} · {value2} aktif · {value3} tertahan · {value4} lewat tenggat · {value5} selesai",
+  "@activeBlockedOverdueDone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "value3": {
+        "type": "String"
+      },
+      "value4": {
+        "type": "String"
+      },
+      "value5": {
+        "type": "String"
+      }
+    }
+  },
+  "activeDone": "{value} aktif · {value2} selesai",
+  "@activeDone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "activeInProgressBlockedOverdueDone": "{value} · {value2} aktif · {value3} dikerjakan · {value4} tertahan · {value5} lewat tenggat · {value6} selesai · {value7} dibatalkan",
+  "@activeInProgressBlockedOverdueDone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "value3": {
+        "type": "String"
+      },
+      "value4": {
+        "type": "String"
+      },
+      "value5": {
+        "type": "String"
+      },
+      "value6": {
+        "type": "String"
+      },
+      "value7": {
+        "type": "String"
+      }
+    }
+  },
+  "activeMembers": "Anggota aktif",
+  "activeProjectsMoving": "Project aktif bergerak",
+  "activeTasksPerAssignee": "Task aktif per penanggung jawab",
+  "activeUntil": "Aktif sampai {date}",
+  "@activeUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "activity": "Aktivitas",
+  "activityHistory": "Riwayat aktivitas",
+  "add": "Tambah",
+  "addNewTaskOrPlanOne": "Tambahkan task baru atau rencanakan task dari Inbox. Cukup tulis judulnya, atur tanggalnya nanti.",
+  "addPrerequisite": "Tambah prasyarat",
+  "addTask": "Tambah task",
+  "addTaskForToday": "Tambah task untuk hari ini",
+  "addTasksAndPickThisProject": "Tambahkan task dan pilih project ini untuk memulai.",
+  "addTasksToSeeCompletionAnd": "Tambahkan task untuk melihat ringkasan penyelesaian dan rentetan.",
+  "addWorkspaceComment": "Tambah komentar workspace",
+  "affected": "Terdampak",
+  "afterCompletion": "Setelah selesai",
+  "all": "Semua",
+  "allProjects": "Semua project",
+  "allTasks": "Semua task · {count}",
+  "@allTasks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "allTasksAndActivity": "Semua task dan aktivitas",
+  "appearance": "Tampilan",
+  "apply": "Terapkan",
+  "applyChangesTo": "Terapkan perubahan ke",
+  "archive": "Arsipkan",
+  "archived": "Diarsipkan",
+  "asDeadlineApproaches": "Saat tenggat mendekat",
+  "assignTo": "Tugaskan ke",
+  "assignedActiveUnassignedWorkspaceDirectoryOrder": "{value} ditugaskan · {value2} aktif · {value3} belum ditugaskan. Urutan direktori workspace, bukan peringkat.",
+  "@assignedActiveUnassignedWorkspaceDirectoryOrder": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "value3": {
+        "type": "String"
+      }
+    }
+  },
+  "assignedTasksAndWatchedItemsWill": "Task yang ditugaskan dan item yang dipantau akan dialihkan ke anggota lain yang tersisa.",
+  "assignee": "Penanggung jawab",
+  "assignmentAndWatchers": "Penugasan & pengawas",
+  "assignmentIsAvailableInWorkspace": "Penugasan tersedia di workspace.",
+  "at": "Jam {value}",
+  "@at": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "atDeadline": "Saat tenggat",
+  "atPlanTime": "Saat rencana",
+  "attachedLink": "Tautan terlampir",
+  "attachmentNameOptional": "Nama lampiran (opsional)",
+  "attachmentUrlOrStoragePath": "URL lampiran atau path penyimpanan",
+  "autoSync": "Sinkron otomatis",
+  "automatic": "Otomatis",
+  "automaticallyDarkAtNight": "Otomatis gelap malam hari",
+  "availableInYourPersonalSpace": "Tersedia di ruang pribadi",
+  "avatar": "Avatar",
+  "back": "Kembali",
+  "backToSignIn": "Kembali ke masuk",
+  "blocked": "Tertahan",
+  "blocking": "Menghambat",
+  "byProject": "Per project",
+  "calendar": "Kalender",
+  "calendarAndPersonalProjects": "Kalender & Project pribadi",
+  "calendarSources": "Sumber kalender",
+  "calendarSourcesUpdated": "Sumber kalender diperbarui",
+  "cancel": "Batal",
+  "cancel2": "Batal",
+  "cancelled": "Dibatalkan",
+  "cancelled2": "{value} membatalkan {title}",
+  "@cancelled2": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "captureItBeforeYouForget": "Catat sebelum lupa",
+  "changeEmailAddress": "Ubah alamat email",
+  "changeFocusTask": "Ganti task fokus",
+  "changeRole": "Ubah role",
+  "changeRole2": "Ubah role {name}",
+  "@changeRole2": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changeThisTaskOnly": "Ubah task ini saja",
+  "changesApplyToProject": "Perubahan berlaku untuk project {name}",
+  "@changesApplyToProject": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changesAreWaiting": "Ada perubahan menunggu",
+  "changesPending": "Perubahan menunggu",
+  "changesToThisProjectWillAppear": "Perubahan project ini akan muncul di sini.",
+  "checkOffFinishedWorkAndSchedule": "Centang pekerjaan yang selesai dan jadwalkan pengingat untuk hal yang perlu ditindaklanjuti",
+  "checkYourEmail": "Cek email",
+  "checklist": "Checklist",
+  "checklistItems": "{value} · {count} checklist{name}",
+  "@checklistItems": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "checklistOf": "Checklist · {value} dari {value2}",
+  "@checklistOf": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "choiceSavedOnThisDevice": "Pilihan tersimpan di perangkat.",
+  "chooseAppLanguageNamesAreShown": "Pilih bahasa aplikasi. Nama ditampilkan dalam bahasa aslinya.",
+  "chooseNewOwnerOwnedProjectsAnd": "Pilih pemilik baru. Project yang dimiliki dan task yang ditugaskan akan dialihkan.",
+  "chooseYourDataDownloadFormat": "Pilih format unduhan data kamu.",
+  "clearDate": "Hapus tanggal",
+  "close": "Tutup",
+  "close2": "Tutup",
+  "closeAccountMenu": "Tutup menu akun",
+  "closeActionMenu": "Tutup menu tindakan",
+  "collaborationIsWorkspaceOnly": "Kolaborasi khusus workspace",
+  "collaborationRolesAndInvites": "Kolaborasi, peran, dan undangan",
+  "comfortable": "Nyaman",
+  "comment": "Komentar",
+  "commentOn": "Komentari {title}",
+  "@commentOn": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsAndAssignments": "Komentar dan penugasan",
+  "commentsAndAttachments": "Komentar & lampiran",
+  "commentsAndAttachmentsFollowWorkspaceAnd": "Komentar dan lampiran mengikuti akses workspace dan project.",
+  "commentsOn": "Komentar di {title}",
+  "@commentsOn": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "compact": "Rapat",
+  "complete": "Selesaikan {title}",
+  "@complete": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "completeForReImport": "Lengkap untuk impor ulang",
+  "completed": "{value} menyelesaikan {title}",
+  "@completed": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "completingThisTaskWillWarnAbout": "Menyelesaikan task ini akan memberi peringatan tentang task turunan yang belum selesai. Dependency melingkar ditolak.",
+  "completionAndStreakSummary": "Ringkasan penyelesaian dan rentetan",
+  "completionRate": "Tingkat penyelesaian",
+  "completionUsesRecordedCompletionTimeNot": "Penyelesaian memakai waktu selesai yang tercatat, bukan hari rencana. Task lama tanpa waktu selesai dihitung tanpa tanggal dan tidak masuk grafik atau rentetan. Rentetan adalah jumlah hari lokal berurutan dengan setidaknya satu penyelesaian tercatat dan bisa berakhir hari ini atau kemarin. Ini total pribadi; tidak ada peringkat anggota.",
+  "connectedDevices": "Perangkat terhubung",
+  "connectionLost": "Koneksi terputus",
+  "connectionLostUnsyncedTasksStaySaved": "Koneksi terputus. Task yang belum tersinkron tetap tersimpan di perangkat ini.",
+  "consecutiveLocalDaysWithAtLeast": "Hari lokal berurutan dengan setidaknya satu penyelesaian tercatat. Penyelesaian lama tanpa tanggal tidak menambah rentetan.",
+  "contactSupport": "Hubungi dukungan",
+  "continueAsGuest": "Lanjut sebagai guest",
+  "continueLabel": "Lanjutkan",
+  "controls": "Kontrol",
+  "copySummary": "Salin ringkasan",
+  "copyThisSummaryAndSendIt": "Salin ringkasan ini lalu kirim ke dukungan beserta tangkapan layar. Balasan 1–2 hari kerja.",
+  "couldNotAcceptInvite": "Tidak bisa menerima undangan",
+  "couldNotAddComment": "Tidak bisa menambah komentar",
+  "couldNotLoadActivity": "Tidak bisa memuat aktivitas",
+  "couldNotLoadCollaboration": "Tidak bisa memuat kolaborasi",
+  "couldNotLoadPlanning": "Tidak bisa memuat perencanaan",
+  "couldNotSaveActivity": "Tidak bisa menyimpan aktivitas",
+  "couldNotSaveCollaborationChanges": "Tidak bisa menyimpan perubahan kolaborasi",
+  "couldNotSavePlanningChanges": "Tidak bisa menyimpan perubahan perencanaan",
+  "couldNotSyncTasksCheckYour": "Tidak bisa menyinkronkan task. Periksa koneksimu dan coba lagi.",
+  "couldnTChangeTaskStatus": "Tidak dapat mengubah status task.",
+  "couldnTCheckEmailStatusTry": "Gagal memeriksa status email. Coba lagi.",
+  "couldnTCompleteTask": "Tidak dapat menyelesaikan task.",
+  "couldnTCreateAccountTryAgain": "Gagal membuat akun. Coba lagi.",
+  "couldnTDeleteAccountTryAgain": "Tidak bisa menghapus akun. Coba lagi.",
+  "couldnTDeleteLocalDataTry": "Tidak bisa menghapus data lokal. Coba lagi.",
+  "couldnTFinishCheckYourConnection": "Tidak bisa menyelesaikan. Periksa koneksi dan akses akun, lalu coba lagi.",
+  "couldnTImportCheckYourConnection": "Tidak bisa mengimpor. Periksa koneksi dan akses akun, lalu coba lagi.",
+  "couldnTLoadFocus": "Gagal memuat focus",
+  "couldnTLoadInsights": "Gagal memuat insights",
+  "couldnTLoadPlanning": "Gagal memuat perencanaan",
+  "couldnTLoadProjects": "Gagal memuat project",
+  "couldnTLoadTaskSummary": "Gagal memuat ringkasan task.",
+  "couldnTLoadTasks": "Gagal memuat task",
+  "couldnTLoadTrash": "Gagal memuat Sampah",
+  "couldnTLoadWorkspaceTasks": "Gagal memuat task workspace.",
+  "couldnTMoveTaskToTrash": "Tidak bisa memindahkan task ke Sampah",
+  "couldnTProcessRequestTryAgain": "Gagal memproses permintaan. Coba lagi.",
+  "couldnTResendLinkTryAgain": "Gagal mengirim ulang tautan. Coba lagi.",
+  "couldnTResendVerificationEmailTry": "Gagal mengirim ulang email verifikasi. Coba lagi.",
+  "couldnTSaveLanguageChoice": "Gagal menyimpan pilihan bahasa.",
+  "couldnTSaveNameTryAgain": "Tidak bisa menyimpan nama. Coba lagi.",
+  "couldnTSendResetLinkTry": "Gagal mengirim tautan reset. Coba lagi.",
+  "couldnTSignOutTryAgain": "Tidak bisa keluar. Coba lagi.",
+  "create": "Buat",
+  "create2": "Buat",
+  "createAccount": "Buat akun",
+  "createAccountToSyncAsGuest": "Buat akun untuk sinkronisasi. Sebagai guest, task disimpan di perangkat ini dan bisa dipilih untuk diimpor setelah masuk.",
+  "createFromTemplate": "Buat dari template",
+  "createMilestonesToGroupTasksAround": "Buat milestone untuk mengelompokkan task di sekitar target tanggal.",
+  "createPassword": "Buat kata sandi",
+  "createProject": "Buat project",
+  "createProjectToGroupYourPersonal": "Buat project untuk mengelompokkan task pribadimu.",
+  "createTaskFirstBeforeSavingTemplate": "Buat task terlebih dahulu sebelum menyimpan template.",
+  "createTasksToSetUpMilestones": "Buat task untuk mengatur milestone dan dependency.",
+  "created": "Dibuat",
+  "currentRole": "Role saat ini {value}",
+  "@currentRole": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "daily": "Harian",
+  "dailyCompletions": "Penyelesaian harian",
+  "dangerZone": "Zona berbahaya",
+  "dark": "Gelap",
+  "data": "Data",
+  "dateChangesOnBlockingTasksAre": "Perubahan tanggal pada task penghambat ditinjau sebelum jadwal lain ikut berubah.",
+  "dateOnlyRemindersUseFixedUtc": "Pengingat date-only memakai offset UTC tetap.",
+  "dateOnlyRemindersUseThisDevice": "Pengingat date-only memakai zona waktu perangkat ini.",
+  "datesFollowStartDateProgressAnd": "Tanggal mengikuti tanggal mulai. Progres dan histori dimulai dari awal.",
+  "dayline100PlatformTopic": "Dayline 1.0.0\nPlatform: {name}\nTopik: {title}\nJelaskan masalah dan langkah reproduksinya di sini.",
+  "@dayline100PlatformTopic": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "daylineCanRemindYouBeforePlan": "Dayline bisa mengingatkanmu sebelum rencana, sebelum tenggat, atau pada jam tertentu. Jam tenang bisa diatur nanti.",
+  "daylineClearPlansLighterDays": "Dayline · Rencana yang jelas, hari yang ringan.",
+  "daylineReminders": "Pengingat Dayline",
+  "daylineTasks": "Task Dayline",
+  "daysInRow": "{value, plural, other{{value} hari beruntun}}",
+  "@daysInRow": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "deadline": "Tenggat",
+  "deadline2": "Tenggat · {date}",
+  "@deadline2": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deadlineDoesnTChange": "Tenggat tidak berubah.",
+  "delete": "Hapus",
+  "deleteAccount": "Hapus akun",
+  "deleteAccountPermanently": "Hapus akun permanen?",
+  "deleteAllMembersLoseAccessData": "Hapus {value}? Semua anggota kehilangan akses. Data tetap tersimpan untuk pembersihan administratif. Task pribadi tetap aman.",
+  "@deleteAllMembersLoseAccessData": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteLocalData": "Hapus data lokal",
+  "deleteLocalData2": "Hapus data lokal?",
+  "dependenciesWorkloadAndTeamReports": "Dependency, beban kerja, dan laporan tim",
+  "dependenciesWorkloadAndTeamReports2": "Dependensi, beban kerja, dan laporan tim",
+  "dependency": "Dependensi",
+  "dependencyAffects": "Mengubah task ini berdampak pada {count} task turunan: {names}.",
+  "@dependencyAffects": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "dependencyImpact": "Dampak ketergantungan",
+  "dependencyImpact2": "Dampak ketergantungan: {value}",
+  "@dependencyImpact2": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dependencyWaiting": "Menunggu {count} prasyarat yang belum selesai: {names}.",
+  "@dependencyWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "dependentTasks": "Task yang bergantung",
+  "descriptionOptional": "Deskripsi (opsional)",
+  "destination": "Tujuan",
+  "details": "Rincian",
+  "deviceCalendar": "Kalender perangkat",
+  "deviceEventsAreShownInCalendar": "Acara perangkat ditampilkan di agenda Kalender",
+  "deviceSession": "Sesi perangkat",
+  "displayAndNotificationChoicesFollowThis": "Pilihan tampilan dan notifikasi mengikuti perangkat ini.",
+  "displayName": "Nama tampilan",
+  "doItTomorrow": "Kerjakan besok",
+  "doesnTBlockOtherTasks": "Tidak menghambat task lain",
+  "doesnTRepeat": "Tidak berulang",
+  "done": "Selesai",
+  "done2": "Selesai {date}",
+  "@done2": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "done3": "Selesai {date}{value}",
+  "@done3": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "doneActiveOverdueCancelled": "{value}/{value2} selesai · {value3} aktif · {value4} terlambat · {value5} dibatalkan",
+  "@doneActiveOverdueCancelled": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "value3": {
+        "type": "String"
+      },
+      "value4": {
+        "type": "String"
+      },
+      "value5": {
+        "type": "String"
+      }
+    }
+  },
+  "doneInRange": "Selesai dalam rentang",
+  "download": "Unduh",
+  "downloadMyData": "Unduh data saya",
+  "due": "Tenggat {date}",
+  "@due": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "due2": "Tenggat {date} · {date2}",
+  "@due2": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "date2": {
+        "type": "String"
+      }
+    }
+  },
+  "due3": "{value} · Tenggat {date}{value2}",
+  "@due3": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "dueInRange": "Tenggat dalam rentang",
+  "dueSoon": "Segera jatuh tempo",
+  "dueToday": "Tenggat hari ini",
+  "dueYesterday": "Tenggat kemarin",
+  "duplicate": "Duplikat",
+  "edit": "Edit",
+  "editTask": "Edit task",
+  "email": "Email",
+  "emailOrPasswordDoesnTMatch": "Email atau kata sandi tidak cocok",
+  "ends": "Berakhir {date}",
+  "@ends": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "enterName": "Masukkan nama",
+  "enterValidEmail": "Masukkan email yang valid",
+  "enterYourAccountEmailToRequest": "Masukkan email akunmu untuk meminta tautan reset",
+  "enterYourPassword": "Masukkan kata sandi",
+  "errorRequiredChecklist": "Item checklist wajib belum selesai",
+  "eventsFromThisDevice": "Acara dari perangkat ini",
+  "everyDay": "Setiap hari",
+  "everyDay2": "{value} setiap hari",
+  "@everyDay2": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "exampleDueThisWeek": "Contoh: Tenggat minggu ini",
+  "exitFocus": "Keluar fokus",
+  "expired": "Kedaluwarsa",
+  "explicitMemberUidsCommaSeparated": "UID anggota eksplisit (dipisahkan koma)",
+  "exportData": "Ekspor data",
+  "exportedTasksCopiedToClipboard": "Ekspor {value} {count} task disalin ke clipboard",
+  "@exportedTasksCopiedToClipboard": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "fillInProjectOrTaskFor": "Isi project atau task untuk akses terbatas.",
+  "filterAndSort": "Filter & urutkan",
+  "filterName": "Nama filter",
+  "filterRules": "Aturan filter",
+  "filterSaved": "Filter disimpan",
+  "fixedTimeZone": "Zona waktu tetap",
+  "focus": "Fokus",
+  "focusSteps": "Langkah fokus",
+  "focusView": "Tampilan Fokus",
+  "followSchedule": "Ikuti jadwal",
+  "followSystem": "Ikuti sistem",
+  "followThisDevice": "Ikuti perangkat ini",
+  "followUp": "Tindak lanjut",
+  "followUpSaved": "Follow-up disimpan",
+  "followUpSavedFor": "Follow-up disimpan untuk {value}",
+  "@followUpSavedFor": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "followsDeviceSettings": "Mengikuti pengaturan perangkat",
+  "forSpreadsheets": "Untuk spreadsheet",
+  "forgotPassword": "Lupa kata sandi",
+  "forgotPassword2": "Lupa kata sandi?",
+  "fromGuestTasksOnThisDevice": "Dari task guest di perangkat ini",
+  "getStarted": "Mulai",
+  "googleSignInIsWaitingOn": "Masuk dengan Google menunggu konfigurasi OAuth.",
+  "groupTasksIntoProjectsToSee": "Kelompokkan task ke project untuk melihat rinciannya.",
+  "guest": "Tamu",
+  "guestDeviceOnly": "Guest · perangkat ini saja",
+  "guestModeKeepsTasksOnThis": "Mode guest menyimpan task di perangkat ini saja.",
+  "guestModeKeepsTasksOnThis2": "Mode guest menyimpan task di perangkat ini. Masuk untuk sinkronisasi dan workspace.",
+  "guestTasksOnThisDevice": "Task guest di perangkat ini",
+  "guestTasksOnThisDeviceWill": "Task guest di perangkat ini akan dihapus. Task akun dan workspace tidak ikut terhapus.",
+  "guide": "Panduan",
+  "guideAndSupport": "Panduan dan dukungan",
+  "help": "Bantuan",
+  "hidePassword": "Sembunyikan kata sandi",
+  "high": "Tinggi",
+  "highContrastForNight": "Kontras tinggi untuk malam",
+  "history": "Riwayat",
+  "historyCompletionAndArchiveStatusAren": "Riwayat, penyelesaian, dan status arsip tidak ikut disalin.",
+  "historyIsAppendOnlyPrivateProject": "Riwayat hanya bisa ditambah. Aktivitas project privat hanya terlihat oleh anggota yang punya akses.",
+  "identity": "Identitas",
+  "identity2": "Identitas {value}",
+  "@identity2": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "ifThatEmailIsRegisteredReset": "Jika email itu terdaftar, tautan reset akan dikirim. Periksa kotak masuk atau folder spam.",
+  "importComplete": "Impor selesai",
+  "importGuestTasks": "Impor task guest",
+  "importOlderTasks": "Impor task lama",
+  "importedTasks": "Task diimpor",
+  "inAppCalendarSources": "Sumber kalender di aplikasi",
+  "inProgress": "Dikerjakan",
+  "inProgress2": "Sedang dikerjakan",
+  "inTrash": "{value} · Di sampah",
+  "@inTrash": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "inactive": "Nonaktif",
+  "inbox": "Kotak Masuk",
+  "inboxHoldsTasksWithoutDatesPlan": "Inbox menampung task tanpa tanggal. Rencanakan task dengan tanggal atau tenggat, lalu ikuti progresnya di hari ini dan Insights.",
+  "inboxIsEmpty": "Inbox kosong",
+  "inboxPlansProgress": "Inbox, rencana, progres",
+  "includeScreenshot": "Sertakan tangkapan layar",
+  "indonesia": "Indonesia",
+  "initials": "Inisial {value}",
+  "@initials": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "insights": "Wawasan",
+  "invalidEmailFormat": "Format email tidak valid",
+  "inviteMembers": "Undang anggota",
+  "inviteMembersToSeeWorkload": "Undang anggota untuk melihat beban kerja.",
+  "inviteMembersToStartCollaborating": "Undang anggota untuk mulai berkolaborasi.",
+  "inviteSent": "Undangan dikirim",
+  "invitesCanBeScopedToWorkspace": "Undangan bisa dibatasi untuk workspace, satu project, atau satu task dan bisa dicabut sebelum dipakai.",
+  "isBusiest": "{name} paling padat",
+  "@isBusiest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "jsonAndCsv": "JSON dan CSV",
+  "language": "Bahasa",
+  "large": "Besar",
+  "last30Days": "30 hari terakhir",
+  "last7Days": "7 hari terakhir",
+  "lastSynced": "Terakhir sinkron",
+  "later": "Nanti",
+  "leadMembers": "{value} · Lead {name} · {count} anggota",
+  "@leadMembers": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveAndHandOver": "Keluar dan serah terima",
+  "leaveEmptyForNoLimit": "Kosongkan untuk tanpa batas.",
+  "leaveWithHandover": "Keluar dengan serah terima",
+  "leaveWorkspaceWithHandover": "Keluar workspace dengan serah terima",
+  "leaveYouLoseAccessTasksStay": "Keluar dari {value}? Kamu kehilangan akses. Task tetap ada untuk anggota lain. Task pribadi tetap aman.",
+  "@leaveYouLoseAccessTasksStay": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "licenses": "Lisensi",
+  "lightRiso": "Terang · riso",
+  "linkLinkOnlyIdentifiesProjectIt": "{value}?link={value2}\n\nTautan hanya menandai project. Tautan tidak pernah memberi akses ke project privat; penerima tetap membutuhkan keanggotaan workspace atau izin project eksplisit.",
+  "@linkLinkOnlyIdentifiesProjectIt": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "listDensity": "Kepadatan daftar",
+  "loading": "Memuat",
+  "localGuestDataDeleted": "Data lokal guest dihapus",
+  "low": "Rendah",
+  "mainAssignee": "Penanggung jawab utama",
+  "manual": "Manual",
+  "markDone": "Tandai selesai",
+  "markItDoneAnyway": "{value}\n\nTetap tandai selesai?",
+  "@markItDoneAnyway": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "markedBlocked": "{value} menandai {title} tertahan",
+  "@markedBlocked": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "medium": "Sedang",
+  "member": "Anggota",
+  "memberProjectAndInviteChangesAppear": "Perubahan anggota, project, dan undangan tampil di sini.",
+  "membersActiveTasksSharedProjects": "{value} · {count} anggota · {value2} task aktif · {count2} project bersama",
+  "@membersActiveTasksSharedProjects": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "count2": {
+        "type": "String"
+      }
+    }
+  },
+  "membersAndAccess": "Anggota & akses",
+  "mentionMemberUidsCommaSeparated": "UID anggota yang disebut (dipisahkan koma)",
+  "mentions": "Sebutan: {name}",
+  "@mentions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mentionsAreFilteredToUsersWith": "Mention difilter hanya untuk pengguna yang punya akses.",
+  "menu": "Menu",
+  "milestone": "Pencapaian",
+  "milestoneTasks": "Milestone task",
+  "milestonesAndDependencies": "Milestone & dependency",
+  "milestonesAndPlanning": "Milestone & perencanaan",
+  "milestonesAreSharedInThisWorkspace": "Milestone dibagikan di dalam workspace ini dan mengikuti akses project.",
+  "milestonesDependenciesWorkloadAndTeamReports": "Milestone, dependency, beban kerja, dan laporan tim tersedia di dalam workspace. Task pribadi tetap pribadi.",
+  "minute": "Menit {value}",
+  "@minute": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "monthly": "Bulanan",
+  "moreTasksAtOnce": "Lebih banyak task sekaligus",
+  "morningSummary": "Ringkasan pagi",
+  "move": "Pindahkan",
+  "moveFromPersonalToAllCurrent": "Pindahkan dari Personal ke {value}? Semua anggota sekarang dan nanti bisa membaca, mengubah, dan membuang task ini. Task keluar dari daftar pribadimu.",
+  "@moveFromPersonalToAllCurrent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "moveToProject": "Pindah ke project",
+  "moveToTrash": "Buang ke sampah",
+  "moveToTrash2": "Pindahkan ke Sampah?",
+  "moveToWorkspace": "Pindah ke workspace",
+  "name": "Nama",
+  "nameEmailCom": "nama@email.com",
+  "nameExampleCom": "nama@contoh.com",
+  "nameMustNotBeEmpty": "Nama tidak boleh kosong",
+  "nameOrEmail": "Nama atau email",
+  "nameSaved": "Nama disimpan",
+  "nearestDeadline": "Tenggat terdekat",
+  "needsHandover": "Perlu dialihkan",
+  "newLabel": "{value}, {count} baru",
+  "@newLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newMilestone": "Milestone baru",
+  "newOwner": "Pemilik baru",
+  "newPersonalProject": "Project pribadi baru",
+  "newProject": "Project baru",
+  "newProjectName": "Nama project baru",
+  "newSharedProject": "Project bersama baru",
+  "next": "Lanjut",
+  "nextMonth": "Bulan berikutnya",
+  "nextSchedule": "Jadwal berikutnya",
+  "nextSteps": "Langkah berikutnya",
+  "nextWeek": "Minggu depan · {date}",
+  "@nextWeek": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noActivityYet": "Belum ada aktivitas",
+  "noChanges": "Tidak ada perubahan",
+  "noCommentsYet": "Belum ada komentar",
+  "noDate": "Tanpa tanggal",
+  "noDependencyImpactOnThisTask": "Tidak ada dampak dependency pada task ini.",
+  "noHistoryYet": "Belum ada riwayat",
+  "noInsightsDataYet": "Belum ada data insights",
+  "noInternetConnection": "Tidak ada koneksi internet",
+  "noInvitesYet": "Belum ada undangan",
+  "noLimit": "tanpa batas",
+  "noLink": "Tidak ada tautan",
+  "noMembersYet": "Belum ada anggota",
+  "noMilestone": "Tanpa milestone",
+  "noMilestonesYet": "Belum ada milestone",
+  "noNewGuestTasksToImport": "Tidak ada task guest baru untuk diimpor",
+  "noOtherTasksAreAffected": "Tidak ada task lain yang terdampak",
+  "noPlansOrDeadlinesThisWeek": "Belum ada rencana atau tenggat minggu ini",
+  "noPrerequisitesYet": "Belum ada prasyarat",
+  "noProject": "Tanpa project",
+  "noProjectsYet": "Belum ada project",
+  "noRole": "Tanpa role",
+  "noSharedProjectsYet": "Belum ada project bersama",
+  "noSync": "Tanpa sinkronisasi",
+  "noTasksAssignedToThisMember": "Belum ada task yang ditugaskan ke anggota ini.",
+  "noTasksForTodayYet": "Belum ada task untuk hari ini",
+  "noTasksInThisProjectYet": "Belum ada task di project ini",
+  "noTasksOnThisDay": "Tidak ada task pada hari ini",
+  "noTasksYet": "Belum ada task",
+  "noTemplatesYet": "Belum ada template",
+  "noTime": "Tanpa jam",
+  "noUpcomingTasksYet": "Belum ada task mendatang",
+  "noWorkspaceTasksYet": "Belum ada task workspace",
+  "noWorkspacesYet": "Belum ada workspace",
+  "notScheduled": "Belum dijadwalkan",
+  "notSet": "Belum diatur",
+  "notSignedIn": "Belum masuk",
+  "notStarted": "Belum dikerjakan",
+  "notStartedYet": "Belum dimulai",
+  "nothingNeedsFocus": "Tidak ada yang perlu difokuskan",
+  "notificationChannelName": "Pengingat task",
+  "notificationPermission": "Izin notifikasi",
+  "notificationTaskDueBody": "Ada task yang jatuh tempo.",
+  "notificationTaskDueTitle": "Task jatuh tempo",
+  "notificationTaskReminderBody": "Ada task yang perlu perhatianmu.",
+  "notificationTaskReminderTitle": "Pengingat task",
+  "notifications": "Notifikasi",
+  "notificationsAndQuietHours": "Notifikasi dan jam tenang",
+  "occurrenceCount": "Jumlah kemunculan",
+  "occurrenceOf": "Kemunculan {value} dari {count}",
+  "@occurrenceOf": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ofDone": "{value} dari {value2} selesai",
+  "@ofDone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "ofLabel": "{value} dari {count} · {value2}",
+  "@ofLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "ofTasks": "{value} dari {value2} task",
+  "@ofTasks": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "ofTasksDone": "{value} dari {value2} task selesai",
+  "@ofTasksDone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "offline": "Luring",
+  "offlineChangesSavedOnThisDevice": "Offline · perubahan tersimpan di perangkat ini",
+  "olderCompletionDateUnknown": "Selesai lama · tanggal tidak diketahui",
+  "onlyOneActiveTask": "Hanya ada satu task aktif",
+  "onlyOwnerAdminsLeadAndListed": "Hanya owner, admin, lead, dan anggota terdaftar yang bisa membukanya.",
+  "open": "Terbuka",
+  "openAccountAndSpaces": "Buka akun & ruang",
+  "openEmail": "Buka email",
+  "openInbox": "Buka Inbox",
+  "openLinkWeSentToActivate": "Buka tautan yang dikirim untuk mengaktifkan akunmu",
+  "openMenu": "Buka menu",
+  "openNow": "Terbuka sekarang",
+  "openSource": "Sumber terbuka",
+  "openTaskDetails": "Buka detail task",
+  "openVerificationLinkInYourEmail": "Buka tautan verifikasi di email, lalu kembali ke sini.",
+  "openWorkspace": "Buka workspace",
+  "optional": "Opsional",
+  "or": "atau",
+  "order": "Urutan",
+  "otherAccountsDataAndRemindersStay": "Data & pengingat akun lain terpisah",
+  "overdue": "Terlambat",
+  "overdueFirst": "Terlambat dulu",
+  "overdueNow": "Terlambat sekarang",
+  "owner": "Pemilik",
+  "ownerAdminsManageRoles": "Owner/Admin mengelola role",
+  "password": "Kata sandi",
+  "passwordMustBeAtLeast6": "Kata sandi minimal 6 karakter",
+  "pasteLinkOrTitleFromBrowser": "Tempel tautan atau judul dari browser",
+  "pending": "Menunggu",
+  "pendingInvites": "Undangan menunggu",
+  "pendingSyncChangesSavedOnThis": "Menunggu sinkronisasi · perubahan tersimpan di perangkat ini",
+  "perProjectAccess": "Sesuai akses project",
+  "percentDone": "{percent} selesai",
+  "@percentDone": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "permanentNeedsConfirmation": "Permanen, perlu konfirmasi",
+  "personal": "Pribadi",
+  "personalAccount": "Akun pribadi · {value}",
+  "@personalAccount": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "personalData": "Data pribadi",
+  "personalOnlyNotSharedWithWorkspace": "Khusus pribadi. Tidak dibagikan ke anggota workspace.",
+  "personalProjects": "Project pribadi",
+  "personalTasks": "Task pribadi",
+  "personalTasksAndActivityHistoryAre": "Task pribadi dan riwayat aktivitas dihapus. Tindakan ini tidak bisa dibatalkan.",
+  "personalTasksOnDevice": "Task pribadi di perangkat",
+  "personalTasksStayPersonalAndAre": "Task pribadi tetap pribadi dan tidak pernah dibagikan. Masuk dan pilih workspace untuk mengelola anggota.",
+  "pick": "Pilih {name}",
+  "@pick": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pickAnotherActiveTask": "Pilih task aktif lain",
+  "pickAnotherDateOrAddNew": "Pilih tanggal lain atau tambah task baru.",
+  "pickDate": "Pilih tanggal",
+  "pickDay": "Pilih hari",
+  "pickDeadline": "Pilih tenggat",
+  "pickDestination": "Pilih tujuan",
+  "pickFocusTask": "Pilih task fokus",
+  "pickGuestTasksToImport": "Pilih task guest yang diimpor",
+  "pickHour": "Pilih jam",
+  "pickMinutes": "Pilih menit",
+  "pickPlanDate": "Pilih rencana",
+  "pickProject": "Pilih project",
+  "pickReminderTime": "Pilih waktu pengingat",
+  "pickSpecificTime": "Pilih waktu tertentu",
+  "pickStartDate": "Pilih tanggal mulai",
+  "pickTask": "Pilih task",
+  "pickTheme": "Pilih tema",
+  "pickTime": "Pilih waktu",
+  "pickWorkspace": "Pilih workspace",
+  "plan": "Rencana",
+  "plan2": "Rencana · {date}",
+  "@plan2": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planAndDeadline": "Rencana dan tenggat",
+  "planAndDeadlineUsePlannedAnd": "Rencana dan tenggat memakai hari rencana dan tenggat di dalam rentang. Selesai memakai waktu selesai yang tercatat; penyelesaian lama tanpa tanggal tetap dihitung tanpa tanggal. Laporan hanya agregat dan tidak pernah memberi peringkat anggota.",
+  "planOrStartTasksToSee": "Rencanakan atau mulai task untuk melihatnya di sini.",
+  "planYourDay": "Rencanakan harimu",
+  "planned": "Direncanakan",
+  "planned2": "Rencana {date}",
+  "@planned2": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planned3": "Rencana {date} · {date2}",
+  "@planned3": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "date2": {
+        "type": "String"
+      }
+    }
+  },
+  "plannedDueDone": "Direncanakan · tenggat · selesai",
+  "plannedDueDotsMarkDaysWith": "{count} rencana · {count2} tenggat · titik menandai hari berisi task",
+  "@plannedDueDotsMarkDaysWith": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "count2": {
+        "type": "String"
+      }
+    }
+  },
+  "plannedInRange": "Direncanakan dalam rentang",
+  "plannedInRange2": "Rencana dalam rentang",
+  "plannedToday": "Rencana hari ini",
+  "planning": "Perencanaan",
+  "planningIsWorkspaceOnly": "Perencanaan khusus workspace",
+  "post": "Kirim",
+  "preferences": "Preferensi",
+  "prerequisites": "Prasyarat",
+  "previousMonth": "Bulan sebelumnya",
+  "priority": "Prioritas",
+  "priority2": "Prioritas · {value}",
+  "@priority2": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "privacy": "Privasi",
+  "privateLabel": "Privat",
+  "privatePersonal": "PRIVAT · PRIBADI",
+  "privateProject": "Project privat",
+  "privateProjectLinkOnlyIdentifiesProject": "Link project privat hanya menandai project. Akses tetap membutuhkan keanggotaan workspace atau izin project.",
+  "privateProjectsAreOnlyVisibleTo": "Project privat hanya terlihat oleh owner, admin, project lead, dan anggota yang diizinkan.",
+  "privateProjectsStayHiddenUnlessYou": "Project privat tetap tersembunyi kecuali kamu pemilik, admin, project lead, atau anggota yang diundang.",
+  "privateSignInRequired": "PRIVAT · PERLU MASUK",
+  "privateWorkspace": "PRIVAT · WORKSPACE",
+  "profile": "Profil",
+  "profileAndSettings": "Profil & pengaturan",
+  "profileAndSync": "Profil dan sinkronisasi",
+  "profilePhoto": "Foto profil",
+  "project": "Project",
+  "projectAccess": "Akses project",
+  "projectActivity": "Aktivitas project",
+  "projectCreatedFromTemplate": "Project dibuat dari template",
+  "projectLead": "Ketua project",
+  "projectLeadAndUpNotRanking": "Project Lead ke atas · bukan peringkat",
+  "projectLink": "Tautan project",
+  "projectName": "Nama project",
+  "projectName2": "Nama project",
+  "projectNameOrId": "Nama atau ID project",
+  "projectNameRequired": "Nama project wajib diisi",
+  "projectUnavailable": "Project tidak tersedia",
+  "projectsAreWorkspaceOnly": "Project khusus workspace",
+  "publicNoAccount": "PUBLIK · TANPA AKUN",
+  "quickAddAndSearch": "Quick Add dan pencarian",
+  "quickStart": "Mulai cepat",
+  "quietDays": "Hari tenang",
+  "quietHours": "Jam tenang",
+  "quietHoursSaved": "Jam tenang disimpan",
+  "readability": "Keterbacaan",
+  "recipientEmail": "Email tujuan",
+  "reduceMotion": "Kurangi animasi",
+  "remindMeAgain": "Ingatkan lagi",
+  "reminder": "Pengingat {name}",
+  "@reminder": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderAndRepeat": "Pengingat & ulangi",
+  "reminderAndRepeat2": "Pengingat dan ulangi",
+  "reminderSource": "Sumber pengingat",
+  "reminderTime": "Waktu pengingat",
+  "reminders": "Pengingat",
+  "remindersAlwaysComeThrough": "Pengingat selalu masuk",
+  "remindersAndQuietHours": "Pengingat dan jam tenang",
+  "remindersAreHeldDuringTheseHours": "Pengingat ditahan pada jam ini.",
+  "remindersTimeZoneRestoreTasks": "Pengingat, zona waktu, pulihkan task",
+  "removeFromWorkspace": "Keluarkan dari workspace",
+  "removePrerequisite": "Hapus prasyarat",
+  "reopen": "Buka kembali",
+  "reopen2": "Buka kembali {title}",
+  "@reopen2": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reopenTask": "Buka kembali task",
+  "reopened": "{value} membuka kembali {title}",
+  "@reopened": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "repeat": "Ulangi",
+  "repeats": "Berulang {name}",
+  "@repeats": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "repliesIn12BusinessDays": "Balasan 1–2 hari kerja",
+  "reportProblem": "Laporkan masalah",
+  "reports": "Laporan",
+  "requiredBeforeTaskCanBeCompleted": "Wajib sebelum task selesai",
+  "requiredDone": "Wajib · selesai",
+  "requiredLabel": "Wajib",
+  "rescheduleAffectedTasks": "Atur ulang yang terdampak",
+  "resendLink": "Kirim ulang tautan",
+  "resendVerificationEmail": "Kirim ulang email verifikasi",
+  "reset": "Atur ulang",
+  "resetLinkResent": "Tautan reset sudah dikirim ulang.",
+  "restore": "Pulihkan",
+  "restoreDeletedTasks": "Pulihkan task yang dihapus",
+  "restoreTaskToItsOriginalProject": "Pulihkan task ke project asal atau pilih tujuan baru jika project sudah dihapus",
+  "restoreTasks": "{count, plural, other{Pulihkan {count} task}}",
+  "@restoreTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "results": "{count, plural, other{{count} hasil}}",
+  "@results": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewScheduleImpact": "Tinjau dampak jadwal",
+  "revoke": "Cabut",
+  "revoked": "Dicabut",
+  "role": "Peran",
+  "roleAdmin": "Admin",
+  "roleUpdated": "Role diperbarui",
+  "roleViewer": "Pengamat",
+  "rolesInvitesAndSharedProjects": "Role, undangan, dan project bersama",
+  "roomierLineSpacing": "Jarak baris lebih lega",
+  "saturdayAndSunday": "Sabtu dan Minggu",
+  "save": "Simpan",
+  "saveAsTask": "Simpan sebagai task",
+  "saveAsTemplate": "Simpan sebagai template",
+  "saveFilter": "Simpan filter",
+  "saveFollowUp": "Simpan follow-up",
+  "saveFrequentlyUsedTasksToRecreate": "Simpan task yang sering dipakai untuk membuat ulang tanpa riwayatnya.",
+  "saveFromShare": "Simpan dari share",
+  "saveMobileData": "Hemat data seluler",
+  "saveRole": "Simpan role",
+  "saveTask": "Simpan task",
+  "saveTasksFromOtherDevices": "Simpan task dari perangkat lain",
+  "saveTemplate": "Simpan template",
+  "saveTheme": "Simpan tema",
+  "savedFilters": "Filter tersimpan",
+  "scheduleChangesApplyToThisTask": "Perubahan jadwal hanya berlaku untuk task ini.",
+  "searchMembers": "Cari anggota",
+  "searchTaskTitles": "Cari judul task",
+  "searchTasks": "Cari task",
+  "security": "Keamanan",
+  "seeAllSettings": "Lihat semua pengaturan",
+  "seeYourProgress": "Lihat progresmu",
+  "sendInvite": "Kirim undangan",
+  "sendResetLink": "Kirim tautan reset",
+  "sendResetLinkToYourEmail": "Kirim tautan reset ke email",
+  "sending": "Mengirim...",
+  "setEndDate": "Atur tanggal akhir",
+  "setFollowUp": "Atur follow-up",
+  "setFollowUpReminder": "Atur pengingat tindak lanjut",
+  "setOccurrenceCount": "Atur jumlah kemunculan",
+  "setTime": "Atur jam",
+  "setViaReminders": "Diatur lewat pengingat",
+  "setWhenTaskShouldBeWorked": "Atur kapan task mau dikerjakan dan kapan harus selesai. Dua tanggal itu bisa berbeda.",
+  "settings": "Pengaturan",
+  "settingsAndTrash": "Pengaturan & Sampah",
+  "shareProjectLink": "Bagikan tautan project",
+  "sharedFromBrowser": "Dibagikan dari browser",
+  "sharedProjects": "Project bersama",
+  "shortcuts": "Pintasan",
+  "shorterTransitions": "Transisi lebih singkat",
+  "showPassword": "Tampilkan kata sandi",
+  "signIn": "Masuk",
+  "signInAndPickWorkspaceTo": "Masuk dan pilih workspace untuk membuka project bersama.",
+  "signInFailedTryAgain": "Gagal masuk. Coba lagi.",
+  "signInToImport": "Masuk untuk mengimpor",
+  "signInToOpen": "Masuk untuk membuka",
+  "signInToSetUp": "Masuk untuk mengatur",
+  "signInWithGoogle": "Masuk dengan Google",
+  "signInWorkspacesAndGuestTask": "Masuk, workspace, dan impor task guest",
+  "signOut": "Keluar",
+  "signOutOfDayline": "Keluar dari Dayline?",
+  "signOutSwitchAccount": "Keluar / ganti akun",
+  "signUp": "Daftar",
+  "signedOut": "Berhasil keluar",
+  "skip": "Lewati",
+  "skipOccurrence": "Lewati kemunculan",
+  "small": "Kecil",
+  "snooze1Day": "Tunda 1 hari",
+  "snooze1Hour": "Tunda 1 jam",
+  "snooze3Hours": "Tunda 3 jam",
+  "snoozed": "Tertunda",
+  "snoozedUntil": "Ditunda sampai {value}",
+  "@snoozedUntil": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "snoozingOnlyMovesReminderDeadlineStays": "Menunda hanya menggeser pengingat. Tenggat tetap di tempatnya. Task yang dibatalkan, selesai, diarsipkan, dan dibuang berhenti mengingatkan.",
+  "sort": "Urutkan",
+  "sourceTask": "Task sumber",
+  "spaceGroteskSilOpenFontLicense": "Space Grotesk · SIL Open Font License. Ikon Lucide · ISC License.",
+  "specificProject": "Project tertentu",
+  "specificTask": "Task tertentu",
+  "specificTime": "Waktu tertentu",
+  "startDate": "Tanggal mulai",
+  "startFromTemplate": "Mulai dari template",
+  "startUsingDayline": "Mulai pakai Dayline",
+  "started": "{value} memulai {title}",
+  "@started": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "status": "Status",
+  "stayDone": "Tetap selesai",
+  "stopSeries": "Hentikan rangkaian",
+  "stopWatching": "Hentikan pantau",
+  "stopWatching2": "Hentikan pantau {name}",
+  "@stopWatching2": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "streak": "Rentetan",
+  "summary": "Ringkasan",
+  "summaryAndReminderPreferences": "Ringkasan dan preferensi pengingat",
+  "summaryCopied": "Ringkasan disalin",
+  "support": "Dukungan",
+  "switchAccount": "Ganti akun",
+  "syncAcrossDevices": "Sinkronisasi antar perangkat",
+  "syncConnecting": "Menghubungkan",
+  "syncLabel": "Sinkronisasi",
+  "syncOfflineCached": "Offline · task tersimpan",
+  "syncOfflineExplanation": "Menampilkan snapshot tersimpan terakhir. Sambungkan lagi untuk menyegarkan dan mengirim perubahan yang antre.",
+  "syncPending": "Menunggu sinkronisasi · tersimpan di perangkat ini",
+  "syncPendingExplanation": "Perubahan antre lokal dan terunggah otomatis saat koneksi kembali. Perangkat lain mungkin belum melihatnya.",
+  "syncPersonalTasksAndOpenWorkspaces": "Sinkronkan task pribadi dan buka workspace. Task guest tidak berpindah sebelum kamu memilihnya untuk diimpor.",
+  "syncSynced": "Tersinkron",
+  "targetDate": "Target tanggal",
+  "task": "Task",
+  "taskAdded": "Task berhasil ditambahkan",
+  "taskArchived": "Task diarsipkan",
+  "taskChangeHistory": "Riwayat perubahan task",
+  "taskConflictMessage": "Task ini berubah di perangkat lain. Muat ulang task sebelum menyimpan agar pekerjaan yang lebih baru tidak tertimpa.",
+  "taskDeleted": "Task berhasil dihapus",
+  "taskDeleted2": "Task dihapus",
+  "taskDone": "Task selesai",
+  "taskDuplicated": "Task diduplikat",
+  "taskHandoverOptional": "Serah terima task (opsional)",
+  "taskKeepsItsOriginalDeadlineThis": "Task tetap punya tenggat aslinya. Pengingat ini khusus untuk tindak lanjut.",
+  "taskManagement": "Task Management",
+  "taskMayHaveBeenMovedOr": "Task mungkin sudah dipindahkan atau tidak lagi tersedia.",
+  "taskMovedToTrash": "Task dipindahkan ke Sampah",
+  "taskNotFound": "Task tidak ditemukan",
+  "taskPlanAndDeadline": "Rencana dan tenggat task",
+  "taskReminders": "Pengingat task",
+  "taskSavedToInbox": "Task disimpan ke Inbox",
+  "taskStatusChangeHistory": "Riwayat perubahan status task",
+  "taskStatusChangesWillAppearHere": "Perubahan status task akan muncul di sini.",
+  "taskTitle": "Judul task",
+  "taskTitleOrId": "Judul atau ID task",
+  "taskUpdated": "Task berhasil diperbarui",
+  "taskWillBeHiddenFromActive": "Task akan disembunyikan dari daftar aktif. Kamu bisa memulihkannya dari Sampah.",
+  "tasks": "{count, plural, other{{count} task}}",
+  "@tasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksAndProjectsHandedOverTo": "Task dan project dialihkan ke anggota lain",
+  "tasksAreAvailableInYourPersonal": "Task tersedia di akun pribadi",
+  "tasksAreSavedOnThisDevice": "Task tersimpan di perangkat ini saja",
+  "tasksCanBeRestored": "{count, plural, other{{count} task · bisa dipulihkan}}",
+  "@tasksCanBeRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksImported": "Task berhasil diimpor",
+  "tasksImported2": "{count, plural, other{{count} task berhasil diimpor}}",
+  "@tasksImported2": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksNeedReview": "{count, plural, other{{count} tugas perlu ditinjau}}",
+  "@tasksNeedReview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksOnAllDevices": "Task di semua perangkat",
+  "tasksRestored": "{value, plural, other{{value} task dipulihkan.}}",
+  "@tasksRestored": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksScheduledAfterTodayWillAppear": "Task yang dijadwalkan setelah hari ini akan muncul di sini.",
+  "tasksUsingThisProjectWillAppear": "Task yang memakai project ini akan muncul di sini.",
+  "tasksWithoutPlanOrDeadlineAppear": "Task tanpa rencana dan tenggat akan muncul di sini. Cukup tulis judulnya, atur tanggalnya nanti.",
+  "teamReports": "Laporan tim",
+  "teamWorkload": "Beban kerja tim",
+  "teamWorkloadAndMilestones": "Beban kerja & milestone tim",
+  "templateCopiedToInboxWithoutIts": "Template disalin ke Inbox tanpa riwayatnya.",
+  "templates": "Template",
+  "text30Days": "30 hari",
+  "text3Languages": "{name} · 3 bahasa",
+  "@text3Languages": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "textSize": "Ukuran teks",
+  "thatEmailIsAlreadyRegisteredTry": "Email sudah terdaftar. Coba masuk.",
+  "theme": "Tema",
+  "themeAndTextSize": "Tema dan ukuran teks",
+  "themeAndTextSize2": "Tema dan ukuran teks · {name}",
+  "@themeAndTextSize2": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "themeAppliesImmediatelyOnThisDevice": "Tema berlaku langsung di perangkat ini.",
+  "themeChoiceAppliesOnThisDevice": "Pilihan tema berlaku di perangkat ini.",
+  "themeSelected": "Tema {name} dipilih",
+  "@themeSelected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "thisAccountIsDisabled": "Akun ini dinonaktifkan",
+  "thisAndFollowing": "Ini dan berikutnya",
+  "thisDeviceIsActive": "Perangkat ini aktif",
+  "thisDeviceOnly": "Perangkat ini saja",
+  "thisIsBusiest": "{name} ini paling padat",
+  "@thisIsBusiest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "thisOccurrence": "Kemunculan ini",
+  "thisOne": "ini",
+  "thisSeriesHasNoNextOccurrence": "Rangkaian ini tidak punya kemunculan berikutnya.",
+  "thisTaskCanTBeCompleted": "Task belum bisa diselesaikan.",
+  "thisTaskIsnTPrerequisiteFor": "Task ini tidak menjadi prasyarat task lain.",
+  "thisTaskIsnTWaitingOn": "Task ini tidak menunggu task lain.",
+  "thisWeek": "Minggu ini",
+  "thisWeekIsStillLight": "Minggu ini masih lega",
+  "timeZone": "Zona waktu",
+  "today": "Hari ini",
+  "todayInboxUpcoming": "Hari ini, Inbox, Mendatang",
+  "todayReview": "Review Hari Ini",
+  "tomorrow": "Besok",
+  "tomorrow2": "Besok · {date}",
+  "@tomorrow2": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tooManyAttemptsTryAgainLater": "Terlalu banyak percobaan. Coba lagi nanti.",
+  "total": "Jumlah {count}",
+  "@total": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "totalOccurrences": "Total kemunculan",
+  "totalTasks": "Total task",
+  "totalVisibleWorkspacesPlannedDueAnd": "Total workspace yang terlihat. Direncanakan, tenggat, dan selesai dihitung terpisah tanpa peringkat anggota.",
+  "trash": "Sampah",
+  "trashIsEmpty": "Sampah kosong",
+  "trashedTasks": "Task yang sudah dibuang",
+  "trashedTasksAppearHereAndStay": "Task yang dibuang akan muncul di sini dan tetap tersimpan sampai dipulihkan.",
+  "tryAgain": "Coba lagi",
+  "tryAnotherKeywordOrChangeFilters": "Coba kata kunci lain atau ubah filter.",
+  "turnOn": "Aktifkan",
+  "turnOnReminders": "Aktifkan pengingat?",
+  "unassigned": "Belum ditugaskan",
+  "undo": "Urungkan",
+  "upcoming": "Mendatang",
+  "use": "Pakai",
+  "useAddButtonForQuickAdd": "Gunakan tombol tambah untuk Quick Add, tombol cari untuk mencari task, dan menu untuk membuka alat produktivitas.",
+  "useEmailToSaveTasksAnd": "Gunakan email untuk menyimpan dan mengakses task dari perangkat lain",
+  "useNewOwnerFirstEligible": "Pakai pemilik baru / yang pertama memenuhi syarat",
+  "utc": "UTC{value}",
+  "@utc": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationEmailResent": "Email verifikasi sudah dikirim ulang.",
+  "verifyEmail": "Verifikasi email",
+  "version100": "Versi 1.0.0",
+  "version100ClearPlans": "Versi 1.0.0 · Rencana yang jelas, hari yang ringan.",
+  "waitingForReplyFrom": "Menunggu balasan dari",
+  "warmPaperBlueAndPink": "Kertas hangat, biru dan pink",
+  "watch": "Pantau {name}",
+  "@watch": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "watchers": "Pengawas",
+  "weekly": "Mingguan",
+  "whenOnline": "Saat online",
+  "wholeWorkspace": "Seluruh workspace",
+  "wiFiOnly": "Hanya Wi-Fi",
+  "willBeMovedFromTo": "{title} akan dipindah dari {value} ke {value2}",
+  "@willBeMovedFromTo": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "workOnSingleMostUrgentTask": "Kerjakan satu task yang paling mendesak",
+  "workload": "Beban kerja",
+  "workspace": "Workspace",
+  "workspace2": "Workspace {value} · {value2}",
+  "@workspace2": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceActivity": "Aktivitas workspace",
+  "workspaceAndPlanning": "Workspace & perencanaan",
+  "workspaceComment": "Komentar workspace",
+  "workspaceDirectoryOrderNotRankingTeam": "Urutan direktori workspace, bukan peringkat. Laporan tim memisahkan direncanakan, tenggat, dan selesai.",
+  "workspaceHasNoCollaborationProfileYet": "Workspace {value} belum punya profil kolaborasi. Aktifkan untuk mulai mengundang anggota.",
+  "@workspaceHasNoCollaborationProfileYet": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceHasNoPlanningProfileYet": "Workspace {value} belum punya profil perencanaan. Buka halaman anggota untuk mengaktifkan kolaborasi.",
+  "@workspaceHasNoPlanningProfileYet": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceListUnavailable": "Daftar workspace tidak tersedia",
+  "workspaceNotActiveYet": "Workspace belum aktif",
+  "workspaceProject": "Project workspace",
+  "workspaceTasksStayInWorkspace": "Task workspace tetap di workspace",
+  "workspaceTasksStayInWorkspaceGuest": "Task workspace tetap di workspace. Task guest tetap di perangkat ini.",
+  "workspaceTasksStayInWorkspaceGuest2": "Task workspace tetap di workspace. Task guest tetap di perangkat sampai diimpor.",
+  "workspaces": "Ruang kerja",
+  "workspacesAndMembers": "Workspace & anggota",
+  "writeTaskTitle": "Tulis judul task",
+  "writeTitleAndSaveItTo": "Tulis judulnya dan simpan ke Inbox. Project, tanggal, dan prioritas bisa ditambahkan nanti.",
+  "yesterday": "Kemarin",
+  "you": "Kamu",
+  "yourAccount": "Akun kamu",
+  "yourDataAndAccess": "Data dan akses kamu",
+  "yourName": "Nama kamu",
+  "yourTaskChanges": "Perubahan task kamu"
+}

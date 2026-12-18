@@ -3,16 +3,38 @@ import 'package:injectable/injectable.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
+import 'package:flutter/widgets.dart';
+import 'package:task_management/data/datasources/local/session.dart';
 import 'package:task_management/data/datasources/remote/push_payload.dart';
 import 'package:task_management/domain/services/reminder_service.dart';
+import 'package:task_management/l10n/app_locale.dart';
+import 'package:task_management/l10n/app_localizations.dart';
 
 /// Manages scheduled reminders and local message notifications.
 @singleton
 class LocalReminderService implements ReminderService {
   final plugin = FlutterLocalNotificationsPlugin();
-  static const details = NotificationDetails(
-    android: AndroidNotificationDetails('task_reminders', 'Task reminders', importance: Importance.high, priority: Priority.high),
-    iOS: DarwinNotificationDetails());
+
+  /// Localized strings for the stored language, read at schedule/show time
+  /// so a language change applies to new notifications without a restart.
+  AppLocalizations get _l10n {
+    var code = DaylineLocale.defaultCode;
+    try {
+      final stored = DeviceStore.read('language')['code'];
+      if (stored is String && DaylineLocale.supportedCodes.contains(stored)) {
+        code = stored;
+      }
+    } catch (_) {
+      // Device storage may not be open yet; fall back to the default.
+    }
+    return lookupAppLocalizations(Locale(code));
+  }
+
+  NotificationDetails get details => NotificationDetails(
+      android: AndroidNotificationDetails(
+          'task_reminders', _l10n.notificationChannelName,
+          importance: Importance.high, priority: Priority.high),
+      iOS: const DarwinNotificationDetails());
   /// Initializes notification handling and tap callbacks.
   Future<void> initialize({void Function(String)? open}) async {
     tzdata.initializeTimeZones();
@@ -24,7 +46,7 @@ class LocalReminderService implements ReminderService {
         if (payload != null) open?.call(payload.location);
       });
     await plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.createNotificationChannel(
-      const AndroidNotificationChannel('task_reminders', 'Task reminders', importance: Importance.high));
+      AndroidNotificationChannel('task_reminders', _l10n.notificationChannelName, importance: Importance.high));
     final launch = await plugin.getNotificationAppLaunchDetails();
     final payload = PushPayload.parse({'taskId': launch?.notificationResponse?.payload});
     if (launch?.didNotificationLaunchApp == true && payload != null) open?.call(payload.location);
@@ -37,7 +59,7 @@ class LocalReminderService implements ReminderService {
     final time = reminderTime(deadline, DateTime.now());
     if (time == null) return cancel(taskId);
     try {
-      await plugin.zonedSchedule(notificationId(taskId), 'Task due', 'A task is due.', tz.TZDateTime.from(time, tz.UTC), details,
+      await plugin.zonedSchedule(notificationId(taskId), _l10n.notificationTaskDueTitle, _l10n.notificationTaskDueBody, tz.TZDateTime.from(time, tz.UTC), details,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime, payload: taskId);
       return true;
@@ -52,7 +74,7 @@ class LocalReminderService implements ReminderService {
   Future<void> showMessage(RemoteMessage message) async {
     final payload = PushPayload.parse(message.data);
     if (payload == null) return;
-    await plugin.show(notificationId(payload.taskId), message.notification?.title ?? 'Task reminder',
-      message.notification?.body ?? 'A task needs your attention.', details, payload: payload.taskId);
+    await plugin.show(notificationId(payload.taskId), message.notification?.title ?? _l10n.notificationTaskReminderTitle,
+      message.notification?.body ?? _l10n.notificationTaskReminderBody, details, payload: payload.taskId);
   }
 }
