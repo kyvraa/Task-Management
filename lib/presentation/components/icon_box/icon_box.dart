@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
 
@@ -32,7 +33,7 @@ class DaylineIconBox extends StatelessWidget {
         borderRadius: BorderRadius.circular(DaylineRadius.iconBox),
         border: Border.all(color: borderColor),
       ),
-      child: Icon(
+      child: DaylineIcon(
         icon,
         size: iconSize,
         color: iconColor ?? DaylineColors.heading,

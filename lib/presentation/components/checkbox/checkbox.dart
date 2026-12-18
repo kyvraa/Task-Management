@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 
 /// Dayline checkbox: 24 dp rounded square with a 48 dp touch target.
@@ -36,8 +36,8 @@ class DaylineCheckbox extends StatelessWidget {
       ),
       child: value
           ? const Center(
-              child: Icon(
-                LucideIcons.check,
+              child: DaylineIcon(
+                DaylineIcons.check,
                 size: 16,
                 color: DaylineColors.surface,
               ),

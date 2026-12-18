@@ -2,12 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/button/button.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/components/text_field/text_field.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
+import 'package:task_management/l10n/app_localizations.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Pops the current route or opens [fallback] when the stack is empty.
 void startBack(BuildContext context, {String fallback = '/welcome'}) {
@@ -18,32 +20,33 @@ void startBack(BuildContext context, {String fallback = '/welcome'}) {
   }
 }
 
-/// Returns a short Indonesian message for an auth-related failure.
+/// Returns a short localized message for an auth-related failure.
 String authFailureMessage(
+  AppLocalizations l10n,
   Object error, {
-  String fallback = 'Gagal memproses permintaan. Coba lagi.',
+  String? fallback,
 }) {
   final text = error.toString();
   if (text.contains('invalid-credential') ||
       text.contains('wrong-password') ||
       text.contains('user-not-found')) {
-    return 'Email atau kata sandi tidak cocok';
+    return l10n.emailOrPasswordDoesnTMatch;
   }
   if (text.contains('email-already-in-use')) {
-    return 'Email sudah terdaftar. Coba masuk.';
+    return l10n.thatEmailIsAlreadyRegisteredTry;
   }
-  if (text.contains('invalid-email')) return 'Format email tidak valid';
+  if (text.contains('invalid-email')) return l10n.invalidEmailFormat;
   if (text.contains('weak-password')) {
-    return 'Kata sandi minimal 6 karakter';
+    return l10n.passwordMustBeAtLeast6;
   }
   if (text.contains('network-request-failed')) {
-    return 'Tidak ada koneksi internet';
+    return l10n.noInternetConnection;
   }
   if (text.contains('too-many-requests')) {
-    return 'Terlalu banyak percobaan. Coba lagi nanti.';
+    return l10n.tooManyAttemptsTryAgainLater;
   }
-  if (text.contains('user-disabled')) return 'Akun ini dinonaktifkan';
-  return fallback;
+  if (text.contains('user-disabled')) return l10n.thisAccountIsDisabled;
+  return fallback ?? l10n.couldnTProcessRequestTryAgain;
 }
 
 /// Minimal email shape check before sending credentials to the backend.
@@ -57,17 +60,17 @@ class StartBackButton extends StatelessWidget {
   const StartBackButton({
     super.key,
     required this.onPressed,
-    this.semanticLabel = 'Kembali',
+    this.semanticLabel,
   });
 
   final VoidCallback onPressed;
-  final String semanticLabel;
+  final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: semanticLabel,
+      label: semanticLabel ?? context.l10n.back,
       child: Material(
         color: DaylineColors.surface,
         shape: RoundedRectangleBorder(
@@ -80,8 +83,8 @@ class StartBackButton extends StatelessWidget {
           child: const SizedBox(
             width: 48,
             height: 48,
-            child: Icon(
-              LucideIcons.arrowLeft,
+            child: DaylineIcon(
+              DaylineIcons.arrowLeft,
               size: 24,
               color: DaylineColors.text,
             ),
@@ -98,12 +101,12 @@ class StartNavigation extends StatelessWidget {
     super.key,
     this.onBack,
     this.onSkip,
-    this.skipLabel = 'Lewati',
+    this.skipLabel,
   });
 
   final VoidCallback? onBack;
   final VoidCallback? onSkip;
-  final String skipLabel;
+  final String? skipLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -129,7 +132,7 @@ class StartNavigation extends StatelessWidget {
                 ),
               ),
               child: Text(
-                skipLabel,
+                skipLabel ?? context.l10n.skip,
                 style: DaylineTypography.body.copyWith(
                   color: DaylineColors.primary,
                 ),
@@ -282,9 +285,9 @@ class StartTextLink extends StatelessWidget {
 
 /// Divider with a centered "atau" label between auth methods.
 class AuthDivider extends StatelessWidget {
-  const AuthDivider({super.key, this.label = 'atau'});
+  const AuthDivider({super.key, this.label});
 
-  final String label;
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
@@ -296,7 +299,7 @@ class AuthDivider extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
-            label,
+            label ?? context.l10n.or,
             style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
           ),
         ),

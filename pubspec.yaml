@@ -42,6 +42,10 @@ dependencies:
   firebase_messaging: ^14.7.10
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # Pinned by flutter_localizations; `any` avoids a version conflict.
+  intl: any
   flutter_svg: ^2.0.10+1
   freezed_annotation: ^2.4.4
   json_annotation: ^4.9.0
@@ -70,6 +74,7 @@ dev_dependencies:
 # following page: https://dart.dev/tools/pub/pubspec
 # The following section is specific to Flutter packages.
 flutter:
+  generate: true
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

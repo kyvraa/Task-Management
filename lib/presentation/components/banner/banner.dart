@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// State for [DaylineBanner].
 enum DaylineBannerType { offline, error }
@@ -28,7 +29,7 @@ class DaylineBanner extends StatelessWidget {
         offline ? DaylineColors.selectedTint : DaylineColors.surface;
     final border =
         offline ? DaylineColors.inkLine : DaylineColors.heading;
-    final icon = offline ? LucideIcons.wifiOff : LucideIcons.alertCircle;
+    final icon = offline ? DaylineIcons.wifiOff : DaylineIcons.alertCircle;
     final iconColor = offline ? DaylineColors.text : DaylineColors.overdue;
 
     return Container(
@@ -47,10 +48,10 @@ class DaylineBanner extends StatelessWidget {
               'assets/illustrations/offline-cloud.svg',
               width: 28,
               height: 22,
-              semanticsLabel: 'Offline',
+              semanticsLabel: context.l10n.offline,
             )
           else
-            Icon(icon, size: 18, color: iconColor),
+            DaylineIcon(icon, size: 18, color: iconColor),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

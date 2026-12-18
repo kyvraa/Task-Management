@@ -6,7 +6,7 @@ Future<DaylineTaskAction?> showTaskActionMenu(BuildContext context) {
   return showGeneralDialog<DaylineTaskAction>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'Tutup menu tindakan',
+    barrierLabel: context.l10n.closeActionMenu,
     barrierColor: DaylineColors.scrim,
     transitionDuration: const Duration(milliseconds: 120),
     pageBuilder: (dialogContext, _, __) {
@@ -46,31 +46,31 @@ Future<DaylineTaskAction?> showTaskActionMenu(BuildContext context) {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       _MenuRow(
-                        label: 'Edit',
+                        label: context.l10n.edit,
                         style: itemStyle,
                         onTap: () =>
                             Navigator.of(dialogContext).pop(DaylineTaskAction.edit),
                       ),
                       _MenuRow(
-                        label: 'Pindah ke project',
+                        label: context.l10n.moveToProject,
                         style: itemStyle,
                         onTap: () => Navigator.of(dialogContext)
                             .pop(DaylineTaskAction.moveProject),
                       ),
                       _MenuRow(
-                        label: 'Duplikat',
+                        label: context.l10n.duplicate,
                         style: itemStyle,
                         onTap: () => Navigator.of(dialogContext)
                             .pop(DaylineTaskAction.duplicate),
                       ),
                       _MenuRow(
-                        label: 'Arsipkan',
+                        label: context.l10n.archive,
                         style: itemStyle,
                         onTap: () => Navigator.of(dialogContext)
                             .pop(DaylineTaskAction.archive),
                       ),
                       _MenuRow(
-                        label: 'Hapus',
+                        label: context.l10n.delete,
                         style: itemStyle.copyWith(color: DaylineColors.overdue),
                         onTap: () =>
                             Navigator.of(dialogContext).pop(DaylineTaskAction.delete),
@@ -124,18 +124,18 @@ Future<bool> showTrashConfirmDialog(BuildContext context) async {
     context,
     builder: (dialogContext) => DaylineDialogContent(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-      title: 'Pindahkan ke Sampah?',
+      title: context.l10n.moveToTrash2,
       description:
-          'Task akan disembunyikan dari daftar aktif. Kamu bisa memulihkannya dari Sampah.',
+          context.l10n.taskWillBeHiddenFromActive,
       actions: [
         DaylineDialogActions(
           children: [
             DaylineOutlineButton(
-              label: 'Batal',
+              label: context.l10n.cancel,
               onPressed: () => Navigator.of(dialogContext).pop(false),
             ),
             DaylinePrimaryButton(
-              label: 'Pindahkan',
+              label: context.l10n.move,
               onPressed: () => Navigator.of(dialogContext).pop(true),
             ),
           ],
@@ -152,8 +152,8 @@ void showTaskCompleteSnackbar(
 }) {
   DaylineSnackbar.show(
     context,
-    message: 'Task selesai',
-    actionLabel: 'Urungkan',
+    message: context.l10n.taskDone,
+    actionLabel: context.l10n.undo,
     onAction: onUndo,
   );
 }

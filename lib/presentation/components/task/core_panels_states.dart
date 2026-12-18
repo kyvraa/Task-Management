@@ -105,17 +105,16 @@ class CoreLoadingList extends StatelessWidget {
 class CoreErrorState extends StatelessWidget {
   const CoreErrorState({
     super.key,
-    this.title = 'Gagal memuat task',
-    this.description =
-        'Koneksi terputus. Task yang belum tersinkron tetap tersimpan di perangkat ini.',
+    this.title,
+    this.description,
     this.onRetry,
-    this.retryLabel = 'Coba lagi',
+    this.retryLabel,
   });
 
-  final String title;
-  final String description;
+  final String? title;
+  final String? description;
   final VoidCallback? onRetry;
-  final String retryLabel;
+  final String? retryLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -129,11 +128,11 @@ class CoreErrorState extends StatelessWidget {
               'assets/illustrations/offline-cloud.svg',
               width: 170,
               height: 134,
-              semanticsLabel: 'Koneksi terputus',
+              semanticsLabel: context.l10n.connectionLost,
             ),
             const SizedBox(height: 16),
             Text(
-              title,
+              title ?? context.l10n.couldnTLoadTasks,
               textAlign: TextAlign.center,
               style: DaylineTypography.title.copyWith(
                 color: DaylineColors.heading,
@@ -141,7 +140,8 @@ class CoreErrorState extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              description,
+              description ??
+                  context.l10n.connectionLostUnsyncedTasksStaySaved,
               textAlign: TextAlign.center,
               style: DaylineTypography.body.copyWith(
                 color: DaylineColors.muted,
@@ -150,7 +150,7 @@ class CoreErrorState extends StatelessWidget {
             if (onRetry != null) ...[
               const SizedBox(height: 20),
               DaylineButton(
-                label: retryLabel,
+                label: retryLabel ?? context.l10n.tryAgain,
                 expand: true,
                 onPressed: onRetry,
               ),

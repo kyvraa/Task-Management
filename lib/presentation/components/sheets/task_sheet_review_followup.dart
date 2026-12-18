@@ -58,18 +58,18 @@ class _ReviewTodaySheetState extends State<_ReviewTodaySheet> {
   }
 
   String _reason(TaskEntities task) {
-    if (task.isOverdueAt(widget.now)) return 'Terlambat';
+    if (task.isOverdueAt(widget.now)) return context.l10n.overdue;
     final day = taskDayOf(task);
     final today = taskDay(widget.now);
-    if (day == today) return 'Hari ini';
-    if (day == null) return 'Belum dijadwalkan';
-    return _shortDate(day);
+    if (day == today) return context.l10n.today;
+    if (day == null) return context.l10n.notScheduled;
+    return _shortDate(context.l10n, day);
   }
 
   Future<void> _chooseDate(TaskEntities task) async {
     final picked = await showDueDateSheet(
       context,
-      title: 'Pilih tanggal',
+      title: context.l10n.pickDate,
       initial: task.effectivePlanned ?? task.effectiveDeadline,
       allowClear: false,
     );
@@ -85,21 +85,21 @@ class _ReviewTodaySheetState extends State<_ReviewTodaySheet> {
     final deadline = task.effectiveDeadline;
     final planned = task.effectivePlanned;
     final metaParts = <String>[];
-    if (planned != null) metaParts.add('Rencana ${_dateTimeLabel(planned)}');
+    if (planned != null) metaParts.add(context.l10n.planned2((_dateTimeLabel(context.l10n, planned)).toString()));
     if (deadline != null) {
-      metaParts.add('Tenggat ${_dateTimeLabel(deadline)}');
+      metaParts.add(context.l10n.due((_dateTimeLabel(context.l10n, deadline)).toString()));
     }
-    final meta = metaParts.isEmpty ? 'Belum dijadwalkan' : metaParts.join(' · ');
+    final meta = metaParts.isEmpty ? context.l10n.notScheduled : metaParts.join(' · ');
     return DaylineSheetShell(
-      title: 'Review Hari Ini',
+      title: context.l10n.todayReview,
       children: [
         Text(
-          '${widget.tasks.length} tugas perlu ditinjau',
+          context.l10n.tasksNeedReview((widget.tasks.length)),
           style: DaylineTypography.body.copyWith(color: DaylineColors.muted),
         ),
         const SizedBox(height: 12),
         DaylineSectionLabel(
-          '${_index + 1} dari ${widget.tasks.length} · ${_reason(task)}',
+          context.l10n.ofLabel((_index + 1).toString(), context.l10n.formatNumber(widget.tasks.length), (_reason(task)).toString()),
         ),
         const SizedBox(height: 12),
         Container(
@@ -133,17 +133,17 @@ class _ReviewTodaySheetState extends State<_ReviewTodaySheet> {
         ),
         const SizedBox(height: 16),
         DaylinePrimaryButton(
-          label: 'Kerjakan besok',
+          label: context.l10n.doItTomorrow,
           onPressed: () => _apply(task, DaylineReviewResolution.tomorrow),
         ),
         const SizedBox(height: 12),
         DaylineOutlineButton(
-          label: 'Pilih tanggal',
+          label: context.l10n.pickDate,
           onPressed: () => _chooseDate(task),
         ),
         const SizedBox(height: 12),
         DaylineOutlineButton(
-          label: 'Tandai selesai',
+          label: context.l10n.markDone,
           onPressed: () => _apply(task, DaylineReviewResolution.done),
         ),
       ],
@@ -205,7 +205,7 @@ class _FollowUpSheetState extends State<_FollowUpSheet> {
   Future<void> _pickReminder() async {
     final picked = await showDueDateSheet(
       context,
-      title: 'Pilih waktu pengingat',
+      title: context.l10n.pickReminderTime,
       initial: _remindAt,
       hasTime: true,
       allowClear: true,
@@ -221,9 +221,9 @@ class _FollowUpSheetState extends State<_FollowUpSheet> {
   @override
   Widget build(BuildContext context) {
     return DaylineSheetShell(
-      title: 'Atur follow-up',
+      title: context.l10n.setFollowUp,
       footer: DaylinePrimaryButton(
-        label: 'Simpan follow-up',
+        label: context.l10n.saveFollowUp,
         onPressed: () => Navigator.of(context).pop(
           DaylineFollowUpResult(
             contact: _contact.text.trim(),
@@ -233,21 +233,21 @@ class _FollowUpSheetState extends State<_FollowUpSheet> {
       ),
       children: [
         DaylineLabeledField(
-          label: 'Menunggu balasan dari',
+          label: context.l10n.waitingForReplyFrom,
           controller: _contact,
-          hintText: 'Nama atau email',
+          hintText: context.l10n.nameOrEmail,
           textInputAction: TextInputAction.next,
         ),
         const SizedBox(height: 12),
         DaylineTapField(
-          label: 'Ingatkan lagi',
+          label: context.l10n.remindMeAgain,
           value: _remindAt == null ? null : _dateTimeLabel(_remindAt!),
-          hintText: 'Pilih waktu',
+          hintText: context.l10n.pickTime,
           onTap: _pickReminder,
         ),
         const SizedBox(height: 12),
         Text(
-          'Task tetap punya tenggat aslinya. Pengingat ini khusus untuk tindak lanjut.',
+          context.l10n.taskKeepsItsOriginalDeadlineThis,
           style: DaylineTypography.body.copyWith(color: DaylineColors.muted),
         ),
       ],

@@ -26,6 +26,9 @@ import 'package:task_management/presentation/core/reminder_preferences_scope.dar
 import 'package:task_management/presentation/viewmodel/profile/settings_preferences.dart';
 import 'package:task_management/domain/repositories/reminders/reminder_preferences_repository.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:task_management/l10n/app_locale.dart';
+import 'package:task_management/l10n/app_localizations.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Initializes Firebase and dependencies before mounting the app.
 void main(List<String> args) async {
@@ -38,6 +41,13 @@ void main(List<String> args) async {
   final sessionService = FirebaseAccountSessionService();
   AccountSessionScope.service = sessionService;
   await sessionService.open();
+  // Restore the stored language (Hive) before the first frame; default id.
+  // Read the device store directly because no session is active yet.
+  try {
+    DaylineLocale.setCode(DeviceStore.read('language')['code'] as String?);
+  } catch (_) {
+    DaylineLocale.setCode(null);
+  }
   sessionService.start();
 
   runApp(
@@ -188,7 +198,13 @@ class _MyAppState extends State<MyApp> {
         BlocProvider<AnalyticsCubit>(create: (_) => ls<AnalyticsCubit>()),
         BlocProvider<AccountCubit>(create: (_) => ls<AccountCubit>()),
       ],
-      child: MaterialApp.router(
+      child: ValueListenableBuilder<Locale>(
+        valueListenable: DaylineLocale.current,
+        builder: (context, locale, _) => MaterialApp.router(
+        locale: locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        onGenerateTitle: (context) => context.l10n.taskManagement,
         theme: themeData(),
         debugShowCheckedModeBanner: false,
         routerConfig: _router,
@@ -217,8 +233,8 @@ class _MyAppState extends State<MyApp> {
                 SnackBar(
                   content: Text(
                     conflict
-                        ? error
-                        : 'Could not sync tasks. Check your connection and try again.',
+                        ? context.l10n.taskConflictMessage
+                        : context.l10n.couldNotSyncTasksCheckYour,
                   ),
                 ),
               );
@@ -228,7 +244,7 @@ class _MyAppState extends State<MyApp> {
             );
           },
         ),
-        title: 'Task Management',
+        ),
       ),
     );
   }

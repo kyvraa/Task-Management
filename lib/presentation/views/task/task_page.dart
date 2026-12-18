@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/add/add.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
@@ -13,6 +12,8 @@ import 'package:task_management/domain/entities/task/task_views.dart';
 import 'package:task_management/presentation/components/sheets/task_sheet_actions.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:task_management/l10n/labels.dart';
 
 /// Today view with summary metrics, overdue tasks, today's plan and completed
 /// work. Search and filters now live on the dedicated search page.
@@ -29,8 +30,8 @@ class TaskPage extends StatelessWidget {
         child: Column(
           children: [
             CoreRootHeader(
-              title: 'Hari ini',
-              subtitle: formatDayDateId(now),
+              title: context.l10n.today,
+              subtitle: formatDayDate(context.l10n, now),
               actions: const [
                 CoreSearchButton(),
                 CoreMenuButton(),
@@ -104,8 +105,8 @@ class TaskPage extends StatelessWidget {
             children: [
               Expanded(
                 child: CoreSummaryMetric(
-                  label: 'Aktif',
-                  value: '${progress.open}',
+                  label: context.l10n.active,
+                  value: context.l10n.formatNumber(progress.open),
                   valueColor: DaylineColors.primary,
                   backgroundColor: DaylineColors.dayHighlight,
                 ),
@@ -113,16 +114,16 @@ class TaskPage extends StatelessWidget {
               const SizedBox(width: 16),
               Expanded(
                 child: CoreSummaryMetric(
-                  label: 'Terlambat',
-                  value: '${progress.overdue}',
+                  label: context.l10n.overdue,
+                  value: context.l10n.formatNumber(progress.overdue),
                   valueColor: DaylineColors.overdue,
                 ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: CoreSummaryMetric(
-                  label: 'Selesai',
-                  value: '${doneToday.length}',
+                  label: context.l10n.done,
+                  value: context.l10n.formatNumber(doneToday.length),
                   valueColor: DaylineColors.success,
                 ),
               ),
@@ -136,8 +137,8 @@ class TaskPage extends StatelessWidget {
               spacing: 8,
               children: [
                 DaylineActionChip(
-                  label: 'Review Hari Ini',
-                  icon: LucideIcons.clipboardCheck,
+                  label: context.l10n.todayReview,
+                  icon: DaylineIcons.clipboardCheck,
                   onTap: () => _review(context, visible, now),
                 ),
               ],
@@ -145,12 +146,12 @@ class TaskPage extends StatelessWidget {
           ),
         if (!hasSections)
           CoreEmptyState(
-            title: 'Belum ada task untuk hari ini',
+            title: context.l10n.noTasksForTodayYet,
             description:
-                'Tambahkan task baru atau rencanakan task dari Inbox. Cukup tulis judulnya, atur tanggalnya nanti.',
+                context.l10n.addNewTaskOrPlanOne,
             action: DaylineButton(
-              label: 'Tambah task',
-              icon: LucideIcons.plus,
+              label: context.l10n.addTask,
+              icon: DaylineIcons.plus,
               expand: true,
               onPressed: () => showAddTaskSheet(
                 context,
@@ -163,17 +164,17 @@ class TaskPage extends StatelessWidget {
           ),
         if (overdue.isNotEmpty)
           CoreSection(
-            title: 'Terlambat',
+            title: context.l10n.overdue,
             child: CoreTaskRows(tasks: overdue, now: now),
           ),
         if (todayOpen.isNotEmpty)
           CoreSection(
-            title: 'Hari ini',
+            title: context.l10n.today,
             child: CoreTaskRows(tasks: todayOpen, now: now),
           ),
         if (doneToday.isNotEmpty)
           CoreSection(
-            title: 'Selesai',
+            title: context.l10n.done,
             child: CoreTaskRows(tasks: doneToday, now: now),
           ),
         if (hasSections && todayOpen.isEmpty && overdue.isEmpty)
@@ -186,8 +187,8 @@ class TaskPage extends StatelessWidget {
                     .read<TaskBloc>()
                     .add(AddTasksEvents(task: task)),
               ),
-              icon: const Icon(LucideIcons.plus, size: 18),
-              label: const Text('Tambah task untuk hari ini'),
+              icon: const DaylineIcon(DaylineIcons.plus, size: 18),
+              label: Text(context.l10n.addTaskForToday),
             ),
           ),
       ],
@@ -219,7 +220,9 @@ class TaskPage extends StatelessWidget {
           if (!result.isSuccess) {
             DaylineSnackbar.show(
               context,
-              message: result.error ?? 'Task belum bisa diselesaikan.',
+              message: result.error == null
+                            ? context.l10n.thisTaskCanTBeCompleted
+                            : localizedErrorMessage(context.l10n, result.error!),
               showIcon: false,
             );
             return;

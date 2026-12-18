@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/avatar/avatar.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 
@@ -80,8 +80,8 @@ class DaylineMemberRow extends StatelessWidget {
                   ],
                   if (showChevron) ...[
                     const SizedBox(width: 4),
-                    const Icon(
-                      LucideIcons.chevronRight,
+                    const DaylineIcon(
+                      DaylineIcons.chevronRight,
                       size: 18,
                       color: DaylineColors.muted,
                     ),

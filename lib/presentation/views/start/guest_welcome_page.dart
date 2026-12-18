@@ -5,6 +5,7 @@ import 'package:task_management/presentation/components/button/button.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/components/start/start_widgets.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Guest welcome with account creation, sign-in, and guest continuation.
 class GuestWelcomePage extends StatelessWidget {
@@ -41,7 +42,7 @@ class GuestWelcomePage extends StatelessWidget {
                           ),
                           const SizedBox(height: 16),
                           Text(
-                            'Mulai pakai Dayline',
+                            context.l10n.startUsingDayline,
                             textAlign: TextAlign.center,
                             style: DaylineTypography.display.copyWith(
                               color: DaylineColors.heading,
@@ -49,7 +50,7 @@ class GuestWelcomePage extends StatelessWidget {
                           ),
                           const SizedBox(height: 16),
                           Text(
-                            'Buat akun untuk sinkronisasi. Sebagai guest, task disimpan di perangkat ini dan bisa dipilih untuk diimpor setelah masuk.',
+                            context.l10n.createAccountToSyncAsGuest,
                             textAlign: TextAlign.center,
                             style: DaylineTypography.body.copyWith(
                               color: DaylineColors.muted,
@@ -68,13 +69,13 @@ class GuestWelcomePage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   DaylineButton(
-                    label: 'Buat akun',
+                    label: context.l10n.createAccount,
                     expand: true,
                     onPressed: () => context.push('/register'),
                   ),
                   const SizedBox(height: 12),
                   DaylineButton(
-                    label: 'Masuk',
+                    label: context.l10n.signIn,
                     variant: DaylineButtonVariant.outline,
                     expand: true,
                     onPressed: () => context.push('/login'),
@@ -82,7 +83,7 @@ class GuestWelcomePage extends StatelessWidget {
                   const SizedBox(height: 4),
                   Center(
                     child: StartTextLink(
-                      label: 'Lanjut sebagai guest',
+                      label: context.l10n.continueAsGuest,
                       onTap: () => context.go('/homepage'),
                     ),
                   ),

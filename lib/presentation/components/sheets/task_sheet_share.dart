@@ -60,11 +60,11 @@ class _ShareToTaskSheetState extends State<_ShareToTaskSheet> {
   }
 
   String get _destinationName {
-    if (_projectId == null) return 'Tanpa project';
+    if (_projectId == null) return context.l10n.noProject;
     for (final project in widget.projects) {
       if (project.id == _projectId) return project.name;
     }
-    return 'Tanpa project';
+    return context.l10n.noProject;
   }
 
   Future<void> _pickProject() async {
@@ -72,7 +72,7 @@ class _ShareToTaskSheetState extends State<_ShareToTaskSheet> {
       context,
       projects: widget.projects,
       selectedId: _projectId,
-      title: 'Pilih tujuan',
+      title: context.l10n.pickDestination,
     );
     if (picked != null && mounted) {
       setState(() => _projectId = picked.projectId);
@@ -83,9 +83,9 @@ class _ShareToTaskSheetState extends State<_ShareToTaskSheet> {
   Widget build(BuildContext context) {
     final url = widget.sharedUrl;
     return DaylineSheetShell(
-      title: 'Simpan sebagai task',
+      title: context.l10n.saveAsTask,
       footer: DaylinePrimaryButton(
-        label: 'Simpan task',
+        label: context.l10n.saveTask,
         onPressed: _title.text.trim().isEmpty
             ? null
             : () => Navigator.of(context).pop(
@@ -98,24 +98,24 @@ class _ShareToTaskSheetState extends State<_ShareToTaskSheet> {
       ),
       children: [
         Text(
-          'Dibagikan dari browser',
+          context.l10n.sharedFromBrowser,
           style: DaylineTypography.body.copyWith(color: DaylineColors.muted),
         ),
         const SizedBox(height: 12),
         DaylineLabeledField(
-          label: 'Judul task',
+          label: context.l10n.taskTitle,
           controller: _title,
-          hintText: 'Tulis judul task',
+          hintText: context.l10n.writeTaskTitle,
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: 12),
         DaylineInfoCard(
-          title: 'Tautan terlampir',
-          description: url == null || url.isEmpty ? 'Tidak ada tautan' : url,
+          title: context.l10n.attachedLink,
+          description: url == null || url.isEmpty ? context.l10n.noLink : url,
         ),
         const SizedBox(height: 12),
         DaylineTapField(
-          label: 'Tujuan',
+          label: context.l10n.destination,
           value: _destinationName,
           onTap: _pickProject,
         ),

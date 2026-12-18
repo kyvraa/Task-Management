@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -12,6 +11,7 @@ import 'package:task_management/presentation/components/sheets/account_overlays.
 import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Help, quick-start guidance, support and about settings.
 class SettingsHelpPage extends StatelessWidget {
@@ -20,19 +20,19 @@ class SettingsHelpPage extends StatelessWidget {
   String _languageLabel(String code) => switch (code) {
         'en' => 'English',
         'ms' => 'Bahasa Melayu',
-        _ => 'Indonesia',
+        _ => context.l10n.indonesia,
       };
 
   Future<void> _showQuickStart(BuildContext context) async {
     await showDaylineDialog<void>(
       context,
       builder: (dialogContext) => DaylineDialogContent(
-        title: 'Mulai cepat',
+        title: context.l10n.quickStart,
         description:
-            'Inbox menampung task tanpa tanggal. Rencanakan task dengan tanggal atau tenggat, lalu ikuti progresnya di hari ini dan Insights.',
+            context.l10n.inboxHoldsTasksWithoutDatesPlan,
         actions: [
           DaylinePrimaryButton(
-            label: 'Tutup',
+            label: context.l10n.close2,
             onPressed: () => Navigator.of(dialogContext).pop(),
           ),
         ],
@@ -44,12 +44,12 @@ class SettingsHelpPage extends StatelessWidget {
     await showDaylineDialog<void>(
       context,
       builder: (dialogContext) => DaylineDialogContent(
-        title: 'Pintasan',
+        title: context.l10n.shortcuts,
         description:
-            'Gunakan tombol tambah untuk Quick Add, tombol cari untuk mencari task, dan menu untuk membuka alat produktivitas.',
+            context.l10n.useAddButtonForQuickAdd,
         actions: [
           DaylinePrimaryButton(
-            label: 'Tutup',
+            label: context.l10n.close2,
             onPressed: () => Navigator.of(dialogContext).pop(),
           ),
         ],
@@ -61,12 +61,12 @@ class SettingsHelpPage extends StatelessWidget {
     await showDaylineDialog<void>(
       context,
       builder: (dialogContext) => DaylineDialogContent(
-        title: 'Lisensi',
+        title: context.l10n.licenses,
         description:
-            'Space Grotesk · SIL Open Font License. Ikon Lucide · ISC License.',
+            context.l10n.spaceGroteskSilOpenFontLicense,
         actions: [
           DaylinePrimaryButton(
-            label: 'Tutup',
+            label: context.l10n.close2,
             onPressed: () => Navigator.of(dialogContext).pop(),
           ),
         ],
@@ -75,17 +75,16 @@ class SettingsHelpPage extends StatelessWidget {
   }
 
   Future<void> _showSupport(BuildContext context, String title) async {
-    final report = 'Dayline 1.0.0\nPlatform: ${defaultTargetPlatform.name}\n'
-        'Topik: $title\nJelaskan masalah dan langkah reproduksinya di sini.';
+    final report = context.l10n.dayline100PlatformTopic((defaultTargetPlatform.name).toString(), (title).toString());
     await showDaylineDialog<void>(
       context,
       builder: (dialogContext) => DaylineDialogContent(
         title: title,
         description:
-            'Salin ringkasan ini lalu kirim ke dukungan beserta tangkapan layar. Balasan 1–2 hari kerja.',
+            context.l10n.copyThisSummaryAndSendIt,
         actions: [
           DaylinePrimaryButton(
-            label: 'Salin ringkasan',
+            label: context.l10n.copySummary,
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: report));
               if (dialogContext.mounted) {
@@ -94,13 +93,13 @@ class SettingsHelpPage extends StatelessWidget {
               if (context.mounted) {
                 DaylineSnackbar.show(
                   context,
-                  message: 'Ringkasan disalin',
+                  message: context.l10n.summaryCopied,
                 );
               }
             },
           ),
           DaylineOutlineButton(
-            label: 'Tutup',
+            label: context.l10n.close2,
             onPressed: () => Navigator.of(dialogContext).pop(),
           ),
         ],
@@ -114,29 +113,29 @@ class SettingsHelpPage extends StatelessWidget {
     final languageCode = session?.languageCode ?? 'id';
     final languageLabel = _languageLabel(languageCode);
     return SettingsPageScaffold(
-      title: 'Bantuan',
-      subtitle: 'Panduan dan dukungan',
+      title: context.l10n.help,
+      subtitle: context.l10n.guideAndSupport,
       children: [
         CoreSection(
-          title: 'Panduan',
+          title: context.l10n.guide,
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                icon: LucideIcons.info,
-                title: 'Mulai cepat',
-                subtitle: 'Inbox, rencana, progres',
+                icon: DaylineIcons.info,
+                title: context.l10n.quickStart,
+                subtitle: context.l10n.inboxPlansProgress,
                 onTap: () => _showQuickStart(context),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.clipboardCheck,
-                title: 'Pintasan',
-                subtitle: 'Quick Add dan pencarian',
+                icon: DaylineIcons.clipboardCheck,
+                title: context.l10n.shortcuts,
+                subtitle: context.l10n.quickAddAndSearch,
                 onTap: () => _showShortcuts(context),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.bookmark,
-                title: 'Tentang Dayline',
-                subtitle: 'Versi 1.0.0',
+                icon: DaylineIcons.bookmark,
+                title: context.l10n.aboutDayline,
+                subtitle: context.l10n.version100,
                 onTap: () => showAboutDaylineDialog(
                   context,
                   languageLabel: languageLabel,
@@ -148,26 +147,26 @@ class SettingsHelpPage extends StatelessWidget {
           ),
         ),
         CoreSection(
-          title: 'Dukungan',
+          title: context.l10n.support,
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                icon: LucideIcons.mail,
-                title: 'Hubungi dukungan',
-                subtitle: 'Balasan 1–2 hari kerja',
-                onTap: () => _showSupport(context, 'Hubungi dukungan'),
+                icon: DaylineIcons.mail,
+                title: context.l10n.contactSupport,
+                subtitle: context.l10n.repliesIn12BusinessDays,
+                onTap: () => _showSupport(context, context.l10n.contactSupport),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.alertCircle,
-                title: 'Laporkan masalah',
-                subtitle: 'Sertakan tangkapan layar',
-                onTap: () => _showSupport(context, 'Laporkan masalah'),
+                icon: DaylineIcons.alertCircle,
+                title: context.l10n.reportProblem,
+                subtitle: context.l10n.includeScreenshot,
+                onTap: () => _showSupport(context, context.l10n.reportProblem),
               ),
             ],
           ),
         ),
         Text(
-          'Dayline · Rencana yang jelas, hari yang ringan.',
+          context.l10n.daylineClearPlansLighterDays,
           style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
         ),
       ],

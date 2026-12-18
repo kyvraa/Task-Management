@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/components/start/start_widgets.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 class _OnboardingSlide {
   const _OnboardingSlide({
@@ -26,24 +27,24 @@ class OnboardingPage extends StatefulWidget {
 }
 
 class _OnboardingPageState extends State<OnboardingPage> {
-  static const _slides = [
+  List<_OnboardingSlide> get _slides => [
     _OnboardingSlide(
       asset: 'assets/illustrations/onboarding-inbox.svg',
-      title: 'Catat sebelum lupa',
+      title: context.l10n.captureItBeforeYouForget,
       description:
-          'Tulis judulnya dan simpan ke Inbox. Project, tanggal, dan prioritas bisa ditambahkan nanti.',
+          context.l10n.writeTitleAndSaveItTo,
     ),
     _OnboardingSlide(
       asset: 'assets/illustrations/onboarding-plan.svg',
-      title: 'Rencanakan harimu',
+      title: context.l10n.planYourDay,
       description:
-          'Atur kapan task mau dikerjakan dan kapan harus selesai. Dua tanggal itu bisa berbeda.',
+          context.l10n.setWhenTaskShouldBeWorked,
     ),
     _OnboardingSlide(
       asset: 'assets/illustrations/onboarding-progress.svg',
-      title: 'Lihat progresmu',
+      title: context.l10n.seeYourProgress,
       description:
-          'Centang pekerjaan yang selesai dan jadwalkan pengingat untuk hal yang perlu ditindaklanjuti',
+          context.l10n.checkOffFinishedWorkAndSchedule,
     ),
   ];
 
@@ -106,7 +107,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
               child: StartFooterActions(
-                primaryLabel: lastPage ? 'Mulai' : 'Lanjut',
+                primaryLabel: lastPage ? context.l10n.getStarted : context.l10n.next,
                 onPrimary: _next,
               ),
             ),

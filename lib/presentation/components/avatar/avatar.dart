@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Circular Dayline avatar with initials fallback.
 class DaylineAvatar extends StatelessWidget {
@@ -48,8 +49,8 @@ class DaylineAvatar extends StatelessWidget {
                 height: 1,
               ),
             )
-          : Icon(
-              LucideIcons.user,
+          : DaylineIcon(
+              DaylineIcons.user,
               size: size * 0.5,
               color: DaylineColors.heading,
             ),
@@ -58,7 +59,7 @@ class DaylineAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = semanticLabel ?? name ?? 'Avatar';
+    final label = semanticLabel ?? name ?? context.l10n.avatar;
     final Widget content;
     if (imageUrl != null && imageUrl!.isNotEmpty) {
       content = ClipOval(

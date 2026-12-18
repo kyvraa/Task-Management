@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
@@ -15,6 +14,8 @@ import 'package:task_management/domain/entities/task/task_schedule.dart';
 import 'package:task_management/presentation/components/sheets/task_sheet_actions.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:task_management/l10n/labels.dart';
 
 /// A small, ordered set of work that needs attention now.
 ///
@@ -42,7 +43,7 @@ class _FocusPageState extends State<FocusPage> {
             backgroundColor: DaylineColors.canvas,
             appBar: appBar,
             body: CoreErrorState(
-              title: 'Gagal memuat focus',
+              title: context.l10n.couldnTLoadFocus,
               onRetry: () => context.read<TaskBloc>().add(GetTasksEvents()),
             ),
           );
@@ -61,11 +62,11 @@ class _FocusPageState extends State<FocusPage> {
             backgroundColor: DaylineColors.canvas,
             appBar: appBar,
             body: CoreEmptyState(
-              title: 'Tidak ada yang perlu difokuskan',
-              description: 'Rencanakan atau mulai task untuk melihatnya di sini.',
-              icon: LucideIcons.flag,
+              title: context.l10n.nothingNeedsFocus,
+              description: context.l10n.planOrStartTasksToSee,
+              icon: DaylineIcons.flag,
               action: DaylineButton(
-                label: 'Kembali',
+                label: context.l10n.back,
                 variant: DaylineButtonVariant.outline,
                 expand: true,
                 onPressed: () => _exit(context),
@@ -94,7 +95,7 @@ class _FocusPageState extends State<FocusPage> {
                 children: [
                   Expanded(
                     child: DaylineButton(
-                      label: 'Keluar fokus',
+                      label: context.l10n.exitFocus,
                       variant: DaylineButtonVariant.outline,
                       expand: true,
                       onPressed: () => _exit(context),
@@ -103,7 +104,7 @@ class _FocusPageState extends State<FocusPage> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: DaylineButton(
-                      label: 'Tandai selesai',
+                      label: context.l10n.markDone,
                       expand: true,
                       onPressed: () => _complete(context, selected.task),
                     ),
@@ -123,14 +124,14 @@ class _FocusPageState extends State<FocusPage> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'Fokus',
+                      context.l10n.focus,
                       style: DaylineTypography.title.copyWith(
                         color: DaylineColors.heading,
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      '${projectLabel(selected.task)} · '
+                      '${projectLabel(context.l10n, selected.task)} · '
                       '${_reasonLabel(selected.reason)}',
                       style: DaylineTypography.body.copyWith(
                         color: DaylineColors.muted,
@@ -139,7 +140,7 @@ class _FocusPageState extends State<FocusPage> {
                     if (entries.length > 1) ...[
                       const SizedBox(height: 4),
                       Text(
-                        '${entries.indexOf(selected) + 1} dari ${entries.length} task',
+                        context.l10n.ofTasks((entries.indexOf(selected) + 1).toString(), context.l10n.formatNumber(entries.length)),
                         style: DaylineTypography.meta.copyWith(
                           color: DaylineColors.muted,
                         ),
@@ -158,37 +159,37 @@ class _FocusPageState extends State<FocusPage> {
                 ),
               ),
               CoreSection(
-                title: checklist.isEmpty ? 'Langkah fokus' : 'Checklist',
+                title: checklist.isEmpty ? context.l10n.focusSteps : context.l10n.checklist,
                 child: DaylineGroupedCard(
                   children: [
                     for (final item in checklist)
                       DaylineTaskRow(
                         title: item.title,
                         subtitle: item.done
-                            ? 'Selesai'
+                            ? context.l10n.done
                             : item.required
-                                ? 'Wajib'
-                                : 'Langkah berikutnya',
+                                ? context.l10n.requiredLabel
+                                : context.l10n.nextSteps,
                         completed: item.done,
                         showCheckbox: true,
                         onToggle: (_) =>
                             _toggleChecklist(context, selected.task, item),
                       ),
                     DaylineGroupedRow(
-                      icon: LucideIcons.arrowRight,
-                      title: 'Ganti task fokus',
+                      icon: DaylineIcons.arrowRight,
+                      title: context.l10n.changeFocusTask,
                       subtitle: entries.length > 1
-                          ? 'Pilih task aktif lain'
-                          : 'Hanya ada satu task aktif',
+                          ? context.l10n.pickAnotherActiveTask
+                          : context.l10n.onlyOneActiveTask,
                       showChevron: true,
                       onTap: entries.length > 1
                           ? () => _pick(context, entries)
                           : null,
                     ),
                     DaylineGroupedRow(
-                      icon: LucideIcons.flag,
-                      title: 'Buka detail task',
-                      subtitle: 'Lihat semua pengaturan',
+                      icon: DaylineIcons.flag,
+                      title: context.l10n.openTaskDetails,
+                      subtitle: context.l10n.seeAllSettings,
                       showChevron: true,
                       onTap: selected.task.id == null
                           ? null
@@ -209,19 +210,19 @@ class _FocusPageState extends State<FocusPage> {
   String _scheduleLine(TaskEntities task) {
     final deadline = task.effectiveDeadline;
     if (deadline != null) {
-      return 'Tenggat ${formatDayDateId(deadline.toLocal())}';
+      return context.l10n.due((formatDayDate(context.l10n, deadline.toLocal())).toString());
     }
     final planned = task.effectivePlanned;
     if (planned != null) {
-      return 'Rencana ${formatDayDateId(planned.toLocal())}';
+      return context.l10n.planned2((formatDayDate(context.l10n, planned.toLocal())).toString());
     }
-    return 'Belum dijadwalkan';
+    return context.l10n.notScheduled;
   }
 
   String _reasonLabel(FocusReason reason) => switch (reason) {
-        FocusReason.overdue => 'Terlambat',
-        FocusReason.inProgress => 'Sedang dikerjakan',
-        FocusReason.today => 'Hari ini',
+        FocusReason.overdue => context.l10n.overdue,
+        FocusReason.inProgress => context.l10n.inProgress2,
+        FocusReason.today => context.l10n.today,
       };
 
   void _exit(BuildContext context) {
@@ -257,15 +258,15 @@ class _FocusPageState extends State<FocusPage> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const DaylineBottomSheetHeader(title: 'Pilih task fokus'),
+            DaylineBottomSheetHeader(title: context.l10n.pickFocusTask),
             const SizedBox(height: 16),
             DaylineGroupedCard(
               children: [
                 for (final entry in entries)
                   DaylineGroupedRow(
-                    icon: LucideIcons.flag,
+                    icon: DaylineIcons.flag,
                     title: entry.task.task.title,
-                    subtitle: '${projectLabel(entry.task)} · '
+                    subtitle: '${projectLabel(context.l10n, entry.task)} · '
                         '${_reasonLabel(entry.reason)}',
                     onTap: () {
                       setState(() => _selectedId = entry.task.id);
@@ -287,7 +288,9 @@ class _FocusPageState extends State<FocusPage> {
     if (!result.isSuccess) {
       DaylineSnackbar.show(
         context,
-        message: result.error ?? 'Tidak dapat menyelesaikan task.',
+        message: result.error == null
+                            ? context.l10n.couldnTCompleteTask
+                            : localizedErrorMessage(context.l10n, result.error!),
         showIcon: false,
       );
       return;

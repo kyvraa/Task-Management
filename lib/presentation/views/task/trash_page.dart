@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Trash view listing tasks marked as trashed with a restore action.
 class TrashPage extends StatefulWidget {
@@ -28,7 +28,7 @@ class _TrashPageState extends State<TrashPage> {
         builder: (context, state) {
           if (state is TaskFailed) {
             return CoreErrorState(
-              title: 'Gagal memuat Sampah',
+              title: context.l10n.couldnTLoadTrash,
               onRetry: () => context.read<TaskBloc>().add(GetTasksEvents()),
             );
           }
@@ -58,14 +58,14 @@ class _TrashPageState extends State<TrashPage> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'Sampah',
+                      context.l10n.trash,
                       style: DaylineTypography.title.copyWith(
                         color: DaylineColors.heading,
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Pulihkan task ke project asal atau pilih tujuan baru jika project sudah dihapus',
+                      context.l10n.restoreTaskToItsOriginalProject,
                       style: DaylineTypography.body.copyWith(
                         color: DaylineColors.muted,
                       ),
@@ -74,13 +74,13 @@ class _TrashPageState extends State<TrashPage> {
                 ),
               ),
               CoreSection(
-                title: 'Task dihapus',
+                title: context.l10n.taskDeleted2,
                 child: trashed.isEmpty
-                    ? const DaylineEmptyState(
-                        title: 'Sampah kosong',
+                    ? DaylineEmptyState(
+                        title: context.l10n.trashIsEmpty,
                         description:
-                            'Task yang dibuang akan muncul di sini dan tetap tersimpan sampai dipulihkan.',
-                        icon: LucideIcons.trash2,
+                            context.l10n.trashedTasksAppearHereAndStay,
+                        icon: DaylineIcons.trash2,
                         padding: EdgeInsets.symmetric(vertical: 24),
                       )
                     : Column(
@@ -90,10 +90,10 @@ class _TrashPageState extends State<TrashPage> {
                             children: [
                               for (final task in trashed)
                                 DaylineGroupedRow(
-                                  icon: LucideIcons.trash2,
+                                  icon: DaylineIcons.trash2,
                                   title: task.task.title,
                                   subtitle:
-                                      '${projectLabel(task)} · Di sampah',
+                                      context.l10n.inTrash((projectLabel(context.l10n, task)).toString()),
                                   showChevron: false,
                                   trailing: task.id == null
                                       ? null
@@ -101,7 +101,7 @@ class _TrashPageState extends State<TrashPage> {
                                           value:
                                               _selected.contains(task.id),
                                           semanticLabel:
-                                              'Pilih ${task.task.title}',
+                                              context.l10n.pick((task.task.title).toString()),
                                           onChanged: (_) => setState(() {
                                             final id = task.id!;
                                             if (_selected.contains(id)) {
@@ -117,8 +117,8 @@ class _TrashPageState extends State<TrashPage> {
                           const SizedBox(height: 12),
                           DaylineButton(
                             label: _selected.isEmpty
-                                ? 'Pilih task'
-                                : 'Pulihkan ${_selected.length} task',
+                                ? context.l10n.pickTask
+                                : context.l10n.restoreTasks((_selected.length)),
                             variant: DaylineButtonVariant.outline,
                             expand: true,
                             onPressed: _selected.isEmpty
@@ -148,7 +148,7 @@ class _TrashPageState extends State<TrashPage> {
     if (restored > 0) {
       DaylineSnackbar.show(
         context,
-        message: '$restored task dipulihkan.',
+        message: context.l10n.tasksRestored((restored)),
       );
     }
   }

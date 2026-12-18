@@ -11,7 +11,9 @@ Future<void> toggleTaskCompletion(
   if (!result.isSuccess) {
     DaylineSnackbar.show(
       context,
-      message: result.error ?? 'Tidak dapat mengubah status task.',
+      message: result.error == null
+          ? context.l10n.couldnTChangeTaskStatus
+          : localizedErrorMessage(context.l10n, result.error!),
       showIcon: false,
     );
     return;
@@ -56,7 +58,7 @@ class CoreTaskRows extends StatelessWidget {
           DaylineTaskRow(
             title: task.task.title,
             subtitle: subtitleBuilder?.call(task) ??
-                taskMetaLine(task, now),
+                taskMetaLine(context.l10n, task, now),
             completed: task.status == TaskStatus.done,
             overdue: task.isOverdueAt(now),
             showCheckbox: showCheckbox,
@@ -99,56 +101,56 @@ class _MenuEntry {
   final String route;
 }
 
-const List<_MenuEntry> _coreMenuEntries = [
+List<_MenuEntry> _coreMenuEntries(AppLocalizations l10n) => [
   _MenuEntry(
-    icon: LucideIcons.trendingUp,
-    title: 'Insights',
-    subtitle: 'Ringkasan penyelesaian dan rentetan',
+    icon: DaylineIcons.trendingUp,
+    title: l10n.insights,
+    subtitle: l10n.completionAndStreakSummary,
     route: '/analytics',
   ),
   _MenuEntry(
-    icon: LucideIcons.timer,
-    title: 'Focus View',
-    subtitle: 'Kerjakan satu task yang paling mendesak',
+    icon: DaylineIcons.timer,
+    title: l10n.focusView,
+    subtitle: l10n.workOnSingleMostUrgentTask,
     route: '/focus',
   ),
   _MenuEntry(
-    icon: LucideIcons.clock,
-    title: 'Aktivitas',
-    subtitle: 'Riwayat perubahan status task',
+    icon: DaylineIcons.clock,
+    title: l10n.activity,
+    subtitle: l10n.taskStatusChangeHistory,
     route: '/activity',
   ),
   _MenuEntry(
-    icon: LucideIcons.trash2,
-    title: 'Sampah',
-    subtitle: 'Task yang sudah dibuang',
+    icon: DaylineIcons.trash2,
+    title: l10n.trash,
+    subtitle: l10n.trashedTasks,
     route: '/trash',
   ),
   _MenuEntry(
-    icon: LucideIcons.users,
-    title: 'Akun & ruang',
-    subtitle: 'Masuk, workspace, dan impor task guest',
+    icon: DaylineIcons.users,
+    title: l10n.accountAndSpaces,
+    subtitle: l10n.signInWorkspacesAndGuestTask,
     route: '/account',
   ),
   _MenuEntry(
-    icon: LucideIcons.user,
-    title: 'Profil & pengaturan',
-    subtitle: 'Ringkasan dan preferensi pengingat',
+    icon: DaylineIcons.user,
+    title: l10n.profileAndSettings,
+    subtitle: l10n.summaryAndReminderPreferences,
     route: '/profile',
   ),
 ];
 
-const List<_MenuEntry> _workspaceEntries = [
+List<_MenuEntry> _workspaceEntries(AppLocalizations l10n) => [
   _MenuEntry(
-    icon: LucideIcons.users,
-    title: 'Workspace',
-    subtitle: 'Kolaborasi, peran, dan undangan',
+    icon: DaylineIcons.users,
+    title: l10n.workspace,
+    subtitle: l10n.collaborationRolesAndInvites,
     route: '/workspace',
   ),
   _MenuEntry(
-    icon: LucideIcons.flag,
-    title: 'Milestone & perencanaan',
-    subtitle: 'Dependensi, beban kerja, dan laporan tim',
+    icon: DaylineIcons.flag,
+    title: l10n.milestonesAndPlanning,
+    subtitle: l10n.dependenciesWorkloadAndTeamReports2,
     route: '/planning',
   ),
 ];
@@ -167,7 +169,7 @@ Future<void> _openShareToTask(BuildContext context) async {
     context,
     projects: [
       for (final id in sorted)
-        DaylineProjectOption(id: id, name: prettifyProjectId(id)),
+        DaylineProjectOption(id: id, name: prettifyProject(context.l10n, id)),
     ],
   );
   if (draft == null || !context.mounted) return;
@@ -177,7 +179,7 @@ Future<void> _openShareToTask(BuildContext context) async {
   context.read<TaskBloc>().add(AddTasksEvents(task: task));
   DaylineSnackbar.show(
     context,
-    message: 'Task disimpan ke Inbox',
+    message: context.l10n.taskSavedToInbox,
   );
 }
 
@@ -213,26 +215,26 @@ Future<void> showCoreMenu(BuildContext context) {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const DaylineBottomSheetHeader(title: 'Menu'),
+              DaylineBottomSheetHeader(title: context.l10n.menu),
               const SizedBox(height: 16),
               DaylineGroupedCard(
-                children: [for (final entry in _coreMenuEntries) row(entry)],
+                children: [for (final entry in _coreMenuEntries(context.l10n)) row(entry)],
               ),
               const SizedBox(height: 16),
-              const DaylineSectionHeading(title: 'Workspace & perencanaan'),
+              DaylineSectionHeading(title: context.l10n.workspaceAndPlanning),
               const SizedBox(height: DaylineSpacing.sectionGap),
               DaylineGroupedCard(
                 children: [
-                  for (final entry in _workspaceEntries) row(entry),
+                  for (final entry in _workspaceEntries(context.l10n)) row(entry),
                 ],
               ),
               const SizedBox(height: 16),
               DaylineGroupedCard(
                 children: [
                   DaylineGroupedRow(
-                    icon: LucideIcons.share2,
-                    title: 'Simpan dari share',
-                    subtitle: 'Tempel tautan atau judul dari browser',
+                    icon: DaylineIcons.share2,
+                    title: context.l10n.saveFromShare,
+                    subtitle: context.l10n.pasteLinkOrTitleFromBrowser,
                     onTap: () {
                       Navigator.of(sheetContext).pop();
                       _openShareToTask(hostContext);

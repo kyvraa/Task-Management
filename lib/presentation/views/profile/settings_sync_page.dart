@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -16,6 +15,8 @@ import 'package:task_management/presentation/components/sheets/account_overlays.
 import 'package:task_management/presentation/components/sheets/workspace_sheets.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:task_management/l10n/labels.dart';
 
 /// Sync status, network preferences and data import/export settings.
 class SettingsSyncPage extends StatelessWidget {
@@ -37,7 +38,7 @@ class SettingsSyncPage extends StatelessWidget {
     DaylineSnackbar.show(
       context,
       message:
-          'Ekspor ${format.toUpperCase()} ${tasks.length} task disalin ke clipboard',
+          context.l10n.exportedTasksCopiedToClipboard((format.toUpperCase()).toString(), context.l10n.formatNumber(tasks.length)),
     );
   }
 
@@ -52,7 +53,7 @@ class SettingsSyncPage extends StatelessWidget {
       if (count == 0) {
         DaylineSnackbar.show(
           context,
-          message: 'Tidak ada task guest baru untuk diimpor',
+          message: context.l10n.noNewGuestTasksToImport,
           showIcon: false,
         );
         return;
@@ -69,7 +70,7 @@ class SettingsSyncPage extends StatelessWidget {
         DaylineSnackbar.show(
           context,
           message:
-              'Tidak bisa mengimpor. Periksa koneksi dan akses akun, lalu coba lagi.',
+              context.l10n.couldnTImportCheckYourConnection,
           showIcon: false,
         );
       }
@@ -84,8 +85,8 @@ class SettingsSyncPage extends StatelessWidget {
     final canImport = !guest && workspace == null;
     final settings = DaylineSettingsPreferences.instance;
     return SettingsPageScaffold(
-      title: 'Sinkronisasi',
-      subtitle: 'Task di semua perangkat',
+      title: context.l10n.syncLabel,
+      subtitle: context.l10n.tasksOnAllDevices,
       children: [
         StreamBuilder<String>(
           stream: session.statusChanges,
@@ -101,25 +102,29 @@ class SettingsSyncPage extends StatelessWidget {
                     padding: const EdgeInsets.only(bottom: 12),
                     child: DaylineBanner(
                       message: guest
-                          ? 'Mode guest menyimpan task di perangkat ini saja.'
-                          : 'Perubahan menunggu sinkronisasi dan tetap tersimpan di perangkat ini.',
+                          ? context.l10n.guestModeKeepsTasksOnThis
+                          : pending
+                              ? context.l10n.syncPendingExplanation
+                              : context.l10n.syncOfflineExplanation,
                     ),
                   ),
                 CoreSection(
-                  title: 'Status',
+                  title: context.l10n.status,
                   child: DaylineGroupedCard(
                     children: [
                       DaylineGroupedRow(
-                        icon: LucideIcons.clock,
-                        title: 'Terakhir sinkron',
-                        subtitle: guest ? 'Perangkat ini saja' : status,
+                        icon: DaylineIcons.clock,
+                        title: context.l10n.lastSynced,
+                        subtitle: guest
+                                  ? context.l10n.thisDeviceOnly
+                                  : localizedSyncStatus(context.l10n, status),
                         showChevron: false,
                       ),
                       DaylineGroupedRow(
-                        icon: LucideIcons.refreshCw,
-                        title: 'Perubahan menunggu',
+                        icon: DaylineIcons.refreshCw,
+                        title: context.l10n.changesPending,
                         subtitle:
-                            pending ? 'Ada perubahan menunggu' : 'Tidak ada perubahan',
+                            pending ? context.l10n.changesAreWaiting : context.l10n.noChanges,
                         showChevron: false,
                       ),
                     ],
@@ -130,19 +135,19 @@ class SettingsSyncPage extends StatelessWidget {
           },
         ),
         CoreSection(
-          title: 'Otomatis',
+          title: context.l10n.automatic,
           child: DaylineGroupedCard(
             children: [
               ValueListenableBuilder<bool>(
                 valueListenable: settings.autoSync,
                 builder: (context, enabled, _) => DaylineGroupedRow(
-                  icon: LucideIcons.refreshCw,
-                  title: 'Sinkron otomatis',
-                  subtitle: enabled ? 'Saat online' : 'Manual',
+                  icon: DaylineIcons.refreshCw,
+                  title: context.l10n.autoSync,
+                  subtitle: enabled ? context.l10n.whenOnline : context.l10n.manual,
                   showChevron: false,
                   trailing: DaylineSwitch(
                     value: enabled,
-                    semanticLabel: 'Sinkron otomatis',
+                    semanticLabel: context.l10n.autoSync,
                     onChanged: guest
                         ? null
                         : (value) => settings.autoSync.value = value,
@@ -152,13 +157,13 @@ class SettingsSyncPage extends StatelessWidget {
               ValueListenableBuilder<bool>(
                 valueListenable: settings.wifiOnly,
                 builder: (context, enabled, _) => DaylineGroupedRow(
-                  icon: LucideIcons.wifiOff,
-                  title: 'Hanya Wi-Fi',
-                  subtitle: enabled ? 'Hemat data seluler' : 'Nonaktif',
+                  icon: DaylineIcons.wifiOff,
+                  title: context.l10n.wiFiOnly,
+                  subtitle: enabled ? context.l10n.saveMobileData : context.l10n.inactive,
                   showChevron: false,
                   trailing: DaylineSwitch(
                     value: enabled,
-                    semanticLabel: 'Hanya Wi-Fi',
+                    semanticLabel: context.l10n.wiFiOnly,
                     onChanged: guest
                         ? null
                         : (value) => settings.wifiOnly.value = value,
@@ -169,23 +174,23 @@ class SettingsSyncPage extends StatelessWidget {
           ),
         ),
         CoreSection(
-          title: 'Data',
+          title: context.l10n.data,
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                icon: LucideIcons.download,
-                title: 'Ekspor data',
-                subtitle: 'JSON dan CSV',
+                icon: DaylineIcons.download,
+                title: context.l10n.exportData,
+                subtitle: context.l10n.jsonAndCsv,
                 onTap: () => _exportData(context),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.plus,
-                title: 'Impor task lama',
+                icon: DaylineIcons.plus,
+                title: context.l10n.importOlderTasks,
                 subtitle: canImport
-                    ? 'Dari task guest di perangkat ini'
+                    ? context.l10n.fromGuestTasksOnThisDevice
                     : guest
-                        ? 'Masuk untuk mengimpor'
-                        : 'Tersedia di ruang pribadi',
+                        ? context.l10n.signInToImport
+                        : context.l10n.availableInYourPersonalSpace,
                 showChevron: canImport,
                 onTap: canImport ? () => _importGuest(context, session) : null,
               ),
@@ -193,7 +198,7 @@ class SettingsSyncPage extends StatelessWidget {
           ),
         ),
         Text(
-          'Task workspace tetap di workspace. Task guest tetap di perangkat sampai diimpor.',
+          context.l10n.workspaceTasksStayInWorkspaceGuest2,
           style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
         ),
       ],

@@ -39,9 +39,9 @@ extension _CollaborationActions on _CollaborationPageState {
           at: now,
         ),
       );
-      if (context.mounted) _snack(context, 'Undangan dikirim');
+      if (context.mounted) _snack(context, context.l10n.inviteSent);
     } catch (error) {
-      if (context.mounted) _snack(context, error.toString());
+      if (context.mounted) _snack(context, localizedErrorMessage(context.l10n, error.toString()));
     }
   }
 
@@ -58,18 +58,18 @@ extension _CollaborationActions on _CollaborationPageState {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-          title: const Text('New shared project'),
+          title: Text(context.l10n.newSharedProject),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 TextField(
                   controller: name,
-                  decoration: const InputDecoration(labelText: 'Project name'),
+                  decoration: InputDecoration(labelText: context.l10n.projectName2),
                 ),
                 DropdownButtonFormField<String>(
                   value: leadId,
-                  decoration: const InputDecoration(labelText: 'Project lead'),
+                  decoration: InputDecoration(labelText: context.l10n.projectLead),
                   items: [
                     for (final member in workspace.members)
                       DropdownMenuItem(
@@ -83,9 +83,9 @@ extension _CollaborationActions on _CollaborationPageState {
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('Private project'),
-                  subtitle: const Text(
-                    'Only owner, admins, lead and listed members can open it.',
+                  title: Text(context.l10n.privateProject),
+                  subtitle: Text(
+                    context.l10n.onlyOwnerAdminsLeadAndListed,
                   ),
                   value: isPrivate,
                   onChanged: (value) => setState(() => isPrivate = value),
@@ -93,8 +93,8 @@ extension _CollaborationActions on _CollaborationPageState {
                 if (isPrivate)
                   TextField(
                     controller: members,
-                    decoration: const InputDecoration(
-                      labelText: 'Explicit member uids (comma separated)',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.explicitMemberUidsCommaSeparated,
                     ),
                   ),
               ],
@@ -103,11 +103,11 @@ extension _CollaborationActions on _CollaborationPageState {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.cancel2),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Create'),
+              child: Text(context.l10n.create2),
             ),
           ],
         ),
@@ -122,7 +122,7 @@ extension _CollaborationActions on _CollaborationPageState {
     members.dispose();
     if (created != true || !context.mounted) return;
     if (nameValue.isEmpty) {
-      _snack(context, 'Project name required');
+      _snack(context, context.l10n.projectNameRequired);
       return;
     }
     final now = DateTime.now();
@@ -180,24 +180,21 @@ extension _CollaborationActions on _CollaborationPageState {
       await showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Project link'),
+          title: Text(context.l10n.projectLink),
           content: Text(
             'task_management://workspace/${workspace.id}/projects/'
-            '${project.id}?link=${link.token}\n\n'
-            'The link only identifies the project. It never grants access to '
-            'a private project; recipients still need workspace membership or '
-            'an explicit project grant.',
+            context.l10n.linkLinkOnlyIdentifiesProjectIt((project.id).toString(), (link.token).toString()),
           ),
           actions: [
             FilledButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Close'),
+              child: Text(context.l10n.close),
             ),
           ],
         ),
       );
     } catch (error) {
-      if (context.mounted) _snack(context, error.toString());
+      if (context.mounted) _snack(context, localizedErrorMessage(context.l10n, error.toString()));
     }
   }
 
@@ -218,21 +215,19 @@ extension _CollaborationActions on _CollaborationPageState {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-          title: const Text('Leave workspace with handover'),
+          title: Text(context.l10n.leaveWorkspaceWithHandover),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
                 leavingRole == WorkspaceRole.owner
-                    ? 'Choose the new owner. Owned projects and assigned '
-                        'tasks will be handed over.'
-                    : 'Assigned tasks and watched items will be handed over '
-                        'to a remaining member.',
+                    ? context.l10n.chooseNewOwnerOwnedProjectsAnd
+                    : context.l10n.assignedTasksAndWatchedItemsWill,
               ),
               if (leavingRole == WorkspaceRole.owner)
                 DropdownButtonFormField<String>(
                   value: successor,
-                  decoration: const InputDecoration(labelText: 'New owner'),
+                  decoration: InputDecoration(labelText: context.l10n.newOwner),
                   items: [
                     for (final member in candidates)
                       DropdownMenuItem(
@@ -245,13 +240,13 @@ extension _CollaborationActions on _CollaborationPageState {
                 ),
               DropdownButtonFormField<String>(
                 value: taskReplacement,
-                decoration: const InputDecoration(
-                  labelText: 'Task handover (optional)',
+                decoration: InputDecoration(
+                  labelText: context.l10n.taskHandoverOptional,
                 ),
                 items: [
-                  const DropdownMenuItem(
+                  DropdownMenuItem(
                     value: '',
-                    child: Text('Use new owner / first eligible'),
+                    child: Text(context.l10n.useNewOwnerFirstEligible),
                   ),
                   for (final member in candidates)
                     DropdownMenuItem(
@@ -269,11 +264,11 @@ extension _CollaborationActions on _CollaborationPageState {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.cancel2),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Leave and hand over'),
+              child: Text(context.l10n.leaveAndHandOver),
             ),
           ],
         ),
@@ -335,7 +330,7 @@ extension _CollaborationActions on _CollaborationPageState {
         at: now,
       );
     } catch (error) {
-      _snack(context, error.toString());
+      _snack(context, localizedErrorMessage(context.l10n, error.toString()));
       return;
     }
     final taskBloc = context.read<TaskBloc>();
@@ -375,7 +370,7 @@ extension _CollaborationActions on _CollaborationPageState {
       actorId: uid,
     );
     if (!result.isSuccess) {
-      _snack(context, result.error!);
+      _snack(context, localizedErrorMessage(context.l10n, result.error!));
       return;
     }
     final updated = result.task!;
@@ -413,7 +408,7 @@ extension _CollaborationActions on _CollaborationPageState {
       actorId: uid,
     );
     if (!result.isSuccess) {
-      _snack(context, result.error!);
+      _snack(context, localizedErrorMessage(context.l10n, result.error!));
       return;
     }
     final updated = result.task!;
@@ -448,7 +443,7 @@ extension _CollaborationActions on _CollaborationPageState {
       actorId: uid,
     );
     if (!result.isSuccess) {
-      _snack(context, result.error!);
+      _snack(context, localizedErrorMessage(context.l10n, result.error!));
       return;
     }
     final updated = result.task!;
@@ -484,7 +479,7 @@ extension _CollaborationActions on _CollaborationPageState {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(
-          task == null ? 'Workspace comment' : 'Comment on ${task.task.title}',
+          task == null ? context.l10n.workspaceComment : context.l10n.commentOn((task.task.title).toString()),
         ),
         content: SingleChildScrollView(
           child: Column(
@@ -493,25 +488,25 @@ extension _CollaborationActions on _CollaborationPageState {
               TextField(
                 controller: body,
                 maxLines: 3,
-                decoration: const InputDecoration(labelText: 'Comment'),
+                decoration: InputDecoration(labelText: context.l10n.comment),
               ),
               TextField(
                 controller: mentions,
-                decoration: const InputDecoration(
-                  labelText: 'Mention member uids (comma separated)',
-                  helperText: 'Mentions are filtered to users with access.',
+                decoration: InputDecoration(
+                  labelText: context.l10n.mentionMemberUidsCommaSeparated,
+                  helperText: context.l10n.mentionsAreFilteredToUsersWith,
                 ),
               ),
               TextField(
                 controller: attachmentName,
-                decoration: const InputDecoration(
-                  labelText: 'Attachment name (optional)',
+                decoration: InputDecoration(
+                  labelText: context.l10n.attachmentNameOptional,
                 ),
               ),
               TextField(
                 controller: attachmentUri,
-                decoration: const InputDecoration(
-                  labelText: 'Attachment URL or storage path',
+                decoration: InputDecoration(
+                  labelText: context.l10n.attachmentUrlOrStoragePath,
                 ),
               ),
             ],
@@ -520,11 +515,11 @@ extension _CollaborationActions on _CollaborationPageState {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel2),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Post'),
+            child: Text(context.l10n.post),
           ),
         ],
       ),

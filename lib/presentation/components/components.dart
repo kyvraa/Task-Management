@@ -7,6 +7,7 @@ export 'package:task_management/presentation/components/chip/action_chip.dart';
 export 'package:task_management/presentation/components/empty_state/empty_state.dart';
 export 'package:task_management/presentation/components/fab/fab.dart';
 export 'package:task_management/presentation/components/grouped_card/grouped_card.dart';
+export 'package:task_management/presentation/components/icon/icon.dart';
 export 'package:task_management/presentation/components/icon_box/icon_box.dart';
 export 'package:task_management/presentation/components/member_row/member_row.dart';
 export 'package:task_management/presentation/components/radio/radio.dart';

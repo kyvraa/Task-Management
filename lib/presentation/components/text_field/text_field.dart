@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Dayline text field with a 56 dp height, optional search icon, and password
 /// visibility toggle. It intentionally has no riso effect.
@@ -71,7 +72,7 @@ class _DaylineTextFieldState extends State<DaylineTextField> {
 
   @override
   Widget build(BuildContext context) {
-    final leading = widget.search ? LucideIcons.search : widget.leadingIcon;
+    final leading = widget.search ? DaylineIcons.search : widget.leadingIcon;
     final hasLeading = leading != null;
     final isPassword = widget.obscureText;
     final hasSuffix = isPassword || widget.suffixIcon != null;
@@ -104,7 +105,7 @@ class _DaylineTextFieldState extends State<DaylineTextField> {
         prefixIcon: hasLeading
             ? Padding(
                 padding: const EdgeInsets.only(left: 16, right: 8),
-                child: Icon(leading, size: 20, color: DaylineColors.muted),
+                child: DaylineIcon(leading, size: 20, color: DaylineColors.muted),
               )
             : null,
         prefixIconConstraints: const BoxConstraints(
@@ -114,8 +115,8 @@ class _DaylineTextFieldState extends State<DaylineTextField> {
         suffixIcon: isPassword
             ? IconButton(
                 onPressed: () => setState(() => _obscured = !_obscured),
-                icon: Icon(
-                  _obscured ? LucideIcons.eye : LucideIcons.eyeOff,
+                icon: DaylineIcon(
+                  _obscured ? DaylineIcons.eye : DaylineIcons.eyeOff,
                   size: 20,
                 ),
                 color: DaylineColors.muted,
@@ -125,8 +126,8 @@ class _DaylineTextFieldState extends State<DaylineTextField> {
                   minHeight: DaylineSpacing.touchTarget,
                 ),
                 tooltip: _obscured
-                    ? 'Tampilkan kata sandi'
-                    : 'Sembunyikan kata sandi',
+                    ? context.l10n.showPassword
+                    : context.l10n.hidePassword,
               )
             : widget.suffixIcon,
         suffixIconConstraints: hasSuffix

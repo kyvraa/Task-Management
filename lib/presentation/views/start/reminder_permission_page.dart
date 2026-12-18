@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/components/start/start_widgets.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Reminder permission preview before entering the app.
 class ReminderPermissionPage extends StatelessWidget {
@@ -36,11 +37,11 @@ class ReminderPermissionPage extends StatelessWidget {
                             'assets/illustrations/reminder.svg',
                             width: 200,
                             height: 200,
-                            semanticsLabel: 'Pengingat Dayline',
+                            semanticsLabel: context.l10n.daylineReminders,
                           ),
                           const SizedBox(height: 16),
                           Text(
-                            'Aktifkan pengingat?',
+                            context.l10n.turnOnReminders,
                             textAlign: TextAlign.center,
                             style: DaylineTypography.title.copyWith(
                               color: DaylineColors.heading,
@@ -48,7 +49,7 @@ class ReminderPermissionPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 16),
                           Text(
-                            'Dayline bisa mengingatkanmu sebelum rencana, sebelum tenggat, atau pada jam tertentu. Jam tenang bisa diatur nanti.',
+                            context.l10n.daylineCanRemindYouBeforePlan,
                             textAlign: TextAlign.center,
                             style: DaylineTypography.body.copyWith(
                               color: DaylineColors.muted,
@@ -64,9 +65,9 @@ class ReminderPermissionPage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
               child: StartFooterActions(
-                primaryLabel: 'Aktifkan',
+                primaryLabel: context.l10n.turnOn,
                 onPrimary: () => context.go('/homepage'),
-                secondaryLabel: 'Nanti',
+                secondaryLabel: context.l10n.later,
                 onSecondary: () => startBack(context, fallback: '/homepage'),
               ),
             ),

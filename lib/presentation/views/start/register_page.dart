@@ -7,6 +7,7 @@ import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/presentation/components/start/start_widgets.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Account registration with name, email, and password validation.
 class RegisterPage extends StatefulWidget {
@@ -49,12 +50,12 @@ class _RegisterPageState extends State<RegisterPage> {
     String? nameError;
     String? emailError;
     String? passwordError;
-    if (name.isEmpty) nameError = 'Masukkan nama';
+    if (name.isEmpty) nameError = context.l10n.enterName;
     if (email.isEmpty || !isValidEmail(email)) {
-      emailError = 'Masukkan email yang valid';
+      emailError = context.l10n.enterValidEmail;
     }
     if (password.length < 6) {
-      passwordError = 'Kata sandi minimal 6 karakter';
+      passwordError = context.l10n.passwordMustBeAtLeast6;
     }
     if (nameError != null || emailError != null || passwordError != null) {
       setState(() {
@@ -86,9 +87,9 @@ class _RegisterPageState extends State<RegisterPage> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = authFailureMessage(
+        _error = authFailureMessage(context.l10n, 
           error,
-          fallback: 'Gagal membuat akun. Coba lagi.',
+          fallback: context.l10n.couldnTCreateAccountTryAgain,
         );
       });
     }
@@ -106,14 +107,14 @@ class _RegisterPageState extends State<RegisterPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Buat akun',
+            context.l10n.createAccount,
             style: DaylineTypography.display.copyWith(
               color: DaylineColors.heading,
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            'Gunakan email untuk menyimpan dan mengakses task dari perangkat lain',
+            context.l10n.useEmailToSaveTasksAnd,
             style: DaylineTypography.body.copyWith(
               color: DaylineColors.muted,
             ),
@@ -127,8 +128,8 @@ class _RegisterPageState extends State<RegisterPage> {
           ],
           const SizedBox(height: 16),
           StartField(
-            label: 'Nama',
-            hintText: 'Nama kamu',
+            label: context.l10n.name,
+            hintText: context.l10n.yourName,
             controller: _name,
             textInputAction: TextInputAction.next,
             errorText: _nameError,
@@ -142,8 +143,8 @@ class _RegisterPageState extends State<RegisterPage> {
           ),
           const SizedBox(height: 8),
           StartField(
-            label: 'Email',
-            hintText: 'nama@email.com',
+            label: context.l10n.email,
+            hintText: context.l10n.nameEmailCom,
             controller: _email,
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
@@ -158,8 +159,8 @@ class _RegisterPageState extends State<RegisterPage> {
           ),
           const SizedBox(height: 8),
           StartField(
-            label: 'Kata sandi',
-            hintText: 'Buat kata sandi',
+            label: context.l10n.password,
+            hintText: context.l10n.createPassword,
             controller: _password,
             obscureText: true,
             textInputAction: TextInputAction.done,
@@ -177,13 +178,13 @@ class _RegisterPageState extends State<RegisterPage> {
           Align(
             alignment: Alignment.centerRight,
             child: StartTextLink(
-              label: 'Masuk',
+              label: context.l10n.signIn,
               onTap: () => context.pushReplacement('/login'),
             ),
           ),
           const SizedBox(height: 8),
           DaylineButton(
-            label: 'Buat akun',
+            label: context.l10n.createAccount,
             expand: true,
             loading: _loading,
             onPressed: canSubmit ? _submit : null,

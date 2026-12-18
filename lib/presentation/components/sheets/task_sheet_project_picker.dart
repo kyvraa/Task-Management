@@ -1,34 +1,14 @@
 part of 'task_sheet_actions.dart';
 
-const List<String> _monthShort = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'Mei',
-  'Jun',
-  'Jul',
-  'Agu',
-  'Sep',
-  'Okt',
-  'Nov',
-  'Des',
-];
+String _shortDate(AppLocalizations l10n, DateTime value) =>
+    l10n.formatShortDate(value);
 
-const List<String> _weekdayShort = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
-
-String _shortDate(DateTime value) {
-  final local = value.toLocal();
-  return '${local.day} ${_monthShort[local.month - 1]}';
-}
-
-String _dateTimeLabel(DateTime value) {
+String _dateTimeLabel(AppLocalizations l10n, DateTime value) {
   final local = value.toLocal();
   final hasTime = local.hour != 0 || local.minute != 0;
-  final date = _shortDate(local);
+  final date = _shortDate(l10n, local);
   if (!hasTime) return date;
-  return '$date · ${local.hour.toString().padLeft(2, '0')}.'
-      '${local.minute.toString().padLeft(2, '0')}';
+  return '$date · ${l10n.formatTime(local)}';
 }
 
 class DaylineProjectOption {
@@ -48,14 +28,14 @@ Future<DaylineProjectSelection?> showProjectPickerSheet(
   BuildContext context, {
   required List<DaylineProjectOption> projects,
   String? selectedId,
-  String title = 'Pilih project',
+  String? title,
 }) {
   return showDaylineSheet<DaylineProjectSelection>(
     context,
     (_) => _ProjectPickerSheet(
       projects: projects,
       selectedId: selectedId,
-      title: title,
+      title: title ?? context.l10n.pickProject,
     ),
   );
 }
@@ -87,13 +67,13 @@ class _ProjectPickerSheetState extends State<_ProjectPickerSheet> {
   @override
   Widget build(BuildContext context) {
     final options = <DaylineProjectOption>[
-      const DaylineProjectOption(id: null, name: 'Tanpa project'),
+      DaylineProjectOption(id: null, name: context.l10n.noProject),
       ...widget.projects,
     ];
     return DaylineSheetShell(
       title: widget.title,
       footer: DaylinePrimaryButton(
-        label: 'Simpan',
+        label: context.l10n.save,
         onPressed: () =>
             Navigator.of(context).pop(DaylineProjectSelection(_selected)),
       ),

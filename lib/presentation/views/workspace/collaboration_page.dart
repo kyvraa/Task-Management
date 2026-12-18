@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -22,6 +21,8 @@ import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
 import 'package:task_management/presentation/viewmodel/workspace/controller.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:task_management/l10n/labels.dart';
 
 part 'collaboration_members_section.dart';
 part 'collaboration_sections.dart';
@@ -49,8 +50,8 @@ class _CollaborationPageState extends State<CollaborationPage> {
     final session = AccountSessionScope.instance.current!;
     final uid = session.space.uid;
     final workspaceId = session.space.workspace;
-    const appBar = CoreAppBar(
-      title: 'Anggota & akses',
+    final appBar = CoreAppBar(
+      title: context.l10n.membersAndAccess,
       actions: [CoreAccountButton()],
     );
     if (uid == null || workspaceId == null) {
@@ -58,13 +59,12 @@ class _CollaborationPageState extends State<CollaborationPage> {
         backgroundColor: DaylineColors.canvas,
         appBar: appBar,
         body: CoreEmptyState(
-          title: 'Kolaborasi khusus workspace',
+          title: context.l10n.collaborationIsWorkspaceOnly,
           description:
-              'Task pribadi tetap pribadi dan tidak pernah dibagikan. '
-              'Masuk dan pilih workspace untuk mengelola anggota.',
-          icon: LucideIcons.lock,
+              context.l10n.personalTasksStayPersonalAndAre,
+          icon: DaylineIcons.lock,
           action: DaylineButton(
-            label: 'Buka akun & ruang',
+            label: context.l10n.openAccountAndSpaces,
             expand: true,
             onPressed: () => context.push('/account'),
           ),
@@ -85,7 +85,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                     child: DaylineBanner(
                       type: DaylineBannerType.error,
-                      message: state.error!,
+                      message: localizedErrorMessage(context.l10n, state.error!),
                     ),
                   ),
                 const Expanded(
@@ -100,13 +100,12 @@ class _CollaborationPageState extends State<CollaborationPage> {
           final workspace = data.workspace;
           if (workspace == null) {
             return CoreEmptyState(
-              title: 'Workspace belum aktif',
+              title: context.l10n.workspaceNotActiveYet,
               description:
-                  'Workspace $workspaceId belum punya profil kolaborasi. '
-                  'Aktifkan untuk mulai mengundang anggota.',
-              icon: LucideIcons.users,
+                  context.l10n.workspaceHasNoCollaborationProfileYet((workspaceId).toString()),
+              icon: DaylineIcons.users,
               action: DaylineButton(
-                label: 'Aktifkan workspace',
+                label: context.l10n.activateWorkspace,
                 expand: true,
                 onPressed: () => _createWorkspace(
                   context,
@@ -132,15 +131,15 @@ class _CollaborationPageState extends State<CollaborationPage> {
                       padding: const EdgeInsets.only(bottom: 12),
                       child: DaylineBanner(
                         type: DaylineBannerType.error,
-                        message: state.error!,
+                        message: localizedErrorMessage(context.l10n, state.error!),
                       ),
                     ),
                   if (taskState is TaskFailed)
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.only(bottom: 12),
                       child: DaylineBanner(
                         type: DaylineBannerType.error,
-                        message: 'Gagal memuat task workspace.',
+                        message: context.l10n.couldnTLoadWorkspaceTasks,
                       ),
                     ),
                   _workspaceSummary(context, workspace, uid, tasks, data),

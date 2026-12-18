@@ -42,7 +42,7 @@ class DaylineSquareIconButton extends StatelessWidget {
           child: SizedBox(
             width: DaylineSpacing.touchTarget,
             height: DaylineSpacing.touchTarget,
-            child: Icon(icon, size: 22, color: iconColor),
+            child: DaylineIcon(icon, size: 22, color: iconColor),
           ),
         ),
       ),
@@ -61,9 +61,9 @@ class CoreSearchButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DaylineSquareIconButton(
-        icon: LucideIcons.search,
-        label: 'Cari task',
-        tooltip: 'Cari task',
+        icon: DaylineIcons.search,
+        label: context.l10n.searchTasks,
+        tooltip: context.l10n.searchTasks,
         onPressed: onPressed ?? () => context.push('/search'),
       );
 }
@@ -84,9 +84,9 @@ class CoreMenuButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DaylineSquareIconButton(
-        icon: LucideIcons.list,
-        label: 'Buka menu',
-        tooltip: 'Buka menu',
+        icon: DaylineIcons.list,
+        label: context.l10n.openMenu,
+        tooltip: context.l10n.openMenu,
         radius: 14,
         onPressed: onPressed ?? () => showCoreMenu(context),
       );
@@ -184,9 +184,9 @@ class CoreAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: showBack
           ? Center(
               child: DaylineSquareIconButton(
-                icon: LucideIcons.arrowLeft,
-                label: 'Kembali',
-                tooltip: 'Kembali',
+                icon: DaylineIcons.arrowLeft,
+                label: context.l10n.back,
+                tooltip: context.l10n.back,
                 radius: 16,
                 onPressed: onBack ??
                     () {
@@ -245,8 +245,8 @@ class CoreSyncBanner extends StatelessWidget {
         final offline = status.contains('offline') || status.contains('cache');
         if (!pending && !offline) return const SizedBox.shrink();
         final message = pending
-            ? 'Menunggu sinkronisasi · perubahan tersimpan di perangkat ini'
-            : 'Offline · perubahan tersimpan di perangkat ini';
+            ? context.l10n.pendingSyncChangesSavedOnThis
+            : context.l10n.offlineChangesSavedOnThisDevice;
         return Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: DaylineBanner(message: message),

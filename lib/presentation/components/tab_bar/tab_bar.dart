@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// One destination in [DaylineTabBar].
 class DaylineTabItem {
@@ -99,7 +101,7 @@ class _DaylineTabButton extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: badgeCount > 0 ? '${item.label}, $badgeCount baru' : item.label,
+      label: badgeCount > 0 ? context.l10n.newLabel((item.label).toString(), context.l10n.formatNumber(badgeCount)) : item.label,
       child: Material(
         color: Colors.transparent,
         child: InkWell(
@@ -113,7 +115,7 @@ class _DaylineTabButton extends StatelessWidget {
                 Stack(
                   clipBehavior: Clip.none,
                   children: [
-                    Icon(item.icon, size: 24, color: color),
+                    DaylineIcon(item.icon, size: 24, color: color),
                     if (badgeCount > 0)
                       Positioned(
                         top: -4,

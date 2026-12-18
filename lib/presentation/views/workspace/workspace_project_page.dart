@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
@@ -16,6 +15,8 @@ import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
 import 'package:task_management/presentation/viewmodel/workspace/controller.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:task_management/l10n/labels.dart';
 
 /// Shared workspace project with its accessible task list and activity.
 class WorkspaceProjectPage extends StatefulWidget {
@@ -35,8 +36,8 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
     final session = AccountSessionScope.instance.current!;
     final uid = session.space.uid;
     final workspaceId = session.space.workspace;
-    const appBar = CoreAppBar(
-      title: 'Project workspace',
+    final appBar = CoreAppBar(
+      title: context.l10n.workspaceProject,
       actions: [CoreAccountButton()],
     );
     if (uid == null || workspaceId == null) {
@@ -44,12 +45,12 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
         backgroundColor: DaylineColors.canvas,
         appBar: appBar,
         body: CoreEmptyState(
-          title: 'Project khusus workspace',
+          title: context.l10n.projectsAreWorkspaceOnly,
           description:
-              'Masuk dan pilih workspace untuk membuka project bersama.',
-          icon: LucideIcons.lock,
+              context.l10n.signInAndPickWorkspaceTo,
+          icon: DaylineIcons.lock,
           action: DaylineButton(
-            label: 'Buka akun & ruang',
+            label: context.l10n.openAccountAndSpaces,
             expand: true,
             onPressed: () => context.push('/account'),
           ),
@@ -70,11 +71,11 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
           }
           final workspace = snapshot.workspace;
           if (workspace == null) {
-            return const CoreEmptyState(
-              title: 'Workspace belum aktif',
+            return CoreEmptyState(
+              title: context.l10n.workspaceNotActiveYet,
               description:
-                  'Aktifkan workspace di halaman anggota untuk membuka project.',
-              icon: LucideIcons.users,
+                  context.l10n.activateWorkspaceOnMembersPageTo,
+              icon: DaylineIcons.users,
             );
           }
           SharedProject? project;
@@ -93,12 +94,12 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
           final current = project;
           if (current == null) {
             return CoreEmptyState(
-              title: 'Project tidak tersedia',
+              title: context.l10n.projectUnavailable,
               description:
-                  'Project privat hanya terlihat oleh owner, admin, project lead, dan anggota yang diizinkan.',
-              icon: LucideIcons.lock,
+                  context.l10n.privateProjectsAreOnlyVisibleTo,
+              icon: DaylineIcons.lock,
               action: DaylineButton(
-                label: 'Kembali',
+                label: context.l10n.back,
                 variant: DaylineButtonVariant.outline,
                 expand: true,
                 onPressed: () => Navigator.of(context).maybePop(),
@@ -109,7 +110,7 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
             builder: (context, taskState) {
               if (taskState is TaskFailed) {
                 return CoreErrorState(
-                  title: 'Gagal memuat project',
+                  title: context.l10n.couldnTLoadProjects,
                   onRetry: () =>
                       context.read<TaskBloc>().add(GetTasksEvents()),
                 );
@@ -164,7 +165,7 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
                       padding: const EdgeInsets.only(bottom: 12),
                       child: DaylineBanner(
                         type: DaylineBannerType.error,
-                        message: collabState.error!,
+                        message: localizedErrorMessage(context.l10n, collabState.error!),
                       ),
                     ),
                   Text(
@@ -175,8 +176,7 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '${current.isPrivate ? 'Project privat' : 'Project workspace'} · '
-                    'Lead $lead · ${current.memberIds.length} anggota',
+                    context.l10n.leadMembers((current.isPrivate ? context.l10n.privateProject : context.l10n.workspaceProject).toString(), (lead).toString(), context.l10n.formatNumber(current.memberIds.length)),
                     style: DaylineTypography.body.copyWith(
                       color: DaylineColors.muted,
                     ),
@@ -187,12 +187,12 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
                     runSpacing: 4,
                     children: [
                       DaylineActionChip(
-                        label: 'Daftar',
+                        label: context.l10n.signUp,
                         selected: !_showActivity,
                         onTap: () => setState(() => _showActivity = false),
                       ),
                       DaylineActionChip(
-                        label: 'Aktivitas',
+                        label: context.l10n.activity,
                         selected: _showActivity,
                         onTap: () => setState(() => _showActivity = true),
                       ),
@@ -201,24 +201,24 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
                   const SizedBox(height: 16),
                   if (_showActivity)
                     CoreSection(
-                      title: 'Aktivitas project',
+                      title: context.l10n.projectActivity,
                       child: history.isEmpty
-                          ? const DaylineEmptyState(
-                              title: 'Belum ada aktivitas',
+                          ? DaylineEmptyState(
+                              title: context.l10n.noActivityYet,
                               description:
-                                  'Perubahan project ini akan muncul di sini.',
-                              icon: LucideIcons.clock,
+                                  context.l10n.changesToThisProjectWillAppear,
+                              icon: DaylineIcons.clock,
                               padding: EdgeInsets.symmetric(vertical: 16),
                             )
                           : DaylineGroupedCard(
                               children: [
                                 for (final entry in history)
                                   DaylineGroupedRow(
-                                    icon: LucideIcons.clock,
-                                    title: entry.summary ?? entry.action.name,
+                                    icon: DaylineIcons.clock,
+                                    title: entry.summary ?? entry.action.localizedLabel(context.l10n),
                                     subtitle:
                                         '${_memberName(workspace, entry.actorId)} · '
-                                        '${formatShortDateId(entry.at.toLocal())}',
+                                        '${formatShortDate(context.l10n, entry.at.toLocal())}',
                                     showChevron: false,
                                   ),
                               ],
@@ -227,7 +227,7 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
                   else ...[
                     if (working.isNotEmpty)
                       CoreSection(
-                        title: 'Dikerjakan',
+                        title: context.l10n.inProgress,
                         child: CoreTaskRows(
                           tasks: working,
                           now: now,
@@ -236,7 +236,7 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
                       ),
                     if (notStarted.isNotEmpty)
                       CoreSection(
-                        title: 'Belum dimulai',
+                        title: context.l10n.notStartedYet,
                         child: CoreTaskRows(
                           tasks: notStarted,
                           now: now,
@@ -245,7 +245,7 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
                       ),
                     if (done.isNotEmpty)
                       CoreSection(
-                        title: 'Selesai',
+                        title: context.l10n.done,
                         child: CoreTaskRows(
                           tasks: done,
                           now: now,
@@ -253,11 +253,11 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
                         ),
                       ),
                     if (scoped.isEmpty)
-                      const CoreEmptyState(
-                        title: 'Belum ada task di project ini',
+                      CoreEmptyState(
+                        title: context.l10n.noTasksInThisProjectYet,
                         description:
-                            'Task yang memakai project ini akan muncul di sini.',
-                        icon: LucideIcons.folder,
+                            context.l10n.tasksUsingThisProjectWillAppear,
+                        icon: DaylineIcons.folder,
                         padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
                       ),
                   ],
@@ -277,9 +277,9 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
     return (task) {
       final assignee = task.metadata.assigneeId;
       final owner = assignee == null || assignee.isEmpty
-          ? 'Belum ditugaskan'
+          ? context.l10n.unassigned
           : _memberName(workspace, assignee);
-      return '$owner · ${formatShortDateId(
+      return '$owner · ${formatShortDate(context.l10n, 
         (task.effectiveDeadline ??
                 task.effectivePlanned ??
                 task.task.dateTime)

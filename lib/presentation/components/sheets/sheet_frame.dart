@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/button/button.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/components/sheet/bottom_sheet_header.dart';
 import 'package:task_management/presentation/components/text_field/text_field.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
@@ -451,7 +451,7 @@ class DaylineInfoCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 18, color: DaylineColors.muted),
+            DaylineIcon(icon, size: 18, color: DaylineColors.muted),
             const SizedBox(width: 8),
           ],
           Expanded(
@@ -551,5 +551,5 @@ class DaylineChevron extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      Icon(LucideIcons.chevronRight, size: 18, color: color);
+      DaylineIcon(DaylineIcons.chevronRight, size: 18, color: color);
 }

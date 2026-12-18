@@ -67,8 +67,7 @@ extension _CollaborationMembersSection on _CollaborationPageState {
         ),
         const SizedBox(height: 4),
         Text(
-          '${role?.label ?? 'Tanpa role'} · ${workspace.members.length} anggota · '
-          '$openTasks task aktif · ${data.projects.length} project bersama',
+          context.l10n.membersActiveTasksSharedProjects((role?.localizedLabel(context.l10n) ?? context.l10n.noRole).toString(), context.l10n.formatNumber(workspace.members.length), (openTasks).toString(), context.l10n.formatNumber(data.projects.length)),
           style: DaylineTypography.body.copyWith(color: DaylineColors.muted),
         ),
       ],
@@ -88,24 +87,24 @@ extension _CollaborationMembersSection on _CollaborationPageState {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         CoreSection(
-          title: 'Anggota aktif',
+          title: context.l10n.activeMembers,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (canManage) ...[
                 DaylineButton(
-                  label: 'Undang anggota',
-                  icon: LucideIcons.userPlus,
+                  label: context.l10n.inviteMembers,
+                  icon: DaylineIcons.userPlus,
                   expand: true,
                   onPressed: () => _createInvite(context, workspace, uid),
                 ),
                 const SizedBox(height: 12),
               ],
               if (members.isEmpty)
-                const DaylineEmptyState(
-                  title: 'Belum ada anggota',
-                  description: 'Undang anggota untuk mulai berkolaborasi.',
-                  icon: LucideIcons.users,
+                DaylineEmptyState(
+                  title: context.l10n.noMembersYet,
+                  description: context.l10n.inviteMembersToStartCollaborating,
+                  icon: DaylineIcons.users,
                   padding: EdgeInsets.symmetric(vertical: 16),
                 )
               else
@@ -135,8 +134,8 @@ extension _CollaborationMembersSection on _CollaborationPageState {
               if (role != null) ...[
                 const SizedBox(height: 12),
                 DaylineButton(
-                  label: 'Keluar dengan serah terima',
-                  icon: LucideIcons.logOut,
+                  label: context.l10n.leaveWithHandover,
+                  icon: DaylineIcons.logOut,
                   variant: DaylineButtonVariant.outline,
                   expand: true,
                   onPressed: () =>
@@ -156,9 +155,9 @@ extension _CollaborationMembersSection on _CollaborationPageState {
   }
 
   String _memberSubtitle(Workspace workspace, WorkspaceMember member, String uid) {
-    final parts = <String>[member.role.label];
+    final parts = <String>[member.role.localizedLabel(context.l10n)];
     if (member.uid == uid) {
-      parts.add('Kamu');
+      parts.add(context.l10n.you);
     } else if (member.email != null && member.email!.isNotEmpty) {
       parts.add(member.email!);
     } else {
@@ -182,15 +181,15 @@ extension _CollaborationMembersSection on _CollaborationPageState {
           DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                icon: LucideIcons.settings,
-                title: 'Ubah role',
-                subtitle: 'Role saat ini ${member.role.label}',
+                icon: DaylineIcons.settings,
+                title: context.l10n.changeRole,
+                subtitle: context.l10n.currentRole((member.role.localizedLabel(context.l10n)).toString()),
                 onTap: () => Navigator.of(sheetContext).pop('role'),
               ),
               DaylineGroupedRow(
-                icon: LucideIcons.logOut,
-                title: 'Keluarkan dari workspace',
-                subtitle: 'Task dan project dialihkan ke anggota lain',
+                icon: DaylineIcons.logOut,
+                title: context.l10n.removeFromWorkspace,
+                subtitle: context.l10n.tasksAndProjectsHandedOverTo,
                 onTap: () => Navigator.of(sheetContext).pop('remove'),
               ),
             ],
@@ -227,7 +226,7 @@ extension _CollaborationMembersSection on _CollaborationPageState {
     );
     if (picked == null || picked == member.role || !context.mounted) return;
     await _changeRole(context, workspace, actorId, member, picked);
-    if (context.mounted) _snack(context, 'Role diperbarui');
+    if (context.mounted) _snack(context, context.l10n.roleUpdated);
   }
 
   Future<void> _changeRole(
@@ -254,13 +253,13 @@ extension _CollaborationMembersSection on _CollaborationPageState {
   }
 
   String _inviteScopeName(InviteScope scope) => switch (scope) {
-        InviteScope.workspace => 'Workspace',
-        InviteScope.project => 'Project',
-        InviteScope.task => 'Task',
+        InviteScope.workspace => context.l10n.workspace,
+        InviteScope.project => context.l10n.project,
+        InviteScope.task => context.l10n.task,
       };
 
   String _shortMoment(DateTime value) {
     final local = value.toLocal();
-    return '${formatShortDateId(local)} · ${formatTimeId(local)}';
+    return '${formatShortDate(context.l10n, local)} · ${formatTime(context.l10n, local)}';
   }
 }

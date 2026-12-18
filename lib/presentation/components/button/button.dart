@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
@@ -77,7 +78,7 @@ class DaylineButton extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                   ] else if (icon != null) ...[
-                    Icon(icon, size: 18, color: foreground),
+                    DaylineIcon(icon, size: 18, color: foreground),
                     const SizedBox(width: 8),
                   ],
                   Text(

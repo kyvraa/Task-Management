@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// Pink Dayline floating add button with a 56 dp size.
 class DaylineFab extends StatelessWidget {
@@ -9,7 +10,7 @@ class DaylineFab extends StatelessWidget {
     super.key,
     required this.onPressed,
     this.tooltip,
-    this.icon = LucideIcons.plus,
+    this.icon = DaylineIcons.plus,
     this.semanticLabel,
   });
 
@@ -33,7 +34,7 @@ class DaylineFab extends StatelessWidget {
         child: InkWell(
           onTap: onPressed,
           child: Center(
-            child: Icon(icon, size: 26, color: DaylineColors.surface),
+            child: DaylineIcon(icon, size: 26, color: DaylineColors.surface),
           ),
         ),
       ),
@@ -42,7 +43,7 @@ class DaylineFab extends StatelessWidget {
     final labelled = Semantics(
       button: true,
       enabled: onPressed != null,
-      label: semanticLabel ?? tooltip ?? 'Tambah',
+      label: semanticLabel ?? tooltip ?? context.l10n.add,
       child: fab,
     );
 

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/add/add.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
@@ -14,6 +13,7 @@ import 'package:task_management/domain/entities/task/task_views.dart';
 import 'package:task_management/presentation/components/sheets/task_sheet_actions.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/l10n/l10n_extension.dart';
 
 /// The Inbox tab: unscheduled, active tasks that have not been planned yet.
 class InboxPage extends StatelessWidget {
@@ -28,8 +28,8 @@ class InboxPage extends StatelessWidget {
         bottom: false,
         child: Column(
           children: [
-            const CoreRootHeader(
-              title: 'Inbox',
+            CoreRootHeader(
+              title: context.l10n.inbox,
               actions: [
                 CoreSearchButton(),
                 CoreMenuButton(),
@@ -51,12 +51,12 @@ class InboxPage extends StatelessWidget {
                   final inbox = inboxTasks(state.task!);
                   if (inbox.isEmpty) {
                     return CoreEmptyState(
-                      title: 'Inbox kosong',
+                      title: context.l10n.inboxIsEmpty,
                       description:
-                          'Task tanpa rencana dan tenggat akan muncul di sini. Cukup tulis judulnya, atur tanggalnya nanti.',
+                          context.l10n.tasksWithoutPlanOrDeadlineAppear,
                       action: DaylineButton(
-                        label: 'Tambah task',
-                        icon: LucideIcons.plus,
+                        label: context.l10n.addTask,
+                        icon: DaylineIcons.plus,
                         expand: true,
                         onPressed: () => showAddTaskSheet(
                           context,
@@ -73,7 +73,7 @@ class InboxPage extends StatelessWidget {
                     children: [
                       const CoreSyncBanner(),
                       CoreSection(
-                        title: 'Belum dijadwalkan',
+                        title: context.l10n.notScheduled,
                         child: CoreTaskRows(tasks: inbox, now: now),
                       ),
                     ],
@@ -101,8 +101,8 @@ class UpcomingPage extends StatelessWidget {
         bottom: false,
         child: Column(
           children: [
-            const CoreRootHeader(
-              title: 'Mendatang',
+            CoreRootHeader(
+              title: context.l10n.upcoming,
               actions: [
                 CoreSearchButton(),
                 CoreMenuButton(),
@@ -123,10 +123,10 @@ class UpcomingPage extends StatelessWidget {
                   }
                   final groups = groupedUpcomingTasks(state.task!, now);
                   if (groups.isEmpty) {
-                    return const CoreEmptyState(
-                      title: 'Belum ada task mendatang',
+                    return CoreEmptyState(
+                      title: context.l10n.noUpcomingTasksYet,
                       description:
-                          'Task yang dijadwalkan setelah hari ini akan muncul di sini.',
+                          context.l10n.tasksScheduledAfterTodayWillAppear,
                     );
                   }
                   final days = groups.keys.toList()..sort();
@@ -156,10 +156,10 @@ class UpcomingPage extends StatelessWidget {
 
   String _dayTitle(DateTime day, DateTime today) {
     final tomorrow = DateTime(today.year, today.month, today.day + 1);
-    if (day == tomorrow) return 'Besok · ${formatDayDateId(day)}';
+    if (day == tomorrow) return context.l10n.tomorrow2((formatDayDate(context.l10n, day)).toString());
     final diff = day.difference(today).inDays;
-    if (diff >= 7) return 'Minggu depan · ${formatShortDateId(day)}';
-    return formatDayDateId(day);
+    if (diff >= 7) return context.l10n.nextWeek((formatShortDate(context.l10n, day)).toString());
+    return formatDayDate(context.l10n, day);
   }
 }
 
@@ -172,8 +172,8 @@ class ActivityPage extends StatelessWidget {
     final now = DateTime.now();
     return Scaffold(
       backgroundColor: DaylineColors.canvas,
-      appBar: const CoreAppBar(
-        title: 'Aktivitas',
+      appBar: CoreAppBar(
+        title: context.l10n.activity,
         actions: [CoreSearchButton()],
       ),
       body: BlocBuilder<TaskBloc, TaskState>(
@@ -188,10 +188,10 @@ class ActivityPage extends StatelessWidget {
           }
           final activity = recentActivity(state.task!, limit: 50);
           if (activity.isEmpty) {
-            return const CoreEmptyState(
-              title: 'Belum ada aktivitas',
-              description: 'Perubahan status task akan muncul di sini.',
-              icon: LucideIcons.clock,
+            return CoreEmptyState(
+              title: context.l10n.noActivityYet,
+              description: context.l10n.taskStatusChangesWillAppearHere,
+              icon: DaylineIcons.clock,
             );
           }
           final groups = <DateTime, List<TaskActivity>>{};
@@ -206,11 +206,11 @@ class ActivityPage extends StatelessWidget {
               const CoreSyncBanner(),
               for (final day in days)
                 CoreSection(
-                  title: relativeDayLabel(day, now),
+                  title: relativeDayLabel(context.l10n, day, now),
                   child: _Timeline(items: groups[day]!, now: now),
                 ),
               Text(
-                'Riwayat hanya bisa ditambah. Aktivitas project privat hanya terlihat oleh anggota yang punya akses.',
+                context.l10n.historyIsAppendOnlyPrivateProject,
                 style: DaylineTypography.meta.copyWith(
                   color: DaylineColors.muted,
                 ),
@@ -266,18 +266,18 @@ class _TimelineRow extends StatelessWidget {
     };
     final actor = item.entry.actor;
     final who = actor == null || actor.trim().isEmpty
-        ? 'Kamu'
-        : capitalizeId(actor.trim());
+        ? context.l10n.you
+        : capitalize(actor.trim());
     final sentence = switch (status) {
-      TaskStatus.done => '$who menyelesaikan ${item.title}',
-      TaskStatus.inProgress => '$who memulai ${item.title}',
-      TaskStatus.blocked => '$who menandai ${item.title} tertahan',
-      TaskStatus.cancelled => '$who membatalkan ${item.title}',
-      TaskStatus.toDo => '$who membuka kembali ${item.title}',
+      TaskStatus.done => context.l10n.completed((who).toString(), (item.title).toString()),
+      TaskStatus.inProgress => context.l10n.started((who).toString(), (item.title).toString()),
+      TaskStatus.blocked => context.l10n.markedBlocked((who).toString(), (item.title).toString()),
+      TaskStatus.cancelled => context.l10n.cancelled2((who).toString(), (item.title).toString()),
+      TaskStatus.toDo => context.l10n.reopened((who).toString(), (item.title).toString()),
     };
     final note = item.entry.note;
-    final meta = '${formatTimeId(item.entry.at)} · '
-        '${note != null && note.trim().isNotEmpty ? note.trim() : relativeDayLabel(item.entry.at, now)}';
+    final meta = '${formatTime(context.l10n, item.entry.at)} · '
+        '${note != null && note.trim().isNotEmpty ? note.trim() : relativeDayLabel(context.l10n, item.entry.at, now)}';
 
     final content = Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
