@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/common/components/components.dart';
@@ -71,8 +73,38 @@ class SettingsHelpPage extends StatelessWidget {
     );
   }
 
-  void _showSupport(BuildContext context, String message) {
-    DaylineSnackbar.show(context, message: message, showIcon: false);
+  Future<void> _showSupport(BuildContext context, String title) async {
+    final report = 'Dayline 1.0.0\nPlatform: ${defaultTargetPlatform.name}\n'
+        'Topik: $title\nJelaskan masalah dan langkah reproduksinya di sini.';
+    await showDaylineDialog<void>(
+      context,
+      builder: (dialogContext) => DaylineDialogContent(
+        title: title,
+        description:
+            'Salin ringkasan ini lalu kirim ke dukungan beserta tangkapan layar. Balasan 1–2 hari kerja.',
+        actions: [
+          DaylinePrimaryButton(
+            label: 'Salin ringkasan',
+            onPressed: () async {
+              await Clipboard.setData(ClipboardData(text: report));
+              if (dialogContext.mounted) {
+                Navigator.of(dialogContext).pop();
+              }
+              if (context.mounted) {
+                DaylineSnackbar.show(
+                  context,
+                  message: 'Ringkasan disalin',
+                );
+              }
+            },
+          ),
+          DaylineOutlineButton(
+            label: 'Tutup',
+            onPressed: () => Navigator.of(dialogContext).pop(),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -122,19 +154,13 @@ class SettingsHelpPage extends StatelessWidget {
                 icon: LucideIcons.mail,
                 title: 'Hubungi dukungan',
                 subtitle: 'Balasan 1–2 hari kerja',
-                onTap: () => _showSupport(
-                  context,
-                  'Dukungan belum tersedia di versi ini',
-                ),
+                onTap: () => _showSupport(context, 'Hubungi dukungan'),
               ),
               DaylineGroupedRow(
                 icon: LucideIcons.alertCircle,
                 title: 'Laporkan masalah',
                 subtitle: 'Sertakan tangkapan layar',
-                onTap: () => _showSupport(
-                  context,
-                  'Pelaporan masalah belum tersedia di versi ini',
-                ),
+                onTap: () => _showSupport(context, 'Laporkan masalah'),
               ),
             ],
           ),

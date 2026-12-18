@@ -57,6 +57,15 @@ abstract interface class AccountSessionView {
 
   /// Moves a personal task into a workspace.
   Future<void> move(String id, String team);
+
+  /// Display name shown in profile, or the account label when unset.
+  String get displayName;
+
+  /// Updates the display name (account profile, or device-local for guest).
+  Future<void> updateDisplayName(String name);
+
+  /// Deletes device-only guest data (tasks and activity), keeping settings.
+  Future<void> clearLocalGuestData();
 }
 
 /// Session lifecycle operations used by bootstrap and presentation.

@@ -71,19 +71,66 @@ class SettingsProfilePage extends StatelessWidget {
     }
   }
 
-  void _unavailable(BuildContext context) {
-    DaylineSnackbar.show(
-      context,
-      message: 'Edit profil belum tersedia di versi ini',
-      showIcon: false,
+  Future<void> _editName(
+    BuildContext context,
+    AccountSessionView session,
+  ) async {
+    final controller = TextEditingController(text: session.displayName);
+    final name = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Nama tampilan'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          textInputAction: TextInputAction.done,
+          decoration: const InputDecoration(labelText: 'Nama'),
+          onSubmitted: (value) => Navigator.of(dialogContext).pop(value),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () =>
+                Navigator.of(dialogContext).pop(controller.text),
+            child: const Text('Simpan'),
+          ),
+        ],
+      ),
     );
+    controller.dispose();
+    if (name == null || !context.mounted) return;
+    if (name.trim().isEmpty) {
+      DaylineSnackbar.show(
+        context,
+        message: 'Nama tidak boleh kosong',
+        showIcon: false,
+      );
+      return;
+    }
+    try {
+      await session.updateDisplayName(name);
+      if (context.mounted) {
+        DaylineSnackbar.show(context, message: 'Nama disimpan');
+      }
+    } catch (_) {
+      if (context.mounted) {
+        DaylineSnackbar.show(
+          context,
+          message: 'Tidak bisa menyimpan nama. Coba lagi.',
+          showIcon: false,
+        );
+      }
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final session = AccountSessionScope.instance.current!;
     final guest = session.space.uid == null;
-    final initials = _initials(session.label);
+    final initials = _initials(session.displayName);
     final email = _emailLabel(session, guest);
     return SettingsPageScaffold(
       title: 'Profil',
@@ -94,25 +141,25 @@ class SettingsProfilePage extends StatelessWidget {
           child: DaylineGroupedCard(
             children: [
               DaylineGroupedRow(
-                leading: DaylineAvatar(name: session.label, size: 36),
+                leading: DaylineAvatar(name: session.displayName, size: 36),
                 title: 'Nama',
-                subtitle: session.label,
-                onTap: () => _unavailable(context),
+                subtitle: session.displayName,
+                onTap: () => _editName(context, session),
               ),
               DaylineGroupedRow(
                 icon: LucideIcons.mail,
                 title: 'Email',
                 subtitle: email,
-                onTap: () => _unavailable(context),
+                showChevron: false,
               ),
               DaylineGroupedRow(
                 leading: DaylineAvatar(
-                  name: session.label,
+                  name: session.displayName,
                   size: 36,
                 ),
                 title: 'Foto profil',
                 subtitle: 'Inisial $initials',
-                onTap: () => _unavailable(context),
+                showChevron: false,
               ),
             ],
           ),

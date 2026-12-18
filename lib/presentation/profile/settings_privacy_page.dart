@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/common/components/components.dart';
 import 'package:task_management/common/style/colors/colors.dart';
 import 'package:task_management/common/style/font/font.dart';
 import 'package:task_management/domain/account_session.dart';
+import 'package:task_management/presentation/profile/export_tasks.dart';
+import 'package:task_management/presentation/task/bloc/export.dart';
 import 'package:task_management/presentation/profile/settings_scaffold.dart';
 import 'package:task_management/presentation/sheets/account_overlays.dart';
 import 'package:task_management/presentation/sheets/sheet_frame.dart';
@@ -17,10 +21,20 @@ class SettingsPrivacyPage extends StatelessWidget {
   Future<void> _exportData(BuildContext context) async {
     final format = await showExportDataSheet(context);
     if (format == null || !context.mounted) return;
+    await _copyExport(context, format);
+  }
+
+  Future<void> _copyExport(BuildContext context, String format) async {
+    final state = context.read<TaskBloc>().state;
+    final tasks = state.task ?? const [];
+    final text =
+        format == 'csv' ? buildTasksCsv(tasks) : buildTasksJson(tasks);
+    await Clipboard.setData(ClipboardData(text: text));
+    if (!context.mounted) return;
     DaylineSnackbar.show(
       context,
-      message: 'Ekspor ${format.toUpperCase()} belum tersedia di versi ini',
-      showIcon: false,
+      message:
+          'Ekspor ${format.toUpperCase()} ${tasks.length} task disalin ke clipboard',
     );
   }
 
@@ -49,11 +63,21 @@ class SettingsPrivacyPage extends StatelessWidget {
       ),
     );
     if (confirmed != true || !context.mounted) return;
-    DaylineSnackbar.show(
-      context,
-      message: 'Penghapusan data lokal belum tersedia di versi ini',
-      showIcon: false,
-    );
+    try {
+      final session = AccountSessionScope.instance.current!;
+      await session.clearLocalGuestData();
+      if (!context.mounted) return;
+      context.read<TaskBloc>().add(GetTasksEvents());
+      DaylineSnackbar.show(context, message: 'Data lokal guest dihapus');
+    } catch (_) {
+      if (context.mounted) {
+        DaylineSnackbar.show(
+          context,
+          message: 'Tidak bisa menghapus data lokal. Coba lagi.',
+          showIcon: false,
+        );
+      }
+    }
   }
 
   @override

@@ -81,6 +81,41 @@ class AccountSession implements AccountSessionView {
       });
 
   @override
+  String get displayName {
+    final user = _auth.currentUser;
+    final name = user?.displayName?.trim();
+    if (name != null && name.isNotEmpty) return name;
+    try {
+      final local = DeviceStore.read('profile')['displayName'];
+      if (local is String && local.trim().isNotEmpty) return local.trim();
+    } catch (_) {}
+    return label;
+  }
+
+  @override
+  Future<void> updateDisplayName(String name) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) throw ArgumentError('Nama tidak boleh kosong');
+    final user = _auth.currentUser;
+    if (user != null) {
+      await user.updateDisplayName(trimmed);
+    }
+    await DeviceStore.edit('profile', (rows) {
+      rows
+        ..clear()
+        ..['displayName'] = trimmed;
+    });
+    // Refresh the active session so labels rebuild.
+    if (active.value == this) select(space.workspace);
+  }
+
+  @override
+  Future<void> clearLocalGuestData() async {
+    await DeviceStore.edit('tasks', (rows) => rows.clear());
+    await DeviceStore.edit('activity', (rows) => rows.clear());
+  }
+
+  @override
   Stream<String> get statusChanges => _statusEvents.stream;
 
   /// Updates the synchronization label and notifies listeners.

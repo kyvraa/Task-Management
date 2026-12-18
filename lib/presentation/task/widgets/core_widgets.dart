@@ -843,6 +843,12 @@ class _MenuEntry {
 
 const List<_MenuEntry> _coreMenuEntries = [
   _MenuEntry(
+    icon: LucideIcons.grid,
+    title: 'Semua tampilan',
+    subtitle: 'Inbox, hari ini, mendatang, dan aktivitas',
+    route: '/views',
+  ),
+  _MenuEntry(
     icon: LucideIcons.trendingUp,
     title: 'Insights',
     subtitle: 'Ringkasan penyelesaian dan rentetan',

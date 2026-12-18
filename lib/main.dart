@@ -28,6 +28,7 @@ import 'package:task_management/observer.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
 import 'package:task_management/presentation/config/route.dart';
 import 'package:task_management/presentation/reminders/reminder_preferences_scope.dart';
+import 'package:task_management/presentation/profile/settings_preferences.dart';
 
 /// Initializes Firebase and dependencies before mounting the app.
 void main(List<String> args) async {
@@ -80,10 +81,22 @@ class _MyAppState extends State<MyApp> {
     _preferenceChanges = _preferences.changes.listen(
       (_) => _onPreferencesChanged(),
     );
+    DaylineSettingsPreferences.instance.taskReminders
+        .addListener(_onTaskRemindersChanged);
     if (mobileMessaging)
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _initializeMessaging();
       });
+  }
+
+  void _onTaskRemindersChanged() {
+    if (!mobileMessaging) return;
+    if (!DaylineSettingsPreferences.instance.taskReminders.value) {
+      _reminders.plugin.cancelAll().catchError((Object _) {});
+      _scheduled.clear();
+    } else {
+      _applyReminders(_latestTasks).catchError((Object _) {});
+    }
   }
 
   void _onPreferencesChanged() {
@@ -94,6 +107,11 @@ class _MyAppState extends State<MyApp> {
 
   Future<void> _applyReminders(List<TaskEntities> tasks) async {
     _latestTasks = tasks;
+    if (!DaylineSettingsPreferences.instance.taskReminders.value) {
+      await _reminders.plugin.cancelAll();
+      _scheduled.clear();
+      return;
+    }
     final plan = reminderPlan(
       tasks,
       DateTime.now(),
@@ -143,6 +161,8 @@ class _MyAppState extends State<MyApp> {
   /// Cancels messaging subscriptions.
   @override
   void dispose() {
+    DaylineSettingsPreferences.instance.taskReminders
+        .removeListener(_onTaskRemindersChanged);
     _preferenceChanges?.cancel();
     _tasks?.cancel();
     if (mobileMessaging)
@@ -182,7 +202,20 @@ class _MyAppState extends State<MyApp> {
         theme: themeData(),
         debugShowCheckedModeBanner: false,
         routerConfig: _router,
-        builder: (context, child) => ReminderPreferencesScope(
+        builder: (context, child) => ListenableBuilder(
+          listenable: Listenable.merge([
+            DaylineSettingsPreferences.instance.textSizeIndex,
+            DaylineSettingsPreferences.instance.reduceMotion,
+          ]),
+          builder: (context, _) {
+            final settings = DaylineSettingsPreferences.instance;
+            final media = MediaQuery.of(context);
+            return MediaQuery(
+              data: media.copyWith(
+                textScaler: TextScaler.linear(settings.textScale),
+                disableAnimations: settings.reduceMotion.value,
+              ),
+              child: ReminderPreferencesScope(
           repository: _preferences,
           child: BlocListener<TaskBloc, TaskState>(
             listenWhen: (_, state) => state is TaskFailed,
@@ -200,8 +233,10 @@ class _MyAppState extends State<MyApp> {
                 ),
               );
             },
-            child: child!,
-          ),
+                child: child!,
+              ),
+            );
+          },
         ),
         title: 'Task Management',
       ),

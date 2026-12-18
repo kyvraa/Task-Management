@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_management/common/components/banner/banner.dart';
 import 'package:task_management/common/components/button/button.dart';
-import 'package:task_management/common/components/snackbar/snackbar.dart';
 import 'package:task_management/common/style/colors/colors.dart';
 import 'package:task_management/common/style/font/font.dart';
 import 'package:task_management/domain/account_session.dart';
@@ -78,13 +77,6 @@ class _LoginPageState extends State<LoginPage> {
     }
   }
 
-  void _google() {
-    DaylineSnackbar.show(
-      context,
-      message: 'Masuk dengan Google belum tersedia di build ini.',
-      showIcon: false,
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -172,9 +164,17 @@ class _LoginPageState extends State<LoginPage> {
           const SizedBox(height: 16),
           const AuthDivider(),
           const SizedBox(height: 16),
-          GoogleButton(
+          const GoogleButton(
             label: 'Masuk dengan Google',
-            onPressed: _google,
+            onPressed: null,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Masuk dengan Google menunggu konfigurasi OAuth.',
+            textAlign: TextAlign.center,
+            style: DaylineTypography.meta.copyWith(
+              color: DaylineColors.muted,
+            ),
           ),
         ],
       ),
