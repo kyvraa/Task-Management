@@ -1,7 +1,7 @@
 import 'package:task_management/domain/entities/task_entities.dart';
-import 'package:task_management/domain/task/recurrence.dart';
 import 'package:task_management/domain/task/task_checklist.dart';
 import 'package:task_management/domain/task/task_lifecycle.dart';
+import 'package:task_management/domain/task/task_recurrence.dart';
 
 /// Returns the task with the requested completion status.
 ///
@@ -31,6 +31,7 @@ TaskEntities setCompletion(
     cancelReason: null,
     completedAt: completed ? moment : current.metadata.completedAt,
     completedBy: completed ? actor : current.metadata.completedBy,
+    snoozedUntil: null,
     history: [...current.metadata.history, entry],
   );
   return current.copyWith(
@@ -41,21 +42,15 @@ TaskEntities setCompletion(
 }
 
 /// Builds the next occurrence only when a recurring task becomes complete.
-/// The transaction checks whether this occurrence has already been stored.
-TaskEntities? successorFor(TaskEntities before, TaskEntities after) {
-  if (before.id != after.id) throw ArgumentError('Task identity changed');
-  final data = after.task;
-  final rule = data.recurrence;
-  if (before.complete || !after.complete || rule == null) return null;
-  final anchor = data.monthlyDay ?? data.dateTime.day;
-  return TaskEntities(
-    priority: after.priority,
-    quadrant: after.quadrant,
-    task: TaskData(
-      title: data.title,
-      recurrence: rule,
-      monthlyDay: anchor,
-      dateTime: nextOccurrence(data.dateTime, rule, monthlyDay: anchor),
-    ),
-  );
-}
+///
+/// Delegates to the recurrence engine, which applies schedule-following or
+/// after-completion timing, end dates and occurrence counts. Reopening never
+/// creates a successor. The data layer stores the result under a deterministic
+/// occurrence identity so two devices completing the same occurrence converge
+/// on one successor instead of duplicating it.
+TaskEntities? successorFor(
+  TaskEntities before,
+  TaskEntities after, {
+  DateTime? at,
+}) =>
+    buildSuccessor(before, after, at: at);

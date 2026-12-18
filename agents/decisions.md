@@ -21,6 +21,29 @@
 - **Evidence:** `lib/domain/task/task_metadata.dart`, `lib/domain/task/task_actions.dart`,
   `lib/domain/task/task_views.dart`, `test/domain/task_batch2_test.dart`.
 
+### 2026-12-16 — Recurrence, reminders and conflict model for TASK-027 Batch 3
+
+- **Status:** accepted
+- **Context:** Recurrence needed schedule-following versus after-completion timing,
+  stable occurrence identity, end date/count, skip and scoped series edits. Reminders
+  needed deadline/planned/explicit sources, snooze, quiet hours, daily summary and
+  local/fixed timezone handling. Offline writes needed pending visibility and a
+  conflict explanation without silent overwrites.
+- **Decision:** Keep recurrence frequency in the legacy `TaskData` fields and add
+  scheduling/reminder/revision options to `TaskMetadata`. Derive recurrence decisions
+  in `lib/domain/task/task_recurrence.dart` and store successors under the
+  deterministic ID `recurring_<seriesId>_<occurrence>`. Treat skip as an in-place
+  advance with a history note, not completion. Store reminder preferences device-locally
+  behind a domain contract. Compare revisions on normal updates and raise `TaskConflict`;
+  keep board moves merge-style against the latest snapshot.
+- **Consequences:** Existing documents remain readable. Two devices completing the same
+  occurrence converge on one successor. A stale edit is rejected with an explanation
+  instead of overwriting newer work. Hand-written `TaskMetadata` fields and generated
+  files still require `build_runner`, and Flutter/Firestore behavior is unverified here.
+- **Evidence:** `lib/domain/task/task_recurrence.dart`, `lib/domain/services/reminder_service.dart`,
+  `lib/domain/task/task_sync.dart`, `lib/data/datasource/services.dart`,
+  `test/domain/task_batch3_test.dart`.
+
 No other architecture decisions are recorded in the repository context available for this setup task.
 
 ## Decision record template

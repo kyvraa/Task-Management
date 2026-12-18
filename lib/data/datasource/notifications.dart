@@ -1,4 +1,5 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:injectable/injectable.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
@@ -6,6 +7,7 @@ import 'package:task_management/data/datasource/push_payload.dart';
 import 'package:task_management/domain/services/reminder_service.dart';
 
 /// Manages scheduled reminders and local message notifications.
+@singleton
 class LocalReminderService implements ReminderService {
   final plugin = FlutterLocalNotificationsPlugin();
   static const details = NotificationDetails(

@@ -2,13 +2,15 @@
 
 Flutter task app using Firestore and BLoC. The task_management package lives at the repository root.
 CRUD handlers and real-time observation exist; offline/device behavior needs
-validation. Reminders are unavailable; messaging is not initialized at startup.
+validation. Recurring tasks, reminder sources/snooze, Focus View and offline
+conflict explanations are implemented; mobile notification delivery still needs
+device validation. Messaging is not initialized at startup.
 
 ## Setup and run
 
 Clone this repository and enter Task-Management. Install Flutter and
 your target host tools. CI selects Flutter 3.19.6 as an unverified baseline.
-The manifest requires Dart >=3.1.0 <4.0.0. Retain the committed lockfile.
+The manifest requires Dart >=3.4.0 <4.0.0. Retain the committed lockfile.
 
 Run flutter pub get. Configure your own Firebase project with Firestore enabled.
 Using the FlutterFire CLI, run flutterfire configure from the repository root for your targets.

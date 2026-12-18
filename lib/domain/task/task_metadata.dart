@@ -1,4 +1,6 @@
 import 'package:equatable/equatable.dart';
+import 'package:task_management/domain/task/recurrence.dart';
+import 'package:task_management/domain/task/reminder_types.dart';
 import 'package:task_management/domain/task/task_checklist.dart';
 import 'package:task_management/domain/task/task_lifecycle.dart';
 
@@ -70,6 +72,38 @@ class TaskMetadata extends Equatable {
   /// The template this task was created from, when applicable.
   final String? templateId;
 
+  /// How the next recurrence is scheduled.
+  final RecurrenceTiming recurrenceTiming;
+
+  /// The last date on which a new occurrence may be created.
+  final DateTime? recurrenceEndsOn;
+
+  /// The total number of occurrences in the series, including the first.
+  final int? recurrenceCount;
+
+  /// The stable identity shared by every occurrence of one series.
+  final String? seriesId;
+
+  /// The one-based position of this occurrence inside its series.
+  final int occurrenceNumber;
+
+  /// The instant of an explicit reminder, used when [reminderSource] is
+  /// [ReminderSource.explicit].
+  final DateTime? reminderAt;
+
+  /// Which task date the reminder follows.
+  final ReminderSource reminderSource;
+
+  /// A snooze instant that overrides the next reminder without changing the
+  /// task deadline.
+  final DateTime? snoozedUntil;
+
+  /// The last persisted revision, used to detect concurrent edits.
+  final int revision;
+
+  /// The account or space that wrote the last revision.
+  final String? updatedBy;
+
   const TaskMetadata({
     this.plannedAt,
     this.plannedDateOnly = false,
@@ -89,6 +123,16 @@ class TaskMetadata extends Equatable {
     this.archived = false,
     this.trashed = false,
     this.templateId,
+    this.recurrenceTiming = RecurrenceTiming.scheduleFollowing,
+    this.recurrenceEndsOn,
+    this.recurrenceCount,
+    this.seriesId,
+    this.occurrenceNumber = 1,
+    this.reminderAt,
+    this.reminderSource = ReminderSource.deadline,
+    this.snoozedUntil,
+    this.revision = 0,
+    this.updatedBy,
   });
 
   static const Object _unset = Object();
@@ -116,6 +160,16 @@ class TaskMetadata extends Equatable {
     bool? archived,
     bool? trashed,
     Object? templateId = _unset,
+    RecurrenceTiming? recurrenceTiming,
+    Object? recurrenceEndsOn = _unset,
+    Object? recurrenceCount = _unset,
+    Object? seriesId = _unset,
+    int? occurrenceNumber,
+    Object? reminderAt = _unset,
+    ReminderSource? reminderSource,
+    Object? snoozedUntil = _unset,
+    int? revision,
+    Object? updatedBy = _unset,
   }) =>
       TaskMetadata(
         plannedAt:
@@ -149,6 +203,25 @@ class TaskMetadata extends Equatable {
         templateId: identical(templateId, _unset)
             ? this.templateId
             : templateId as String?,
+        recurrenceTiming: recurrenceTiming ?? this.recurrenceTiming,
+        recurrenceEndsOn: identical(recurrenceEndsOn, _unset)
+            ? this.recurrenceEndsOn
+            : recurrenceEndsOn as DateTime?,
+        recurrenceCount: identical(recurrenceCount, _unset)
+            ? this.recurrenceCount
+            : recurrenceCount as int?,
+        seriesId:
+            identical(seriesId, _unset) ? this.seriesId : seriesId as String?,
+        occurrenceNumber: occurrenceNumber ?? this.occurrenceNumber,
+        reminderAt:
+            identical(reminderAt, _unset) ? this.reminderAt : reminderAt as DateTime?,
+        reminderSource: reminderSource ?? this.reminderSource,
+        snoozedUntil: identical(snoozedUntil, _unset)
+            ? this.snoozedUntil
+            : snoozedUntil as DateTime?,
+        revision: revision ?? this.revision,
+        updatedBy:
+            identical(updatedBy, _unset) ? this.updatedBy : updatedBy as String?,
       );
 
   /// Whether the task carries any explicit scheduling choice.
@@ -167,6 +240,15 @@ class TaskMetadata extends Equatable {
     final rawChecklist = json['checklist'];
     final rawHistory = json['history'];
     final rawTags = json['tagIds'];
+    var timing = RecurrenceTiming.scheduleFollowing;
+    for (final value in RecurrenceTiming.values) {
+      if (value.name == json['recurrenceTiming']) timing = value;
+    }
+    var reminderSource = ReminderSource.deadline;
+    for (final value in ReminderSource.values) {
+      if (value.name == json['reminderSource']) reminderSource = value;
+    }
+    final rawOccurrence = json['occurrenceNumber'];
     return TaskMetadata(
       plannedAt: decodeTaskInstant(json['plannedAt']),
       plannedDateOnly: json['plannedDateOnly'] == true,
@@ -200,6 +282,19 @@ class TaskMetadata extends Equatable {
       archived: json['archived'] == true,
       trashed: json['trashed'] == true,
       templateId: json['templateId'] as String?,
+      recurrenceTiming: timing,
+      recurrenceEndsOn: decodeTaskInstant(json['recurrenceEndsOn']),
+      recurrenceCount:
+          json['recurrenceCount'] is num ? (json['recurrenceCount'] as num).toInt() : null,
+      seriesId: json['seriesId'] as String?,
+      occurrenceNumber: rawOccurrence is num && rawOccurrence.toInt() > 0
+          ? rawOccurrence.toInt()
+          : 1,
+      reminderAt: decodeTaskInstant(json['reminderAt']),
+      reminderSource: reminderSource,
+      snoozedUntil: decodeTaskInstant(json['snoozedUntil']),
+      revision: json['revision'] is num ? (json['revision'] as num).toInt() : 0,
+      updatedBy: json['updatedBy'] as String?,
     );
   }
 
@@ -223,6 +318,16 @@ class TaskMetadata extends Equatable {
         'archived': archived,
         'trashed': trashed,
         'templateId': templateId,
+        'recurrenceTiming': recurrenceTiming.name,
+        'recurrenceEndsOn': recurrenceEndsOn?.toIso8601String(),
+        'recurrenceCount': recurrenceCount,
+        'seriesId': seriesId,
+        'occurrenceNumber': occurrenceNumber,
+        'reminderAt': reminderAt?.toIso8601String(),
+        'reminderSource': reminderSource.name,
+        'snoozedUntil': snoozedUntil?.toIso8601String(),
+        'revision': revision,
+        'updatedBy': updatedBy,
       };
 
   @override
@@ -245,5 +350,15 @@ class TaskMetadata extends Equatable {
         archived,
         trashed,
         templateId,
+        recurrenceTiming,
+        recurrenceEndsOn,
+        recurrenceCount,
+        seriesId,
+        occurrenceNumber,
+        reminderAt,
+        reminderSource,
+        snoozedUntil,
+        revision,
+        updatedBy,
       ];
 }

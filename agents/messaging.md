@@ -10,3 +10,5 @@ Owner steps:
 - Use compileSdk 34+ and core library desugaring for the local notification plugin.
 - From the repository root, run flutter pub get, dart format lib test, flutter analyze and flutter test; review the generated lockfile. Flutter SDK unavailable: none were run here.
 - Verify physical-device permission denial/grant, foreground/background/terminated delivery, taps, token rotation, task deletion/completion, deadline edits, restart/reboot and past deadlines. iOS pending notification limits require a scheduling window for large collections.
+
+TASK-027 Batch 3 extends the reminder plan with deadline, planned and explicit sources; a snooze instant that overrides only the next alert; opt-in quiet hours that delay an alert to the quiet-period end; an opt-in daily summary helper; and local versus fixed-offset timezone interpretation for date-only values. Lifecycle changes (done, cancelled, archived, trashed) still remove a task from the plan. The local notification transport, permission flow and device delivery remain unverified on this VM.

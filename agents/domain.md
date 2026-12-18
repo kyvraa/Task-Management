@@ -39,3 +39,14 @@ TASK-026 Batch 2 (2026-12-16) adds lifecycle metadata without changing the legac
 - Views are pure functions over one snapshot: Inbox (unscheduled), Today (planned or due today, deduped by task ID), Upcoming, Calendar, Projects and Activity. A task keeps one identity across every view.
 
 `lib/presentation/task/pages/task_views_page.dart` renders these views over the existing `TaskBloc`; `/views` is linked from Home. Tests were added in `test/domain/task_batch2_test.dart`; Flutter analysis and test execution remain unverified because the SDK is unavailable.
+
+TASK-027 Batch 3 (2026-12-16) adds recurrence scheduling choices, occurrence identity, reminder sources and offline conflict handling without changing the legacy top-level task fields. Recurrence frequency still lives in `TaskData.recurrence`/`monthlyDay`; `TaskMetadata` now also stores `recurrenceTiming`, an optional end date and total occurrence count, a stable `seriesId`, the one-based `occurrenceNumber`, reminder source/explicit time, a snooze instant, and a revision/updatedBy pair.
+
+- Schedule-following advances from the previous scheduled date. After-completion advances from the completion instant. Monthly series keep their anchor, so the 31st clamps to the last day of a short month and returns to the 31st.
+- Every occurrence has a deterministic `seriesId:occurrenceNumber` identity. Completing the same occurrence on two devices therefore computes the same successor document ID (`recurring_<seriesId>_<next>`), and the transaction only creates it when absent. Reopening never creates a successor.
+- Skipping advances the same task to the next occurrence and records a To Do history note. It does not set `complete`, does not record completion metadata and does not create a successor, so skip is distinct from Done.
+- Recurrence edits support this occurrence, this-and-future (future dates preserved, series fields copied) and stop-series (recurrence cleared, later occurrences removed).
+- Reminders follow the deadline by default, or the planned date or an explicit instant. `snoozedUntil` overrides the next alert without moving the deadline. Done, cancelled, archived and trashed tasks are excluded from `reminderPlan`. Device-local `ReminderPreferences` add opt-in quiet hours, an opt-in daily summary and local versus fixed-offset timezone interpretation for date-only reminders.
+- `TaskSyncState` explains pending local writes and cached offline snapshots. `updateTask` compares the expected revision with the stored revision and raises `TaskConflict` instead of silently overwriting newer work. Board moves still apply a domain change to the latest snapshot.
+
+`lib/presentation/focus/focus_page.dart` provides the `/focus` Focus View over the same `TaskBloc` snapshot, and detail/profile screens expose the new controls. Tests live in `test/domain/task_batch3_test.dart`; Flutter analysis and test execution remain unverified because the SDK is unavailable.
