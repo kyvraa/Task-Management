@@ -21,6 +21,7 @@ import 'package:task_management/presentation/components/sheets/workspace_sheets.
 import 'package:task_management/presentation/views/account/guest.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/presentation/viewmodel/planning/controller.dart';
 import 'package:task_management/presentation/viewmodel/workspace/controller.dart';
 
 /// Task detail with lifecycle, recurrence and reminder controls.
@@ -245,18 +246,12 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                         : (item.done ? 'Selesai' : 'Opsional'),
                     completed: item.done,
                     showCheckbox: true,
-                    onToggle: (_) => _dispatch(
-                      context,
-                      task.copyWith(
-                        metadata: task.metadata.copyWith(
-                          checklist: toggleChecklistItem(
-                            task.metadata.checklist,
-                            item.id,
-                            !item.done,
-                          ),
-                        ),
-                      ),
-                    ),
+                    onToggle: (_) async {
+                      final updated = await context
+                          .read<TaskBloc>()
+                          .toggleChecklist(task, item.id, done: !item.done);
+                      if (context.mounted) _dispatch(context, updated);
+                    },
                   ),
               ],
             ),
@@ -389,8 +384,10 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
               runSpacing: 4,
               children: [
                 TextButton(
-                  onPressed: () {
-                    final skipped = skipOccurrence(task);
+                  onPressed: () async {
+                    final skipped =
+                        await context.read<TaskBloc>().skipOccurrence(task);
+                    if (!context.mounted) return;
                     if (skipped == null) {
                       _snack(context, 'Rangkaian ini tidak punya kemunculan berikutnya.');
                       return;
@@ -652,7 +649,9 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     List<TaskEntities> allTasks,
   ) async {
     final next = task.complete ? TaskStatus.toDo : TaskStatus.done;
-    final impact = analyzeTaskDependencyImpact(task, allTasks);
+    final impact =
+        await context.read<PlanningCubit>().dependencyImpact(task, allTasks);
+    if (!context.mounted) return;
     if (next == TaskStatus.done && impact.warning != null) {
       final confirmed = await showDialog<bool>(
         context: context,
@@ -675,7 +674,9 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
       );
       if (confirmed != true || !context.mounted) return;
     }
-    final result = changeStatus(task, next);
+    final result =
+        await context.read<TaskBloc>().transitionTask(task, next);
+    if (!context.mounted) return;
     if (!result.isSuccess) {
       if (context.mounted) _snack(context, result.error!);
       return;
@@ -814,7 +815,9 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     );
     if (picked == null || !mounted) return;
     final nextDate = picked.cleared ? null : picked.date;
-    final impact = analyzeTaskDependencyImpact(task, allTasks);
+    final impact =
+        await context.read<PlanningCubit>().dependencyImpact(task, allTasks);
+    if (!mounted) return;
     DaylineScheduleImpactChoice? choice = DaylineScheduleImpactChoice.single;
     if (nextDate != null && impact.dependents.isNotEmpty) {
       final affected = [

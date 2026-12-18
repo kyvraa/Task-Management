@@ -41,6 +41,22 @@ import 'package:task_management/domain/usecases/task/add_usecase.dart' as _i20;
 import 'package:task_management/domain/usecases/task/delete_usecase.dart' as _i529;
 import 'package:task_management/domain/usecases/task/get_usecase.dart' as _i368;
 import 'package:task_management/domain/usecases/task/update_usecase.dart' as _i1001;
+import 'package:task_management/domain/usecases/workspace/accept_invite_usecase.dart' as _i2101;
+import 'package:task_management/domain/usecases/workspace/add_comment_usecase.dart' as _i2102;
+import 'package:task_management/domain/usecases/workspace/apply_handover_usecase.dart' as _i2103;
+import 'package:task_management/domain/usecases/workspace/assign_task_usecase.dart' as _i2104;
+import 'package:task_management/domain/usecases/workspace/manage_task_watcher_usecase.dart' as _i2105;
+import 'package:task_management/domain/usecases/workspace/plan_handover_usecase.dart' as _i2106;
+import 'package:task_management/domain/usecases/workspace/revoke_invite_usecase.dart' as _i2107;
+import 'package:task_management/domain/usecases/planning/create_milestone_usecase.dart' as _i2108;
+import 'package:task_management/domain/usecases/planning/task_dependency_usecase.dart' as _i2109;
+import 'package:task_management/domain/usecases/planning/transition_milestone_usecase.dart' as _i2110;
+import 'package:task_management/domain/usecases/task/apply_template_usecase.dart' as _i2111;
+import 'package:task_management/domain/usecases/task/skip_recurrence_occurrence_usecase.dart' as _i2112;
+import 'package:task_management/domain/usecases/task/toggle_checklist_usecase.dart' as _i2113;
+import 'package:task_management/domain/usecases/task/transition_task_usecase.dart' as _i2114;
+import 'package:task_management/domain/usecases/account/import_guest_usecase.dart' as _i2115;
+import 'package:task_management/domain/usecases/analytics/calculate_analytics_usecase.dart' as _i2116;
 import 'package:task_management/presentation/viewmodel/eisenhower/controller.dart'
     as _i323;
 import 'package:task_management/presentation/viewmodel/goals/controller.dart' as _i745;
@@ -89,6 +105,9 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i368.GetTaskUsecaseImpl>(),
           gh<_i529.DeleteTaskUsecaseImpl>(),
           gh<_i1001.UpdateTaskUsecaseImpl>(),
+          transition: gh<_i2114.TransitionTaskUsecase>(),
+          toggleChecklist: gh<_i2113.ToggleChecklistItemUsecase>(),
+          skipOccurrence: gh<_i2112.SkipRecurrenceOccurrenceUsecase>(),
         ));
     gh.lazySingleton<_i324.PomodoroRepository>(
         () => _i1010.FirestorePomodoro());
@@ -112,16 +131,65 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i921.FirestoreTaskTemplates());
     gh.factory<_i923.ProjectsCubit>(
         () => _i923.ProjectsCubit(gh<_i922.PersonalProjectRepository>()));
-    gh.factory<_i923.TemplatesCubit>(
-        () => _i923.TemplatesCubit(gh<_i922.TaskTemplateRepository>()));
+    gh.factory<_i923.TemplatesCubit>(() => _i923.TemplatesCubit(
+          gh<_i922.TaskTemplateRepository>(),
+          applyTemplate: gh<_i2111.ApplyTaskTemplateUsecase>(),
+        ));
     gh.lazySingleton<_i1202.CollaborationRepository>(
         () => _i1201.FirestoreCollaborationRepository());
-    gh.factory<_i1203.CollaborationCubit>(
-        () => _i1203.CollaborationCubit(gh<_i1202.CollaborationRepository>()));
+    gh.factory<_i1203.CollaborationCubit>(() => _i1203.CollaborationCubit(
+          gh<_i1202.CollaborationRepository>(),
+          acceptInvite: gh<_i2101.AcceptWorkspaceInviteUsecase>(),
+          revokeInvite: gh<_i2107.RevokeWorkspaceInviteUsecase>(),
+          planHandover: gh<_i2106.PlanMemberHandoverUsecase>(),
+          applyHandover: gh<_i2103.ApplyMemberHandoverUsecase>(),
+          assignTask: gh<_i2104.AssignTaskUsecase>(),
+          manageWatcher: gh<_i2105.ManageTaskWatcherUsecase>(),
+          addComment: gh<_i2102.AddTaskCommentUsecase>(),
+        ));
     gh.lazySingleton<_i1302.PlanningRepository>(
         () => _i1301.FirestorePlanningRepository());
-    gh.factory<_i1303.PlanningCubit>(
-        () => _i1303.PlanningCubit(gh<_i1302.PlanningRepository>()));
+    gh.factory<_i1303.PlanningCubit>(() => _i1303.PlanningCubit(
+          gh<_i1302.PlanningRepository>(),
+          createMilestone: gh<_i2108.CreateMilestoneUsecase>(),
+          transitionMilestone: gh<_i2110.TransitionMilestoneUsecase>(),
+          changeDependency: gh<_i2109.ChangeTaskDependencyUsecase>(),
+          analyzeDependency: gh<_i2109.AnalyzeTaskDependencyUsecase>(),
+        ));
+    gh.singleton<_i2101.AcceptWorkspaceInviteUsecase>(() =>
+        _i2101.AcceptWorkspaceInviteUsecase(gh<_i1202.CollaborationRepository>()));
+    gh.singleton<_i2102.AddTaskCommentUsecase>(
+        () => _i2102.AddTaskCommentUsecase(gh<_i1202.CollaborationRepository>()));
+    gh.singleton<_i2103.ApplyMemberHandoverUsecase>(() =>
+        _i2103.ApplyMemberHandoverUsecase(gh<_i1202.CollaborationRepository>()));
+    gh.singleton<_i2104.AssignTaskUsecase>(
+        () => const _i2104.AssignTaskUsecase());
+    gh.singleton<_i2105.ManageTaskWatcherUsecase>(
+        () => const _i2105.ManageTaskWatcherUsecase());
+    gh.singleton<_i2106.PlanMemberHandoverUsecase>(
+        () => const _i2106.PlanMemberHandoverUsecase());
+    gh.singleton<_i2107.RevokeWorkspaceInviteUsecase>(() =>
+        _i2107.RevokeWorkspaceInviteUsecase(gh<_i1202.CollaborationRepository>()));
+    gh.singleton<_i2108.CreateMilestoneUsecase>(
+        () => _i2108.CreateMilestoneUsecase(gh<_i1302.PlanningRepository>()));
+    gh.singleton<_i2109.ChangeTaskDependencyUsecase>(
+        () => const _i2109.ChangeTaskDependencyUsecase());
+    gh.singleton<_i2109.AnalyzeTaskDependencyUsecase>(
+        () => const _i2109.AnalyzeTaskDependencyUsecase());
+    gh.singleton<_i2110.TransitionMilestoneUsecase>(() =>
+        _i2110.TransitionMilestoneUsecase(gh<_i1302.PlanningRepository>()));
+    gh.singleton<_i2111.ApplyTaskTemplateUsecase>(
+        () => const _i2111.ApplyTaskTemplateUsecase());
+    gh.singleton<_i2112.SkipRecurrenceOccurrenceUsecase>(
+        () => const _i2112.SkipRecurrenceOccurrenceUsecase());
+    gh.singleton<_i2113.ToggleChecklistItemUsecase>(
+        () => const _i2113.ToggleChecklistItemUsecase());
+    gh.singleton<_i2114.TransitionTaskUsecase>(
+        () => const _i2114.TransitionTaskUsecase());
+    gh.singleton<_i2115.ImportGuestTasksUsecase>(
+        () => const _i2115.ImportGuestTasksUsecase());
+    gh.singleton<_i2116.CalculateTaskAnalyticsUsecase>(
+        () => const _i2116.CalculateTaskAnalyticsUsecase());
     return this;
   }
 }

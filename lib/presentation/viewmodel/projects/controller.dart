@@ -1,5 +1,7 @@
 import 'package:injectable/injectable.dart';
 import 'package:task_management/domain/entities/task/personal_projects.dart';
+import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:task_management/domain/usecases/task/apply_template_usecase.dart';
 import 'package:task_management/presentation/viewmodel/productivity/controller.dart';
 
 /// Coordinates live personal projects and writes.
@@ -31,7 +33,31 @@ class TemplatesCubit extends JournalCubit<StoredTemplate> {
   /// The template storage behind this cubit.
   final TaskTemplateRepository repository;
 
-  TemplatesCubit(this.repository) : super(repository);
+  final ApplyTaskTemplateUsecase _applyTemplate;
+
+  TemplatesCubit(
+    this.repository, {
+    ApplyTaskTemplateUsecase? applyTemplate,
+  })  : _applyTemplate = applyTemplate ?? const ApplyTaskTemplateUsecase(),
+        super(repository);
+
+  /// Instantiates a template without history or completion state.
+  Future<TaskEntities> applyTemplate(
+    StoredTemplate stored, {
+    String? projectId,
+    DateTime? plannedAt,
+    DateTime? deadline,
+    bool dateless = true,
+  }) =>
+      _applyTemplate(
+        params: (
+          stored: stored,
+          projectId: projectId,
+          plannedAt: plannedAt,
+          deadline: deadline,
+          dateless: dateless,
+        ),
+      );
 
   /// Saves a template.
   Future<void> save(StoredTemplate template) => write(repository.save(template));

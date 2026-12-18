@@ -232,22 +232,15 @@ class _FocusPageState extends State<FocusPage> {
     }
   }
 
-  void _toggleChecklist(
+  Future<void> _toggleChecklist(
     BuildContext context,
     TaskEntities task,
     ChecklistItem item,
-  ) {
+  ) async {
     if (task.id == null) return;
-    final updated = task.copyWith(
-      metadata: task.metadata.copyWith(
-        checklist: toggleChecklistItem(
-          task.metadata.checklist,
-          item.id,
-          !item.done,
-        ),
-      ),
-    );
-    context.read<TaskBloc>().add(UpdateTasksEvemts(update: updated));
+    final bloc = context.read<TaskBloc>();
+    final updated = await bloc.toggleChecklist(task, item.id, done: !item.done);
+    bloc.add(UpdateTasksEvemts(update: updated));
   }
 
   Future<void> _pick(BuildContext context, List<FocusEntry> entries) async {
@@ -287,8 +280,10 @@ class _FocusPageState extends State<FocusPage> {
     );
   }
 
-  void _complete(BuildContext context, TaskEntities task) {
-    final result = changeStatus(task, TaskStatus.done);
+  Future<void> _complete(BuildContext context, TaskEntities task) async {
+    final result =
+        await context.read<TaskBloc>().transitionTask(task, TaskStatus.done);
+    if (!context.mounted) return;
     if (!result.isSuccess) {
       DaylineSnackbar.show(
         context,

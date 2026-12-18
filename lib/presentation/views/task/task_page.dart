@@ -208,11 +208,14 @@ class TaskPage extends StatelessWidget {
       context,
       tasks: overdue,
       now: now,
-      onApply: (task, resolution, date) {
+      onApply: (task, resolution, date) async {
         if (!context.mounted) return;
         final TaskEntities updated;
         if (resolution == DaylineReviewResolution.done) {
-          final result = changeStatus(task, TaskStatus.done);
+          final result = await context
+              .read<TaskBloc>()
+              .transitionTask(task, TaskStatus.done);
+          if (!context.mounted) return;
           if (!result.isSuccess) {
             DaylineSnackbar.show(
               context,

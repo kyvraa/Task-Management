@@ -1,12 +1,21 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:task_management/domain/entities/workspace/assignment.dart';
 import 'package:task_management/domain/entities/workspace/workspace.dart';
 import 'package:task_management/domain/entities/workspace/workspace_invite.dart';
 import 'package:task_management/domain/entities/workspace/shared_project.dart';
 import 'package:task_management/domain/entities/workspace/task_comment.dart';
 import 'package:task_management/domain/entities/workspace/workspace_history.dart';
 import 'package:task_management/domain/entities/workspace/collaboration_snapshot.dart';
+import 'package:task_management/domain/usecases/workspace/accept_invite_usecase.dart';
+import 'package:task_management/domain/usecases/workspace/add_comment_usecase.dart';
+import 'package:task_management/domain/usecases/workspace/apply_handover_usecase.dart';
+import 'package:task_management/domain/usecases/workspace/assign_task_usecase.dart';
+import 'package:task_management/domain/usecases/workspace/manage_task_watcher_usecase.dart';
+import 'package:task_management/domain/usecases/workspace/plan_handover_usecase.dart';
+import 'package:task_management/domain/usecases/workspace/revoke_invite_usecase.dart';
 
 /// Live collaboration snapshot and write feedback.
 typedef CollaborationState = ({
@@ -17,17 +26,42 @@ typedef CollaborationState = ({
 /// Coordinates workspace roles, invites, projects, assignments, comments and
 /// history for the active workspace.
 ///
-/// All validation and access rules live in the domain collaboration contract;
-/// this cubit only streams storage and records write errors without dropping
-/// the last good snapshot.
+/// Business actions run through domain usecases; this cubit only streams
+/// storage and records write errors without dropping the last good snapshot.
 @injectable
 class CollaborationCubit extends Cubit<CollaborationState> {
   /// Storage behind this cubit.
   final CollaborationRepository _repository;
+  final AcceptWorkspaceInviteUsecase _acceptInvite;
+  final RevokeWorkspaceInviteUsecase _revokeInvite;
+  final PlanMemberHandoverUsecase _planHandover;
+  final ApplyMemberHandoverUsecase _applyHandover;
+  final AssignTaskUsecase _assignTask;
+  final ManageTaskWatcherUsecase _manageWatcher;
+  final AddTaskCommentUsecase _addComment;
 
   late final StreamSubscription<CollaborationSnapshot> _subscription;
 
-  CollaborationCubit(this._repository) : super((snapshot: null, error: null)) {
+  CollaborationCubit(
+    this._repository, {
+    AcceptWorkspaceInviteUsecase? acceptInvite,
+    RevokeWorkspaceInviteUsecase? revokeInvite,
+    PlanMemberHandoverUsecase? planHandover,
+    ApplyMemberHandoverUsecase? applyHandover,
+    AssignTaskUsecase? assignTask,
+    ManageTaskWatcherUsecase? manageWatcher,
+    AddTaskCommentUsecase? addComment,
+  })  : _acceptInvite =
+            acceptInvite ?? AcceptWorkspaceInviteUsecase(_repository),
+        _revokeInvite =
+            revokeInvite ?? RevokeWorkspaceInviteUsecase(_repository),
+        _planHandover = planHandover ?? const PlanMemberHandoverUsecase(),
+        _applyHandover =
+            applyHandover ?? ApplyMemberHandoverUsecase(_repository),
+        _assignTask = assignTask ?? const AssignTaskUsecase(),
+        _manageWatcher = manageWatcher ?? const ManageTaskWatcherUsecase(),
+        _addComment = addComment ?? AddTaskCommentUsecase(_repository),
+        super((snapshot: null, error: null)) {
     _subscription = _repository.watch().listen(
       (snapshot) => emit((snapshot: snapshot, error: null)),
       onError: (Object error) => emit((
@@ -58,6 +92,34 @@ class CollaborationCubit extends Cubit<CollaborationState> {
   Future<void> saveInvite(WorkspaceInvite invite) =>
       _write(_repository.saveInvite(invite));
 
+  /// Validates and accepts an invite through the domain usecase.
+  Future<InviteAcceptanceResult> acceptInvite({
+    required WorkspaceInvite invite,
+    required Workspace workspace,
+    required String userId,
+    SharedProject? project,
+    String? displayName,
+    String? email,
+    DateTime? at,
+  }) async {
+    InviteAcceptanceResult result =
+        const InviteAcceptanceResult.rejected('Could not accept invite');
+    await _write(() async {
+      result = await _acceptInvite(
+        params: (
+          invite: invite,
+          workspace: workspace,
+          userId: userId,
+          project: project,
+          displayName: displayName,
+          email: email,
+          at: at,
+        ),
+      );
+    });
+    return result;
+  }
+
   /// Revokes an invite and appends the audit history entry.
   Future<void> revokeInvite(
     WorkspaceInvite invite, {
@@ -65,34 +127,20 @@ class CollaborationCubit extends Cubit<CollaborationState> {
     required String actorId,
     DateTime? at,
   }) async {
-    final moment = at ?? DateTime.now();
-    late final WorkspaceInvite revoked;
     try {
-      revoked = revokeWorkspaceInvite(
-        invite,
-        workspace: workspace,
-        actorId: actorId,
-        at: moment,
+      await _revokeInvite(
+        params: (
+          invite: invite,
+          workspace: workspace,
+          actorId: actorId,
+          at: at,
+        ),
       );
     } catch (error) {
       if (!isClosed) {
         emit((snapshot: state.snapshot, error: error.toString()));
       }
-      return;
     }
-    await _write(() async {
-      await _repository.saveInvite(revoked);
-      await _repository.appendHistory(
-        recordCollaborationHistory(
-          id: 'history_${invite.id}_revoked_${moment.microsecondsSinceEpoch}',
-          action: CollaborationAction.inviteRevoked,
-          actorId: actorId,
-          targetId: invite.id,
-          summary: 'Revoked ${invite.scope.name} invite',
-          at: moment,
-        ),
-      );
-    });
   }
 
   /// Persists a shared project.
@@ -119,57 +167,113 @@ class CollaborationCubit extends Cubit<CollaborationState> {
     List<CommentAttachment> attachments = const <CommentAttachment>[],
     DateTime? at,
   }) async {
-    final moment = at ?? DateTime.now();
-    final result = createTaskComment(
-      id: id ?? 'comment_${moment.microsecondsSinceEpoch}_$authorId',
-      workspace: workspace,
-      authorId: authorId,
-      body: body,
-      taskId: taskId,
-      projectId: projectId,
-      projects: projects,
-      mentions: mentions,
-      attachments: attachments,
-      at: moment,
-    );
+    CommentCreationResult result =
+        const CommentCreationResult.rejected('Could not add comment');
+    await _write(() async {
+      result = await _addComment(
+        params: (
+          workspace: workspace,
+          authorId: authorId,
+          body: body,
+          id: id,
+          taskId: taskId,
+          projectId: projectId,
+          projects: projects,
+          mentions: mentions,
+          attachments: attachments,
+          at: at,
+        ),
+      );
+    });
     if (!result.isSuccess) {
       if (!isClosed) {
         emit((snapshot: state.snapshot, error: result.error));
       }
       return null;
     }
-    final comment = result.comment!;
-    await _write(() async {
-      await _repository.saveComment(comment);
-      await _repository.appendHistory(
-        recordCollaborationHistory(
-          id: 'history_${comment.id}_added',
-          action: CollaborationAction.commentAdded,
-          actorId: authorId,
-          targetId: comment.id,
-          projectId: comment.projectId,
-          taskId: comment.taskId,
-          summary: 'Comment added',
-          at: moment,
+    return result.comment;
+  }
+
+  /// Sets or clears the main assignee under workspace role rules.
+  Future<TaskAssignmentResult> assignTask(
+    TaskEntities task, {
+    required String? assigneeId,
+    required Workspace workspace,
+    required String actorId,
+  }) =>
+      _assignTask(
+        params: (
+          task: task,
+          assigneeId: assigneeId,
+          workspace: workspace,
+          actorId: actorId,
         ),
       );
-    });
-    return comment;
-  }
+
+  /// Adds a watcher without changing the main assignee.
+  Future<TaskAssignmentResult> addWatcher(
+    TaskEntities task, {
+    required String watcherId,
+    required Workspace workspace,
+    required String actorId,
+  }) =>
+      _manageWatcher(
+        params: (
+          task: task,
+          watcherId: watcherId,
+          workspace: workspace,
+          actorId: actorId,
+          add: true,
+        ),
+      );
+
+  /// Removes a watcher without changing the main assignee.
+  Future<TaskAssignmentResult> removeWatcher(
+    TaskEntities task, {
+    required String watcherId,
+    required Workspace workspace,
+    required String actorId,
+  }) =>
+      _manageWatcher(
+        params: (
+          task: task,
+          watcherId: watcherId,
+          workspace: workspace,
+          actorId: actorId,
+          add: false,
+        ),
+      );
+
+  /// Computes the handover required before a member leaves.
+  Future<MemberHandover> planHandover({
+    required Workspace workspace,
+    required String leavingMemberId,
+    required Iterable<TaskEntities> tasks,
+    required Iterable<SharedProject> projects,
+    String? newOwnerId,
+    String? taskReplacementId,
+    String? actorId,
+    DateTime? at,
+  }) =>
+      _planHandover(
+        params: (
+          workspace: workspace,
+          leavingMemberId: leavingMemberId,
+          tasks: tasks,
+          projects: projects,
+          newOwnerId: newOwnerId,
+          taskReplacementId: taskReplacementId,
+          actorId: actorId,
+          at: at,
+        ),
+      );
 
   /// Persists a handover workspace, changed projects and history entries.
   ///
   /// Updated tasks are applied through the task BLoC so revision and recurrence
   /// handling stay in the existing task write path.
-  Future<void> applyHandover(MemberHandover plan) => _write(() async {
-        await _repository.saveWorkspace(plan.workspace);
-        for (final project in plan.changedProjects) {
-          await _repository.saveProject(project);
-        }
-        for (final entry in plan.history) {
-          await _repository.appendHistory(entry);
-        }
-      });
+  Future<void> applyHandover(MemberHandover plan) =>
+      _write(_applyHandover(params: plan));
 
   /// Appends one collaboration history entry.
   Future<void> appendHistory(WorkspaceHistoryEntry entry) =>

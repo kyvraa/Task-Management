@@ -2,7 +2,12 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:injectable/injectable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/core/error/datastate.dart';
+import 'package:task_management/domain/entities/task/task_actions.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:task_management/domain/entities/task/task_lifecycle.dart';
+import 'package:task_management/domain/usecases/task/skip_recurrence_occurrence_usecase.dart';
+import 'package:task_management/domain/usecases/task/toggle_checklist_usecase.dart';
+import 'package:task_management/domain/usecases/task/transition_task_usecase.dart';
 import 'package:task_management/domain/usecases/task/add_usecase.dart';
 import 'package:task_management/domain/usecases/task/delete_usecase.dart';
 import 'package:task_management/domain/usecases/task/get_usecase.dart';
@@ -17,13 +22,53 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
   final DeleteTaskUsecaseImpl _delete;
   final GetTaskUsecaseImpl _get;
 
-  TaskBloc(this._add, this._get, this._delete, this._update)
-      : super(TaskInitial()) {
+  final TransitionTaskUsecase _transition;
+  final ToggleChecklistItemUsecase _toggleChecklist;
+  final SkipRecurrenceOccurrenceUsecase _skipOccurrence;
+
+  TaskBloc(
+    this._add,
+    this._get,
+    this._delete,
+    this._update, {
+    TransitionTaskUsecase? transition,
+    ToggleChecklistItemUsecase? toggleChecklist,
+    SkipRecurrenceOccurrenceUsecase? skipOccurrence,
+  })  : _transition = transition ?? const TransitionTaskUsecase(),
+        _toggleChecklist =
+            toggleChecklist ?? const ToggleChecklistItemUsecase(),
+        _skipOccurrence =
+            skipOccurrence ?? const SkipRecurrenceOccurrenceUsecase(),
+        super(TaskInitial()) {
     on<AddTasksEvents>(_addTask, transformer: sequential());
     on<UpdateTasksEvemts>(_updateTask, transformer: sequential());
     on<DeleteTasksEvents>(_deleteTask, transformer: sequential());
     on<GetTasksEvents>(_getTask, transformer: droppable());
   }
+
+  /// Applies lifecycle rules; persist the result with [UpdateTasksEvemts].
+  Future<TaskChangeResult> transitionTask(
+    TaskEntities task,
+    TaskStatus status, {
+    String? note,
+    DateTime? at,
+    String? actor,
+  }) =>
+      _transition(
+        params: (task: task, status: status, note: note, at: at, actor: actor),
+      );
+
+  /// Toggles a checklist item; persist with [UpdateTasksEvemts].
+  Future<TaskEntities> toggleChecklist(
+    TaskEntities task,
+    String itemId, {
+    bool? done,
+  }) =>
+      _toggleChecklist(params: (task: task, itemId: itemId, done: done));
+
+  /// Skips one recurrence occurrence, returning its successor if any.
+  Future<TaskEntities?> skipOccurrence(TaskEntities task, {DateTime? at}) =>
+      _skipOccurrence(params: (task: task, at: at));
 
   Future<void> _updateTask(
       UpdateTasksEvemts events, Emitter<TaskState> emitter) async {

@@ -747,9 +747,13 @@ class CoreEmptyState extends StatelessWidget {
 }
 
 /// Toggles a task between done and todo through the guarded domain action.
-void toggleTaskCompletion(BuildContext context, TaskEntities task) {
+Future<void> toggleTaskCompletion(
+  BuildContext context,
+  TaskEntities task,
+) async {
   final next = task.complete ? TaskStatus.toDo : TaskStatus.done;
-  final result = changeStatus(task, next);
+  final result = await context.read<TaskBloc>().transitionTask(task, next);
+  if (!context.mounted) return;
   if (!result.isSuccess) {
     DaylineSnackbar.show(
       context,

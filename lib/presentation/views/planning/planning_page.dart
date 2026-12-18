@@ -18,6 +18,7 @@ import 'package:task_management/domain/entities/workspace/workload.dart';
 import 'package:task_management/domain/entities/workspace/team_report.dart';
 import 'package:task_management/domain/entities/workspace/planning_snapshot.dart';
 import 'package:task_management/presentation/viewmodel/planning/controller.dart';
+import 'package:task_management/domain/usecases/planning/transition_milestone_usecase.dart';
 import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
@@ -525,7 +526,7 @@ class _PlanningPageState extends State<PlanningPage> {
         sequence++;
         id = 'milestone_${now.microsecondsSinceEpoch}_$sequence';
       }
-      final milestone = createMilestone(
+      await context.read<PlanningCubit>().createMilestone(
         id: id,
         workspace: workspace,
         actorId: uid,
@@ -536,7 +537,6 @@ class _PlanningPageState extends State<PlanningPage> {
         projects: collab.projects,
         createdAt: now,
       );
-      await context.read<PlanningCubit>().saveMilestone(milestone);
     } catch (error) {
       if (context.mounted) _snack(context, error.toString());
     }
@@ -550,10 +550,12 @@ class _PlanningPageState extends State<PlanningPage> {
     bool complete,
   ) async {
     try {
-      final updated = complete
-          ? completeMilestone(milestone, workspace: workspace, actorId: uid)
-          : reopenMilestone(milestone, workspace: workspace, actorId: uid);
-      await context.read<PlanningCubit>().saveMilestone(updated);
+      await context.read<PlanningCubit>().transitionMilestone(
+        milestone,
+        action: complete ? MilestoneAction.complete : MilestoneAction.reopen,
+        workspace: workspace,
+        actorId: uid,
+      );
     } catch (error) {
       if (context.mounted) _snack(context, error.toString());
     }
@@ -567,13 +569,12 @@ class _PlanningPageState extends State<PlanningPage> {
     bool archived,
   ) async {
     try {
-      final updated = setMilestoneArchived(
+      await context.read<PlanningCubit>().transitionMilestone(
         milestone,
-        archived: archived,
+        action: archived ? MilestoneAction.archive : MilestoneAction.restore,
         workspace: workspace,
         actorId: uid,
       );
-      await context.read<PlanningCubit>().saveMilestone(updated);
     } catch (error) {
       if (context.mounted) _snack(context, error.toString());
     }
@@ -919,7 +920,13 @@ class _PlanningPageState extends State<PlanningPage> {
       ),
     );
     if (chosen == null || !context.mounted) return;
-    final result = addTaskDependency(task, chosen, allTasks: allTasks);
+    final result = await context.read<PlanningCubit>().changeDependency(
+      task,
+      prerequisiteId: chosen,
+      allTasks: allTasks,
+      add: true,
+    );
+    if (!context.mounted) return;
     if (!result.isSuccess) {
       _snack(context, result.error!);
       return;
@@ -928,17 +935,19 @@ class _PlanningPageState extends State<PlanningPage> {
     if (result.warning != null) _snack(context, result.warning!);
   }
 
-  void _removeDependency(
+  Future<void> _removeDependency(
     BuildContext context,
     TaskEntities task,
     String dependencyId,
     List<TaskEntities> allTasks,
-  ) {
-    final result = removeTaskDependency(
+  ) async {
+    final result = await context.read<PlanningCubit>().changeDependency(
       task,
-      dependencyId,
+      prerequisiteId: dependencyId,
       allTasks: allTasks,
+      add: false,
     );
+    if (!context.mounted) return;
     context.read<TaskBloc>().add(UpdateTasksEvemts(update: result.task!));
   }
 

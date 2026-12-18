@@ -1184,7 +1184,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
     final now = DateTime.now();
     final MemberHandover plan;
     try {
-      plan = planMemberHandover(
+      plan = await context.read<CollaborationCubit>().planHandover(
         workspace: workspace,
         leavingMemberId: leavingMemberId,
         tasks: tasks,
@@ -1228,7 +1228,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
     TaskEntities task,
     String? assigneeId,
   ) async {
-    final result = assignTask(
+    final result = await context.read<CollaborationCubit>().assignTask(
       task,
       assigneeId: assigneeId,
       workspace: workspace,
@@ -1266,7 +1266,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
     TaskEntities task,
     String watcherId,
   ) async {
-    final result = addTaskWatcher(
+    final result = await context.read<CollaborationCubit>().addWatcher(
       task,
       watcherId: watcherId,
       workspace: workspace,
@@ -1301,7 +1301,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
     TaskEntities task,
     String watcherId,
   ) async {
-    final result = removeTaskWatcher(
+    final result = await context.read<CollaborationCubit>().removeWatcher(
       task,
       watcherId: watcherId,
       workspace: workspace,

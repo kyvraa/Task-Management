@@ -675,8 +675,14 @@ class _TaskViewsPageState extends State<TaskViewsPage> {
     }
   }
 
-  void _change(BuildContext context, TaskEntities task, TaskStatus status) {
-    final result = changeStatus(task, status);
+  Future<void> _change(
+    BuildContext context,
+    TaskEntities task,
+    TaskStatus status,
+  ) async {
+    final result =
+        await context.read<TaskBloc>().transitionTask(task, status);
+    if (!context.mounted) return;
     if (!result.isSuccess) {
       DaylineSnackbar.show(
         context,
@@ -717,7 +723,12 @@ class _TaskViewsPageState extends State<TaskViewsPage> {
       },
     );
     if (!mounted || reason == null) return;
-    final result = changeStatus(task, TaskStatus.cancelled, reason: reason);
+    final result = await context.read<TaskBloc>().transitionTask(
+          task,
+          TaskStatus.cancelled,
+          note: reason,
+        );
+    if (!mounted) return;
     if (result.isSuccess) _dispatch(context, result.task!);
   }
 

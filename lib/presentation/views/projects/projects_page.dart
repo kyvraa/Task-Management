@@ -269,8 +269,9 @@ class ProjectsPage extends StatelessWidget {
     );
   }
 
-  void _useTemplate(BuildContext context, StoredTemplate stored) {
-    final fresh = instantiatePersonalTemplate(stored);
+  Future<void> _useTemplate(BuildContext context, StoredTemplate stored) async {
+    final fresh = await context.read<TemplatesCubit>().applyTemplate(stored);
+    if (!context.mounted) return;
     context.read<TaskBloc>().add(AddTasksEvents(task: fresh));
     DaylineSnackbar.show(
       context,
@@ -304,12 +305,13 @@ class ProjectsPage extends StatelessWidget {
     );
     await context.read<ProjectsCubit>().save(project);
     if (!context.mounted) return;
-    final fresh = instantiatePersonalTemplate(
+    final fresh = await context.read<TemplatesCubit>().applyTemplate(
       stored,
       projectId: project.id,
       plannedAt: result.startDate,
       dateless: false,
     );
+    if (!context.mounted) return;
     final task = fresh.copyWith(
       metadata: fresh.metadata.copyWith(
         projectId: project.id,
