@@ -4,6 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:task_management/domain/task/recurrence.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
+import 'package:task_management/domain/task/task_metadata.dart';
 part 'task_models.freezed.dart';
 part 'task_models.g.dart';
 
@@ -26,6 +27,7 @@ class TaskModels with _$TaskModels {
     @Default(Priority.low)
     Priority priority,
     required TaskModelsData task,
+    @Default(TaskMetadata()) TaskMetadata metadata,
   }) = _TaskModels;
 
   /// Decodes a serialized value.
@@ -48,6 +50,7 @@ class TaskModels with _$TaskModels {
       id: entity.id,
       priority: entity.priority,
       task: TaskModelsData.fromEntity(entity.task),
+      metadata: entity.metadata,
     );
   }
 
@@ -60,6 +63,7 @@ class TaskModels with _$TaskModels {
       id: id,
       priority: priority,
       task: task.toEntity(),
+      metadata: metadata,
     );
   }
 

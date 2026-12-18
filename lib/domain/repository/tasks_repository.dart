@@ -5,8 +5,10 @@ import 'package:task_management/domain/entities/task_entities.dart';
 abstract class TaskRepository {
   /// Stores a new task.
   Future<DataState<void>> addTask(TaskEntities data);
-  /// Deletes the task identified by [id].
+  /// Moves the task identified by [id] to trash.
   Future<DataState<void>> deleteTask(String id);
+  /// Restores the trashed task identified by [id].
+  Future<DataState<void>> restoreTask(String id);
   /// Persists changes to an existing task.
   Future<DataState<void>> updateTask(TaskEntities data);
   /// Streams the current task list and subsequent changes.

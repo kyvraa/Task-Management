@@ -1,6 +1,27 @@
 # Architecture decisions
 
-No architecture decisions are recorded in the repository context available for this setup task.
+### 2026-12-16 — Additive task metadata for TASK-026 Batch 2
+
+- **Status:** accepted
+- **Context:** Inbox/Today/Upcoming/Calendar/Projects/Activity need lifecycle status,
+  separate planned/deadline dates, dateless tasks, completion actor/time, history,
+  checklist gates, cancellation reasons, archive/trash state, organization IDs and
+  template provenance. Existing Firestore documents only store title, date, priority,
+  completion, doing, quadrant and recurrence.
+- **Decision:** Add one optional `metadata` map to task documents and one
+  `TaskMetadata` value object on `TaskEntities`/`TaskModels`. Keep the legacy fields
+  unchanged and fall back to `TaskData.dateTime` as the deadline when metadata is
+  absent. Derive lifecycle status from `complete`/`doing` plus the new blocked and
+  cancelled flags. Keep pure rules in `lib/domain/task/` and map storage in
+  `lib/data/models/task_models.dart`.
+- **Consequences:** Existing documents remain readable without migration. New tasks
+  can be dateless. Firestore rules need no field enumeration. Generated Freezed/JSON
+  files must be regenerated with `build_runner` when an SDK is available; this VM
+  updated them by hand and could not run analysis or tests.
+- **Evidence:** `lib/domain/task/task_metadata.dart`, `lib/domain/task/task_actions.dart`,
+  `lib/domain/task/task_views.dart`, `test/domain/task_batch2_test.dart`.
+
+No other architecture decisions are recorded in the repository context available for this setup task.
 
 ## Decision record template
 

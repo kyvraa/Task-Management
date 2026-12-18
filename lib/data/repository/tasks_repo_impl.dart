@@ -24,13 +24,24 @@ class TasksRepositoryImpl implements TaskRepository {
     }
   }
 
-  /// Deletes the task identified by [id].
+  /// Moves the task identified by [id] to trash.
   @override
   Future<DataState<void>> deleteTask(String id) async {
     try {
       await _services.deleteTask(id);
       return const DataSuccess(
           null);
+    } catch (e) {
+      return DataFailed(e.toString());
+    }
+  }
+
+  /// Restores the trashed task identified by [id].
+  @override
+  Future<DataState<void>> restoreTask(String id) async {
+    try {
+      await _services.restoreTask(id);
+      return const DataSuccess(null);
     } catch (e) {
       return DataFailed(e.toString());
     }

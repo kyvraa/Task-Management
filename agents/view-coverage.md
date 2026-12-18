@@ -5,6 +5,7 @@ Implementation review only. All screens use the shared Material 3 theme, Lexend 
 | View and entry | Redesign and refactor status | Check on device |
 |---|---|---|
 | Home /homepage | Rebuilt with a daily summary and task cards from the current BLoC snapshot | Initial load, empty, error and long lists |
+| Views /views | Inbox, Today, Upcoming, Calendar, Projects and Activity over one BLoC snapshot with a quick title-only create, status menu, bulk complete, archive/trash and a scoped progress card | Dateless create, Today dedupe, date-only overdue at local midnight, checklist gate and cancelled reminders |
 | Search on Home | Inline search with scrollable filters, sorting and no-match feedback | Keyboard, narrow widths and filters together |
 | Calendar /calendar | Themed month card and selected date heading with task markers | Month boundaries and local dates |
 | Analytics /analytics | Completion card and 7/30-day range controls | Compare streak and daily bars after reopening |

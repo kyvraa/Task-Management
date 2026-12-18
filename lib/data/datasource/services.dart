@@ -35,6 +35,20 @@ class DataServices {
     }
   }
 
+  /// Restores a trashed task without applying a normal update transaction.
+  ///
+  /// A normal update rejects trashed documents, so restore needs its own direct
+  /// write to clear the trash marker.
+  Future<void> restoreTask(String id) async {
+    if (_guest) {
+      await DeviceStore.edit('tasks', (rows) {
+        if (rows[id] != null) rows[id]['trashed'] = false;
+      });
+      return;
+    }
+    await _firestore.doc(id).update({'trashed': false});
+  }
+
   /// Persists changes to an existing task.
   Future<void> updateTask(TaskModels updatedTask) async {
     final id = updatedTask.id;

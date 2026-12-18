@@ -28,6 +28,7 @@ mixin _$TaskModels {
   @JsonKey(unknownEnumValue: Priority.low)
   Priority get priority => throw _privateConstructorUsedError;
   TaskModelsData get task => throw _privateConstructorUsedError;
+  TaskMetadata get metadata => throw _privateConstructorUsedError;
 
   /// Serializes this TaskModels to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -51,7 +52,8 @@ abstract class $TaskModelsCopyWith<$Res> {
       bool complete,
       String? id,
       @JsonKey(unknownEnumValue: Priority.low) Priority priority,
-      TaskModelsData task});
+      TaskModelsData task,
+      TaskMetadata metadata});
 
   $TaskModelsDataCopyWith<$Res> get task;
 }
@@ -77,6 +79,7 @@ class _$TaskModelsCopyWithImpl<$Res, $Val extends TaskModels>
     Object? id = freezed,
     Object? priority = null,
     Object? task = null,
+    Object? metadata = null,
   }) {
     return _then(_value.copyWith(
       doing: null == doing
@@ -103,6 +106,10 @@ class _$TaskModelsCopyWithImpl<$Res, $Val extends TaskModels>
           ? _value.task
           : task // ignore: cast_nullable_to_non_nullable
               as TaskModelsData,
+      metadata: null == metadata
+          ? _value.metadata
+          : metadata // ignore: cast_nullable_to_non_nullable
+              as TaskMetadata,
     ) as $Val);
   }
 
@@ -131,7 +138,8 @@ abstract class _$$TaskModelsImplCopyWith<$Res>
       bool complete,
       String? id,
       @JsonKey(unknownEnumValue: Priority.low) Priority priority,
-      TaskModelsData task});
+      TaskModelsData task,
+      TaskMetadata metadata});
 
   @override
   $TaskModelsDataCopyWith<$Res> get task;
@@ -156,6 +164,7 @@ class __$$TaskModelsImplCopyWithImpl<$Res>
     Object? id = freezed,
     Object? priority = null,
     Object? task = null,
+    Object? metadata = null,
   }) {
     return _then(_$TaskModelsImpl(
       doing: null == doing
@@ -182,6 +191,10 @@ class __$$TaskModelsImplCopyWithImpl<$Res>
           ? _value.task
           : task // ignore: cast_nullable_to_non_nullable
               as TaskModelsData,
+      metadata: null == metadata
+          ? _value.metadata
+          : metadata // ignore: cast_nullable_to_non_nullable
+              as TaskMetadata,
     ));
   }
 }
@@ -196,7 +209,8 @@ class _$TaskModelsImpl extends _TaskModels {
       this.complete = false,
       this.id,
       @JsonKey(unknownEnumValue: Priority.low) this.priority = Priority.low,
-      required this.task})
+      required this.task,
+      this.metadata = const TaskMetadata()})
       : super._();
 
   factory _$TaskModelsImpl.fromJson(Map<String, dynamic> json) =>
@@ -218,10 +232,13 @@ class _$TaskModelsImpl extends _TaskModels {
   final Priority priority;
   @override
   final TaskModelsData task;
+  @override
+  @JsonKey()
+  final TaskMetadata metadata;
 
   @override
   String toString() {
-    return 'TaskModels(doing: $doing, quadrant: $quadrant, complete: $complete, id: $id, priority: $priority, task: $task)';
+    return 'TaskModels(doing: $doing, quadrant: $quadrant, complete: $complete, id: $id, priority: $priority, task: $task, metadata: $metadata)';
   }
 
   @override
@@ -237,13 +254,15 @@ class _$TaskModelsImpl extends _TaskModels {
             (identical(other.id, id) || other.id == id) &&
             (identical(other.priority, priority) ||
                 other.priority == priority) &&
-            (identical(other.task, task) || other.task == task));
+            (identical(other.task, task) || other.task == task) &&
+            (identical(other.metadata, metadata) ||
+                other.metadata == metadata));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, doing, quadrant, complete, id, priority, task);
+  int get hashCode => Object.hash(
+      runtimeType, doing, quadrant, complete, id, priority, task, metadata);
 
   /// Create a copy of TaskModels
   /// with the given fields replaced by the non-null parameter values.
@@ -268,7 +287,8 @@ abstract class _TaskModels extends TaskModels {
       final bool complete,
       final String? id,
       @JsonKey(unknownEnumValue: Priority.low) final Priority priority,
-      required final TaskModelsData task}) = _$TaskModelsImpl;
+      required final TaskModelsData task,
+      final TaskMetadata metadata}) = _$TaskModelsImpl;
   const _TaskModels._() : super._();
 
   factory _TaskModels.fromJson(Map<String, dynamic> json) =
@@ -288,6 +308,8 @@ abstract class _TaskModels extends TaskModels {
   Priority get priority;
   @override
   TaskModelsData get task;
+  @override
+  TaskMetadata get metadata;
 
   /// Create a copy of TaskModels
   /// with the given fields replaced by the non-null parameter values.

@@ -1,5 +1,7 @@
 import 'package:task_management/domain/calendar/task_calendar.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
+import 'package:task_management/domain/task/task_lifecycle.dart';
+import 'package:task_management/domain/task/task_schedule.dart';
 
 /// Calculates task counts and completion trends.
 class CalculateTaskAnalytics {
@@ -10,11 +12,15 @@ class CalculateTaskAnalytics {
     final today = calendarDay(now);
     final result = <String, int>{
       'Completed': tasks.where((t) => t.complete).length,
-      'Pending': tasks.where((t) => !t.complete).length,
+      'Pending': tasks
+          .where((t) => !t.complete && t.status != TaskStatus.cancelled)
+          .length,
+      'Cancelled': tasks.where((t) => t.status == TaskStatus.cancelled).length,
       'Overdue': tasks.where((t) => isTaskOverdue(t, now)).length,
       for (final p in Priority.values)
         p.name: tasks.where((t) => t.priority == p).length,
-      'Uncategorized': tasks.length,
+      'Uncategorized':
+          tasks.where((t) => t.metadata.categoryId == null).length,
     };
     final dates = groupTasksByDay(tasks.where((t) => t.complete).toList());
     var cursor = dates.containsKey(today)

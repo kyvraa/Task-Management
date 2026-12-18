@@ -17,7 +17,10 @@ void main() {
   final done = setCompletion(pending, true);
   test('only a fresh recurring completion generates a pending occurrence', () {
     expect(setCompletion(done, true), same(done));
-    expect(setCompletion(done, false), pending);
+    final reopened = setCompletion(done, false);
+    expect(reopened.complete, isFalse);
+    expect(reopened.task, pending.task);
+    expect(reopened.metadata.history, isNotEmpty);
     expect(successorFor(done, pending), isNull);
     expect(successorFor(done, done), isNull);
     expect(successorFor(pending, pending), isNull);

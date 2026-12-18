@@ -12,7 +12,7 @@ void main() {
   final tasks = [done, old];
   test('combines normalized search, status, priority and category', () {
     expect(filterTasks(tasks, now: now, query: ' MILK ',
-      status: TaskStatus.pending, priority: Priority.low,
+      status: TaskFilterStatus.pending, priority: Priority.low,
       category: 'Uncategorized'), [old]);
     expect(filterTasks(tasks, now: now, category: 'Work'), isEmpty);
     expect(filterTasks(tasks, now: now, category: 'Work',

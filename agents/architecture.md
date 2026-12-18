@@ -17,3 +17,5 @@ Prefer dependencies flowing from presentation toward domain contracts and from d
 
 The owner favors MVVM/clean layering. The current presentation state management is BLoC. Treat MVVM alignment as a proposal until an implementation decision and migration are recorded. Avoid a broad restructuring when a bounded change can preserve clarity.
 TaskEntities, TaskData, TaskModels and TaskModelsData use Freezed and generated JSON codecs. Firestore uses the data models with epoch milliseconds. Injectable annotations define lifetimes in lib/injection.config.dart. TaskBloc queues writes per event type and drops duplicate subscription requests while the stream is active.
+
+TASK-026 Batch 2 adds a plain `TaskMetadata` value object on `TaskEntities`/`TaskModels` for lifecycle and scheduling fields (status flags, history, checklist, project/category/tag IDs, archive/trash). The Freezed sources and their generated files were updated together by hand because the Flutter/Dart SDK is unavailable on this VM; regenerate with `build_runner` before release.
