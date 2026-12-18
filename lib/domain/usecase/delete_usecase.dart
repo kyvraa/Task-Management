@@ -1,8 +1,10 @@
+import 'package:injectable/injectable.dart';
 import 'package:task_management/core/resource/datastate.dart';
 import 'package:task_management/core/usecase/usecase.dart';
 import 'package:task_management/domain/repository/tasks_repository.dart';
 
 /// Requests task deletion by identifier.
+@singleton
 class DeleteTaskUsecaseImpl implements Usecase<DataState<void>, String> {
   final TaskRepository _repository;
   const DeleteTaskUsecaseImpl(this._repository);

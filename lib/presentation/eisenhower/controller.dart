@@ -1,8 +1,10 @@
+import 'package:injectable/injectable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/eisenhower.dart';
 
 /// Tracks pending moves and failures on the eisenhower board.
+@injectable
 class EisenhowerCubit extends Cubit<String?> {
   final EisenhowerRepository _repo;
   EisenhowerCubit(this._repo) : super(null);

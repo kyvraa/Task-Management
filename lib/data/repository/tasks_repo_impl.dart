@@ -1,3 +1,4 @@
+import 'package:injectable/injectable.dart';
 import 'package:task_management/core/resource/datastate.dart';
 import 'package:task_management/data/datasource/services.dart';
 import 'package:task_management/data/models/task_models.dart';
@@ -5,6 +6,7 @@ import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/repository/tasks_repository.dart';
 
 /// Maps stored tasks and write results to domain types.
+@Singleton(as: TaskRepository)
 class TasksRepositoryImpl implements TaskRepository {
   final DataServices _services;
 

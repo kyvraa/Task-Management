@@ -4,7 +4,7 @@ Task-Management is a public Flutter task application with Firebase Firestore rea
 
 ## Stack
 
-- Dart SDK constraint: `>=3.1.0 <4.0.0`.
+- Dart SDK constraint: `>=3.4.0 <4.0.0`.
 - Firebase: `firebase_core`, `cloud_firestore`, `firebase_messaging`.
 - App: `flutter_bloc`, `get_it`, `go_router`, `equatable`, `lucide_icons`, `table_calendar`.
 - Lint and tests: `flutter_lints`, `flutter_test`.

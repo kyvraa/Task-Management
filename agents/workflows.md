@@ -49,3 +49,4 @@ and publishing remain separate work. Root ignore rules cover local configuration
 editor output, builds and coverage; they do not untrack existing files.
 No additional dead Dart files confirmed; placeholders were removed in TASK-007.
 Referenced helpers and observer are retained.
+After flutter pub get, run dart run build_runner build --delete-conflicting-outputs from the root to regenerate Freezed, JSON and Injectable outputs before analysis and tests. TASK-023 generated these files in an isolated Dart package. The owner must regenerate with Flutter dependencies and refresh pubspec.lock.

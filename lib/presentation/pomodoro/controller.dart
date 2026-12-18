@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'package:injectable/injectable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/domain/pomodoro.dart';
 import 'package:task_management/presentation/productivity/controller.dart';
 
 /// Coordinates live pomodoro and writes.
+@injectable
 class PomodoroCubit extends JournalCubit<Session> {
   final PomodoroRepository repository;
   PomodoroCubit(this.repository) : super(repository);

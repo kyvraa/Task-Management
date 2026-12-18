@@ -1,54 +1,42 @@
+// ignore_for_file: invalid_annotation_target
+
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:task_management/domain/task/recurrence.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
+part 'task_models.freezed.dart';
+part 'task_models.g.dart';
 
-Priority _convert(String priority) {
-  switch (priority) {
-    case "low":
-      return Priority.low;
-    case "medium":
-      return Priority.medium;
-    case "high":
-      return Priority.high;
-    default:
-      return Priority.low;
-  }
-}
+DateTime _decodeDate(int? value) =>
+    DateTime.fromMillisecondsSinceEpoch(value ?? 0);
+int _encodeDate(DateTime value) => value.millisecondsSinceEpoch;
 
 /// Firestore representation of a task document.
-class TaskModels {
-  final bool doing;
-  final Quadrant quadrant;
-  final bool complete;
-  final String? id;
-  final Priority priority;
-  final TaskModelsData task;
+@freezed
+class TaskModels with _$TaskModels {
+  const TaskModels._();
+  const factory TaskModels({
+    @Default(false) bool doing,
+    @JsonKey(unknownEnumValue: Quadrant.neither)
+    @Default(Quadrant.neither)
+    Quadrant quadrant,
+    @Default(false) bool complete,
+    String? id,
+    @JsonKey(unknownEnumValue: Priority.low)
+    @Default(Priority.low)
+    Priority priority,
+    required TaskModelsData task,
+  }) = _TaskModels;
 
-  const TaskModels({
-    this.doing = false,
-    this.quadrant = Quadrant.neither,
-    this.complete = false,
-    this.id,
-    required Priority priority,
-    required this.task,
-  }) : priority = priority;
+  /// Decodes a serialized value.
+  factory TaskModels.fromJson(Map<String, dynamic> json) =>
+      _$TaskModelsFromJson(json);
 
   /// Reads task fields and identity from a Firestore document.
   factory TaskModels.fromDoc(DocumentSnapshot doc) {
-    final Map<String, dynamic>? data = doc.data() as Map<String, dynamic>?;
-
-    return TaskModels(
-      doing: data?['doing'] == true,
-      quadrant:
-          Quadrant.values
-              .where((q) => q.name == data?['quadrant'])
-              .firstOrNull ??
-          Quadrant.neither,
-      complete: data?['complete'] ?? false,
-      id: doc.id,
-      priority: _convert(doc["priority"]),
-      task: TaskModelsData.fromMap(data?['task'] ?? {}),
-    );
+    final data = doc.data() as Map<String, dynamic>? ?? {};
+    return TaskModels.fromJson(
+        {...data, 'id': doc.id, 'task': data['task'] ?? <String, dynamic>{}});
   }
 
   /// Copies domain values into the storage model.
@@ -76,32 +64,25 @@ class TaskModels {
   }
 
   /// Serializes the fields for Firestore.
-  Map<String, dynamic> toMap() {
-    return {
-      'doing': doing,
-      'quadrant': quadrant.name,
-      'complete': complete,
-      'priority': priority.toString().split('.').last,
-      'id': id,
-      'task': task.toMap(),
-    };
-  }
+  Map<String, dynamic> toMap() => toJson();
 }
 
 /// Stored title, deadline and recurrence details.
-class TaskModelsData {
-  final Recurrence? recurrence;
-  final int? monthlyDay;
-  final String title;
-  final DateTime dateTime;
-
-  const TaskModelsData({
-    this.recurrence,
-    this.monthlyDay,
-    required String title,
+@freezed
+class TaskModelsData with _$TaskModelsData {
+  const TaskModelsData._();
+  const factory TaskModelsData({
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Recurrence? recurrence,
+    int? monthlyDay,
+    @Default('') String title,
+    @JsonKey(fromJson: _decodeDate, toJson: _encodeDate)
     required DateTime dateTime,
-  }) : title = title,
-       dateTime = dateTime;
+  }) = _TaskModelsData;
+
+  /// Decodes a serialized value.
+  factory TaskModelsData.fromJson(Map<String, dynamic> json) =>
+      _$TaskModelsDataFromJson(json);
 
   /// Copies domain values into the storage model.
   factory TaskModelsData.fromEntity(TaskData entity) {
@@ -124,24 +105,9 @@ class TaskModelsData {
   }
 
   /// Decodes the nested task details.
-  factory TaskModelsData.fromMap(Map<String, dynamic> map) {
-    return TaskModelsData(
-      recurrence: Recurrence.values
-          .where((r) => r.name == map['recurrence'])
-          .firstOrNull,
-      monthlyDay: map['monthlyDay'] as int?,
-      title: map['title'] ?? '',
-      dateTime: DateTime.fromMillisecondsSinceEpoch(map['dateTime'] ?? 0),
-    );
-  }
+  factory TaskModelsData.fromMap(Map<String, dynamic> map) =>
+      TaskModelsData.fromJson(map);
 
   /// Serializes the fields for Firestore.
-  Map<String, dynamic> toMap() {
-    return {
-      'recurrence': recurrence?.name,
-      'monthlyDay': monthlyDay,
-      'title': title,
-      'dateTime': dateTime.millisecondsSinceEpoch,
-    };
-  }
+  Map<String, dynamic> toMap() => toJson();
 }

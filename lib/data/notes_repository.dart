@@ -1,7 +1,9 @@
+import 'package:injectable/injectable.dart';
 import 'package:task_management/domain/notes.dart';
 import 'package:task_management/data/journal.dart';
 
 /// Firestore mapping for notes.
+@LazySingleton(as: NotesRepository)
 class FirestoreNotes extends FirestoreJournal<Memo> implements NotesRepository {
   FirestoreNotes() : super('note');
   @override

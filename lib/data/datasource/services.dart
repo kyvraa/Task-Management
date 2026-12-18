@@ -1,9 +1,11 @@
+import 'package:injectable/injectable.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:task_management/data/models/task_models.dart';
 import 'package:task_management/domain/task/transitions.dart';
 
 /// Reads and writes task documents in Firestore.
+@singleton
 class DataServices {
   final CollectionReference _firestore = FirebaseFirestore.instance.collection(
     'task',

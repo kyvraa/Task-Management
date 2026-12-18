@@ -1,8 +1,10 @@
+import 'package:injectable/injectable.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:task_management/domain/habits.dart';
 import 'package:task_management/data/journal.dart';
 
 /// Firestore mapping for habits.
+@LazySingleton(as: HabitsRepository)
 class FirestoreHabits extends FirestoreJournal<Habit>
     implements HabitsRepository {
   FirestoreHabits() : super('habit');
