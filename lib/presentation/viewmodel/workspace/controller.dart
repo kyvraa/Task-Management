@@ -1,7 +1,12 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:task_management/domain/entities/workspace/collaboration.dart';
+import 'package:task_management/domain/entities/workspace/workspace.dart';
+import 'package:task_management/domain/entities/workspace/workspace_invite.dart';
+import 'package:task_management/domain/entities/workspace/shared_project.dart';
+import 'package:task_management/domain/entities/workspace/task_comment.dart';
+import 'package:task_management/domain/entities/workspace/workspace_history.dart';
+import 'package:task_management/domain/entities/workspace/collaboration_snapshot.dart';
 
 /// Live collaboration snapshot and write feedback.
 typedef CollaborationState = ({

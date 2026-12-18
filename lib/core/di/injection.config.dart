@@ -35,8 +35,8 @@ import 'package:task_management/domain/repositories/task/tasks_repository.dart'
 import 'package:task_management/domain/services/reminder_preferences.dart'
     as _i913;
 import 'package:task_management/domain/entities/task/personal_projects.dart' as _i922;
-import 'package:task_management/domain/entities/workspace/collaboration.dart' as _i1202;
-import 'package:task_management/domain/entities/workspace/planning.dart' as _i1302;
+import 'package:task_management/domain/entities/workspace/collaboration_snapshot.dart' as _i1202;
+import 'package:task_management/domain/entities/workspace/planning_snapshot.dart' as _i1302;
 import 'package:task_management/domain/usecases/task/add_usecase.dart' as _i20;
 import 'package:task_management/domain/usecases/task/delete_usecase.dart' as _i529;
 import 'package:task_management/domain/usecases/task/get_usecase.dart' as _i368;

@@ -3,7 +3,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/domain/entities/workspace/collaboration.dart';
+import 'package:task_management/domain/entities/workspace/workspace_member.dart';
+import 'package:task_management/domain/entities/workspace/workspace_invite.dart';
 import 'package:task_management/presentation/components/sheets/date_time_sheets.dart';
 import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
 

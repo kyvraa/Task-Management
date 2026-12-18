@@ -1,7 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/entities/task/task_metadata.dart';
-import 'package:task_management/domain/entities/workspace/collaboration.dart';
+import 'package:task_management/domain/entities/workspace/workspace_member.dart';
+import 'package:task_management/domain/entities/workspace/workspace.dart';
+import 'package:task_management/domain/entities/workspace/workspace_invite.dart';
+import 'package:task_management/domain/entities/workspace/shared_project.dart';
+import 'package:task_management/domain/entities/workspace/assignment.dart';
+import 'package:task_management/domain/entities/workspace/task_comment.dart';
+import 'package:task_management/domain/entities/workspace/workspace_history.dart';
 
 TaskEntities buildTask(
   String id, {

@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:task_management/domain/entities/workspace/planning.dart';
+import 'package:task_management/domain/entities/workspace/milestone.dart';
+import 'package:task_management/domain/entities/workspace/planning_snapshot.dart';
 
 /// Live planning snapshot and write feedback.
 typedef PlanningState = ({
