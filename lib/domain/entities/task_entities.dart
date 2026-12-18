@@ -6,12 +6,16 @@ enum Priority { low, medium, high }
 
 /// A task with its identity, priority and completion status.
 class TaskEntities extends Equatable {
+  final bool doing;
+  final Quadrant quadrant;
   final bool complete;
   final Priority priority;
   final String? id;
   final TaskData task;
 
   const TaskEntities({
+    this.doing = false,
+    this.quadrant = Quadrant.neither,
     this.complete = false,
     this.id,
     required this.priority,
@@ -19,7 +23,7 @@ class TaskEntities extends Equatable {
   });
 
   @override
-  List<Object?> get props => [complete, id, priority, task];
+  List<Object?> get props => [doing, quadrant, complete, id, priority, task];
 }
 
 /// Title, due time and recurrence settings for a task.
@@ -41,4 +45,30 @@ class TaskData extends Equatable {
 
   /// Whether the title contains no characters.
   bool get isEmpty => title.isEmpty;
+}
+
+/// Explicit urgency and importance independent of the due date.
+enum Quadrant { both, important, urgent, neither }
+
+/// Workflow stages shared with the completion checkbox.
+enum Stage { todo, doing, done }
+
+/// Board placement for a task.
+extension Placement on TaskEntities {
+  /// Completion always takes precedence.
+  Stage get stage => complete
+      ? Stage.done
+      : doing
+      ? Stage.doing
+      : Stage.todo;
+
+  /// Moves along one axis while preserving the other.
+  TaskEntities move({Stage? to, Quadrant? into}) => TaskEntities(
+    id: id,
+    task: task,
+    priority: priority,
+    complete: (to ?? stage) == Stage.done,
+    doing: (to ?? stage) == Stage.doing,
+    quadrant: into ?? quadrant,
+  );
 }

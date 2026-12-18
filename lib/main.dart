@@ -1,3 +1,9 @@
+import 'package:task_management/presentation/eisenhower/controller.dart';
+import 'package:task_management/presentation/kanban/controller.dart';
+import 'package:task_management/presentation/notes/controller.dart';
+import 'package:task_management/presentation/goals/controller.dart';
+import 'package:task_management/presentation/habits/controller.dart';
+import 'package:task_management/presentation/pomodoro/controller.dart';
 import "package:task_management/domain/services/reminder_service.dart";
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:task_management/data/datasource/messaging_service.dart';
@@ -62,26 +68,32 @@ class _MyAppState extends State<MyApp> {
       _messaging = MessagingService(_reminders, open);
       await _messaging!.initialize();
       if (!mounted) return;
-      _tasks = ls<TaskRepository>().getTasks().asyncMap((tasks) async {
-        final plan = reminderPlan(tasks, DateTime.now());
-        final ids = plan.keys.toSet();
-        for (final id in _scheduled.difference(ids)) {
-          await _reminders.cancel(id);
-        }
-        // Also remove schedules retained across a previous process launch.
-        final pending = await _reminders.plugin.pendingNotificationRequests();
-        for (final request in pending) {
-          if (request.payload != null && !ids.contains(request.payload))
-            await _reminders.cancel(request.payload!);
-        }
-        for (final entry in plan.entries) {
-          await _reminders.schedule(entry.key, entry.value);
-        }
-        _scheduled
-          ..clear()
-          ..addAll(ids);
-      }).listen((_) {}, onError: (Object _) {});
-    } catch (_) {/* Notifications must not prevent task access. */}
+      _tasks = ls<TaskRepository>()
+          .getTasks()
+          .asyncMap((tasks) async {
+            final plan = reminderPlan(tasks, DateTime.now());
+            final ids = plan.keys.toSet();
+            for (final id in _scheduled.difference(ids)) {
+              await _reminders.cancel(id);
+            }
+            // Also remove schedules retained across a previous process launch.
+            final pending = await _reminders.plugin
+                .pendingNotificationRequests();
+            for (final request in pending) {
+              if (request.payload != null && !ids.contains(request.payload))
+                await _reminders.cancel(request.payload!);
+            }
+            for (final entry in plan.entries) {
+              await _reminders.schedule(entry.key, entry.value);
+            }
+            _scheduled
+              ..clear()
+              ..addAll(ids);
+          })
+          .listen((_) {}, onError: (Object _) {});
+    } catch (_) {
+      /* Notifications must not prevent task access. */
+    }
   }
 
   /// Cancels messaging subscriptions.
@@ -95,19 +107,37 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<TaskBloc>(
-      create: (context) => ls()..add(GetTasksEvents()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<TaskBloc>(
+          create: (context) => ls<TaskBloc>()..add(GetTasksEvents()),
+        ),
+        BlocProvider<PomodoroCubit>(create: (_) => ls<PomodoroCubit>()),
+        BlocProvider<HabitsCubit>(create: (_) => ls<HabitsCubit>()),
+        BlocProvider<GoalsCubit>(create: (_) => ls<GoalsCubit>()),
+        BlocProvider<NotesCubit>(create: (_) => ls<NotesCubit>()),
+        BlocProvider<KanbanCubit>(create: (_) => ls<KanbanCubit>()),
+        BlocProvider<EisenhowerCubit>(create: (_) => ls<EisenhowerCubit>()),
+        BlocProvider<FocusCubit>(
+          create: (context) => FocusCubit(context.read<PomodoroCubit>()),
+        ),
+      ],
       child: MaterialApp.router(
         theme: themeData(),
         debugShowCheckedModeBanner: false,
         routerConfig: _router,
         builder: (context, child) => BlocListener<TaskBloc, TaskState>(
-            listenWhen: (_, state) => state is TaskFailed,
-            listener: (context, state) => ScaffoldMessenger.of(context)
-                .showSnackBar(const SnackBar(
-                    content: Text(
-                        'Could not sync tasks. Check your connection and try again.'))),
-            child: child!),
+          listenWhen: (_, state) => state is TaskFailed,
+          listener: (context, state) =>
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'Could not sync tasks. Check your connection and try again.',
+                  ),
+                ),
+              ),
+          child: child!,
+        ),
         title: 'Task Management',
       ),
     );

@@ -20,3 +20,5 @@
 This map is intentionally concise. Check the live tree before relying on files beyond the listed entry points.
 
 Task presentation resides in lib/presentation/task/ (pages and bloc). Analytics, calendar and profile each own a named page folder; centralized routes remain in presentation/config/route.dart.
+
+The bottom bar and My tasks menu open /tools/{focus,habits,matrix,kanban,goals,notes}. Each feature (pomodoro, habits, eisenhower, kanban, goals, notes) has lib/presentation/<feature>/{page,controller}.dart, lib/domain/<feature>.dart and lib/data/<feature>_repository.dart. Shared activity storage uses lib/data/journal.dart. Boards consume TaskBloc snapshots and use DataServices.transformTask for transactional moves. Shared analytics, board lanes and stream handling remain in lib/presentation/productivity/.

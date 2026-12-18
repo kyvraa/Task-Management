@@ -17,12 +17,16 @@ Priority _convert(String priority) {
 
 /// Firestore representation of a task document.
 class TaskModels {
+  final bool doing;
+  final Quadrant quadrant;
   final bool complete;
   final String? id;
   final Priority priority;
   final TaskModelsData task;
 
   const TaskModels({
+    this.doing = false,
+    this.quadrant = Quadrant.neither,
     this.complete = false,
     this.id,
     required Priority priority,
@@ -34,6 +38,12 @@ class TaskModels {
     final Map<String, dynamic>? data = doc.data() as Map<String, dynamic>?;
 
     return TaskModels(
+      doing: data?['doing'] == true,
+      quadrant:
+          Quadrant.values
+              .where((q) => q.name == data?['quadrant'])
+              .firstOrNull ??
+          Quadrant.neither,
       complete: data?['complete'] ?? false,
       id: doc.id,
       priority: _convert(doc["priority"]),
@@ -44,6 +54,8 @@ class TaskModels {
   /// Copies domain values into the storage model.
   factory TaskModels.fromEntity(TaskEntities entity) {
     return TaskModels(
+      doing: entity.doing,
+      quadrant: entity.quadrant,
       complete: entity.complete,
       id: entity.id,
       priority: entity.priority,
@@ -54,6 +66,8 @@ class TaskModels {
   /// Converts stored fields to their domain representation.
   TaskEntities toEntity() {
     return TaskEntities(
+      doing: doing,
+      quadrant: quadrant,
       complete: complete,
       id: id,
       priority: priority,
@@ -64,6 +78,8 @@ class TaskModels {
   /// Serializes the fields for Firestore.
   Map<String, dynamic> toMap() {
     return {
+      'doing': doing,
+      'quadrant': quadrant.name,
       'complete': complete,
       'priority': priority.toString().split('.').last,
       'id': id,
@@ -84,23 +100,35 @@ class TaskModelsData {
     this.monthlyDay,
     required String title,
     required DateTime dateTime,
-  })  : title = title,
-        dateTime = dateTime;
+  }) : title = title,
+       dateTime = dateTime;
 
   /// Copies domain values into the storage model.
   factory TaskModelsData.fromEntity(TaskData entity) {
-    return TaskModelsData(title: entity.title, dateTime: entity.dateTime, recurrence: entity.recurrence, monthlyDay: entity.monthlyDay);
+    return TaskModelsData(
+      title: entity.title,
+      dateTime: entity.dateTime,
+      recurrence: entity.recurrence,
+      monthlyDay: entity.monthlyDay,
+    );
   }
 
   /// Converts stored fields to their domain representation.
   TaskData toEntity() {
-    return TaskData(title: title, dateTime: dateTime, recurrence: recurrence, monthlyDay: monthlyDay);
+    return TaskData(
+      title: title,
+      dateTime: dateTime,
+      recurrence: recurrence,
+      monthlyDay: monthlyDay,
+    );
   }
 
   /// Decodes the nested task details.
   factory TaskModelsData.fromMap(Map<String, dynamic> map) {
     return TaskModelsData(
-      recurrence: Recurrence.values.where((r) => r.name == map['recurrence']).firstOrNull,
+      recurrence: Recurrence.values
+          .where((r) => r.name == map['recurrence'])
+          .firstOrNull,
       monthlyDay: map['monthlyDay'] as int?,
       title: map['title'] ?? '',
       dateTime: DateTime.fromMillisecondsSinceEpoch(map['dateTime'] ?? 0),
