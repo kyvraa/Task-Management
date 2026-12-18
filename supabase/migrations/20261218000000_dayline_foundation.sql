@@ -57,6 +57,22 @@ create table if not exists public.workspace_members (
   primary key (workspace_id, user_id)
 );
 
+-- Bootstrap: the workspace owner becomes its first member (role owner),
+-- otherwise RLS would block the owner from adding members or workspace rows.
+create or replace function public.handle_new_workspace()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.workspace_members (workspace_id, user_id, role)
+  values (new.id, new.owner_id, 'owner')
+  on conflict (workspace_id, user_id) do nothing;
+  return new;
+end $$;
+
+drop trigger if exists on_workspace_created on public.workspaces;
+create trigger on_workspace_created
+  after insert on public.workspaces
+  for each row execute function public.handle_new_workspace();
+
 create table if not exists public.workspace_invites (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces(id) on delete cascade,
@@ -126,6 +142,7 @@ create table if not exists public.milestones (
 
 create table if not exists public.recurrence_rules (
   id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null default auth.uid() references public.profiles(id) on delete cascade,
   mode text not null check (mode in ('schedule','completion')),
   freq text not null check (freq in ('daily','weekly','monthly','yearly')),
   interval int not null default 1 check (interval > 0),
@@ -396,17 +413,40 @@ create policy profiles_update on public.profiles for update
   using (id = auth.uid()) with check (id = auth.uid());
 
 drop policy if exists workspaces_all on public.workspaces;
-create policy workspaces_all on public.workspaces for all
-  using (owner_id = auth.uid() or public.is_workspace_member(id))
+drop policy if exists workspaces_select on public.workspaces;
+create policy workspaces_select on public.workspaces for select
+  using (owner_id = auth.uid() or public.is_workspace_member(id));
+drop policy if exists workspaces_insert on public.workspaces;
+create policy workspaces_insert on public.workspaces for insert
   with check (owner_id = auth.uid());
+drop policy if exists workspaces_update on public.workspaces;
+create policy workspaces_update on public.workspaces for update
+  using (owner_id = auth.uid()
+    or public.workspace_role(id) in ('owner','admin'))
+  with check (owner_id = auth.uid()
+    or public.workspace_role(id) in ('owner','admin'));
+drop policy if exists workspaces_delete on public.workspaces;
+create policy workspaces_delete on public.workspaces for delete
+  using (owner_id = auth.uid());
 
 drop policy if exists workspace_members_select on public.workspace_members;
 create policy workspace_members_select on public.workspace_members for select
   using (public.is_workspace_member(workspace_id));
 drop policy if exists workspace_members_write on public.workspace_members;
-create policy workspace_members_write on public.workspace_members for all
+drop policy if exists workspace_members_insert on public.workspace_members;
+create policy workspace_members_insert on public.workspace_members for insert
+  with check (public.workspace_role(workspace_id) in ('owner','admin')
+    or exists (select 1 from public.workspaces w
+      where w.id = workspace_id and w.owner_id = auth.uid()));
+drop policy if exists workspace_members_update on public.workspace_members;
+create policy workspace_members_update on public.workspace_members for update
   using (public.workspace_role(workspace_id) in ('owner','admin'))
   with check (public.workspace_role(workspace_id) in ('owner','admin'));
+drop policy if exists workspace_members_delete on public.workspace_members;
+create policy workspace_members_delete on public.workspace_members for delete
+  using (public.workspace_role(workspace_id) in ('owner','admin')
+    and not exists (select 1 from public.workspaces w
+      where w.id = workspace_id and w.owner_id = user_id));
 
 drop policy if exists workspace_invites_admin on public.workspace_invites;
 create policy workspace_invites_admin on public.workspace_invites for all
@@ -424,26 +464,71 @@ begin
   foreach t in array array['projects','categories','tags','goals','notes','templates']
   loop
     execute format('drop policy if exists %I_all on public.%I', t, t);
+    execute format('drop policy if exists %I_select on public.%I', t, t);
     execute format(
-      'create policy %I_all on public.%I for all '
-      'using ((workspace_id is null and owner_id = auth.uid()) or public.is_workspace_member(workspace_id)) '
+      'create policy %I_select on public.%I for select '
+      'using ((workspace_id is null and owner_id = auth.uid()) or public.is_workspace_member(workspace_id))',
+      t, t);
+    execute format('drop policy if exists %I_insert on public.%I', t, t);
+    execute format(
+      'create policy %I_insert on public.%I for insert '
       'with check ((workspace_id is null and owner_id = auth.uid()) or public.workspace_role(workspace_id) in (''owner'',''admin'',''project_lead'',''member''))',
+      t, t);
+    execute format('drop policy if exists %I_update on public.%I', t, t);
+    execute format(
+      'create policy %I_update on public.%I for update '
+      'using ((workspace_id is null and owner_id = auth.uid()) or public.workspace_role(workspace_id) in (''owner'',''admin'',''project_lead'',''member'')) '
+      'with check ((workspace_id is null and owner_id = auth.uid()) or public.workspace_role(workspace_id) in (''owner'',''admin'',''project_lead'',''member''))',
+      t, t);
+    execute format('drop policy if exists %I_delete on public.%I', t, t);
+    execute format(
+      'create policy %I_delete on public.%I for delete '
+      'using ((workspace_id is null and owner_id = auth.uid()) or public.workspace_role(workspace_id) in (''owner'',''admin''))',
       t, t);
   end loop;
 end $$;
 
 drop policy if exists milestones_all on public.milestones;
-create policy milestones_all on public.milestones for all
+drop policy if exists milestones_select on public.milestones;
+create policy milestones_select on public.milestones for select
   using (exists (select 1 from public.projects p where p.id = project_id
     and ((p.workspace_id is null and p.owner_id = auth.uid())
-      or public.is_workspace_member(p.workspace_id))))
+      or public.is_workspace_member(p.workspace_id))));
+drop policy if exists milestones_insert on public.milestones;
+create policy milestones_insert on public.milestones for insert
   with check (exists (select 1 from public.projects p where p.id = project_id
     and ((p.workspace_id is null and p.owner_id = auth.uid())
       or public.workspace_role(p.workspace_id) in ('owner','admin','project_lead','member'))));
+drop policy if exists milestones_update on public.milestones;
+create policy milestones_update on public.milestones for update
+  using (exists (select 1 from public.projects p where p.id = project_id
+    and ((p.workspace_id is null and p.owner_id = auth.uid())
+      or public.workspace_role(p.workspace_id) in ('owner','admin','project_lead','member'))))
+  with check (exists (select 1 from public.projects p where p.id = project_id
+    and ((p.workspace_id is null and p.owner_id = auth.uid())
+      or public.workspace_role(p.workspace_id) in ('owner','admin','project_lead','member'))));
+drop policy if exists milestones_delete on public.milestones;
+create policy milestones_delete on public.milestones for delete
+  using (exists (select 1 from public.projects p where p.id = project_id
+    and ((p.workspace_id is null and p.owner_id = auth.uid())
+      or public.workspace_role(p.workspace_id) in ('owner','admin'))));
 
 drop policy if exists recurrence_rules_all on public.recurrence_rules;
-create policy recurrence_rules_all on public.recurrence_rules for all
-  using (auth.uid() is not null) with check (auth.uid() is not null);
+drop policy if exists recurrence_rules_select on public.recurrence_rules;
+create policy recurrence_rules_select on public.recurrence_rules for select
+  using (owner_id = auth.uid()
+    or exists (select 1 from public.tasks t
+      where t.recurrence_rule_id = recurrence_rules.id
+        and public.can_view_task(t)));
+drop policy if exists recurrence_rules_insert on public.recurrence_rules;
+create policy recurrence_rules_insert on public.recurrence_rules for insert
+  with check (owner_id = auth.uid());
+drop policy if exists recurrence_rules_update on public.recurrence_rules;
+create policy recurrence_rules_update on public.recurrence_rules for update
+  using (owner_id = auth.uid()) with check (owner_id = auth.uid());
+drop policy if exists recurrence_rules_delete on public.recurrence_rules;
+create policy recurrence_rules_delete on public.recurrence_rules for delete
+  using (owner_id = auth.uid());
 
 drop policy if exists tasks_select on public.tasks;
 create policy tasks_select on public.tasks for select
@@ -470,18 +555,51 @@ begin
   end loop;
 end $$;
 
-create policy task_tags_all on public.task_tags for all
-  using (exists (select 1 from public.tasks t where t.id = task_id and public.can_view_task(t)))
-  with check (exists (select 1 from public.tasks t where t.id = task_id and public.can_edit_task(t)));
-create policy checklist_items_all on public.checklist_items for all
-  using (exists (select 1 from public.tasks t where t.id = task_id and public.can_view_task(t)))
-  with check (exists (select 1 from public.tasks t where t.id = task_id and public.can_edit_task(t)));
-create policy task_dependencies_all on public.task_dependencies for all
-  using (exists (select 1 from public.tasks t where t.id = task_id and public.can_view_task(t)))
-  with check (exists (select 1 from public.tasks t where t.id = task_id and public.can_edit_task(t)));
-create policy attachments_all on public.attachments for all
-  using (task_id is null or exists (select 1 from public.tasks t where t.id = task_id and public.can_view_task(t)))
-  with check (uploader_id = auth.uid());
+-- Split per command: a for-all policy lets viewers delete via the using clause.
+do $$
+declare t text;
+begin
+  foreach t in array array['task_tags','checklist_items','task_dependencies']
+  loop
+    execute format('drop policy if exists %I_select on public.%I', t, t);
+    execute format(
+      'create policy %I_select on public.%I for select '
+      'using (exists (select 1 from public.tasks tk where tk.id = task_id and public.can_view_task(tk)))',
+      t, t);
+    execute format('drop policy if exists %I_insert on public.%I', t, t);
+    execute format(
+      'create policy %I_insert on public.%I for insert '
+      'with check (exists (select 1 from public.tasks tk where tk.id = task_id and public.can_edit_task(tk)))',
+      t, t);
+    execute format('drop policy if exists %I_update on public.%I', t, t);
+    execute format(
+      'create policy %I_update on public.%I for update '
+      'using (exists (select 1 from public.tasks tk where tk.id = task_id and public.can_edit_task(tk))) '
+      'with check (exists (select 1 from public.tasks tk where tk.id = task_id and public.can_edit_task(tk)))',
+      t, t);
+    execute format('drop policy if exists %I_delete on public.%I', t, t);
+    execute format(
+      'create policy %I_delete on public.%I for delete '
+      'using (exists (select 1 from public.tasks tk where tk.id = task_id and public.can_edit_task(tk)))',
+      t, t);
+  end loop;
+end $$;
+
+drop policy if exists attachments_select on public.attachments;
+create policy attachments_select on public.attachments for select
+  using (uploader_id = auth.uid()
+    or exists (select 1 from public.tasks t where t.id = task_id and public.can_view_task(t)));
+drop policy if exists attachments_insert on public.attachments;
+create policy attachments_insert on public.attachments for insert
+  with check (uploader_id = auth.uid()
+    and (task_id is null
+      or exists (select 1 from public.tasks t where t.id = task_id and public.can_edit_task(t))));
+drop policy if exists attachments_update on public.attachments;
+create policy attachments_update on public.attachments for update
+  using (uploader_id = auth.uid()) with check (uploader_id = auth.uid());
+drop policy if exists attachments_delete on public.attachments;
+create policy attachments_delete on public.attachments for delete
+  using (uploader_id = auth.uid());
 
 drop policy if exists task_comments_select on public.task_comments;
 create policy task_comments_select on public.task_comments for select
@@ -531,13 +649,26 @@ drop policy if exists avatars_write on storage.objects;
 create policy avatars_write on storage.objects for all
   using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text)
   with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+-- Upload path convention: '<auth.uid()>/<file>' (same as avatars), so a
+-- private bucket is not readable/deletable by every signed-in user.
 drop policy if exists task_attachments_rw on storage.objects;
 create policy task_attachments_rw on storage.objects for all
-  using (bucket_id = 'task-attachments' and auth.uid() is not null)
-  with check (bucket_id = 'task-attachments' and auth.uid() is not null);
+  using (bucket_id = 'task-attachments'
+    and (storage.foldername(name))[1] = auth.uid()::text)
+  with check (bucket_id = 'task-attachments'
+    and (storage.foldername(name))[1] = auth.uid()::text);
 
--- Realtime scope
-alter publication supabase_realtime add table public.tasks;
-alter publication supabase_realtime add table public.task_comments;
-alter publication supabase_realtime add table public.notifications;
-alter publication supabase_realtime add table public.workspace_members;
+-- Realtime scope (idempotent: re-running in the SQL editor must not error)
+do $$
+declare t text;
+begin
+  foreach t in array array['tasks','task_comments','notifications','workspace_members']
+  loop
+    if not exists (
+      select 1 from pg_publication_tables
+      where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = t
+    ) then
+      execute format('alter publication supabase_realtime add table public.%I', t);
+    end if;
+  end loop;
+end $$;

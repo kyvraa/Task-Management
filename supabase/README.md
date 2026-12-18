@@ -21,7 +21,11 @@ Status: foundation migration ready, project not created yet (needs user login).
    `supabase db push`.)
 5. Auth → Providers: enable Email. Google is optional (needs OAuth config).
 6. Smoke test: sign up in the app, confirm a `profiles` row appears
-   (trigger), create a personal task, confirm a second account cannot read it.
+   (trigger), create a personal task, confirm a second account cannot read
+   it. Also create a workspace: the owner must appear in
+   `workspace_members` with role `owner` (trigger) and be able to create a
+   workspace project/task; a `viewer` member must not be able to delete
+   workspace rows.
 
 ## What the migration creates
 
@@ -36,3 +40,7 @@ workspace_members.
 Firebase stays only for FCM collaboration push; reminders are local.
 Firestore/FirebaseAuth code removal happens after the data layer cutover
 slice, once the project exists and keys are configured.
+
+Storage upload paths must start with the uploader's user id
+(`<auth.uid()>/<file>`) in both `avatars` and `task-attachments`; the
+storage RLS policies enforce that prefix.
