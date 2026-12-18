@@ -16,6 +16,7 @@ import 'package:task_management/domain/usecases/workspace/assign_task_usecase.da
 import 'package:task_management/domain/usecases/workspace/manage_task_watcher_usecase.dart';
 import 'package:task_management/domain/usecases/workspace/plan_handover_usecase.dart';
 import 'package:task_management/domain/usecases/workspace/revoke_invite_usecase.dart';
+import 'package:task_management/domain/repositories/workspace/collaboration_repository.dart';
 
 /// Live collaboration snapshot and write feedback.
 typedef CollaborationState = ({

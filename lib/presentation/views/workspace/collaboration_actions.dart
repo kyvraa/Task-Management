@@ -1,0 +1,579 @@
+part of 'collaboration_page.dart';
+
+// ignore_for_file: invalid_use_of_protected_member
+
+extension _CollaborationActions on _CollaborationPageState {
+
+  Future<void> _createInvite(
+    BuildContext context,
+    Workspace workspace,
+    String uid,
+  ) async {
+    final draft = await showInviteMemberSheet(context);
+    if (draft == null || !context.mounted) return;
+    final now = DateTime.now();
+    try {
+      final invite = context.read<CollaborationCubit>().buildInvite(
+        id: 'invite_${now.microsecondsSinceEpoch}',
+        workspace: workspace,
+        actorId: uid,
+        role: draft.role,
+        scope: draft.scope,
+        targetId: draft.targetId,
+        invitedEmail: draft.email.isEmpty ? null : draft.email,
+        token: 'token_${now.microsecondsSinceEpoch}',
+        createdAt: now,
+        expiresAt: now.add(const Duration(hours: 24)),
+      );
+      final cubit = context.read<CollaborationCubit>();
+      await cubit.saveInvite(invite);
+      await cubit.appendHistory(
+        context.read<CollaborationCubit>().buildHistoryEntry(
+          id: 'history_${invite.id}_created',
+          action: CollaborationAction.inviteCreated,
+          actorId: uid,
+          targetId: invite.id,
+          summary:
+              'Mengundang ${invite.role.label} untuk ${invite.scope.name}'
+              '${invite.targetId == null ? '' : ' ${invite.targetId}'}',
+          at: now,
+        ),
+      );
+      if (context.mounted) _snack(context, 'Undangan dikirim');
+    } catch (error) {
+      if (context.mounted) _snack(context, error.toString());
+    }
+  }
+
+  Future<void> _createProject(
+    BuildContext context,
+    Workspace workspace,
+    String uid,
+  ) async {
+    final name = TextEditingController();
+    final members = TextEditingController();
+    var leadId = uid;
+    var isPrivate = true;
+    final created = await showDialog<bool>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) => AlertDialog(
+          title: const Text('New shared project'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: name,
+                  decoration: const InputDecoration(labelText: 'Project name'),
+                ),
+                DropdownButtonFormField<String>(
+                  value: leadId,
+                  decoration: const InputDecoration(labelText: 'Project lead'),
+                  items: [
+                    for (final member in workspace.members)
+                      DropdownMenuItem(
+                        value: member.uid,
+                        child: Text(member.displayName ?? member.uid),
+                      ),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) setState(() => leadId = value);
+                  },
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Private project'),
+                  subtitle: const Text(
+                    'Only owner, admins, lead and listed members can open it.',
+                  ),
+                  value: isPrivate,
+                  onChanged: (value) => setState(() => isPrivate = value),
+                ),
+                if (isPrivate)
+                  TextField(
+                    controller: members,
+                    decoration: const InputDecoration(
+                      labelText: 'Explicit member uids (comma separated)',
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Create'),
+            ),
+          ],
+        ),
+      ),
+    );
+    final nameValue = name.text.trim();
+    final memberIds = [
+      for (final value in members.text.split(','))
+        if (value.trim().isNotEmpty && value.trim() != leadId) value.trim(),
+    ];
+    name.dispose();
+    members.dispose();
+    if (created != true || !context.mounted) return;
+    if (nameValue.isEmpty) {
+      _snack(context, 'Project name required');
+      return;
+    }
+    final now = DateTime.now();
+    final project = SharedProject(
+      id: 'project_${now.microsecondsSinceEpoch}',
+      workspaceId: workspace.id,
+      name: nameValue,
+      leadId: leadId,
+      memberIds: memberIds,
+      isPrivate: isPrivate,
+      createdAt: now,
+    );
+    final cubit = context.read<CollaborationCubit>();
+    await cubit.saveProject(project);
+    await cubit.appendHistory(
+      context.read<CollaborationCubit>().buildHistoryEntry(
+        id: 'history_${project.id}_created',
+        action: CollaborationAction.projectCreated,
+        actorId: uid,
+        targetId: project.id,
+        projectId: project.id,
+        summary: 'Created ${isPrivate ? 'private' : 'workspace'} project',
+        at: now,
+      ),
+    );
+  }
+
+  Future<void> _shareProject(
+    BuildContext context,
+    Workspace workspace,
+    String uid,
+    SharedProject project,
+  ) async {
+    final now = DateTime.now();
+    try {
+      final link = context.read<CollaborationCubit>().buildProjectLink(
+        project: project,
+        workspace: workspace,
+        actorId: uid,
+        token: 'link_${now.microsecondsSinceEpoch}',
+        createdAt: now,
+      );
+      await context.read<CollaborationCubit>().appendHistory(
+            context.read<CollaborationCubit>().buildHistoryEntry(
+              id: 'history_${project.id}_link_${now.microsecondsSinceEpoch}',
+              action: CollaborationAction.projectLinkShared,
+              actorId: uid,
+              targetId: project.id,
+              projectId: project.id,
+              summary: 'Shared project link (link alone grants no access)',
+              at: now,
+            ),
+          );
+      if (!context.mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Project link'),
+          content: Text(
+            'task_management://workspace/${workspace.id}/projects/'
+            '${project.id}?link=${link.token}\n\n'
+            'The link only identifies the project. It never grants access to '
+            'a private project; recipients still need workspace membership or '
+            'an explicit project grant.',
+          ),
+          actions: [
+            FilledButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Close'),
+            ),
+          ],
+        ),
+      );
+    } catch (error) {
+      if (context.mounted) _snack(context, error.toString());
+    }
+  }
+
+  Future<void> _leaveWorkspace(
+    BuildContext context,
+    Workspace workspace,
+    String uid,
+    CollaborationSnapshot data,
+  ) async {
+    final candidates = [
+      for (final member in workspace.members)
+        if (member.uid != uid && member.role.canBeAssigned) member,
+    ];
+    String? successor = candidates.isEmpty ? null : candidates.first.uid;
+    String? taskReplacement;
+    final leavingRole = workspace.roleOf(uid);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) => AlertDialog(
+          title: const Text('Leave workspace with handover'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                leavingRole == WorkspaceRole.owner
+                    ? 'Choose the new owner. Owned projects and assigned '
+                        'tasks will be handed over.'
+                    : 'Assigned tasks and watched items will be handed over '
+                        'to a remaining member.',
+              ),
+              if (leavingRole == WorkspaceRole.owner)
+                DropdownButtonFormField<String>(
+                  value: successor,
+                  decoration: const InputDecoration(labelText: 'New owner'),
+                  items: [
+                    for (final member in candidates)
+                      DropdownMenuItem(
+                        value: member.uid,
+                        child: Text(member.displayName ?? member.uid),
+                      ),
+                  ],
+                  onChanged: (value) =>
+                      setState(() => successor = value),
+                ),
+              DropdownButtonFormField<String>(
+                value: taskReplacement,
+                decoration: const InputDecoration(
+                  labelText: 'Task handover (optional)',
+                ),
+                items: [
+                  const DropdownMenuItem(
+                    value: '',
+                    child: Text('Use new owner / first eligible'),
+                  ),
+                  for (final member in candidates)
+                    DropdownMenuItem(
+                      value: member.uid,
+                      child: Text(member.displayName ?? member.uid),
+                    ),
+                ],
+                onChanged: (value) => setState(
+                  () => taskReplacement =
+                      value == null || value.isEmpty ? null : value,
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Leave and hand over'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    await _applyDeparture(
+      context,
+      workspace: workspace,
+      leavingMemberId: uid,
+      newOwnerId: successor,
+      taskReplacementId: taskReplacement,
+      data: data,
+      switchToPersonal: true,
+    );
+  }
+
+  Future<void> _removeMember(
+    BuildContext context,
+    Workspace workspace,
+    String actorId,
+    String memberId,
+    CollaborationSnapshot data,
+  ) async {
+    await _applyDeparture(
+      context,
+      workspace: workspace,
+      leavingMemberId: memberId,
+      actorId: actorId,
+      data: data,
+    );
+  }
+
+  Future<void> _applyDeparture(
+    BuildContext context, {
+    required Workspace workspace,
+    required String leavingMemberId,
+    required CollaborationSnapshot data,
+    String? newOwnerId,
+    String? taskReplacementId,
+    String? actorId,
+    bool switchToPersonal = false,
+  }) async {
+    final taskState = context.read<TaskBloc>().state;
+    final tasks = taskState is TaskSuccess
+        ? taskState.task!
+        : const <TaskEntities>[];
+    final now = DateTime.now();
+    final MemberHandover plan;
+    try {
+      plan = await context.read<CollaborationCubit>().planHandover(
+        workspace: workspace,
+        leavingMemberId: leavingMemberId,
+        tasks: tasks,
+        projects: data.projects,
+        newOwnerId: newOwnerId,
+        taskReplacementId: taskReplacementId,
+        actorId: actorId ?? leavingMemberId,
+        at: now,
+      );
+    } catch (error) {
+      _snack(context, error.toString());
+      return;
+    }
+    final taskBloc = context.read<TaskBloc>();
+    for (final task in plan.changedTasks) {
+      taskBloc.add(UpdateTasksEvemts(update: task));
+    }
+    await context.read<CollaborationCubit>().applyHandover(plan);
+    if (actorId != null && actorId != leavingMemberId) {
+      await context.read<CollaborationCubit>().appendHistory(
+            context.read<CollaborationCubit>().buildHistoryEntry(
+              id: 'history_${workspace.id}_${leavingMemberId}_removed_'
+                  '${now.microsecondsSinceEpoch}',
+              action: CollaborationAction.memberRemoved,
+              actorId: actorId,
+              targetId: leavingMemberId,
+              summary: '$leavingMemberId was removed with handover',
+              at: now,
+            ),
+          );
+    }
+    if (switchToPersonal) {
+      AccountSessionScope.instance.select(null);
+    }
+  }
+
+  Future<void> _assign(
+    BuildContext context,
+    Workspace workspace,
+    String uid,
+    TaskEntities task,
+    String? assigneeId,
+  ) async {
+    final result = await context.read<CollaborationCubit>().assignTask(
+      task,
+      assigneeId: assigneeId,
+      workspace: workspace,
+      actorId: uid,
+    );
+    if (!result.isSuccess) {
+      _snack(context, result.error!);
+      return;
+    }
+    final updated = result.task!;
+    final now = DateTime.now();
+    context.read<TaskBloc>().add(UpdateTasksEvemts(update: updated));
+    await context.read<CollaborationCubit>().appendHistory(
+          context.read<CollaborationCubit>().buildHistoryEntry(
+            id: 'history_${updated.id}_assign_${now.microsecondsSinceEpoch}',
+            action: assigneeId == null
+                ? CollaborationAction.assigneeCleared
+                : CollaborationAction.taskAssigned,
+            actorId: uid,
+            targetId: updated.id,
+            projectId: updated.metadata.projectId,
+            taskId: updated.id,
+            summary: assigneeId == null
+                ? 'Cleared main assignee'
+                : 'Assigned task to $assigneeId',
+            at: now,
+          ),
+        );
+  }
+
+  Future<void> _addWatcher(
+    BuildContext context,
+    Workspace workspace,
+    String uid,
+    TaskEntities task,
+    String watcherId,
+  ) async {
+    final result = await context.read<CollaborationCubit>().addWatcher(
+      task,
+      watcherId: watcherId,
+      workspace: workspace,
+      actorId: uid,
+    );
+    if (!result.isSuccess) {
+      _snack(context, result.error!);
+      return;
+    }
+    final updated = result.task!;
+    final now = DateTime.now();
+    context.read<TaskBloc>().add(UpdateTasksEvemts(update: updated));
+    await context.read<CollaborationCubit>().appendHistory(
+          context.read<CollaborationCubit>().buildHistoryEntry(
+            id: 'history_${updated.id}_watch_${watcherId}_'
+                '${now.microsecondsSinceEpoch}',
+            action: CollaborationAction.watcherAdded,
+            actorId: uid,
+            targetId: updated.id,
+            projectId: updated.metadata.projectId,
+            taskId: updated.id,
+            summary: '$watcherId is watching the task',
+            at: now,
+          ),
+        );
+  }
+
+  Future<void> _removeWatcher(
+    BuildContext context,
+    Workspace workspace,
+    String uid,
+    TaskEntities task,
+    String watcherId,
+  ) async {
+    final result = await context.read<CollaborationCubit>().removeWatcher(
+      task,
+      watcherId: watcherId,
+      workspace: workspace,
+      actorId: uid,
+    );
+    if (!result.isSuccess) {
+      _snack(context, result.error!);
+      return;
+    }
+    final updated = result.task!;
+    final now = DateTime.now();
+    context.read<TaskBloc>().add(UpdateTasksEvemts(update: updated));
+    await context.read<CollaborationCubit>().appendHistory(
+          context.read<CollaborationCubit>().buildHistoryEntry(
+            id: 'history_${updated.id}_unwatch_${watcherId}_'
+                '${now.microsecondsSinceEpoch}',
+            action: CollaborationAction.watcherRemoved,
+            actorId: uid,
+            targetId: updated.id,
+            projectId: updated.metadata.projectId,
+            taskId: updated.id,
+            summary: '$watcherId stopped watching the task',
+            at: now,
+          ),
+        );
+  }
+
+  Future<void> _addComment(
+    BuildContext context,
+    Workspace workspace,
+    String uid,
+    CollaborationSnapshot data,
+    TaskEntities? task,
+  ) async {
+    final body = TextEditingController();
+    final mentions = TextEditingController();
+    final attachmentName = TextEditingController();
+    final attachmentUri = TextEditingController();
+    final submitted = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(
+          task == null ? 'Workspace comment' : 'Comment on ${task.task.title}',
+        ),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: body,
+                maxLines: 3,
+                decoration: const InputDecoration(labelText: 'Comment'),
+              ),
+              TextField(
+                controller: mentions,
+                decoration: const InputDecoration(
+                  labelText: 'Mention member uids (comma separated)',
+                  helperText: 'Mentions are filtered to users with access.',
+                ),
+              ),
+              TextField(
+                controller: attachmentName,
+                decoration: const InputDecoration(
+                  labelText: 'Attachment name (optional)',
+                ),
+              ),
+              TextField(
+                controller: attachmentUri,
+                decoration: const InputDecoration(
+                  labelText: 'Attachment URL or storage path',
+                ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Post'),
+          ),
+        ],
+      ),
+    );
+    final bodyValue = body.text;
+    final mentionIds = [
+      for (final value in mentions.text.split(','))
+        if (value.trim().isNotEmpty) value.trim(),
+    ];
+    final nameValue = attachmentName.text.trim();
+    final uriValue = attachmentUri.text.trim();
+    body.dispose();
+    mentions.dispose();
+    attachmentName.dispose();
+    attachmentUri.dispose();
+    if (submitted != true || !context.mounted) return;
+    final now = DateTime.now();
+    final attachments = nameValue.isEmpty
+        ? const <CommentAttachment>[]
+        : [
+            CommentAttachment(
+              id: 'attachment_${now.microsecondsSinceEpoch}',
+              name: nameValue,
+              uri: uriValue.isEmpty ? null : uriValue,
+              uploadedBy: uid,
+            ),
+          ];
+    String? sharedProjectId;
+    final rawProjectId = task?.metadata.projectId;
+    if (rawProjectId != null &&
+        data.projects.any((project) => project.id == rawProjectId)) {
+      sharedProjectId = rawProjectId;
+    }
+    await context.read<CollaborationCubit>().addComment(
+          workspace: workspace,
+          authorId: uid,
+          body: bodyValue,
+          taskId: task?.id,
+          projectId: sharedProjectId,
+          projects: data.projects,
+          mentions: mentionIds,
+          attachments: attachments,
+          at: now,
+        );
+  }
+
+  void _snack(BuildContext context, String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+}

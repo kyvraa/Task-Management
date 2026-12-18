@@ -20,11 +20,12 @@ import 'package:task_management/data/repositories/templates/task_templates_repos
 import 'package:task_management/data/repositories/task/tasks_repo_impl.dart' as _i505;
 import 'package:task_management/domain/repositories/task/tasks_repository.dart'
     as _i95;
-import 'package:task_management/domain/services/reminder_preferences.dart'
+import 'package:task_management/domain/repositories/reminders/reminder_preferences_repository.dart'
     as _i913;
-import 'package:task_management/domain/entities/task/personal_projects.dart' as _i922;
-import 'package:task_management/domain/entities/workspace/collaboration_snapshot.dart' as _i1202;
-import 'package:task_management/domain/entities/workspace/planning_snapshot.dart' as _i1302;
+import 'package:task_management/domain/repositories/projects/personal_project_repository.dart' as _i922;
+import 'package:task_management/domain/repositories/templates/task_template_repository.dart' as _i924;
+import 'package:task_management/domain/repositories/workspace/collaboration_repository.dart' as _i1202;
+import 'package:task_management/domain/repositories/planning/planning_repository.dart' as _i1302;
 import 'package:task_management/domain/usecases/task/add_usecase.dart' as _i20;
 import 'package:task_management/domain/usecases/task/delete_usecase.dart' as _i529;
 import 'package:task_management/domain/usecases/task/get_usecase.dart' as _i368;
@@ -45,7 +46,6 @@ import 'package:task_management/domain/usecases/task/toggle_checklist_usecase.da
 import 'package:task_management/domain/usecases/task/transition_task_usecase.dart' as _i2114;
 import 'package:task_management/domain/usecases/account/import_guest_usecase.dart' as _i2115;
 import 'package:task_management/domain/usecases/analytics/calculate_analytics_usecase.dart' as _i2116;
-    as _i323;
 import 'package:task_management/presentation/viewmodel/projects/controller.dart' as _i923;
 import 'package:task_management/presentation/viewmodel/workspace/controller.dart' as _i1203;
 import 'package:task_management/presentation/viewmodel/planning/controller.dart' as _i1303;
@@ -98,12 +98,12 @@ extension GetItInjectableX on _i174.GetIt {
         ));
     gh.lazySingleton<_i922.PersonalProjectRepository>(
         () => _i920.FirestorePersonalProjects());
-    gh.lazySingleton<_i922.TaskTemplateRepository>(
+    gh.lazySingleton<_i924.TaskTemplateRepository>(
         () => _i921.FirestoreTaskTemplates());
     gh.factory<_i923.ProjectsCubit>(
         () => _i923.ProjectsCubit(gh<_i922.PersonalProjectRepository>()));
     gh.factory<_i923.TemplatesCubit>(() => _i923.TemplatesCubit(
-          gh<_i922.TaskTemplateRepository>(),
+          gh<_i924.TaskTemplateRepository>(),
           applyTemplate: gh<_i2111.ApplyTaskTemplateUsecase>(),
         ));
     gh.lazySingleton<_i1202.CollaborationRepository>(

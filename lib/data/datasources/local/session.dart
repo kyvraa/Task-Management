@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/domain/entities/task/ownership.dart';
+import 'package:task_management/domain/repositories/account/account_session_service.dart';
 
 /// Device-only documents, with synchronous edits before Hive flushes to disk.
 class DeviceStore {

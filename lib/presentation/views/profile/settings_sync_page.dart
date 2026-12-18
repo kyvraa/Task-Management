@@ -15,6 +15,7 @@ import 'package:task_management/presentation/views/profile/settings_scaffold.dar
 import 'package:task_management/presentation/components/sheets/account_overlays.dart';
 import 'package:task_management/presentation/components/sheets/workspace_sheets.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/domain/repositories/account/account_session_service.dart';
 
 /// Sync status, network preferences and data import/export settings.
 class SettingsSyncPage extends StatelessWidget {

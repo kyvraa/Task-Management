@@ -10,6 +10,7 @@ import 'package:task_management/presentation/views/profile/settings_scaffold.dar
 import 'package:task_management/presentation/components/sheets/account_overlays.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
 import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:task_management/domain/repositories/account/account_session_service.dart';
 
 /// Profile identity, security and account danger-zone settings.
 class SettingsProfilePage extends StatelessWidget {

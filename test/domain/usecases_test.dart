@@ -26,6 +26,8 @@ import 'package:task_management/domain/usecases/task/transition_task_usecase.dar
 import 'package:task_management/domain/usecases/workspace/accept_invite_usecase.dart';
 import 'package:task_management/domain/usecases/workspace/assign_task_usecase.dart';
 import 'package:task_management/domain/usecases/workspace/revoke_invite_usecase.dart';
+import 'package:task_management/domain/repositories/workspace/collaboration_repository.dart';
+import 'package:task_management/domain/repositories/planning/planning_repository.dart';
 
 class FakeCollaborationRepository implements CollaborationRepository {
   Workspace? workspace;

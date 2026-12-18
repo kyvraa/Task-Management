@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 import 'package:task_management/data/datasources/local/session.dart';
 import 'package:task_management/domain/entities/workspace/milestone.dart';
 import 'package:task_management/domain/entities/workspace/planning_snapshot.dart';
+import 'package:task_management/domain/repositories/planning/planning_repository.dart';
 
 /// Firestore storage for workspace milestones.
 ///

@@ -4,6 +4,7 @@ import 'package:task_management/domain/entities/workspace/collaboration_snapshot
 import 'package:task_management/domain/entities/workspace/workspace.dart';
 import 'package:task_management/domain/entities/workspace/workspace_history.dart';
 import 'package:task_management/domain/entities/workspace/workspace_invite.dart';
+import 'package:task_management/domain/repositories/workspace/collaboration_repository.dart';
 
 /// Parameters for revoking a workspace invite.
 typedef RevokeInviteParams = ({

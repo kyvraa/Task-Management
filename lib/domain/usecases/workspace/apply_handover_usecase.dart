@@ -2,6 +2,7 @@ import 'package:injectable/injectable.dart';
 import 'package:task_management/core/utils/usecase.dart';
 import 'package:task_management/domain/entities/workspace/collaboration_snapshot.dart';
 import 'package:task_management/domain/entities/workspace/workspace_history.dart';
+import 'package:task_management/domain/repositories/workspace/collaboration_repository.dart';
 
 /// Persists a handover plan: workspace, changed projects and history.
 ///

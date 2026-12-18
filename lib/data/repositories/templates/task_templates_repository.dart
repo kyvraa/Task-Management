@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 import 'package:task_management/data/repositories/journal/journal.dart';
 import 'package:task_management/data/datasources/local/session.dart';
 import 'package:task_management/domain/entities/task/personal_projects.dart';
+import 'package:task_management/domain/repositories/templates/task_template_repository.dart';
 
 /// Firestore mapping for saved personal task templates.
 ///

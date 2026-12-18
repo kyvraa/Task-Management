@@ -1,0 +1,368 @@
+part of 'planning_page.dart';
+
+// ignore_for_file: invalid_use_of_protected_member
+
+extension _PlanningMilestonesSection on _PlanningPageState {
+
+  String _milestoneStatusLabel(MilestoneStatus status) => switch (status) {
+        MilestoneStatus.completed => 'Selesai',
+        MilestoneStatus.archived => 'Diarsipkan',
+        MilestoneStatus.overdue => 'Terlambat',
+        MilestoneStatus.dueSoon => 'Segera jatuh tempo',
+        MilestoneStatus.open => 'Terbuka',
+      };
+
+  List<Widget> _milestonesContent(
+    BuildContext context,
+    Workspace workspace,
+    String uid,
+    CollaborationSnapshot collab,
+    PlanningSnapshot plan,
+    List<TaskEntities> tasks,
+    DateTime now,
+  ) {
+    final role = workspace.roleOf(uid);
+    final milestones = visibleMilestones(
+      plan.milestones,
+      workspace: workspace,
+      viewerId: uid,
+      projects: collab.projects,
+      includeArchived: true,
+    );
+    final summaries = summarizeMilestones(milestones, tasks, now: now);
+    return [
+      if (role?.canManageMilestones == true) ...[
+        DaylineButton(
+          label: 'Milestone baru',
+          icon: LucideIcons.plus,
+          expand: true,
+          onPressed: () => _createMilestone(
+            context,
+            workspace,
+            uid,
+            collab,
+            milestones,
+          ),
+        ),
+        const SizedBox(height: 16),
+      ],
+      if (summaries.isEmpty)
+        const CoreEmptyState(
+          title: 'Belum ada milestone',
+          description:
+              'Buat milestone untuk mengelompokkan task di sekitar target tanggal.',
+          icon: LucideIcons.flag,
+          padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
+        )
+      else
+        for (final summary in summaries)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: _milestoneCard(context, workspace, uid, summary, now),
+          ),
+      Text(
+        'Milestone dibagikan di dalam workspace ini dan mengikuti akses project.',
+        style: DaylineTypography.meta.copyWith(color: DaylineColors.muted),
+      ),
+    ];
+  }
+
+  Widget _milestoneCard(
+    BuildContext context,
+    Workspace workspace,
+    String uid,
+    MilestoneSummary summary,
+    DateTime now,
+  ) {
+    final milestone = summary.milestone;
+    final progress = summary.progress;
+    final canManage = workspace.roleOf(uid)?.canManageMilestones == true;
+    final active = summary.status != MilestoneStatus.completed &&
+        summary.status != MilestoneStatus.archived;
+    return CorePanel(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 16),
+      radius: 12,
+      backgroundColor:
+          active ? DaylineColors.surface : DaylineColors.canvas,
+      borderColor:
+          active ? DaylineColors.primary : DaylineColors.border,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              DaylineIconBox(
+                icon: _milestoneIcon(summary.status),
+                backgroundColor: active
+                    ? DaylineColors.dayHighlight
+                    : DaylineColors.selectedTint,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      '${milestone.name}'
+                      '${milestone.isCompleted ? '' : ' · ${(progress.ratio * 100).toStringAsFixed(0)}% selesai'}',
+                      style: DaylineTypography.label.copyWith(
+                        color: DaylineColors.text,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${_milestoneStatusLabel(summary.status)} · '
+                      'Tenggat ${formatDayDateId(milestone.dueAt.toLocal())}'
+                      '${milestone.projectId == null ? '' : ' · Project ${milestone.projectId}'}',
+                      style: DaylineTypography.meta.copyWith(
+                        color: DaylineColors.muted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (milestone.description != null &&
+              milestone.description!.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              milestone.description!,
+              style: DaylineTypography.body.copyWith(
+                color: DaylineColors.muted,
+              ),
+            ),
+          ],
+          const SizedBox(height: 12),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(DaylineRadius.pill),
+            child: LinearProgressIndicator(
+              value: progress.ratio,
+              minHeight: 8,
+              color: DaylineColors.success,
+              backgroundColor: DaylineColors.border,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '${progress.done}/${progress.denominator} selesai · '
+            '${progress.open} aktif · ${progress.overdue} terlambat · '
+            '${progress.cancelled} dibatalkan',
+            style: DaylineTypography.meta.copyWith(
+              color: DaylineColors.muted,
+            ),
+          ),
+          if (canManage) ...[
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                if (!milestone.archived)
+                  DaylineActionChip(
+                    label: milestone.isCompleted
+                        ? 'Buka kembali'
+                        : 'Tandai selesai',
+                    onTap: () => _setMilestoneCompletion(
+                      context,
+                      workspace,
+                      uid,
+                      milestone,
+                      !milestone.isCompleted,
+                    ),
+                  ),
+                DaylineActionChip(
+                  label: milestone.archived ? 'Pulihkan' : 'Arsipkan',
+                  onTap: () => _setMilestoneArchived(
+                    context,
+                    workspace,
+                    uid,
+                    milestone,
+                    !milestone.archived,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  IconData _milestoneIcon(MilestoneStatus status) => switch (status) {
+        MilestoneStatus.completed => LucideIcons.checkCircle,
+        MilestoneStatus.archived => LucideIcons.archive,
+        MilestoneStatus.overdue => LucideIcons.alertTriangle,
+        MilestoneStatus.dueSoon => LucideIcons.clock,
+        MilestoneStatus.open => LucideIcons.flag,
+      };
+
+  Future<void> _createMilestone(
+    BuildContext context,
+    Workspace workspace,
+    String uid,
+    CollaborationSnapshot collab,
+    List<Milestone> existing,
+  ) async {
+    final now = DateTime.now();
+    final accessibleProjects = [
+      for (final project in collab.projects)
+        if (canAccessProject(
+          project: project,
+          workspace: workspace,
+          userId: uid,
+        ))
+          project,
+    ];
+    final name = TextEditingController();
+    final description = TextEditingController();
+    var dueAt = DateTime(now.year, now.month, now.day + 7, 17);
+    String? projectId;
+    final created = await showDialog<bool>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('Milestone baru'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: name,
+                  decoration: const InputDecoration(labelText: 'Nama'),
+                ),
+                TextField(
+                  controller: description,
+                  maxLines: 2,
+                  decoration: const InputDecoration(
+                    labelText: 'Deskripsi (opsional)',
+                  ),
+                ),
+                DropdownButtonFormField<String>(
+                  value: projectId ?? '',
+                  isExpanded: true,
+                  decoration: const InputDecoration(labelText: 'Project'),
+                  items: [
+                    const DropdownMenuItem(
+                      value: '',
+                      child: Text('Seluruh workspace'),
+                    ),
+                    for (final project in accessibleProjects)
+                      DropdownMenuItem(
+                        value: project.id,
+                        child: Text(project.name),
+                      ),
+                  ],
+                  onChanged: (value) => setDialogState(
+                    () => projectId =
+                        value == null || value.isEmpty ? null : value,
+                  ),
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const DaylineIconBox(icon: LucideIcons.calendar),
+                  title: const Text('Target tanggal'),
+                  subtitle: Text(formatDayDateId(dueAt)),
+                  onTap: () async {
+                    final picked = await showDatePicker(
+                      context: context,
+                      initialDate: dueAt,
+                      firstDate: DateTime(now.year, now.month, now.day),
+                      lastDate: DateTime(now.year + 10, now.month, now.day),
+                    );
+                    if (picked == null || !context.mounted) return;
+                    setDialogState(
+                      () => dueAt = DateTime(
+                        picked.year,
+                        picked.month,
+                        picked.day,
+                        17,
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Batal'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Buat'),
+            ),
+          ],
+        ),
+      ),
+    );
+    final nameValue = name.text.trim();
+    final descriptionValue = description.text.trim();
+    name.dispose();
+    description.dispose();
+    if (created != true || !context.mounted) return;
+    try {
+      var sequence = existing.length + 1;
+      var id = 'milestone_${now.microsecondsSinceEpoch}_$sequence';
+      while (existing.any((milestone) => milestone.id == id)) {
+        sequence++;
+        id = 'milestone_${now.microsecondsSinceEpoch}_$sequence';
+      }
+      await context.read<PlanningCubit>().createMilestone(
+        id: id,
+        workspace: workspace,
+        actorId: uid,
+        name: nameValue,
+        dueAt: dueAt,
+        description: descriptionValue.isEmpty ? null : descriptionValue,
+        projectId: projectId,
+        projects: collab.projects,
+        createdAt: now,
+      );
+    } catch (error) {
+      if (context.mounted) _snack(context, error.toString());
+    }
+  }
+
+  Future<void> _setMilestoneCompletion(
+    BuildContext context,
+    Workspace workspace,
+    String uid,
+    Milestone milestone,
+    bool complete,
+  ) async {
+    try {
+      await context.read<PlanningCubit>().transitionMilestone(
+        milestone,
+        action: complete ? MilestoneAction.complete : MilestoneAction.reopen,
+        workspace: workspace,
+        actorId: uid,
+      );
+    } catch (error) {
+      if (context.mounted) _snack(context, error.toString());
+    }
+  }
+
+  Future<void> _setMilestoneArchived(
+    BuildContext context,
+    Workspace workspace,
+    String uid,
+    Milestone milestone,
+    bool archived,
+  ) async {
+    try {
+      await context.read<PlanningCubit>().transitionMilestone(
+        milestone,
+        action: archived ? MilestoneAction.archive : MilestoneAction.restore,
+        workspace: workspace,
+        actorId: uid,
+      );
+    } catch (error) {
+      if (context.mounted) _snack(context, error.toString());
+    }
+  }
+}

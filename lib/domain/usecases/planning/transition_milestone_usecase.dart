@@ -3,6 +3,7 @@ import 'package:task_management/core/utils/usecase.dart';
 import 'package:task_management/domain/entities/workspace/milestone.dart';
 import 'package:task_management/domain/entities/workspace/planning_snapshot.dart';
 import 'package:task_management/domain/entities/workspace/workspace.dart';
+import 'package:task_management/domain/repositories/planning/planning_repository.dart';
 
 /// Milestone lifecycle actions with access rules.
 enum MilestoneAction { complete, reopen, archive, restore }
