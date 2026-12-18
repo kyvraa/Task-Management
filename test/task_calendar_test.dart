@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_management/domain/calendar/task_calendar.dart';
-import 'package:task_management/domain/entities/task_entities.dart';
+import 'package:task_management/domain/entities/calendar/task_calendar.dart';
+import 'package:task_management/domain/entities/task/task_entities.dart';
 
 /// Tests task calendar behavior.
 void main() {

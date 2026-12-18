@@ -1,9 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_management/domain/entities/task_entities.dart';
-import 'package:task_management/domain/task/task_actions.dart';
-import 'package:task_management/domain/task/task_metadata.dart';
-import 'package:task_management/domain/workspace/collaboration.dart';
-import 'package:task_management/domain/workspace/planning.dart';
+import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:task_management/domain/entities/task/task_actions.dart';
+import 'package:task_management/domain/entities/task/task_metadata.dart';
+import 'package:task_management/domain/entities/workspace/workspace_member.dart';
+import 'package:task_management/domain/entities/workspace/workspace.dart';
+import 'package:task_management/domain/entities/workspace/shared_project.dart';
+import 'package:task_management/domain/entities/workspace/milestone.dart';
+import 'package:task_management/domain/entities/workspace/dependency.dart';
+import 'package:task_management/domain/entities/workspace/workload.dart';
+import 'package:task_management/domain/entities/workspace/team_report.dart';
 
 TaskEntities buildTask(
   String id, {

@@ -18,8 +18,8 @@
   can be dateless. Firestore rules need no field enumeration. Generated Freezed/JSON
   files must be regenerated with `build_runner` when an SDK is available; this VM
   updated them by hand and could not run analysis or tests.
-- **Evidence:** `lib/domain/task/task_metadata.dart`, `lib/domain/task/task_actions.dart`,
-  `lib/domain/task/task_views.dart`, `test/domain/task_batch2_test.dart`.
+- **Evidence:** `lib/domain/entities/task/task_metadata.dart`, `lib/domain/entities/task/task_actions.dart`,
+  `lib/domain/entities/task/task_views.dart`, `test/domain/task_batch2_test.dart`.
 
 ### 2026-12-16 — Recurrence, reminders and conflict model for TASK-027 Batch 3
 
@@ -31,7 +31,7 @@
   conflict explanation without silent overwrites.
 - **Decision:** Keep recurrence frequency in the legacy `TaskData` fields and add
   scheduling/reminder/revision options to `TaskMetadata`. Derive recurrence decisions
-  in `lib/domain/task/task_recurrence.dart` and store successors under the
+  in `lib/domain/entities/task/task_recurrence.dart` and store successors under the
   deterministic ID `recurring_<seriesId>_<occurrence>`. Treat skip as an in-place
   advance with a history note, not completion. Store reminder preferences device-locally
   behind a domain contract. Compare revisions on normal updates and raise `TaskConflict`;
@@ -40,8 +40,8 @@
   occurrence converge on one successor. A stale edit is rejected with an explanation
   instead of overwriting newer work. Hand-written `TaskMetadata` fields and generated
   files still require `build_runner`, and Flutter/Firestore behavior is unverified here.
-- **Evidence:** `lib/domain/task/task_recurrence.dart`, `lib/domain/services/reminder_service.dart`,
-  `lib/domain/task/task_sync.dart`, `lib/data/datasource/services.dart`,
+- **Evidence:** `lib/domain/entities/task/task_recurrence.dart`, `lib/domain/services/reminder_service.dart`,
+  `lib/domain/entities/task/task_sync.dart`, `lib/data/datasources/remote/services.dart`,
   `test/domain/task_batch3_test.dart`.
 
 ### 2026-12-16 — Personal project/template library and recorded-completion analytics for TASK-028 Batch 4
@@ -65,25 +65,25 @@
   templates are never shared with other workspace members, and analytics cannot rank
   members. The generated DI file was updated by hand; `build_runner` must regenerate it
   when an SDK is available. Flutter, Firestore and chart behavior remain unverified here.
-- **Evidence:** `lib/domain/task/personal_projects.dart`,
-  `lib/domain/analytics/task_analytics.dart`, `lib/presentation/projects/projects_page.dart`,
-  `lib/data/personal_projects_repository.dart`, `test/domain/task_batch4_test.dart`.
+- **Evidence:** `lib/domain/entities/task/personal_projects.dart`,
+  `lib/domain/entities/analytics/task_analytics.dart`, `lib/presentation/views/projects/projects_page.dart`,
+  `lib/data/repositories/projects/personal_projects_repository.dart`, `test/domain/task_batch4_test.dart`.
 
 ### 2026-12-16 — Workspace collaboration for TASK-029 Batch 5
 
 - **Status:** accepted
 - **Context:** Personal projects and tasks were stable, but collaboration needed workspace roles, scoped revocable invites, a single main assignee with watchers, safe member departure handover, private project access separation from shareable links, and access-bound comments, attachments, mentions and history.
-- **Decision:** Keep pure collaboration rules in `lib/domain/workspace/collaboration.dart` and store shared workspace data in `workspaces/{team}/collaboration/{id}` via a workspace-only repository. Mirror member roles into the workspace document for rules. Extend `TaskMetadata` with additive `assigneeId`/`watcherIds`. Model a private project link as an identifier resolved only after `canAccessProject`; filter mentions, attachments, comments and history by workspace/project access. Implement handover as a pure plan that requires owner succession and rewrites changed tasks/projects.
+- **Decision:** Keep pure collaboration rules in `lib/domain/entities/workspace/collaboration.dart` and store shared workspace data in `workspaces/{team}/collaboration/{id}` via a workspace-only repository. Mirror member roles into the workspace document for rules. Extend `TaskMetadata` with additive `assigneeId`/`watcherIds`. Model a private project link as an identifier resolved only after `canAccessProject`; filter mentions, attachments, comments and history by workspace/project access. Implement handover as a pure plan that requires owner succession and rewrites changed tasks/projects.
 - **Consequences:** Personal data remains private and collaboration is disabled outside workspaces. Existing task documents decode unchanged. Rules now depend on the member role map and collaboration document shapes, so provisioners must keep them aligned. DI was hand-edited; Flutter/Firestore verification remains pending.
-- **Evidence:** `lib/domain/workspace/collaboration.dart`, `lib/data/collaboration_repository.dart`, `lib/presentation/workspace/collaboration_page.dart`, `firestore.rules`, `test/domain/task_batch5_test.dart`.
+- **Evidence:** `lib/domain/entities/workspace/collaboration.dart`, `lib/data/repositories/collaboration/collaboration_repository.dart`, `lib/presentation/views/workspace/collaboration_page.dart`, `firestore.rules`, `test/domain/task_batch5_test.dart`.
 
 ### 2026-12-16 — Workspace planning milestones, dependencies and reports for TASK-030 Batch 6
 
 - **Status:** accepted
 - **Context:** Workspaces needed shared milestones, task dependency impact warnings, a workload view and aggregate team reports that separate planned, due and completed work without ranking members. Existing task metadata and the workspace collaboration collection already provided additive task fields and workspace-only shared records.
-- **Decision:** Add pure planning contracts in `lib/domain/workspace/planning.dart`. Store milestones in the workspace collaboration collection with the `milestone` type discriminator and optional `projectId` access boundary. Keep dependencies and milestone assignment as additive `TaskMetadata` fields (`milestoneId`/`dependsOnTaskIds`). Make dependency edits reject self-dependencies, missing targets and cycles while exposing advisory impact warnings for prerequisites and transitive dependents. Compute workload in workspace directory order and team reports as aggregate totals with no per-member breakdown or ordering. Wire `PlanningRepository`/`PlanningCubit` through hand-updated DI, `/planning`, navigation and Firestore rules.
+- **Decision:** Add pure planning contracts in `lib/domain/entities/workspace/planning.dart`. Store milestones in the workspace collaboration collection with the `milestone` type discriminator and optional `projectId` access boundary. Keep dependencies and milestone assignment as additive `TaskMetadata` fields (`milestoneId`/`dependsOnTaskIds`). Make dependency edits reject self-dependencies, missing targets and cycles while exposing advisory impact warnings for prerequisites and transitive dependents. Compute workload in workspace directory order and team reports as aggregate totals with no per-member breakdown or ordering. Wire `PlanningRepository`/`PlanningCubit` through hand-updated DI, `/planning`, navigation and Firestore rules.
 - **Consequences:** Existing task documents and collaboration snapshots decode unchanged. Milestones are workspace-only; personal and guest spaces receive an empty planning snapshot. Firestore rules now allow role-gated milestone reads/writes, and the detail completion flow shows a warning confirmation rather than blocking completion. Flutter, Firestore emulator and rules validation remain unverified on this VM.
-- **Evidence:** `lib/domain/workspace/planning.dart`, `lib/data/planning_repository.dart`, `lib/presentation/planning/planning_page.dart`, `firestore.rules`, `test/domain/task_batch6_test.dart`.
+- **Evidence:** `lib/domain/entities/workspace/planning.dart`, `lib/data/repositories/planning/planning_repository.dart`, `lib/presentation/views/planning/planning_page.dart`, `firestore.rules`, `test/domain/task_batch6_test.dart`.
 
 No other architecture decisions are recorded in the repository context available for this setup task.
 

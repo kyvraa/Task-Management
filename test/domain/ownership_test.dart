@@ -1,4 +1,4 @@
-import 'package:task_management/domain/task/ownership.dart';
+import 'package:task_management/domain/entities/task/ownership.dart';
 import 'package:test/test.dart';
 
 void main() {

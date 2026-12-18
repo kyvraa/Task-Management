@@ -33,8 +33,8 @@ tightened during the slices below:
   widgets, and a repository implementation exists between it and the BLoC.
 - Routing is centralized in `presentation/config/route.dart`, and the router
   uses `StatefulShellRoute` as a reasonable basis for persistent tab state.
-- The declared Lexend font file and `lib/assets/icons/empty.png` are present in
-  the checkout. TASK-003 removed the unused missing asset directory declaration.
+- The Space Grotesk font files under `assets/fonts/` (with `OFL.txt`) and
+  `lib/assets/icons/empty.png` are present in the checkout. TASK-003 removed the unused missing asset directory declaration.
 - The package uses `const` constructors in several entities and widgets and
   already has a small shared component and styling vocabulary.
 

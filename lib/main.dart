@@ -1,33 +1,30 @@
-import 'package:task_management/data/session.dart';
-import 'package:task_management/domain/account_session.dart';
-import 'package:task_management/presentation/eisenhower/controller.dart';
-import 'package:task_management/presentation/kanban/controller.dart';
-import 'package:task_management/presentation/notes/controller.dart';
-import 'package:task_management/presentation/goals/controller.dart';
-import 'package:task_management/presentation/habits/controller.dart';
-import 'package:task_management/presentation/pomodoro/controller.dart';
-import 'package:task_management/presentation/projects/controller.dart';
-import 'package:task_management/presentation/workspace/controller.dart';
-import 'package:task_management/presentation/planning/controller.dart';
+import 'package:task_management/data/datasources/local/session.dart';
+import 'package:task_management/domain/entities/account/account_session.dart';
+import 'package:task_management/presentation/viewmodel/projects/controller.dart';
+import 'package:task_management/presentation/viewmodel/workspace/controller.dart';
+import 'package:task_management/presentation/viewmodel/planning/controller.dart';
+import 'package:task_management/presentation/viewmodel/analytics/controller.dart';
+import 'package:task_management/presentation/viewmodel/account/controller.dart';
 import "package:task_management/domain/services/reminder_service.dart";
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:task_management/data/datasource/messaging_service.dart';
-import 'package:task_management/data/datasource/notifications.dart';
+import 'package:task_management/data/datasources/remote/messaging_service.dart';
+import 'package:task_management/data/datasources/remote/notifications.dart';
 import 'package:task_management/domain/services/reminder_preferences.dart';
-import 'package:task_management/domain/entities/task_entities.dart';
-import 'package:task_management/domain/task/reminder_types.dart';
-import 'package:task_management/domain/repository/tasks_repository.dart';
+import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:task_management/domain/entities/task/reminder_types.dart';
+import 'package:task_management/domain/repositories/task/tasks_repository.dart';
 import 'dart:async';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:task_management/common/style/theme/theme.dart';
+import 'package:task_management/presentation/themes/theme/theme.dart';
 import 'package:task_management/firebase_options.dart';
-import 'package:task_management/injection.dart';
-import 'package:task_management/observer.dart';
-import 'package:task_management/presentation/task/bloc/export.dart';
-import 'package:task_management/presentation/config/route.dart';
-import 'package:task_management/presentation/reminders/reminder_preferences_scope.dart';
+import 'package:task_management/core/di/injection.dart';
+import 'package:task_management/core/utils/observer.dart';
+import 'package:task_management/presentation/viewmodel/task/export.dart';
+import 'package:task_management/presentation/routes/route.dart';
+import 'package:task_management/presentation/core/reminder_preferences_scope.dart';
+import 'package:task_management/presentation/viewmodel/profile/settings_preferences.dart';
 
 /// Initializes Firebase and dependencies before mounting the app.
 void main(List<String> args) async {
@@ -80,10 +77,22 @@ class _MyAppState extends State<MyApp> {
     _preferenceChanges = _preferences.changes.listen(
       (_) => _onPreferencesChanged(),
     );
+    DaylineSettingsPreferences.instance.taskReminders
+        .addListener(_onTaskRemindersChanged);
     if (mobileMessaging)
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _initializeMessaging();
       });
+  }
+
+  void _onTaskRemindersChanged() {
+    if (!mobileMessaging) return;
+    if (!DaylineSettingsPreferences.instance.taskReminders.value) {
+      _reminders.plugin.cancelAll().catchError((Object _) {});
+      _scheduled.clear();
+    } else {
+      _applyReminders(_latestTasks).catchError((Object _) {});
+    }
   }
 
   void _onPreferencesChanged() {
@@ -94,6 +103,11 @@ class _MyAppState extends State<MyApp> {
 
   Future<void> _applyReminders(List<TaskEntities> tasks) async {
     _latestTasks = tasks;
+    if (!DaylineSettingsPreferences.instance.taskReminders.value) {
+      await _reminders.plugin.cancelAll();
+      _scheduled.clear();
+      return;
+    }
     final plan = reminderPlan(
       tasks,
       DateTime.now(),
@@ -143,6 +157,8 @@ class _MyAppState extends State<MyApp> {
   /// Cancels messaging subscriptions.
   @override
   void dispose() {
+    DaylineSettingsPreferences.instance.taskReminders
+        .removeListener(_onTaskRemindersChanged);
     _preferenceChanges?.cancel();
     _tasks?.cancel();
     if (mobileMessaging)
@@ -160,12 +176,6 @@ class _MyAppState extends State<MyApp> {
         BlocProvider<TaskBloc>(
           create: (context) => ls<TaskBloc>()..add(GetTasksEvents()),
         ),
-        BlocProvider<PomodoroCubit>(create: (_) => ls<PomodoroCubit>()),
-        BlocProvider<HabitsCubit>(create: (_) => ls<HabitsCubit>()),
-        BlocProvider<GoalsCubit>(create: (_) => ls<GoalsCubit>()),
-        BlocProvider<NotesCubit>(create: (_) => ls<NotesCubit>()),
-        BlocProvider<KanbanCubit>(create: (_) => ls<KanbanCubit>()),
-        BlocProvider<EisenhowerCubit>(create: (_) => ls<EisenhowerCubit>()),
         BlocProvider<ProjectsCubit>(create: (_) => ls<ProjectsCubit>()),
         BlocProvider<TemplatesCubit>(create: (_) => ls<TemplatesCubit>()),
         BlocProvider<CollaborationCubit>(
@@ -174,15 +184,27 @@ class _MyAppState extends State<MyApp> {
         BlocProvider<PlanningCubit>(
           create: (_) => ls<PlanningCubit>(),
         ),
-        BlocProvider<FocusCubit>(
-          create: (context) => FocusCubit(context.read<PomodoroCubit>()),
-        ),
+        BlocProvider<AnalyticsCubit>(create: (_) => ls<AnalyticsCubit>()),
+        BlocProvider<AccountCubit>(create: (_) => ls<AccountCubit>()),
       ],
       child: MaterialApp.router(
         theme: themeData(),
         debugShowCheckedModeBanner: false,
         routerConfig: _router,
-        builder: (context, child) => ReminderPreferencesScope(
+        builder: (context, child) => ListenableBuilder(
+          listenable: Listenable.merge([
+            DaylineSettingsPreferences.instance.textSizeIndex,
+            DaylineSettingsPreferences.instance.reduceMotion,
+          ]),
+          builder: (context, _) {
+            final settings = DaylineSettingsPreferences.instance;
+            final media = MediaQuery.of(context);
+            return MediaQuery(
+              data: media.copyWith(
+                textScaler: TextScaler.linear(settings.textScale),
+                disableAnimations: settings.reduceMotion.value,
+              ),
+              child: ReminderPreferencesScope(
           repository: _preferences,
           child: BlocListener<TaskBloc, TaskState>(
             listenWhen: (_, state) => state is TaskFailed,
@@ -200,8 +222,10 @@ class _MyAppState extends State<MyApp> {
                 ),
               );
             },
-            child: child!,
-          ),
+                child: child!,
+              ),
+            );
+          },
         ),
         title: 'Task Management',
       ),

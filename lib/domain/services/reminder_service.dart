@@ -1,7 +1,7 @@
-import 'package:task_management/domain/entities/task_entities.dart';
-import 'package:task_management/domain/task/reminder_types.dart';
-import 'package:task_management/domain/task/task_lifecycle.dart';
-import 'package:task_management/domain/task/task_schedule.dart';
+import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:task_management/domain/entities/task/reminder_types.dart';
+import 'package:task_management/domain/entities/task/task_lifecycle.dart';
+import 'package:task_management/domain/entities/task/task_schedule.dart';
 
 /// Returns a future deadline in UTC or null if it has passed or is due.
 DateTime? reminderTime(DateTime deadline, DateTime now) {

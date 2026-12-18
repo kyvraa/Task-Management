@@ -1,16 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_management/domain/entities/task_entities.dart';
+import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/services/reminder_service.dart';
-import 'package:task_management/domain/task/focus.dart';
-import 'package:task_management/domain/task/recurrence.dart';
-import 'package:task_management/domain/task/reminder_types.dart';
-import 'package:task_management/domain/task/task_actions.dart';
-import 'package:task_management/domain/task/task_lifecycle.dart';
-import 'package:task_management/domain/task/task_metadata.dart';
-import 'package:task_management/domain/task/task_recurrence.dart';
-import 'package:task_management/domain/task/task_schedule.dart';
-import 'package:task_management/domain/task/task_sync.dart';
-import 'package:task_management/domain/task/transitions.dart';
+import 'package:task_management/domain/entities/task/focus.dart';
+import 'package:task_management/domain/entities/task/recurrence.dart';
+import 'package:task_management/domain/entities/task/reminder_types.dart';
+import 'package:task_management/domain/entities/task/task_actions.dart';
+import 'package:task_management/domain/entities/task/task_lifecycle.dart';
+import 'package:task_management/domain/entities/task/task_metadata.dart';
+import 'package:task_management/domain/entities/task/task_recurrence.dart';
+import 'package:task_management/domain/entities/task/task_schedule.dart';
+import 'package:task_management/domain/entities/task/task_sync.dart';
+import 'package:task_management/domain/entities/task/transitions.dart';
 
 TaskEntities recurring(
   String id,

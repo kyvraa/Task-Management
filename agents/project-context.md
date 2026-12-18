@@ -8,7 +8,7 @@ Task-Management is a public Flutter task application with Firebase Firestore rea
 - Firebase: `firebase_core`, `cloud_firestore`, `firebase_messaging`.
 - App: `flutter_bloc`, `get_it`, `go_router`, `equatable`, `lucide_icons`, `table_calendar`.
 - Lint and tests: `flutter_lints`, `flutter_test`.
-- Icon and image asset directories and the Lexend font are declared in `pubspec.yaml`; the image directory is absent from this checkout (see `known-issues.md`).
+- Icon and image asset directories are declared in `pubspec.yaml`; the image directory is absent from this checkout (see `known-issues.md`). Space Grotesk Regular/Medium/Bold TTF files and their OFL license live under `assets/fonts/` and are registered in `pubspec.yaml` for the Dayline redesign.
 
 ## Current shape
 

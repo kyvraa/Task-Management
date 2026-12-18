@@ -6,7 +6,7 @@ Public Flutter task app with Firebase Firestore real-time sync. The Flutter pack
 
 - Flutter / Dart 3 (`>=3.4.0 <4.0.0`); dependencies and assets are declared in `pubspec.yaml`.
 - Firebase Core, Cloud Firestore and Messaging; `flutter_bloc` for presentation state, `get_it` for dependency injection, and `go_router` for routing.
-- Existing code uses clean-architecture-like `data`, `domain`, and `presentation` layers. The presentation layer currently uses BLoC; MVVM alignment is a proposal, not the current architecture.
+- Existing code uses clean-architecture-like `core`, `data`, `domain`, and `presentation` layers following the thesis-mobile layout: screens in `presentation/views/<feature>/`, BLoC/Cubit in `presentation/viewmodel/<feature>/`, shared UI in `presentation/components/`, routes in `presentation/routes/`, themes in `presentation/themes/`, entities in `domain/entities/<feature>/`, contracts in `domain/repositories/`, use cases in `domain/usecases/`, implementations in `data/repositories/<feature>/` and `data/datasources/{local,remote}/`.
 - Supported platform directories are present at the repository root for Android, iOS, Linux, macOS, web, and Windows.
 
 ## Essential rules

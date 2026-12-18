@@ -1,0 +1,22 @@
+<svg width="28" height="20" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_143_3500)">
+<path d="M0 4C0 1.79086 1.79086 0 4 0H24C26.2091 0 28 1.79086 28 4V16C28 18.2091 26.2091 20 24 20H4C1.79086 20 0 18.2091 0 16V4Z" fill="#FFFDF8"/>
+<rect width="28" height="2.85714" fill="#CC0001"/>
+<rect y="2.85712" width="28" height="2.85714" fill="#FFFDF8"/>
+<rect y="5.71429" width="28" height="2.85714" fill="#CC0001"/>
+<rect y="8.57141" width="28" height="2.85714" fill="#FFFDF8"/>
+<rect y="11.4286" width="28" height="2.85714" fill="#CC0001"/>
+<rect y="14.2857" width="28" height="2.85714" fill="#FFFDF8"/>
+<rect y="17.1429" width="28" height="2.85714" fill="#CC0001"/>
+<rect width="14" height="11" fill="#010066"/>
+<circle cx="5.5" cy="5.5" r="3.5" fill="#FFCC00"/>
+<circle cx="7.5" cy="5.09998" r="3.5" fill="#010066"/>
+<circle cx="11.5" cy="5.5" r="1.5" fill="#FFCC00"/>
+</g>
+<path d="M4 0.5H24C25.933 0.5 27.5 2.067 27.5 4V16C27.5 17.933 25.933 19.5 24 19.5H4C2.067 19.5 0.5 17.933 0.5 16V4C0.5 2.067 2.067 0.5 4 0.5Z" stroke="#D4D9E5"/>
+<defs>
+<clipPath id="clip0_143_3500">
+<path d="M0 4C0 1.79086 1.79086 0 4 0H24C26.2091 0 28 1.79086 28 4V16C28 18.2091 26.2091 20 24 20H4C1.79086 20 0 18.2091 0 16V4Z" fill="white"/>
+</clipPath>
+</defs>
+</svg>
