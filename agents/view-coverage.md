@@ -1,6 +1,6 @@
 # TASK-018 view coverage
 
-Implementation review only. All screens use the shared Material 3 theme, Lexend typography and blue seed palette. Flutter visual and interaction checks remain pending.
+Implementation review only. All screens use the shared Material 3 theme; Dayline design tokens, Space Grotesk typography and reusable components now live under `lib/common/`, while page-level redesigns are still pending. Flutter visual and interaction checks remain pending.
 
 | View and entry | Redesign and refactor status | Check on device |
 |---|---|---|

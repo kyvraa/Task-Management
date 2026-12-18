@@ -1,0 +1,62 @@
+import 'package:flutter/material.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/common/style/colors/colors.dart';
+import 'package:task_management/common/style/font/font.dart';
+import 'package:task_management/common/style/tokens/tokens.dart';
+
+/// State for [DaylineBanner].
+enum DaylineBannerType { offline, error }
+
+/// Offline or error banner with a 48 dp minimum height.
+class DaylineBanner extends StatelessWidget {
+  const DaylineBanner({
+    super.key,
+    required this.message,
+    this.type = DaylineBannerType.offline,
+    this.action,
+  });
+
+  final String message;
+  final DaylineBannerType type;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final offline = type == DaylineBannerType.offline;
+    final background =
+        offline ? DaylineColors.selectedTint : DaylineColors.surface;
+    final border =
+        offline ? DaylineColors.inkLine : DaylineColors.heading;
+    final icon = offline ? LucideIcons.wifiOff : LucideIcons.alertCircle;
+    final iconColor = offline ? DaylineColors.text : DaylineColors.overdue;
+
+    return Container(
+      constraints: const BoxConstraints(minHeight: 48),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(DaylineRadius.banner),
+        border: Border.all(color: border),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(icon, size: 18, color: iconColor),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              message,
+              style: DaylineTypography.meta.copyWith(
+                color: DaylineColors.text,
+              ),
+            ),
+          ),
+          if (action != null) ...[
+            const SizedBox(width: 8),
+            action!,
+          ],
+        ],
+      ),
+    );
+  }
+}
