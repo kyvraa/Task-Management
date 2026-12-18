@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_management/domain/analytics/task_analytics.dart';
-import 'package:task_management/domain/entities/task_entities.dart';
+import 'package:task_management/domain/entities/analytics/task_analytics.dart';
+import 'package:task_management/domain/entities/task/task_entities.dart';
 
 /// Tests analytics behavior.
 void main() {

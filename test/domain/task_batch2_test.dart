@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_management/domain/analytics/task_progress.dart';
-import 'package:task_management/domain/entities/task_entities.dart';
+import 'package:task_management/domain/entities/analytics/task_progress.dart';
+import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/services/reminder_service.dart';
-import 'package:task_management/domain/task/task_actions.dart';
-import 'package:task_management/domain/task/task_checklist.dart';
-import 'package:task_management/domain/task/task_lifecycle.dart';
-import 'package:task_management/domain/task/task_metadata.dart';
-import 'package:task_management/domain/task/task_organization.dart';
-import 'package:task_management/domain/task/task_schedule.dart';
-import 'package:task_management/domain/task/task_templates.dart';
-import 'package:task_management/domain/task/task_views.dart';
+import 'package:task_management/domain/entities/task/task_actions.dart';
+import 'package:task_management/domain/entities/task/task_checklist.dart';
+import 'package:task_management/domain/entities/task/task_lifecycle.dart';
+import 'package:task_management/domain/entities/task/task_metadata.dart';
+import 'package:task_management/domain/entities/task/task_organization.dart';
+import 'package:task_management/domain/entities/task/task_schedule.dart';
+import 'package:task_management/domain/entities/task/task_templates.dart';
+import 'package:task_management/domain/entities/task/task_views.dart';
 
 TaskEntities buildTask(
   String id, {

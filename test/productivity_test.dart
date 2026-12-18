@@ -1,9 +1,9 @@
-import 'package:task_management/domain/eisenhower.dart';
-import 'package:task_management/domain/kanban.dart';
+import 'package:task_management/domain/entities/eisenhower/eisenhower.dart';
+import 'package:task_management/domain/entities/kanban/kanban.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_management/domain/entities/task_entities.dart';
-import 'package:task_management/domain/productivity.dart';
-import 'package:task_management/domain/task/transitions.dart';
+import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:task_management/domain/entities/productivity/productivity.dart';
+import 'package:task_management/domain/entities/task/transitions.dart';
 
 void main() {
   test('Independent board moves compose on the latest task', () {

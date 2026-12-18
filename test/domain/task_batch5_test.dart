@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_management/domain/entities/task_entities.dart';
-import 'package:task_management/domain/task/task_metadata.dart';
-import 'package:task_management/domain/workspace/collaboration.dart';
+import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:task_management/domain/entities/task/task_metadata.dart';
+import 'package:task_management/domain/entities/workspace/collaboration.dart';
 
 TaskEntities buildTask(
   String id, {

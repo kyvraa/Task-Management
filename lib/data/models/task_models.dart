@@ -1,10 +1,10 @@
 // ignore_for_file: invalid_annotation_target
 
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:task_management/domain/task/recurrence.dart';
+import 'package:task_management/domain/entities/task/recurrence.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:task_management/domain/entities/task_entities.dart';
-import 'package:task_management/domain/task/task_metadata.dart';
+import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:task_management/domain/entities/task/task_metadata.dart';
 part 'task_models.freezed.dart';
 part 'task_models.g.dart';
 

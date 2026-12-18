@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_management/domain/entities/task_entities.dart';
-import 'package:task_management/presentation/profile/export_tasks.dart';
-import 'package:task_management/presentation/profile/settings_preferences.dart';
+import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:task_management/presentation/utils/export_tasks.dart';
+import 'package:task_management/presentation/viewmodel/profile/settings_preferences.dart';
 
 void main() {
   final tasks = [

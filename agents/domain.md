@@ -38,7 +38,7 @@ TASK-026 Batch 2 (2026-12-16) adds lifecycle metadata without changing the legac
 - Templates copy reusable fields but reset checklist completion and drop history, completion, cancellation and archive state. Progress excludes archived/trashed tasks and reports cancelled separately from the denominator.
 - Views are pure functions over one snapshot: Inbox (unscheduled), Today (planned or due today, deduped by task ID), Upcoming, Calendar, Projects and Activity. A task keeps one identity across every view.
 
-`lib/presentation/task/pages/task_views_page.dart` renders these views over the existing `TaskBloc`; `/views` is linked from Home. Tests were added in `test/domain/task_batch2_test.dart`; Flutter analysis and test execution remain unverified because the SDK is unavailable.
+`lib/presentation/views/task/task_views_page.dart` renders these views over the existing `TaskBloc`; `/views` is linked from Home. Tests were added in `test/domain/task_batch2_test.dart`; Flutter analysis and test execution remain unverified because the SDK is unavailable.
 
 TASK-027 Batch 3 (2026-12-16) adds recurrence scheduling choices, occurrence identity, reminder sources and offline conflict handling without changing the legacy top-level task fields. Recurrence frequency still lives in `TaskData.recurrence`/`monthlyDay`; `TaskMetadata` now also stores `recurrenceTiming`, an optional end date and total occurrence count, a stable `seriesId`, the one-based `occurrenceNumber`, reminder source/explicit time, a snooze instant, and a revision/updatedBy pair.
 
@@ -49,7 +49,7 @@ TASK-027 Batch 3 (2026-12-16) adds recurrence scheduling choices, occurrence ide
 - Reminders follow the deadline by default, or the planned date or an explicit instant. `snoozedUntil` overrides the next alert without moving the deadline. Done, cancelled, archived and trashed tasks are excluded from `reminderPlan`. Device-local `ReminderPreferences` add opt-in quiet hours, an opt-in daily summary and local versus fixed-offset timezone interpretation for date-only reminders.
 - `TaskSyncState` explains pending local writes and cached offline snapshots. `updateTask` compares the expected revision with the stored revision and raises `TaskConflict` instead of silently overwriting newer work. Board moves still apply a domain change to the latest snapshot.
 
-`lib/presentation/focus/focus_page.dart` provides the `/focus` Focus View over the same `TaskBloc` snapshot, and detail/profile screens expose the new controls. Tests live in `test/domain/task_batch3_test.dart`; Flutter analysis and test execution remain unverified because the SDK is unavailable.
+`lib/presentation/views/focus/focus_page.dart` provides the `/focus` Focus View over the same `TaskBloc` snapshot, and detail/profile screens expose the new controls. Tests live in `test/domain/task_batch3_test.dart`; Flutter analysis and test execution remain unverified because the SDK is unavailable.
 
 TASK-028 Batch 4 (2026-12-16) adds personal projects, saved templates and a recorded-completion analytics report without changing the task document schema.
 
@@ -78,4 +78,4 @@ TASK-030 Batch 6 (2026-12-16) adds workspace milestones, task dependencies, work
 - `calculateWorkload` reports per-member assigned/open/in-progress/blocked/overdue/done/cancelled counts plus unassigned work. Member entries follow workspace directory order, never output counts, so it is not a ranking.
 - `calculateTeamReport` aggregates planned, due and completed-in-range counts plus done, unknown legacy completions, open, overdue and cancelled totals. It supports project and milestone scope and intentionally exposes no per-member breakdown or ranking.
 
-`lib/presentation/planning/planning_page.dart` renders the Milestones, Dependencies, Workload and Reports tabs over the existing task BLoC plus `CollaborationCubit` and `PlanningCubit`. Tests live in `test/domain/task_batch6_test.dart`; Flutter analysis, dependency resolution and test execution remain unverified because the SDK is unavailable.
+`lib/presentation/views/planning/planning_page.dart` renders the Milestones, Dependencies, Workload and Reports tabs over the existing task BLoC plus `CollaborationCubit` and `PlanningCubit`. Tests live in `test/domain/task_batch6_test.dart`; Flutter analysis, dependency resolution and test execution remain unverified because the SDK is unavailable.
