@@ -1,3 +1,4 @@
+import 'package:task_management/data/datasources/local/guest_store.dart';
 import 'package:task_management/data/datasources/local/session.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:task_management/domain/entities/activity/activity.dart';
@@ -27,7 +28,7 @@ abstract class FirestoreJournal<T extends Entry>
   @override
   Stream<Map<String, T>> watch() {
     final rows = session.space.uid == null
-        ? DeviceStore.watch('activity')
+        ? GuestStore.instance.watchActivity()
         : items
               .where('type', isEqualTo: type)
               .snapshots(includeMetadataChanges: true)
@@ -63,7 +64,7 @@ abstract class FirestoreJournal<T extends Entry>
     };
     if (session.space.uid == null) {
       final id = FirebaseFirestore.instance.collection('ids').doc().id;
-      await DeviceStore.edit('activity', (rows) => rows[id] = data);
+      await GuestStore.instance.editActivity((rows) => rows[id] = data);
     } else {
       await items.add({...data, ...session.space.fields});
     }

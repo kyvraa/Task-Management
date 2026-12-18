@@ -4,18 +4,64 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:task_management/data/datasources/local/guest_store.dart';
 import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/domain/entities/task/ownership.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
 
-/// Device-only documents, with synchronous edits before Hive flushes to disk.
+/// Device-only preference documents in Hive.
+///
+/// Todo data (guest tasks and activity) lives in SQLite via [GuestStore];
+/// Hive only keeps small synchronous preference reads: language, profile
+/// label, settings and reminder preferences.
 class DeviceStore {
   static Box<String> get _box => Hive.box<String>('guest');
 
-  /// Opens guest storage before mounting views.
+  /// Opens preference storage and the guest SQLite database, migrating any
+  /// legacy Hive guest documents once.
   static Future<void> open() async {
     await Hive.initFlutter();
     await Hive.openBox<String>('guest');
+    final guest = await GuestStore.open();
+    await _migrateLegacyGuestDocuments(guest);
+  }
+
+  /// Moves Hive `tasks`/`activity` documents into SQLite exactly once.
+  ///
+  /// Rows already in SQLite win, so a retry after a partial migration never
+  /// overwrites newer guest data. Legacy keys are deleted afterwards;
+  /// preference keys in the same box are untouched.
+  static Future<void> _migrateLegacyGuestDocuments(GuestStore guest) async {
+    if (read('sqlite_migration')['done'] == true) return;
+    final legacyTasks = read('tasks');
+    final legacyActivity = read('activity');
+    if (legacyTasks.isNotEmpty) {
+      await guest.editTasks((rows) {
+        for (final entry in legacyTasks.entries) {
+          rows.putIfAbsent(
+            entry.key,
+            () => Map<String, dynamic>.from(entry.value as Map),
+          );
+        }
+      });
+    }
+    if (legacyActivity.isNotEmpty) {
+      await guest.editActivity((rows) {
+        for (final entry in legacyActivity.entries) {
+          rows.putIfAbsent(
+            entry.key,
+            () => Map<String, dynamic>.from(entry.value as Map),
+          );
+        }
+      });
+    }
+    await _box.delete('tasks');
+    await _box.delete('activity');
+    await edit('sqlite_migration', (rows) {
+      rows
+        ..clear()
+        ..['done'] = true;
+    });
   }
 
   /// Reads an independent snapshot.
@@ -111,10 +157,7 @@ class AccountSession implements AccountSessionView {
   }
 
   @override
-  Future<void> clearLocalGuestData() async {
-    await DeviceStore.edit('tasks', (rows) => rows.clear());
-    await DeviceStore.edit('activity', (rows) => rows.clear());
-  }
+  Future<void> clearLocalGuestData() => GuestStore.instance.clearGuestData();
 
   @override
   Stream<String> get statusChanges => _statusEvents.stream;
@@ -223,7 +266,7 @@ class AccountSession implements AccountSessionView {
   /// Copies each device task once even after a partial retry.
   Future<int> importGuest() async {
     var imported = 0;
-    for (final row in DeviceStore.read('tasks').entries) {
+    for (final row in (await GuestStore.instance.readTasks()).entries) {
       if (row.value['trashed'] == true) continue;
       final receipt = _db.doc(space.receipt(row.key));
       final target = collection('tasks').doc();

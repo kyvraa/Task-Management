@@ -14,6 +14,20 @@ class CompletionBucket extends Equatable {
 
   const CompletionBucket({required this.day, required this.count});
 
+  /// Decodes a cached bucket.
+  factory CompletionBucket.fromJson(Map<String, dynamic> json) =>
+      CompletionBucket(
+        day: DateTime.fromMillisecondsSinceEpoch(
+            (json['day'] as num?)?.toInt() ?? 0),
+        count: (json['count'] as num?)?.toInt() ?? 0,
+      );
+
+  /// Encodes this bucket for the derived cache.
+  Map<String, dynamic> toJson() => {
+        'day': day.millisecondsSinceEpoch,
+        'count': count,
+      };
+
   @override
   List<Object?> get props => [day, count];
 }
@@ -75,6 +89,42 @@ class TaskAnalyticsReport extends Equatable {
     required this.days,
     required this.completionByDay,
   });
+
+  /// Decodes a cached report. Only aggregate counts are stored.
+  factory TaskAnalyticsReport.fromJson(Map<String, dynamic> json) {
+    int count(String key) => (json[key] as num?)?.toInt() ?? 0;
+    return TaskAnalyticsReport(
+      planned: count('planned'),
+      due: count('due'),
+      completed: count('completed'),
+      done: count('done'),
+      unknownCompleted: count('unknownCompleted'),
+      open: count('open'),
+      overdue: count('overdue'),
+      streak: count('streak'),
+      days: count('days'),
+      completionByDay: [
+        for (final bucket in (json['completionByDay'] as List? ?? const []))
+          CompletionBucket.fromJson(Map<String, dynamic>.from(bucket as Map)),
+      ],
+    );
+  }
+
+  /// Encodes aggregate counts for the derived cache; no task content.
+  Map<String, dynamic> toJson() => {
+        'planned': planned,
+        'due': due,
+        'completed': completed,
+        'done': done,
+        'unknownCompleted': unknownCompleted,
+        'open': open,
+        'overdue': overdue,
+        'streak': streak,
+        'days': days,
+        'completionByDay': [
+          for (final bucket in completionByDay) bucket.toJson()
+        ],
+      };
 
   /// Whether any task is inside the selected completion range.
   bool get hasRecordedCompletions => completed > 0;

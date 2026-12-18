@@ -1,3 +1,4 @@
+import 'package:task_management/data/datasources/local/guest_store.dart';
 import 'package:task_management/data/datasources/local/session.dart';
 import 'package:injectable/injectable.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
@@ -19,8 +20,7 @@ class DataServices {
   Future<void> addTask(TaskModels task) async {
     if (_guest) {
       final id = FirebaseFirestore.instance.collection('ids').doc().id;
-      await DeviceStore.edit(
-        'tasks',
+      await GuestStore.instance.editTasks(
         (rows) => rows[id] = task.copyWith(id: id).toMap(),
       );
       return;
@@ -31,7 +31,7 @@ class DataServices {
   /// Removes a task from active lists without purging the record.
   Future<void> deleteTask(String id) async {
     if (_guest) {
-      await DeviceStore.edit('tasks', (rows) => rows[id]['trashed'] = true);
+      await GuestStore.instance.editTasks((rows) => rows[id]?['trashed'] = true);
     } else {
       await _firestore.doc(id).update({'trashed': true});
     }
@@ -43,8 +43,8 @@ class DataServices {
   /// write to clear the trash marker.
   Future<void> restoreTask(String id) async {
     if (_guest) {
-      await DeviceStore.edit('tasks', (rows) {
-        if (rows[id] != null) rows[id]['trashed'] = false;
+      await GuestStore.instance.editTasks((rows) {
+        if (rows[id] != null) rows[id]!['trashed'] = false;
       });
       return;
     }
@@ -77,9 +77,9 @@ class DataServices {
     int? expectedRevision,
   }) async {
     if (_guest) {
-      await DeviceStore.edit('tasks', (rows) {
-        if (rows[id]['trashed'] == true) throw StateError('In trash');
-        final before = TaskModels.fromJson(rows[id]).toEntity();
+      await GuestStore.instance.editTasks((rows) {
+        if (rows[id]?['trashed'] == true) throw StateError('In trash');
+        final before = TaskModels.fromJson(rows[id]!).toEntity();
         final after = change(before);
         _checkRevision(
           before,
@@ -159,7 +159,7 @@ class DataServices {
   /// Streams the current task list and subsequent changes.
   Stream<List<TaskModels>> getTasks() {
     if (_guest) {
-      return DeviceStore.watch('tasks').map(
+      return GuestStore.instance.watchTasks().map(
         (rows) => [
           for (final row in rows.values)
             if (row['trashed'] != true) TaskModels.fromJson(row),

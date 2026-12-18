@@ -2,7 +2,7 @@
 
 TASK-024 uses users/{uid}/tasks and workspaces/{team}/tasks. The path defines the list. Personal documents carry ownerId equal to uid and null workspaceId. Workspace documents carry null ownerId and workspaceId equal to team. Both keep the embedded task map, use the document ID and exclude trashed records from active views. Productivity uses sibling productivity collections. Workspace history is private to the current member under workspaces/{team}/members/{uid}/productivity and requires current membership. Workspace documents require a trusted provisioner to set ownerId and members including the owner. Never reuse deleted workspace IDs because subcollections survive deletion.
 
-Device guests use Hive. Explicit import creates a personal task and users/{uid}/imports/{guestId} receipt in one transaction. Keep receipts after moves and trash. Imports leave guest copies intact. Changes to previously imported guest copies do not sync.
+Device guests use on-device SQLite (Drift) for tasks/activity, with a derived-cache table; Hive keeps only preferences. See docs/guest-sqlite-cache.md. Explicit import creates a personal task and users/{uid}/imports/{guestId} receipt in one transaction. Keep receipts after moves and trash. Imports leave guest copies intact. Changes to previously imported guest copies do not sync.
 
 ## Rollout and legacy review
 

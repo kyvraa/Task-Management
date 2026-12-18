@@ -30,6 +30,9 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   cloud_firestore: ^4.14.0
+  drift: ^2.28.1
+  drift_flutter: ^0.2.5
+  sqlite3_flutter_libs: ^0.5.42
   cupertino_icons: ^1.0.2
   firebase_core: ^2.24.2
   hive_flutter: ^1.1.0
@@ -57,6 +60,7 @@ dev_dependencies:
   json_serializable: ^6.8.0
   injectable_generator: ^2.6.2
   build_runner: ^2.4.9
+  drift_dev: ^2.28.1
   test: ^1.24.0
   flutter_lints: ^2.0.0
   flutter_test:
