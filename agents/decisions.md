@@ -69,6 +69,14 @@
   `lib/domain/analytics/task_analytics.dart`, `lib/presentation/projects/projects_page.dart`,
   `lib/data/personal_projects_repository.dart`, `test/domain/task_batch4_test.dart`.
 
+### 2026-12-16 — Workspace collaboration for TASK-029 Batch 5
+
+- **Status:** accepted
+- **Context:** Personal projects and tasks were stable, but collaboration needed workspace roles, scoped revocable invites, a single main assignee with watchers, safe member departure handover, private project access separation from shareable links, and access-bound comments, attachments, mentions and history.
+- **Decision:** Keep pure collaboration rules in `lib/domain/workspace/collaboration.dart` and store shared workspace data in `workspaces/{team}/collaboration/{id}` via a workspace-only repository. Mirror member roles into the workspace document for rules. Extend `TaskMetadata` with additive `assigneeId`/`watcherIds`. Model a private project link as an identifier resolved only after `canAccessProject`; filter mentions, attachments, comments and history by workspace/project access. Implement handover as a pure plan that requires owner succession and rewrites changed tasks/projects.
+- **Consequences:** Personal data remains private and collaboration is disabled outside workspaces. Existing task documents decode unchanged. Rules now depend on the member role map and collaboration document shapes, so provisioners must keep them aligned. DI was hand-edited; Flutter/Firestore verification remains pending.
+- **Evidence:** `lib/domain/workspace/collaboration.dart`, `lib/data/collaboration_repository.dart`, `lib/presentation/workspace/collaboration_page.dart`, `firestore.rules`, `test/domain/task_batch5_test.dart`.
+
 No other architecture decisions are recorded in the repository context available for this setup task.
 
 ## Decision record template

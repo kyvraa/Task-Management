@@ -104,6 +104,12 @@ class TaskMetadata extends Equatable {
   /// The account or space that wrote the last revision.
   final String? updatedBy;
 
+  /// The single main assignee of the task, when assigned in a workspace.
+  final String? assigneeId;
+
+  /// Additional members watching the task without being its main assignee.
+  final List<String> watcherIds;
+
   const TaskMetadata({
     this.plannedAt,
     this.plannedDateOnly = false,
@@ -133,6 +139,8 @@ class TaskMetadata extends Equatable {
     this.snoozedUntil,
     this.revision = 0,
     this.updatedBy,
+    this.assigneeId,
+    this.watcherIds = const <String>[],
   });
 
   static const Object _unset = Object();
@@ -170,6 +178,8 @@ class TaskMetadata extends Equatable {
     Object? snoozedUntil = _unset,
     int? revision,
     Object? updatedBy = _unset,
+    Object? assigneeId = _unset,
+    List<String>? watcherIds,
   }) =>
       TaskMetadata(
         plannedAt:
@@ -222,6 +232,9 @@ class TaskMetadata extends Equatable {
         revision: revision ?? this.revision,
         updatedBy:
             identical(updatedBy, _unset) ? this.updatedBy : updatedBy as String?,
+        assigneeId:
+            identical(assigneeId, _unset) ? this.assigneeId : assigneeId as String?,
+        watcherIds: watcherIds ?? this.watcherIds,
       );
 
   /// Whether the task carries any explicit scheduling choice.
@@ -249,6 +262,7 @@ class TaskMetadata extends Equatable {
       if (value.name == json['reminderSource']) reminderSource = value;
     }
     final rawOccurrence = json['occurrenceNumber'];
+    final rawWatchers = json['watcherIds'];
     return TaskMetadata(
       plannedAt: decodeTaskInstant(json['plannedAt']),
       plannedDateOnly: json['plannedDateOnly'] == true,
@@ -295,6 +309,14 @@ class TaskMetadata extends Equatable {
       snoozedUntil: decodeTaskInstant(json['snoozedUntil']),
       revision: json['revision'] is num ? (json['revision'] as num).toInt() : 0,
       updatedBy: json['updatedBy'] as String?,
+      assigneeId: json['assigneeId'] as String?,
+      watcherIds: rawWatchers is List
+          ? [
+              for (final watcher in rawWatchers)
+                if (watcher != null && watcher.toString().isNotEmpty)
+                  watcher.toString(),
+            ]
+          : const <String>[],
     );
   }
 
@@ -328,6 +350,8 @@ class TaskMetadata extends Equatable {
         'snoozedUntil': snoozedUntil?.toIso8601String(),
         'revision': revision,
         'updatedBy': updatedBy,
+        'assigneeId': assigneeId,
+        'watcherIds': watcherIds,
       };
 
   @override
@@ -360,5 +384,7 @@ class TaskMetadata extends Equatable {
         snoozedUntil,
         revision,
         updatedBy,
+        assigneeId,
+        watcherIds,
       ];
 }

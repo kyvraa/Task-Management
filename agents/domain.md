@@ -59,3 +59,14 @@ TASK-028 Batch 4 (2026-12-16) adds personal projects, saved templates and a reco
 - `calculateTaskAnalyticsReport` separates planned-in-range, due-in-range and completed-in-range counts, builds the completion chart from `metadata.completedAt` (never the scheduled day), counts legacy completed tasks without a recorded time as unknown instead of dating them, and defines the streak as consecutive local days with at least one recorded completion ending today or yesterday. The report aggregates personal totals only and has no per-member breakdown.
 
 `/projects` renders the personal project and template library over the task BLoC plus the new project/template cubits. Tests live in `test/domain/task_batch4_test.dart`; Flutter analysis, dependency resolution and test execution remain unverified because the SDK is unavailable.
+
+
+TASK-029 Batch 5 (2026-12-16) adds workspace collaboration after the personal task features, without changing the legacy task fields beyond additive assignment metadata.
+
+- Workspace roles are Owner, Admin, Project Lead, Member and Viewer. Owner/admin manage membership and scoped invites, project leads manage shared projects, non-viewers edit tasks and comments, and viewers are read-only.
+- Invites can target the workspace, a project or a task, expire and be revoked before acceptance. Acceptance validates scope, expiry, revocation and target access; owner role cannot be granted by invite.
+- Tasks have one main assignee and a distinct watcher list in `TaskMetadata.assigneeId`/`watcherIds`. Assignees must be non-viewer members, watchers must be members, and assigning a watcher as main assignee removes the duplicate watcher entry. Legacy tasks decode with no assignee and no watchers.
+- `planMemberHandover` requires a successor owner when the owner leaves, hands assigned tasks to a replacement, transfers project leads, removes the leaving member from watcher/project lists and emits append-only history entries.
+- Private shared projects are visible only to workspace owner/admin, the project lead and explicit project members. A project link token identifies a project but `canAccessProject`/`resolveProjectLink` never grant access from the link alone.
+- Comments, attachments and mentions are access-bound to workspace membership and project access. Mentions are filtered to accessible users, attachments inherit comment visibility, and private project comments/history are hidden from members without project access.
+- Collaboration history is append-only and filters entries attached to inaccessible private projects.

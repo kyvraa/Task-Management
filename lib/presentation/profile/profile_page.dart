@@ -26,6 +26,15 @@ class ProfilePage extends StatelessWidget {
             onTap: () => context.push("/auth"),
           ),
         ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.groups_outlined),
+            title: const Text('Workspace & collaboration'),
+            subtitle: const Text('Roles, invites, assignment and comments'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/workspace'),
+          ),
+        ),
         const ReminderPreferencesCard(),
         BlocBuilder<TaskBloc, TaskState>(
           builder: (context, state) {
