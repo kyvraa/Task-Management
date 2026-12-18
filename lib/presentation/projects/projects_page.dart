@@ -1,11 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/common/components/add/add.dart';
+import 'package:task_management/common/components/components.dart';
+import 'package:task_management/common/style/colors/colors.dart';
+import 'package:task_management/common/style/font/font.dart';
+import 'package:task_management/domain/analytics/task_progress.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/task/personal_projects.dart';
+import 'package:task_management/domain/task/task_lifecycle.dart';
+import 'package:task_management/domain/task/task_schedule.dart';
 import 'package:task_management/domain/task/task_templates.dart';
 import 'package:task_management/presentation/productivity/controller.dart';
 import 'package:task_management/presentation/projects/controller.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
+import 'package:task_management/presentation/task/widgets/core_widgets.dart';
 
 /// Personal projects and reusable task templates.
 ///
@@ -19,157 +29,230 @@ class ProjectsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(
-          title: const Text('Projects & templates'),
-          actions: [
-            IconButton(
-              tooltip: 'New project',
-              icon: const Icon(Icons.create_new_folder_outlined),
-              onPressed: () => _createProject(context),
-            ),
-            IconButton(
-              tooltip: 'Save a task as a template',
-              icon: const Icon(Icons.bookmark_add_outlined),
-              onPressed: () => _saveTemplateFromDialog(context),
-            ),
-          ],
-        ),
-        body: BlocBuilder<TaskBloc, TaskState>(
-          builder: (context, taskState) {
-            if (taskState is TaskFailed) {
-              return const Center(child: Text('Unable to load projects.'));
-            }
-            if (taskState is! TaskSuccess) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            final tasks = taskState.task!;
-            return BlocBuilder<ProjectsCubit, JournalState<PersonalProject>>(
-              builder: (context, projectState) =>
-                  BlocBuilder<TemplatesCubit, JournalState<StoredTemplate>>(
-                builder: (context, templateState) {
-                  final projects =
-                      projectState.items?.values.toList(growable: false) ??
-                          const <PersonalProject>[];
-                  final templates =
-                      templateState.items?.values.toList(growable: false) ??
-                          const <StoredTemplate>[];
-                  final now = DateTime.now();
-                  final summaries = summarizeProjects(
-                    tasks,
-                    projects: projects,
-                    now: now,
-                  );
-                  return ListView(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-                    children: [
-                      if (projectState.error != null)
-                        _notice(context, projectState.error!),
-                      if (templateState.error != null)
-                        _notice(context, templateState.error!),
-                      _section(context, 'Personal projects'),
-                      if (summaries.isEmpty)
-                        const ListTile(
-                          title: Text('No projects yet.'),
-                          subtitle: Text(
-                            'Create a personal project. Tasks that already '
-                            'carry its project identity appear here.',
-                          ),
-                        ),
-                      for (final summary in summaries)
-                        _projectCard(context, summary),
-                      const SizedBox(height: 8),
-                      _section(context, 'Templates'),
-                      if (templates.isEmpty)
-                        const ListTile(
-                          title: Text('No templates yet.'),
-                          subtitle: Text(
-                            'Save an existing task to reuse its structure '
-                            'without its history.',
-                          ),
-                        ),
-                      for (final stored in templates)
-                        _templateCard(context, stored),
-                    ],
-                  );
-                },
+        backgroundColor: DaylineColors.canvas,
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              const CoreRootHeader(
+                title: 'Project',
+                actions: [CoreSearchButton(), CoreMenuButton()],
               ),
-            );
-          },
+              Expanded(
+                child: BlocBuilder<TaskBloc, TaskState>(
+                  builder: (context, taskState) {
+                    if (taskState is TaskFailed) {
+                      return CoreErrorState(
+                        title: 'Gagal memuat project',
+                        onRetry: () =>
+                            context.read<TaskBloc>().add(GetTasksEvents()),
+                      );
+                    }
+                    if (taskState is! TaskSuccess) {
+                      return const CoreLoadingList();
+                    }
+                    final tasks = taskState.task!;
+                    return BlocBuilder<ProjectsCubit,
+                        JournalState<PersonalProject>>(
+                      builder: (context, projectState) =>
+                          BlocBuilder<TemplatesCubit,
+                              JournalState<StoredTemplate>>(
+                        builder: (context, templateState) {
+                          final projects = projectState.items?.values.toList(
+                                  growable: false) ??
+                              const <PersonalProject>[];
+                          final templates = templateState.items?.values.toList(
+                                  growable: false) ??
+                              const <StoredTemplate>[];
+                          final now = DateTime.now();
+                          final summaries = summarizeProjects(
+                            tasks,
+                            projects: projects,
+                            now: now,
+                            includeArchived: true,
+                          );
+                          final active = summaries
+                              .where((summary) => !summary.project.archived)
+                              .toList();
+                          final archived = summaries
+                              .where((summary) => summary.project.archived)
+                              .toList();
+                          return ListView(
+                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 104),
+                            children: [
+                              const CoreSyncBanner(),
+                              if (projectState.error != null)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 12),
+                                  child: DaylineBanner(
+                                    type: DaylineBannerType.error,
+                                    message: projectState.error!,
+                                  ),
+                                ),
+                              if (templateState.error != null)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 12),
+                                  child: DaylineBanner(
+                                    type: DaylineBannerType.error,
+                                    message: templateState.error!,
+                                  ),
+                                ),
+                              if (active.isNotEmpty) ...[
+                                _movingStrip(active),
+                                const SizedBox(height: 12),
+                              ],
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 4,
+                                children: [
+                                  DaylineActionChip(
+                                    label: 'Project baru',
+                                    onTap: () => _createProject(context),
+                                  ),
+                                  DaylineActionChip(
+                                    label: 'Simpan template',
+                                    onTap: () =>
+                                        _saveTemplateFromDialog(context),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 16),
+                              CoreSection(
+                                title: 'Project pribadi',
+                                child: active.isEmpty
+                                    ? const DaylineEmptyState(
+                                        title: 'Belum ada project',
+                                        description:
+                                            'Buat project untuk mengelompokkan task pribadimu.',
+                                        icon: LucideIcons.folder,
+                                        padding: EdgeInsets.symmetric(
+                                          vertical: 16,
+                                        ),
+                                      )
+                                    : DaylineGroupedCard(
+                                        children: [
+                                          for (final summary in active)
+                                            _projectRow(context, summary),
+                                        ],
+                                      ),
+                              ),
+                              CoreSection(
+                                title: 'Template',
+                                child: templates.isEmpty
+                                    ? const DaylineEmptyState(
+                                        title: 'Belum ada template',
+                                        description:
+                                            'Simpan task yang sering dipakai untuk membuat ulang tanpa riwayatnya.',
+                                        icon: LucideIcons.stickyNote,
+                                        padding: EdgeInsets.symmetric(
+                                          vertical: 16,
+                                        ),
+                                      )
+                                    : DaylineGroupedCard(
+                                        children: [
+                                          for (final stored in templates)
+                                            _templateRow(context, stored),
+                                        ],
+                                      ),
+                              ),
+                              if (archived.isNotEmpty)
+                                CoreSection(
+                                  title: 'Diarsipkan',
+                                  child: DaylineGroupedCard(
+                                    children: [
+                                      for (final summary in archived)
+                                        _projectRow(context, summary),
+                                    ],
+                                  ),
+                                ),
+                            ],
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
         ),
       );
 
-  Widget _notice(BuildContext context, String message) => Card(
-        color: Theme.of(context).colorScheme.errorContainer,
-        child: ListTile(
-          leading: const Icon(Icons.error_outline),
-          title: Text(message),
-        ),
+  Widget _movingStrip(List<ProjectSummary> active) {
+    final ranked = [...active]
+      ..sort(
+        (a, b) => b.progress.ratio.compareTo(a.progress.ratio),
       );
-
-  Widget _section(BuildContext context, String label) => Padding(
-        padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
-        child: Text(label, style: Theme.of(context).textTheme.titleMedium),
-      );
-
-  Widget _projectCard(BuildContext context, ProjectSummary summary) {
-    final progress = summary.progress;
-    final archived = summary.project.archived;
-    return Card(
+    final top = ranked.take(3).toList(growable: false);
+    final summary = top
+        .map(
+          (item) => '${item.project.name} '
+              '${(item.progress.ratio * 100).toStringAsFixed(0)}%',
+        )
+        .join(' · ');
+    return CorePanel(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      radius: 16,
+      borderColor: DaylineColors.accent,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          ListTile(
-            leading: Icon(
-              archived ? Icons.folder_off_outlined : Icons.folder_outlined,
-            ),
-            title: Text(summary.project.name),
-            subtitle: Text(
-              '${(progress.ratio * 100).toStringAsFixed(0)}% complete '
-              '(${progress.done}/${progress.denominator}) · '
-              '${progress.open} open · ${progress.overdue} overdue',
-            ),
-            trailing: IconButton(
-              tooltip: archived ? 'Restore project' : 'Archive project',
-              icon: Icon(
-                archived ? Icons.unarchive_outlined : Icons.archive_outlined,
-              ),
-              onPressed: () => context
-                  .read<ProjectsCubit>()
-                  .setArchived(summary.project, !archived),
+          Text(
+            'Project aktif bergerak',
+            style: DaylineTypography.body.copyWith(
+              fontWeight: FontWeight.w700,
+              color: DaylineColors.heading,
             ),
           ),
-          if (summary.tasks.isNotEmpty)
-            for (final task in summary.tasks.take(5))
-              ListTile(
-                dense: true,
-                leading: const Icon(Icons.check_box_outline_blank),
-                title: Text(task.task.title),
-              ),
-          if (summary.tasks.length > 5)
-            ListTile(
-              dense: true,
-              title: Text('+${summary.tasks.length - 5} more tasks'),
+          const SizedBox(height: 4),
+          Text(
+            summary,
+            style: DaylineTypography.meta.copyWith(
+              fontWeight: FontWeight.w500,
+              color: DaylineColors.text,
             ),
+          ),
         ],
       ),
     );
   }
 
-  Widget _templateCard(BuildContext context, StoredTemplate stored) {
+  Widget _projectRow(BuildContext context, ProjectSummary summary) {
+    final progress = summary.progress;
+    final archived = summary.project.archived;
+    return DaylineGroupedRow(
+      icon: archived ? LucideIcons.archive : LucideIcons.folder,
+      title: summary.project.name,
+      subtitle: archived
+          ? '${summary.tasks.length} task · bisa dipulihkan'
+          : '${progress.open} aktif · ${progress.done} selesai',
+      onTap: archived
+          ? null
+          : () => context.push(
+                '/project/${Uri.encodeComponent(summary.project.id)}',
+              ),
+      trailing: TextButton(
+        onPressed: () => context
+            .read<ProjectsCubit>()
+            .setArchived(summary.project, !archived),
+        child: Text(archived ? 'Pulihkan' : 'Arsipkan'),
+      ),
+    );
+  }
+
+  Widget _templateRow(BuildContext context, StoredTemplate stored) {
     final template = stored.template;
-    return Card(
-      child: ListTile(
-        leading: const Icon(Icons.bookmark_outline),
-        title: Text(template.title),
-        subtitle: Text(
-          '${template.priority.name} priority · '
-          '${template.checklist.length} checklist items'
+    return DaylineGroupedRow(
+      icon: LucideIcons.stickyNote,
+      title: template.title,
+      subtitle: '${priorityLabelId(template.priority)} · '
+          '${template.checklist.length} checklist'
           '${template.recurrence == null ? '' : ' · ${template.recurrence!.name}'}',
-        ),
-        trailing: FilledButton.tonal(
-          onPressed: () => _useTemplate(context, stored),
-          child: const Text('Use'),
-        ),
+      showChevron: false,
+      trailing: TextButton(
+        onPressed: () => _useTemplate(context, stored),
+        child: const Text('Pakai'),
       ),
     );
   }
@@ -177,18 +260,17 @@ class ProjectsPage extends StatelessWidget {
   void _useTemplate(BuildContext context, StoredTemplate stored) {
     final fresh = instantiatePersonalTemplate(stored);
     context.read<TaskBloc>().add(AddTasksEvents(task: fresh));
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Template copied to Inbox without its history.'),
-      ),
+    DaylineSnackbar.show(
+      context,
+      message: 'Template disalin ke Inbox tanpa riwayatnya.',
     );
   }
 
   Future<void> _createProject(BuildContext context) async {
     final name = await _askName(
       context,
-      title: 'New personal project',
-      hint: 'Project name',
+      title: 'Project pribadi baru',
+      hint: 'Nama project',
     );
     if (name == null || !context.mounted) return;
     await context.read<ProjectsCubit>().save(
@@ -207,10 +289,10 @@ class ProjectsPage extends StatelessWidget {
         .where((task) => task.id != null)
         .toList(growable: false);
     if (candidates.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Create a task before saving a template.'),
-        ),
+      DaylineSnackbar.show(
+        context,
+        message: 'Buat task terlebih dahulu sebelum menyimpan template.',
+        showIcon: false,
       );
       return;
     }
@@ -240,18 +322,18 @@ class ProjectsPage extends StatelessWidget {
           autofocus: true,
           decoration: InputDecoration(
             labelText: hint,
-            helperText: 'Personal only. Not shared with workspace members.',
+            helperText: 'Khusus pribadi. Tidak dibagikan ke anggota workspace.',
           ),
           onSubmitted: (value) => Navigator.pop(context, value.trim()),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Create'),
+            child: const Text('Buat'),
           ),
         ],
       ),
@@ -270,12 +352,13 @@ class ProjectsPage extends StatelessWidget {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-          title: const Text('Save as template'),
+          title: const Text('Simpan sebagai template'),
           content: DropdownButtonFormField<String>(
             value: selected,
             decoration: const InputDecoration(
-              labelText: 'Source task',
-              helperText: 'History, completion and archive state are dropped.',
+              labelText: 'Task sumber',
+              helperText:
+                  'Riwayat, penyelesaian, dan status arsip tidak ikut disalin.',
             ),
             items: [
               for (final task in tasks)
@@ -289,14 +372,162 @@ class ProjectsPage extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
+              child: const Text('Batal'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, selected),
-              child: const Text('Save'),
+              child: const Text('Simpan'),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// One personal project with progress and status-grouped tasks.
+class ProjectDetailPage extends StatelessWidget {
+  const ProjectDetailPage({super.key, required this.projectId});
+
+  final String projectId;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: DaylineColors.canvas,
+      appBar: const CoreAppBar(actions: [CoreMenuButton()]),
+      floatingActionButton: AddButton(
+        onCreate: (task) => context
+            .read<TaskBloc>()
+            .add(AddTasksEvents(task: task)),
+      ),
+      body: BlocBuilder<TaskBloc, TaskState>(
+        builder: (context, taskState) {
+          if (taskState is TaskFailed) {
+            return CoreErrorState(
+              title: 'Gagal memuat project',
+              onRetry: () =>
+                  context.read<TaskBloc>().add(GetTasksEvents()),
+            );
+          }
+          if (taskState is! TaskSuccess) {
+            return const CoreLoadingList();
+          }
+          return BlocBuilder<ProjectsCubit, JournalState<PersonalProject>>(
+            builder: (context, projectState) {
+              final projects =
+                  projectState.items?.values.toList(growable: false) ??
+                      const <PersonalProject>[];
+              String? registeredName;
+              for (final project in projects) {
+                if (project.id == projectId) {
+                  registeredName = project.name;
+                  break;
+                }
+              }
+              final name = registeredName ?? prettifyProjectId(projectId);
+              final now = DateTime.now();
+              final tasks = taskState.task!;
+              final scoped = tasks
+                  .where(
+                    (task) =>
+                        !task.isHidden && task.metadata.projectId == projectId,
+                  )
+                  .toList()
+                ..sort(
+                  (a, b) => (a.effectivePlanned ??
+                          a.effectiveDeadline ??
+                          a.task.dateTime)
+                      .compareTo(b.effectivePlanned ??
+                          b.effectiveDeadline ??
+                          b.task.dateTime),
+                );
+              final progress = calculateTaskProgress(
+                tasks,
+                now: now,
+                projectId: projectId,
+              );
+              final working = scoped
+                  .where(
+                    (task) =>
+                        task.status == TaskStatus.inProgress ||
+                        task.status == TaskStatus.blocked,
+                  )
+                  .toList();
+              final notStarted = scoped
+                  .where((task) => task.status == TaskStatus.toDo)
+                  .toList();
+              final done = scoped
+                  .where(
+                    (task) =>
+                        task.status == TaskStatus.done ||
+                        task.status == TaskStatus.cancelled,
+                  )
+                  .toList();
+              return ListView(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 104),
+                children: [
+                  const CoreSyncBanner(),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          name,
+                          style: DaylineTypography.display.copyWith(
+                            color: DaylineColors.heading,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          '${progress.done} dari ${progress.denominator} task selesai',
+                          style: DaylineTypography.body.copyWith(
+                            color: DaylineColors.muted,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(999),
+                          child: LinearProgressIndicator(
+                            value: progress.ratio,
+                            minHeight: 8,
+                            color: DaylineColors.success,
+                            backgroundColor: DaylineColors.border,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (scoped.isEmpty)
+                    const CoreEmptyState(
+                      title: 'Belum ada task di project ini',
+                      description:
+                          'Tambahkan task dan pilih project ini untuk memulai.',
+                      icon: LucideIcons.folder,
+                      padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
+                    ),
+                  if (working.isNotEmpty)
+                    CoreSection(
+                      title: 'Dikerjakan',
+                      child: CoreTaskRows(tasks: working, now: now),
+                    ),
+                  if (notStarted.isNotEmpty)
+                    CoreSection(
+                      title: 'Belum dimulai',
+                      child: CoreTaskRows(tasks: notStarted, now: now),
+                    ),
+                  if (done.isNotEmpty)
+                    CoreSection(
+                      title: 'Selesai',
+                      child: CoreTaskRows(tasks: done, now: now),
+                    ),
+                ],
+              );
+            },
+          );
+        },
       ),
     );
   }

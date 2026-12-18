@@ -1,207 +1,176 @@
-import 'package:task_management/presentation/guest.dart';
-import 'package:task_management/presentation/productivity/page.dart';
-import "package:go_router/go_router.dart";
-import "package:task_management/domain/calendar/task_calendar.dart";
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/common/components/add/add.dart';
+import 'package:task_management/common/style/colors/colors.dart';
+import 'package:task_management/common/style/font/font.dart';
+import 'package:task_management/domain/analytics/task_progress.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
-import 'package:task_management/domain/task/task_filter.dart';
 import 'package:task_management/domain/task/task_lifecycle.dart';
 import 'package:task_management/domain/task/task_schedule.dart';
+import 'package:task_management/domain/task/task_views.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
+import 'package:task_management/presentation/task/widgets/core_widgets.dart';
 
-/// Displays the live task list with search and filters.
-class TaskPage extends StatefulWidget {
+/// Today view with summary metrics, overdue tasks, today's plan and completed
+/// work. Search and filters now live on the dedicated search page.
+class TaskPage extends StatelessWidget {
   const TaskPage({super.key});
 
   @override
-  State<TaskPage> createState() => _TaskPageState();
-}
-
-class _TaskPageState extends State<TaskPage> {
-  String _query = '';
-  TaskFilterStatus _status = TaskFilterStatus.all;
-  Priority? _priority;
-  TaskSort _sort = TaskSort.due;
-  bool _overdueFirst = false;
-
-  Widget _filters() => Column(
-    children: [
-      TextField(
-        decoration: const InputDecoration(
-          prefixIcon: Icon(Icons.search),
-          labelText: 'Search tasks',
-        ),
-        onChanged: (v) => setState(() => _query = v),
-      ),
-      SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    return Scaffold(
+      backgroundColor: DaylineColors.canvas,
+      body: SafeArea(
+        bottom: false,
+        child: Column(
           children: [
-            DropdownButton<TaskFilterStatus>(
-              value: _status,
-              items: TaskFilterStatus.values
-                  .map((v) => DropdownMenuItem(value: v, child: Text(v.name)))
-                  .toList(),
-              onChanged: (v) => setState(() => _status = v!),
+            CoreRootHeader(
+              title: 'Hari ini',
+              subtitle: formatDayDateId(now),
+              actions: const [CoreSearchButton(), CoreMenuButton()],
             ),
-            const SizedBox(width: 12),
-            DropdownButton<int>(
-              value: _priority?.index ?? -1,
-              items: [
-                const DropdownMenuItem(
-                  value: -1,
-                  child: Text('All priorities'),
-                ),
-                ...Priority.values.map(
-                  (v) => DropdownMenuItem(value: v.index, child: Text(v.name)),
-                ),
-              ],
-              onChanged: (v) => setState(
-                () => _priority = v == -1 ? null : Priority.values[v!],
+            Expanded(
+              child: BlocBuilder<TaskBloc, TaskState>(
+                builder: (context, state) {
+                  if (state is TaskFailed) {
+                    return CoreErrorState(
+                      onRetry: () =>
+                          context.read<TaskBloc>().add(GetTasksEvents()),
+                    );
+                  }
+                  if (state is! TaskSuccess) {
+                    return const CoreLoadingList();
+                  }
+                  return _content(context, state.task!, now);
+                },
               ),
             ),
-            const SizedBox(width: 12),
-            DropdownButton<TaskSort>(
-              value: _sort,
-              items: TaskSort.values
-                  .map(
-                    (v) => DropdownMenuItem(
-                      value: v,
-                      child: Text(
-                        v == TaskSort.created
-                            ? 'Created (input order)'
-                            : v.name,
-                      ),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (v) => setState(() => _sort = v!),
-            ),
-            FilterChip(
-              label: const Text('Overdue first'),
-              selected: _overdueFirst,
-              onSelected: (v) => setState(() => _overdueFirst = v),
-            ),
           ],
         ),
       ),
-    ],
-  );
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: const SpaceTitle(),
-      actions: [
-        PopupMenuButton<Tool>(
-          tooltip: "Productivity tools",
-          icon: const Icon(Icons.apps),
-          onSelected: (tool) => context.go("/tools/${tool.name}"),
-          itemBuilder: (_) => [
-            for (final tool in Tool.values)
-              PopupMenuItem(value: tool, child: Text(tool.label)),
-          ],
+    );
+  }
+
+  Widget _content(
+    BuildContext context,
+    List<TaskEntities> tasks,
+    DateTime now,
+  ) {
+    final visible = tasks.where((task) => !task.isHidden).toList();
+    final progress = calculateTaskProgress(tasks, now: now);
+    final overdue = visible.where((task) => task.isOverdueAt(now)).toList()
+      ..sort(
+        (a, b) => (a.effectiveDeadline ?? a.task.dateTime)
+            .compareTo(b.effectiveDeadline ?? b.task.dateTime),
+      );
+    final today = todayTasks(tasks, now);
+    final todayOpen = today
+        .where(
+          (task) => task.status != TaskStatus.done && !task.isOverdueAt(now),
+        )
+        .toList();
+    final doneToday = visible
+        .where(
+          (task) =>
+              task.status == TaskStatus.done &&
+              (isSameLocalDay(task.metadata.completedAt, now) ||
+                  isSameLocalDay(task.effectivePlanned, now) ||
+                  isSameLocalDay(task.effectiveDeadline, now)),
+        )
+        .toList()
+      ..sort(
+        (a, b) => (b.metadata.completedAt ?? b.task.dateTime)
+            .compareTo(a.metadata.completedAt ?? a.task.dateTime),
+      );
+
+    final hasSections =
+        overdue.isNotEmpty || todayOpen.isNotEmpty || doneToday.isNotEmpty;
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 104),
+      children: [
+        const CoreSyncBanner(),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Row(
+            children: [
+              Expanded(
+                child: CoreSummaryMetric(
+                  label: 'Aktif',
+                  value: '${progress.open}',
+                  valueColor: DaylineColors.primary,
+                  backgroundColor: DaylineColors.dayHighlight,
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: CoreSummaryMetric(
+                  label: 'Terlambat',
+                  value: '${progress.overdue}',
+                  valueColor: DaylineColors.overdue,
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: CoreSummaryMetric(
+                  label: 'Selesai',
+                  value: '${doneToday.length}',
+                  valueColor: DaylineColors.success,
+                ),
+              ),
+            ],
+          ),
         ),
-        IconButton(
-          tooltip: 'Focus View',
-          onPressed: () => context.push('/focus'),
-          icon: const Icon(Icons.center_focus_strong),
-        ),
-        IconButton(
-          tooltip: 'Projects and templates',
-          onPressed: () => context.push('/projects'),
-          icon: const Icon(Icons.folder_copy_outlined),
-        ),
-        IconButton(
-          tooltip: 'Workspace collaboration',
-          onPressed: () => context.push('/workspace'),
-          icon: const Icon(Icons.groups_outlined),
-        ),
-        IconButton(
-          tooltip: 'Milestones and team planning',
-          onPressed: () => context.push('/planning'),
-          icon: const Icon(Icons.flag_outlined),
-        ),
-        IconButton(
-          tooltip: 'Inbox, Today and Upcoming',
-          onPressed: () => context.push('/views'),
-          icon: const Icon(Icons.view_agenda_outlined),
-        ),
-        IconButton(
-          tooltip: 'Getting started',
-          onPressed: () => context.push('/welcome'),
-          icon: const Icon(Icons.help_outline),
-        ),
+        if (!hasSections)
+          CoreEmptyState(
+            title: 'Belum ada task untuk hari ini',
+            description:
+                'Tambahkan task baru atau rencanakan task dari Inbox. Cukup tulis judulnya, atur tanggalnya nanti.',
+            action: DaylineButton(
+              label: 'Tambah task',
+              icon: LucideIcons.plus,
+              expand: true,
+              onPressed: () => showAddTaskSheet(
+                context,
+                (task) => context
+                    .read<TaskBloc>()
+                    .add(AddTasksEvents(task: task)),
+              ),
+            ),
+            padding: const EdgeInsets.fromLTRB(0, 12, 0, 32),
+          ),
+        if (overdue.isNotEmpty)
+          CoreSection(
+            title: 'Terlambat',
+            child: CoreTaskRows(tasks: overdue, now: now),
+          ),
+        if (todayOpen.isNotEmpty)
+          CoreSection(
+            title: 'Hari ini',
+            child: CoreTaskRows(tasks: todayOpen, now: now),
+          ),
+        if (doneToday.isNotEmpty)
+          CoreSection(
+            title: 'Selesai',
+            child: CoreTaskRows(tasks: doneToday, now: now),
+          ),
+        if (hasSections && todayOpen.isEmpty && overdue.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: OutlinedButton.icon(
+              onPressed: () => showAddTaskSheet(
+                context,
+                (task) => context
+                    .read<TaskBloc>()
+                    .add(AddTasksEvents(task: task)),
+              ),
+              icon: const Icon(LucideIcons.plus, size: 18),
+              label: const Text('Tambah task untuk hari ini'),
+            ),
+          ),
       ],
-    ),
-    body: BlocBuilder<TaskBloc, TaskState>(
-      builder: (context, state) {
-        if (state is TaskFailed)
-          return const Center(child: Text('Unable to load tasks.'));
-        if (state is! TaskSuccess)
-          return const Center(child: CircularProgressIndicator());
-        final tasks = state.task!.where((task) => !task.isHidden).toList();
-        final now = DateTime.now();
-        final today = tasks
-            .where((t) => taskDayOf(t) == calendarDay(now))
-            .length;
-        final matches = filterTasks(
-          tasks,
-          now: now,
-          query: _query,
-          status: _status,
-          priority: _priority,
-          sort: _sort,
-          overdueFirst: _overdueFirst,
-        );
-        return ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 80),
-          children: [
-            Card(
-              color: Theme.of(context).colorScheme.primaryContainer,
-              child: ListTile(
-                leading: const Icon(Icons.today),
-                title: Text('$today scheduled today'),
-                subtitle: Text('${tasks.length} tasks in total'),
-              ),
-            ),
-            const SizedBox(height: 16),
-            _filters(),
-            if (matches.isEmpty)
-              ListTile(
-                title: Text(
-                  tasks.isEmpty
-                      ? 'Tap + to plan your first task'
-                      : 'No matching tasks',
-                ),
-              ),
-            for (final t in matches)
-              Card(
-                child: ListTile(
-                  onTap: t.id == null
-                      ? null
-                      : () =>
-                            context.push('/task/${Uri.encodeComponent(t.id!)}'),
-                  leading: Icon(
-                    t.complete
-                        ? Icons.check_circle
-                        : Icons.radio_button_unchecked,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                  title: Text(t.task.title),
-                  subtitle: Text(
-                    '${t.status.label} · '
-                    '${MaterialLocalizations.of(context).formatMediumDate((t.effectivePlanned ?? t.effectiveDeadline ?? t.task.dateTime).toLocal())} · '
-                    '${t.priority.name} priority'
-                    '${isTaskOverdue(t, now) ? " · Overdue" : ""}',
-                  ),
-                  trailing: const Icon(Icons.chevron_right),
-                ),
-              ),
-          ],
-        );
-      },
-    ),
-  );
+    );
+  }
 }

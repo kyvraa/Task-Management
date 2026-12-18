@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/common/components/icon_box/icon_box.dart';
+import 'package:task_management/common/style/colors/colors.dart';
+import 'package:task_management/common/style/font/font.dart';
 import 'package:task_management/domain/productivity.dart';
 import 'package:task_management/presentation/habits/controller.dart';
 import 'package:task_management/presentation/pomodoro/controller.dart';
@@ -7,11 +11,11 @@ import 'package:task_management/presentation/pomodoro/controller.dart';
 /// Destinations available from My tasks.
 enum Tool {
   focus('Pomodoro'),
-  habits('Daily habits'),
-  matrix('Eisenhower matrix'),
+  habits('Kebiasaan harian'),
+  matrix('Matriks Eisenhower'),
   kanban('Kanban'),
-  goals('Goals'),
-  notes('Quick notes');
+  goals('Tujuan'),
+  notes('Catatan cepat');
 
   final String label;
   const Tool(this.label);
@@ -28,15 +32,32 @@ class ActivityCard extends StatelessWidget {
         focus.error ??
         habits.error ??
         (focus.items == null || habits.items == null
-            ? 'Loading activity…'
+            ? 'Memuat aktivitas…'
             : activitySummary([
                 ...focus.items!.values,
                 ...habits.items!.values,
               ], DateTime.now()));
-    return Card(
-      child: ListTile(
-        leading: const Icon(Icons.insights),
-        title: Text(message),
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: DaylineColors.surface,
+        borderRadius: BorderRadius.circular(11),
+        border: Border.all(color: DaylineColors.border),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          const DaylineIconBox(icon: LucideIcons.trendingUp),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              message,
+              style: DaylineTypography.body.copyWith(
+                color: DaylineColors.text,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

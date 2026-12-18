@@ -13,6 +13,23 @@ import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/task/recurrence.dart';
 import 'package:task_management/domain/task/task_metadata.dart';
 
+/// Opens the task creation sheet with the existing form behavior.
+Future<void> showAddTaskSheet(
+  BuildContext context,
+  void Function(TaskEntities) onCreate,
+) =>
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: DaylineColors.surface,
+      barrierColor: DaylineColors.scrim,
+      shape: const RoundedRectangleBorder(
+        borderRadius: DaylineRadius.sheetTop,
+      ),
+      builder: (_) => _TaskForm(onCreate: onCreate),
+    );
+
 /// Opens the task creation form.
 class AddButton extends StatelessWidget {
   const AddButton({super.key, required this.onCreate});
@@ -24,17 +41,7 @@ class AddButton extends StatelessWidget {
   Widget build(BuildContext context) => DaylineFab(
         tooltip: 'Tambah task',
         semanticLabel: 'Tambah task',
-        onPressed: () => showModalBottomSheet<void>(
-          context: context,
-          isScrollControlled: true,
-          useSafeArea: true,
-          backgroundColor: DaylineColors.surface,
-          barrierColor: DaylineColors.scrim,
-          shape: const RoundedRectangleBorder(
-            borderRadius: DaylineRadius.sheetTop,
-          ),
-          builder: (_) => _TaskForm(onCreate: onCreate),
-        ),
+        onPressed: () => showAddTaskSheet(context, onCreate),
       );
 }
 

@@ -1,10 +1,20 @@
-import 'package:task_management/presentation/pomodoro/page.dart';
-import 'package:task_management/presentation/habits/page.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:task_management/common/components/bottom/bottom.dart';
+import 'package:task_management/presentation/analytics/analytics_page.dart';
+import 'package:task_management/presentation/calendar/calendar_page.dart';
 import 'package:task_management/presentation/eisenhower/page.dart';
-import 'package:task_management/presentation/kanban/page.dart';
+import 'package:task_management/presentation/focus/focus_page.dart';
 import 'package:task_management/presentation/goals/page.dart';
-import 'package:task_management/presentation/notes/page.dart';
 import 'package:task_management/presentation/guest.dart';
+import 'package:task_management/presentation/habits/page.dart';
+import 'package:task_management/presentation/kanban/page.dart';
+import 'package:task_management/presentation/notes/page.dart';
+import 'package:task_management/presentation/planning/planning_page.dart';
+import 'package:task_management/presentation/pomodoro/page.dart';
+import 'package:task_management/presentation/profile/profile_page.dart';
+import 'package:task_management/presentation/projects/projects_page.dart';
 import 'package:task_management/presentation/start/guest_welcome_page.dart';
 import 'package:task_management/presentation/start/language_page.dart';
 import 'package:task_management/presentation/start/login_page.dart';
@@ -14,22 +24,13 @@ import 'package:task_management/presentation/start/register_page.dart';
 import 'package:task_management/presentation/start/reminder_permission_page.dart';
 import 'package:task_management/presentation/start/splash_page.dart';
 import 'package:task_management/presentation/start/verify_email_page.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:task_management/common/components/bottom/bottom.dart';
-import 'package:task_management/constant/endpoint.dart';
-import 'package:task_management/presentation/analytics/analytics_page.dart';
-import 'package:task_management/presentation/calendar/calendar_page.dart';
-import 'package:task_management/presentation/profile/profile_page.dart';
+import 'package:task_management/presentation/task/pages/search_page.dart';
+import 'package:task_management/presentation/task/pages/task_detail_page.dart';
 import 'package:task_management/presentation/task/pages/task_page.dart';
 import 'package:task_management/presentation/task/pages/task_views_page.dart';
-import 'package:task_management/presentation/task/pages/task_detail_page.dart';
-import 'package:task_management/presentation/focus/focus_page.dart';
-import 'package:task_management/presentation/projects/projects_page.dart';
+import 'package:task_management/presentation/task/pages/trash_page.dart';
 import 'package:task_management/presentation/workspace/collaboration_page.dart';
-import 'package:task_management/presentation/planning/planning_page.dart';
 
 /// Builds the navigation shell and task routes.
 GoRouter goRouter() {
@@ -99,18 +100,40 @@ GoRouter goRouter() {
         builder: (_, __) => const TaskViewsPage(),
       ),
       GoRoute(
+        path: '/search',
+        builder: (_, __) => const SearchPage(),
+      ),
+      GoRoute(
+        path: '/activity',
+        builder: (_, __) => const ActivityPage(),
+      ),
+      GoRoute(
+        path: '/trash',
+        builder: (_, __) => const TrashPage(),
+      ),
+      GoRoute(
         path: '/task/:taskId',
         builder: (context, state) => TaskDetailPage(
           taskId: state.pathParameters['taskId']!,
         ),
       ),
       GoRoute(
-        path: '/focus',
-        builder: (_, __) => const FocusPage(),
+        path: '/project/:projectId',
+        builder: (context, state) => ProjectDetailPage(
+          projectId: state.pathParameters['projectId']!,
+        ),
       ),
       GoRoute(
-        path: '/projects',
-        builder: (_, __) => const ProjectsPage(),
+        path: '/analytics',
+        builder: (_, __) => const AnalyticsPage(),
+      ),
+      GoRoute(
+        path: '/profile',
+        builder: (_, __) => const ProfilePage(),
+      ),
+      GoRoute(
+        path: '/focus',
+        builder: (_, __) => const FocusPage(),
       ),
       GoRoute(
         path: '/workspace',
@@ -119,6 +142,30 @@ GoRouter goRouter() {
       GoRoute(
         path: '/planning',
         builder: (_, __) => const PlanningPage(),
+      ),
+      GoRoute(
+        path: '/tools/focus',
+        builder: (_, __) => const PomodoroPage(),
+      ),
+      GoRoute(
+        path: '/tools/habits',
+        builder: (_, __) => const HabitsPage(),
+      ),
+      GoRoute(
+        path: '/tools/matrix',
+        builder: (_, __) => const EisenhowerPage(),
+      ),
+      GoRoute(
+        path: '/tools/kanban',
+        builder: (_, __) => const KanbanPage(),
+      ),
+      GoRoute(
+        path: '/tools/goals',
+        builder: (_, __) => const GoalsPage(),
+      ),
+      GoRoute(
+        path: '/tools/notes',
+        builder: (_, __) => const NotesPage(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) => BottomNav(
@@ -130,148 +177,40 @@ GoRouter goRouter() {
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
-                path: pathEndpoint(endpoints: Endpoint.home),
-                pageBuilder: (context, state) => CustomTransitionPage(
-                  child: const TaskPage(),
-                  transitionsBuilder: (ctx, animation, secondary, child) {
-                    const begin = 0.0;
-                    const end = 1.0;
-                    var tween = Tween(begin: begin, end: end);
-                    var opacityAnimation = tween.animate(
-                      CurvedAnimation(
-                        parent: animation,
-                        curve: Curves.fastOutSlowIn,
-                      ),
-                    );
-                    return FadeTransition(
-                      opacity: opacityAnimation,
-                      child: child,
-                    );
-                  },
-                ),
+                path: '/homepage',
+                builder: (_, __) => const TaskPage(),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
-                path: pathEndpoint(endpoints: Endpoint.analytics),
-                pageBuilder: (context, state) => CustomTransitionPage(
-                  child: const AnalyticsPage(),
-                  transitionsBuilder: (ctx, animation, secondary, child) {
-                    const begin = 0.0;
-                    const end = 1.0;
-                    var tween = Tween(begin: begin, end: end);
-                    var opacityAnimation = tween.animate(
-                      CurvedAnimation(
-                        parent: animation,
-                        curve: Curves.fastOutSlowIn,
-                      ),
-                    );
-                    return FadeTransition(
-                      opacity: opacityAnimation,
-                      child: child,
-                    );
-                  },
-                ),
+                path: '/inbox',
+                builder: (_, __) => const InboxPage(),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
-                path: pathEndpoint(endpoints: Endpoint.calendar),
-                pageBuilder: (context, state) => CustomTransitionPage(
-                  child: const CalendarPage(),
-                  transitionsBuilder: (ctx, animation, secondary, child) {
-                    const begin = 0.0;
-                    const end = 1.0;
-                    var tween = Tween(begin: begin, end: end);
-                    var opacityAnimation = tween.animate(
-                      CurvedAnimation(
-                        parent: animation,
-                        curve: Curves.fastOutSlowIn,
-                      ),
-                    );
-                    return FadeTransition(
-                      opacity: opacityAnimation,
-                      child: child,
-                    );
-                  },
-                ),
+                path: '/calendar',
+                builder: (_, __) => const CalendarPage(),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
-                path: pathEndpoint(endpoints: Endpoint.profile),
-                pageBuilder: (context, state) => CustomTransitionPage(
-                  child: const ProfilePage(),
-                  transitionsBuilder: (ctx, animation, secondary, child) {
-                    const begin = 0.0;
-                    const end = 1.0;
-                    var tween = Tween(begin: begin, end: end);
-                    var opacityAnimation = tween.animate(
-                      CurvedAnimation(
-                        parent: animation,
-                        curve: Curves.fastOutSlowIn,
-                      ),
-                    );
-                    return FadeTransition(
-                      opacity: opacityAnimation,
-                      child: child,
-                    );
-                  },
-                ),
+                path: '/projects',
+                builder: (_, __) => const ProjectsPage(),
               ),
             ],
           ),
           StatefulShellBranch(
-            routes: [
+            routes: <RouteBase>[
               GoRoute(
-                path: '/tools/focus',
-                builder: (_, __) => const PomodoroPage(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/tools/habits',
-                builder: (_, __) => const HabitsPage(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/tools/matrix',
-                builder: (_, __) => const EisenhowerPage(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/tools/kanban',
-                builder: (_, __) => const KanbanPage(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/tools/goals',
-                builder: (_, __) => const GoalsPage(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/tools/notes',
-                builder: (_, __) => const NotesPage(),
+                path: '/upcoming',
+                builder: (_, __) => const UpcomingPage(),
               ),
             ],
           ),

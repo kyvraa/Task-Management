@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:task_management/common/components/components.dart';
+import 'package:task_management/common/style/colors/colors.dart';
+import 'package:task_management/common/style/font/font.dart';
 import 'package:task_management/domain/entities/task_entities.dart';
 import 'package:task_management/domain/services/reminder_service.dart';
 import 'package:task_management/domain/task/recurrence.dart';
@@ -12,6 +16,7 @@ import 'package:task_management/domain/task/task_schedule.dart';
 import 'package:task_management/domain/workspace/planning.dart';
 import 'package:task_management/presentation/guest.dart';
 import 'package:task_management/presentation/task/bloc/export.dart';
+import 'package:task_management/presentation/task/widgets/core_widgets.dart';
 
 /// Task detail with lifecycle, recurrence and reminder controls.
 ///
@@ -34,19 +39,29 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Task')),
+        backgroundColor: DaylineColors.canvas,
+        appBar: const CoreAppBar(actions: [CoreMenuButton()]),
         body: BlocBuilder<TaskBloc, TaskState>(
           builder: (context, state) {
             if (state is TaskFailed) {
-              return const Center(child: Text('Unable to load task'));
+              return CoreErrorState(
+                title: 'Gagal memuat task',
+                onRetry: () =>
+                    context.read<TaskBloc>().add(GetTasksEvents()),
+              );
             }
             if (state is! TaskSuccess) {
-              return const Center(child: CircularProgressIndicator());
+              return const CoreLoadingList();
             }
-            final matches = state.task!
-                .where((task) => task.id == widget.taskId);
+            final matches =
+                state.task!.where((task) => task.id == widget.taskId);
             if (matches.isEmpty) {
-              return const Center(child: Text('Task unavailable'));
+              return const CoreEmptyState(
+                title: 'Task tidak ditemukan',
+                description:
+                    'Task mungkin sudah dipindahkan atau tidak lagi tersedia.',
+                icon: LucideIcons.search,
+              );
             }
             return _body(context, matches.first, state.task!);
           },
@@ -58,84 +73,135 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     TaskEntities task,
     List<TaskEntities> allTasks,
   ) {
-    final schedule = task.effectivePlanned ?? task.effectiveDeadline;
     final dependencyImpact = analyzeTaskDependencyImpact(task, allTasks);
+    final checklistDone =
+        task.metadata.checklist.where((item) => item.done).length;
+    final checklistTotal = task.metadata.checklist.length;
+    final planned = task.effectivePlanned;
+    final deadline = task.effectiveDeadline;
+    final statusMeta = task.metadata.cancelled
+        ? (task.metadata.cancelReason ?? 'Dibatalkan')
+        : task.metadata.completedAt != null
+            ? 'Selesai ${formatDayDateId(task.metadata.completedAt!.toLocal())}'
+                '${task.metadata.completedBy == null ? '' : ' · ${task.metadata.completedBy}'}'
+            : statusLabelId(task.status);
+
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
-        Text(
-          task.task.title,
-          style: Theme.of(context).textTheme.headlineSmall,
-        ),
-        Card(
+        const CoreSyncBanner(),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 16),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              ListTile(
-                leading: const Icon(Icons.schedule),
-                title: Text(
-                  schedule == null
-                      ? 'Dateless'
-                      : MaterialLocalizations.of(context)
-                          .formatFullDate(schedule.toLocal()),
-                ),
-                subtitle: schedule == null
-                    ? null
-                    : Text(
-                        TimeOfDay.fromDateTime(schedule.toLocal())
-                            .format(context),
-                      ),
-              ),
-              ListTile(
-                leading: const Icon(Icons.flag_outlined),
-                title: Text(task.priority.name),
-              ),
-              ListTile(
-                leading: const Icon(Icons.repeat),
-                title: Text(task.task.recurrence?.name ?? 'Does not repeat'),
-              ),
-              ListTile(
-                leading: const Icon(Icons.flag_outlined),
-                title: Text('Status: ${task.status.label}'),
-                subtitle: task.metadata.cancelled
-                    ? Text(task.metadata.cancelReason ?? 'Cancelled')
-                    : task.metadata.completedAt == null
-                        ? null
-                        : Text(
-                            'Completed '
-                            '${task.metadata.completedBy ?? 'unknown'} · '
-                            '${task.metadata.completedAt!.toLocal()}',
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  DaylineCheckbox(
+                    value: task.complete,
+                    semanticLabel: task.complete
+                        ? 'Buka kembali ${task.task.title}'
+                        : 'Selesaikan ${task.task.title}',
+                    onChanged: (_) =>
+                        _changeCompletion(context, task, allTasks),
+                  ),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          task.task.title,
+                          style: DaylineTypography.title.copyWith(
+                            color: task.complete
+                                ? DaylineColors.muted
+                                : DaylineColors.heading,
                           ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          '${projectLabel(task)} · ${statusLabelId(task.status)}',
+                          style: DaylineTypography.meta.copyWith(
+                            color: DaylineColors.muted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              DaylineGroupedCard(
+                children: [
+                  DaylineGroupedRow(
+                    icon: LucideIcons.calendar,
+                    title: 'Rencana',
+                    subtitle: _formatSchedule(
+                      planned,
+                      task.metadata.plannedDateOnly,
+                    ),
+                    showChevron: false,
+                  ),
+                  DaylineGroupedRow(
+                    icon: LucideIcons.clock,
+                    title: 'Tenggat',
+                    subtitle: _formatSchedule(
+                      deadline,
+                      task.metadata.deadlineDateOnly,
+                    ),
+                    showChevron: false,
+                  ),
+                  DaylineGroupedRow(
+                    icon: LucideIcons.flag,
+                    title: 'Prioritas',
+                    subtitle: priorityLabelId(task.priority),
+                    showChevron: false,
+                  ),
+                  DaylineGroupedRow(
+                    icon: LucideIcons.checkCircle,
+                    title: 'Status',
+                    subtitle: statusMeta,
+                    showChevron: false,
+                  ),
+                ],
               ),
             ],
           ),
         ),
         if (dependencyImpact.warning != null)
-          Card(
-            color: Theme.of(context).colorScheme.errorContainer,
-            child: ListTile(
-              leading: const Icon(Icons.warning_amber),
-              title: const Text('Dependency impact warning'),
-              subtitle: Text(dependencyImpact.warning!),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: DaylineBanner(
+              type: DaylineBannerType.error,
+              message: 'Dampak ketergantungan: ${dependencyImpact.warning}',
             ),
           ),
         if (task.metadata.checklist.isNotEmpty)
-          Card(
-            child: Column(
+          CoreSection(
+            title: 'Checklist · $checklistDone dari $checklistTotal',
+            child: DaylineGroupedCard(
               children: [
                 for (final item in task.metadata.checklist)
-                  CheckboxListTile(
-                    value: item.done,
-                    title: Text(
-                      item.required ? '${item.title} (required)' : item.title,
-                    ),
-                    onChanged: (done) => _dispatch(
+                  DaylineTaskRow(
+                    title: item.title,
+                    subtitle: item.required
+                        ? (item.done
+                            ? 'Wajib · selesai'
+                            : 'Wajib sebelum task selesai')
+                        : (item.done ? 'Selesai' : 'Opsional'),
+                    completed: item.done,
+                    showCheckbox: true,
+                    onToggle: (_) => _dispatch(
                       context,
                       task.copyWith(
                         metadata: task.metadata.copyWith(
                           checklist: toggleChecklistItem(
                             task.metadata.checklist,
                             item.id,
-                            done,
+                            !item.done,
                           ),
                         ),
                       ),
@@ -144,44 +210,73 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
               ],
             ),
           ),
-        if (task.task.recurrence != null) _recurrenceCard(context, task),
-        _reminderCard(context, task),
-        SpaceActions(task.id!),
-        FilledButton.icon(
-          icon: Icon(task.complete ? Icons.undo : Icons.done),
-          label: Text(task.complete ? 'Reopen task' : 'Mark complete'),
+        if (task.task.recurrence != null)
+          _recurrenceSection(context, task),
+        _reminderSection(context, task),
+        if (task.id != null) SpaceActions(task.id!),
+        const SizedBox(height: 8),
+        DaylineButton(
+          label: task.complete ? 'Buka kembali task' : 'Tandai selesai',
+          expand: true,
           onPressed: () => _changeCompletion(context, task, allTasks),
         ),
       ],
     );
   }
 
-  Widget _recurrenceCard(BuildContext context, TaskEntities task) {
+  String _formatSchedule(DateTime? value, bool dateOnly) {
+    if (value == null) return 'Belum diatur';
+    final local = value.toLocal();
+    final hasTime = !dateOnly && (local.hour != 0 || local.minute != 0);
+    return hasTime
+        ? '${formatDayDateId(local)} · ${formatTimeId(local)}'
+        : formatDayDateId(local);
+  }
+
+  Widget _recurrenceSection(BuildContext context, TaskEntities task) {
     final settings = recurrenceSettingsOf(task);
     if (settings == null) return const SizedBox.shrink();
-    return Card(
-      child: Padding(
+    return CoreSection(
+      title: 'Ulangi',
+      child: CorePanel(
         padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Recurrence', style: Theme.of(context).textTheme.titleMedium),
-            Text('Occurrence ${settings.occurrenceNumber} of ${settings.count ?? '∞'}'),
-            Text('Identity ${occurrenceIdentity(task)}'),
+            Text(
+              'Kemunculan ${settings.occurrenceNumber} dari '
+              '${settings.count ?? '∞'}',
+              style: DaylineTypography.body.copyWith(
+                color: DaylineColors.text,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Identitas ${occurrenceIdentity(task)}',
+              style: DaylineTypography.meta.copyWith(
+                color: DaylineColors.muted,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Jadwal berikutnya',
+              style: DaylineTypography.label.copyWith(
+                color: DaylineColors.text,
+              ),
+            ),
             const SizedBox(height: 8),
-            const Text('Next date'),
             Wrap(
               spacing: 8,
+              runSpacing: 4,
               children: [
                 for (final timing in RecurrenceTiming.values)
-                  ChoiceChip(
-                    label: Text(
-                      timing == RecurrenceTiming.scheduleFollowing
-                          ? 'Follow schedule'
-                          : 'After completion',
-                    ),
+                  DaylineActionChip(
+                    label: timing == RecurrenceTiming.scheduleFollowing
+                        ? 'Ikuti jadwal'
+                        : 'Setelah selesai',
                     selected: settings.timing == timing,
-                    onSelected: (_) => _saveScoped(
+                    onTap: () => _saveScoped(
                       context,
                       task,
                       task.copyWith(
@@ -197,55 +292,63 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
+              runSpacing: 4,
               children: [
                 TextButton(
                   onPressed: () => _editEndDate(context, task),
                   child: Text(
                     settings.endsOn == null
-                        ? 'Set end date'
-                        : 'Ends ${settings.endsOn!.toLocal()}',
+                        ? 'Atur tanggal akhir'
+                        : 'Berakhir ${formatShortDateId(settings.endsOn!.toLocal())}',
                   ),
                 ),
                 TextButton(
                   onPressed: () => _editCount(context, task),
                   child: Text(
                     settings.count == null
-                        ? 'Set occurrence count'
-                        : 'Count ${settings.count}',
+                        ? 'Atur jumlah kemunculan'
+                        : 'Jumlah ${settings.count}',
                   ),
                 ),
               ],
             ),
-            const Text('Apply edits to'),
+            const SizedBox(height: 8),
+            Text(
+              'Terapkan perubahan ke',
+              style: DaylineTypography.label.copyWith(
+                color: DaylineColors.text,
+              ),
+            ),
+            const SizedBox(height: 8),
             Wrap(
               spacing: 8,
+              runSpacing: 4,
               children: [
                 for (final scope in RecurrenceEditScope.values)
-                  ChoiceChip(
-                    label: Text(_scopeLabel(scope)),
+                  DaylineActionChip(
+                    label: _scopeLabel(scope),
                     selected: _scope == scope,
-                    onSelected: (_) => setState(() => _scope = scope),
+                    onTap: () => setState(() => _scope = scope),
                   ),
               ],
             ),
+            const SizedBox(height: 8),
             Wrap(
               spacing: 8,
+              runSpacing: 4,
               children: [
-                TextButton.icon(
-                  icon: const Icon(Icons.skip_next),
-                  label: const Text('Skip occurrence'),
+                TextButton(
                   onPressed: () {
                     final skipped = skipOccurrence(task);
                     if (skipped == null) {
-                      _snack(context, 'This series has no next occurrence.');
+                      _snack(context, 'Rangkaian ini tidak punya kemunculan berikutnya.');
                       return;
                     }
                     _dispatch(context, skipped);
                   },
+                  child: const Text('Lewati kemunculan'),
                 ),
-                TextButton.icon(
-                  icon: const Icon(Icons.stop_circle_outlined),
-                  label: const Text('Stop series'),
+                TextButton(
                   onPressed: () {
                     final state = context.read<TaskBloc>().state;
                     final tasks = state is TaskSuccess ? state.task! : [task];
@@ -256,6 +359,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                     );
                     _applyPlan(context, plan);
                   },
+                  child: const Text('Hentikan rangkaian'),
                 ),
               ],
             ),
@@ -265,73 +369,93 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     );
   }
 
-  Widget _reminderCard(BuildContext context, TaskEntities task) {
+  Widget _reminderSection(BuildContext context, TaskEntities task) {
     final meta = task.metadata;
     final snooze = meta.snoozedUntil;
     final snoozeActive = snooze != null && snooze.isAfter(DateTime.now());
-    return Card(
-      child: Padding(
+    return CoreSection(
+      title: 'Pengingat',
+      child: CorePanel(
         padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Reminder', style: Theme.of(context).textTheme.titleMedium),
             Wrap(
               spacing: 8,
+              runSpacing: 4,
               children: [
                 for (final source in ReminderSource.values)
-                  ChoiceChip(
-                    label: Text(_sourceLabel(source)),
+                  DaylineActionChip(
+                    label: _sourceLabel(source),
                     selected: meta.reminderSource == source,
-                    onSelected: (_) => _setReminderSource(context, task, source),
+                    onTap: () => _setReminderSource(context, task, source),
                   ),
               ],
             ),
-            if (meta.reminderSource == ReminderSource.explicit)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.alarm),
-                title: Text(
-                  meta.reminderAt == null
-                      ? 'Choose explicit time'
-                      : meta.reminderAt!.toLocal().toString(),
-                ),
+            if (meta.reminderSource == ReminderSource.explicit) ...[
+              const SizedBox(height: 8),
+              DaylineGroupedRow(
+                icon: LucideIcons.bell,
+                title: 'Waktu pengingat',
+                subtitle: meta.reminderAt == null
+                    ? 'Pilih waktu tertentu'
+                    : _formatSchedule(meta.reminderAt, false),
+                showChevron: true,
                 onTap: () => _pickExplicitReminder(context, task),
               ),
-            if (snoozeActive)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.snooze),
-                title: Text('Snoozed until ${snooze!.toLocal()}'),
-                subtitle: const Text('The deadline is unchanged.'),
+            ],
+            if (snoozeActive) ...[
+              const SizedBox(height: 8),
+              DaylineGroupedRow(
+                icon: LucideIcons.clock,
+                title: 'Ditunda sampai ${_formatSchedule(snooze, false)}',
+                subtitle: 'Tenggat tidak berubah.',
+                showChevron: false,
                 trailing: TextButton(
-                  onPressed: () => _dispatch(
-                    context,
-                    clearReminderSnooze(task),
-                  ),
-                  child: const Text('Clear'),
+                  onPressed: () =>
+                      _dispatch(context, clearReminderSnooze(task)),
+                  child: const Text('Hapus'),
                 ),
               ),
+            ],
+            const SizedBox(height: 8),
             Wrap(
               spacing: 8,
+              runSpacing: 4,
               children: [
-                TextButton(
-                  onPressed: () => _snooze(context, task, const Duration(hours: 1)),
-                  child: const Text('Snooze 1h'),
+                DaylineActionChip(
+                  label: 'Tunda 1 jam',
+                  onTap: () => _snooze(
+                    context,
+                    task,
+                    const Duration(hours: 1),
+                  ),
                 ),
-                TextButton(
-                  onPressed: () => _snooze(context, task, const Duration(hours: 3)),
-                  child: const Text('Snooze 3h'),
+                DaylineActionChip(
+                  label: 'Tunda 3 jam',
+                  onTap: () => _snooze(
+                    context,
+                    task,
+                    const Duration(hours: 3),
+                  ),
                 ),
-                TextButton(
-                  onPressed: () => _snooze(context, task, const Duration(days: 1)),
-                  child: const Text('Snooze 1d'),
+                DaylineActionChip(
+                  label: 'Tunda 1 hari',
+                  onTap: () => _snooze(
+                    context,
+                    task,
+                    const Duration(days: 1),
+                  ),
                 ),
               ],
             ),
+            const SizedBox(height: 8),
             Text(
               reminderSourceExplanation,
-              style: Theme.of(context).textTheme.bodySmall,
+              style: DaylineTypography.meta.copyWith(
+                color: DaylineColors.muted,
+              ),
             ),
           ],
         ),
@@ -364,23 +488,23 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     final value = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Occurrence count'),
+        title: const Text('Jumlah kemunculan'),
         content: TextField(
           controller: controller,
           keyboardType: TextInputType.number,
           decoration: const InputDecoration(
-            labelText: 'Total occurrences',
-            helperText: 'Leave empty for no limit.',
+            labelText: 'Total kemunculan',
+            helperText: 'Kosongkan untuk tanpa batas.',
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Save'),
+            child: const Text('Simpan'),
           ),
         ],
       ),
@@ -442,9 +566,11 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     if (source == ReminderSource.explicit && meta.reminderAt == null) {
       _pickExplicitReminder(
         context,
-        task.copyWith(metadata: meta.copyWith(
-          reminderSource: ReminderSource.explicit,
-        )),
+        task.copyWith(
+          metadata: meta.copyWith(
+            reminderSource: ReminderSource.explicit,
+          ),
+        ),
       );
       return;
     }
@@ -490,18 +616,18 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Dependency impact'),
+          title: const Text('Dampak ketergantungan'),
           content: Text(
-            '${impact.warning}\n\nComplete this task anyway?',
+            '${impact.warning}\n\nTetap tandai selesai?',
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: const Text('Batal'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Complete anyway'),
+              child: const Text('Tetap selesai'),
             ),
           ],
         ),
@@ -522,25 +648,23 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
   }
 
   void _snack(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    DaylineSnackbar.show(context, message: message, showIcon: false);
   }
 
   String _scopeLabel(RecurrenceEditScope scope) => switch (scope) {
-        RecurrenceEditScope.thisOccurrence => 'This occurrence',
-        RecurrenceEditScope.thisAndFuture => 'This and future',
-        RecurrenceEditScope.stopSeries => 'Stop series',
+        RecurrenceEditScope.thisOccurrence => 'Kemunculan ini',
+        RecurrenceEditScope.thisAndFuture => 'Ini dan berikutnya',
+        RecurrenceEditScope.stopSeries => 'Hentikan rangkaian',
       };
 
   String _sourceLabel(ReminderSource source) => switch (source) {
-        ReminderSource.deadline => 'Deadline',
-        ReminderSource.planned => 'Planned',
-        ReminderSource.explicit => 'Explicit',
+        ReminderSource.deadline => 'Tenggat',
+        ReminderSource.planned => 'Rencana',
+        ReminderSource.explicit => 'Waktu tertentu',
       };
 
   /// Explains that snoozing does not move the deadline.
   static const reminderSourceExplanation =
-      'Snooze only delays the alert. The deadline stays where it is. '
-      'Cancelled, completed, archived and trashed tasks stop reminding.';
+      'Menunda hanya menggeser pengingat. Tenggat tetap di tempatnya. '
+      'Task yang dibatalkan, selesai, diarsipkan, dan dibuang berhenti mengingatkan.';
 }
