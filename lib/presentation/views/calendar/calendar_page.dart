@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/components/components.dart';
@@ -279,7 +279,7 @@ class _CalendarState extends State<CalendarPage> {
             title: context.l10n.noTasksOnThisDay,
             description: context.l10n.pickAnotherDateOrAddNew,
             icon: DaylineIcons.calendar,
-            padding: EdgeInsets.fromLTRB(0, 16, 0, 24),
+            padding: const EdgeInsets.fromLTRB(0, 16, 0, 24),
           ),
         if (planned.isNotEmpty)
           CoreSection(

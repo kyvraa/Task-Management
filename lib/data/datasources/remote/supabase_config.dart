@@ -20,7 +20,7 @@ abstract final class SupabaseConfig {
   /// the current build keep working before the project exists.
   static Future<bool> initialize() async {
     if (!isConfigured) return false;
-    await Supabase.initialize(url: url, anonKey: anonKey);
+    await Supabase.initialize(url: url, publishableKey: anonKey);
     return true;
   }
 

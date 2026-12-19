@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_management/presentation/components/components.dart';
@@ -51,7 +51,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
     final workspaceId = session.space.workspace;
     final appBar = CoreAppBar(
       title: context.l10n.membersAndAccess,
-      actions: [CoreAccountButton()],
+      actions: const [CoreAccountButton()],
     );
     if (uid == null || workspaceId == null) {
       return Scaffold(
@@ -135,7 +135,7 @@ class _CollaborationPageState extends State<CollaborationPage> {
                     ),
                   if (taskState is TaskFailed)
                     Padding(
-                      padding: EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.only(bottom: 12),
                       child: DaylineBanner(
                         type: DaylineBannerType.error,
                         message: context.l10n.couldnTLoadWorkspaceTasks,

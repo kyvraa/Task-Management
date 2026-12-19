@@ -123,12 +123,12 @@ void main() {
     });
 
     test('required checklist items gate completion but optional ones do not', () {
-      final openRequired = ChecklistItem(
+      const openRequired = ChecklistItem(
         id: 'r',
         title: 'Sign contract',
         required: true,
       );
-      final optional = ChecklistItem(id: 'o', title: 'Attach notes');
+      const optional = ChecklistItem(id: 'o', title: 'Attach notes');
       final task = buildTask('a', checklist: [openRequired, optional]);
       final rejected = changeStatus(task, TaskStatus.done);
       expect(rejected.isSuccess, isFalse);
@@ -185,7 +185,7 @@ void main() {
       final blocked = buildTask(
         'blocked',
         checklist: [
-          ChecklistItem(id: 'r', title: 'Required', required: true),
+          const ChecklistItem(id: 'r', title: 'Required', required: true),
         ],
       );
       final results = bulkChangeStatus([ready, blocked], TaskStatus.done);
@@ -289,7 +289,7 @@ void main() {
       final source = buildTask(
         'source',
         planned: DateTime(2026, 1, 1),
-        checklist: [ChecklistItem(id: 'r', title: 'Step', required: true)],
+        checklist: [const ChecklistItem(id: 'r', title: 'Step', required: true)],
         projectId: 'p',
         categoryId: 'c',
         tagIds: ['t'],

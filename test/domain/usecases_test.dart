@@ -67,11 +67,11 @@ class FakeSession implements AccountSessionView {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-Workspace buildWorkspace() => Workspace(
+Workspace buildWorkspace() => const Workspace(
       id: 'team',
       ownerId: 'alice',
       name: 'Design',
-      members: const [
+      members: [
         WorkspaceMember(uid: 'alice', role: WorkspaceRole.owner),
         WorkspaceMember(uid: 'erin', role: WorkspaceRole.viewer),
       ],

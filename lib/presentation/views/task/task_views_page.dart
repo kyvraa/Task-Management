@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_management/presentation/components/add/add.dart';
@@ -27,7 +27,7 @@ class InboxPage extends StatelessWidget {
           children: [
             CoreRootHeader(
               title: context.l10n.inbox,
-              actions: [
+              actions: const [
                 CoreSearchButton(),
                 CoreMenuButton(),
                 CoreAccountButton(),
@@ -100,7 +100,7 @@ class UpcomingPage extends StatelessWidget {
           children: [
             CoreRootHeader(
               title: context.l10n.upcoming,
-              actions: [
+              actions: const [
                 CoreSearchButton(),
                 CoreMenuButton(),
                 CoreAccountButton(),
@@ -171,7 +171,7 @@ class ActivityPage extends StatelessWidget {
       backgroundColor: DaylineColors.canvas,
       appBar: CoreAppBar(
         title: context.l10n.activity,
-        actions: [CoreSearchButton()],
+        actions: const [CoreSearchButton()],
       ),
       body: BlocBuilder<TaskBloc, TaskState>(
         builder: (context, state) {

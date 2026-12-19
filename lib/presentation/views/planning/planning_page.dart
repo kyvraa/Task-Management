@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_management/presentation/components/components.dart';
@@ -58,7 +58,7 @@ class _PlanningPageState extends State<PlanningPage> {
     final workspaceId = session.space.workspace;
     final appBar = CoreAppBar(
       title: context.l10n.planning,
-      actions: [CoreAccountButton()],
+      actions: const [CoreAccountButton()],
     );
     if (uid == null || workspaceId == null) {
       return Scaffold(

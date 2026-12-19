@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:task_management/presentation/components/shimmer/shimmer.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
@@ -90,7 +90,7 @@ class DaylineShimmerScreen extends StatelessWidget {
       child: Row(
         children: [
           if (avatar > 0) ...[
-            DaylineShimmerCircle(size: 36),
+            const DaylineShimmerCircle(size: 36),
             const SizedBox(width: 12),
           ],
           Expanded(
@@ -159,14 +159,14 @@ class DaylineShimmerScreen extends StatelessWidget {
         ),
       );
 
-  Widget _chips() => Padding(
-        padding: const EdgeInsets.only(bottom: 12),
+  Widget _chips() => const Padding(
+        padding: EdgeInsets.only(bottom: 12),
         child: Row(
           children: [
             DaylineShimmerChip(width: 92, height: 36),
-            const SizedBox(width: 8),
+            SizedBox(width: 8),
             DaylineShimmerChip(width: 110, height: 36),
-            const SizedBox(width: 8),
+            SizedBox(width: 8),
             DaylineShimmerChip(width: 72, height: 36),
           ],
         ),
@@ -192,12 +192,12 @@ class DaylineShimmerScreen extends StatelessWidget {
   List<Widget> _calendar() => [
         const DaylineShimmerCard(height: 64),
         const SizedBox(height: 16),
-        Row(
+        const Row(
           children: [
             DaylineShimmerCircle(size: 36),
-            const SizedBox(width: 12),
-            const Expanded(child: DaylineShimmerLine(width: 140, height: 16)),
-            const SizedBox(width: 12),
+            SizedBox(width: 12),
+            Expanded(child: DaylineShimmerLine(width: 140, height: 16)),
+            SizedBox(width: 12),
             DaylineShimmerCircle(size: 36),
           ],
         ),

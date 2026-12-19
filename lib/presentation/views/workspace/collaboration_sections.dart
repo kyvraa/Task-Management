@@ -21,7 +21,7 @@ extension _CollaborationSections on _CollaborationPageState {
               description:
                   context.l10n.invitesCanBeScopedToWorkspace,
               icon: DaylineIcons.mail,
-              padding: EdgeInsets.symmetric(vertical: 16),
+              padding: const EdgeInsets.symmetric(vertical: 16),
             )
           : DaylineGroupedCard(
               children: [
@@ -90,7 +90,7 @@ extension _CollaborationSections on _CollaborationPageState {
               description:
                   context.l10n.privateProjectsStayHiddenUnlessYou,
               icon: DaylineIcons.folder,
-              padding: EdgeInsets.symmetric(vertical: 16),
+              padding: const EdgeInsets.symmetric(vertical: 16),
             )
           : DaylineGroupedCard(
               children: [
@@ -148,7 +148,7 @@ extension _CollaborationSections on _CollaborationPageState {
               description:
                   context.l10n.accessibleWorkspaceTasksWillAppearHere,
               icon: DaylineIcons.user,
-              padding: EdgeInsets.symmetric(vertical: 16),
+              padding: const EdgeInsets.symmetric(vertical: 16),
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -156,7 +156,8 @@ extension _CollaborationSections on _CollaborationPageState {
                 CorePanel(
                   padding: const EdgeInsets.all(12),
                   child: DropdownButtonFormField<String>(
-                    value: selected?.id,
+                    key: ValueKey(selected?.id),
+                    initialValue: selected?.id,
                     isExpanded: true,
                     decoration: InputDecoration(labelText: context.l10n.task),
                     items: [
@@ -321,7 +322,7 @@ extension _CollaborationSections on _CollaborationPageState {
               description:
                   context.l10n.commentsAndAttachmentsFollowWorkspaceAnd,
               icon: DaylineIcons.messageSquare,
-              padding: EdgeInsets.symmetric(vertical: 16),
+              padding: const EdgeInsets.symmetric(vertical: 16),
             )
           else
             DaylineGroupedCard(
@@ -433,7 +434,7 @@ extension _CollaborationSections on _CollaborationPageState {
               title: context.l10n.noHistoryYet,
               description: context.l10n.memberProjectAndInviteChangesAppear,
               icon: DaylineIcons.clock,
-              padding: EdgeInsets.symmetric(vertical: 16),
+              padding: const EdgeInsets.symmetric(vertical: 16),
             )
           : DaylineGroupedCard(
               children: [

@@ -32,9 +32,10 @@ extension _CollaborationMembersSection on _CollaborationPageState {
         ),
       ],
     );
-    await context.read<CollaborationCubit>().saveWorkspace(workspace);
-    await context.read<CollaborationCubit>().appendHistory(
-          context.read<CollaborationCubit>().buildHistoryEntry(
+    final cubit = context.read<CollaborationCubit>();
+    await cubit.saveWorkspace(workspace);
+    await cubit.appendHistory(
+          cubit.buildHistoryEntry(
             id: 'history_${workspace.id}_workspace_init',
             action: CollaborationAction.memberAdded,
             actorId: uid,
@@ -105,7 +106,7 @@ extension _CollaborationMembersSection on _CollaborationPageState {
                   title: context.l10n.noMembersYet,
                   description: context.l10n.inviteMembersToStartCollaborating,
                   icon: DaylineIcons.users,
-                  padding: EdgeInsets.symmetric(vertical: 16),
+                  padding: const EdgeInsets.symmetric(vertical: 16),
                 )
               else
                 DaylineGroupedCard(
@@ -225,8 +226,10 @@ extension _CollaborationMembersSection on _CollaborationPageState {
       projectName: projectName,
     );
     if (picked == null || picked == member.role || !context.mounted) return;
+    final l10n = context.l10n;
     await _changeRole(context, workspace, actorId, member, picked);
-    if (context.mounted) _snack(context, context.l10n.roleUpdated);
+    if (!context.mounted) return;
+    _snack(context, l10n.roleUpdated);
   }
 
   Future<void> _changeRole(
@@ -241,7 +244,7 @@ extension _CollaborationMembersSection on _CollaborationPageState {
     final cubit = context.read<CollaborationCubit>();
     await cubit.saveWorkspace(updated);
     await cubit.appendHistory(
-      context.read<CollaborationCubit>().buildHistoryEntry(
+      cubit.buildHistoryEntry(
         id: 'history_${workspace.id}_${member.uid}_role_${now.microsecondsSinceEpoch}',
         action: CollaborationAction.memberRoleChanged,
         actorId: actorId,

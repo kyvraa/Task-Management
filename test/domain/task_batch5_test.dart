@@ -26,11 +26,11 @@ TaskEntities buildTask(
       ),
     );
 
-Workspace buildWorkspace() => Workspace(
+Workspace buildWorkspace() => const Workspace(
       id: 'team',
       ownerId: 'alice',
       name: 'Design',
-      members: const [
+      members: [
         WorkspaceMember(uid: 'alice', role: WorkspaceRole.owner),
         WorkspaceMember(uid: 'bob', role: WorkspaceRole.admin),
         WorkspaceMember(uid: 'carol', role: WorkspaceRole.projectLead),
@@ -60,10 +60,10 @@ void main() {
       expect(workspace.roleOf('alice'), WorkspaceRole.owner);
       expect(workspace.roleOf('bob'), WorkspaceRole.admin);
       expect(workspace.roleOf('missing'), isNull);
-      final legacy = Workspace(
+      const legacy = Workspace(
         id: 'team',
         ownerId: 'alice',
-        members: const [WorkspaceMember(uid: 'alice', role: WorkspaceRole.member)],
+        members: [WorkspaceMember(uid: 'alice', role: WorkspaceRole.member)],
       );
       expect(legacy.roleOf('alice'), WorkspaceRole.owner);
       expect(legacy.isMember('alice'), isTrue);
@@ -271,9 +271,9 @@ void main() {
     });
 
     test('assignee and watcher fields round-trip in task metadata', () {
-      final metadata = TaskMetadata(
+      const metadata = TaskMetadata(
         assigneeId: 'bob',
-        watcherIds: const ['carol', 'dave'],
+        watcherIds: ['carol', 'dave'],
       );
       final decoded = TaskMetadata.fromJson(metadata.toJson());
       expect(decoded.assigneeId, 'bob');

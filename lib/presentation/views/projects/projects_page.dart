@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_management/presentation/components/add/add.dart';
@@ -38,7 +38,7 @@ class ProjectsPage extends StatelessWidget {
             children: [
               CoreRootHeader(
                 title: context.l10n.project,
-                actions: [
+                actions: const [
                   CoreSearchButton(),
                   CoreMenuButton(),
                   CoreAccountButton(),
@@ -140,7 +140,7 @@ class ProjectsPage extends StatelessWidget {
                                         description: context.l10n
                                             .createProjectToGroupYourPersonal,
                                         icon: DaylineIcons.folder,
-                                        padding: EdgeInsets.symmetric(
+                                        padding: const EdgeInsets.symmetric(
                                           vertical: 16,
                                         ),
                                       )
@@ -159,7 +159,7 @@ class ProjectsPage extends StatelessWidget {
                                         description: context.l10n
                                             .saveFrequentlyUsedTasksToRecreate,
                                         icon: DaylineIcons.stickyNote,
-                                        padding: EdgeInsets.symmetric(
+                                        padding: const EdgeInsets.symmetric(
                                           vertical: 16,
                                         ),
                                       )
@@ -424,7 +424,8 @@ class ProjectsPage extends StatelessWidget {
         builder: (context, setState) => AlertDialog(
           title: Text(context.l10n.saveAsTemplate),
           content: DropdownButtonFormField<String>(
-            value: selected,
+            key: ValueKey(selected),
+            initialValue: selected,
             decoration: InputDecoration(
               labelText: context.l10n.sourceTask,
               helperText: context.l10n.historyCompletionAndArchiveStatusAren,
@@ -575,7 +576,7 @@ class ProjectDetailPage extends StatelessWidget {
                       title: context.l10n.noTasksInThisProjectYet,
                       description: context.l10n.addTasksAndPickThisProject,
                       icon: DaylineIcons.folder,
-                      padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
+                      padding: const EdgeInsets.fromLTRB(0, 8, 0, 24),
                     ),
                   if (working.isNotEmpty)
                     CoreSection(
