@@ -1,9 +1,9 @@
 import 'package:injectable/injectable.dart';
-import 'package:task_management/core/error/datastate.dart';
-import 'package:task_management/data/datasources/remote/services.dart';
-import 'package:task_management/data/models/task_models.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/repositories/task/tasks_repository.dart';
+import 'package:dayline/core/error/datastate.dart';
+import 'package:dayline/data/datasources/remote/services.dart';
+import 'package:dayline/data/models/task_models.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/repositories/task/tasks_repository.dart';
 
 /// Maps stored tasks and write results to domain types.
 @Singleton(as: TaskRepository)

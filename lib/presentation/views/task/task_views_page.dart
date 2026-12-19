@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task_management/presentation/components/add/add.dart';
-import 'package:task_management/presentation/components/components.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/domain/entities/task/task_lifecycle.dart';
-import 'package:task_management/domain/entities/task/task_schedule.dart';
-import 'package:task_management/domain/entities/task/task_views.dart';
-import 'package:task_management/presentation/viewmodel/task/export.dart';
-import 'package:task_management/presentation/components/task/core_widgets.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:dayline/presentation/components/add/add.dart';
+import 'package:dayline/presentation/components/components.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/domain/entities/task/task_lifecycle.dart';
+import 'package:dayline/domain/entities/task/task_schedule.dart';
+import 'package:dayline/domain/entities/task/task_views.dart';
+import 'package:dayline/presentation/viewmodel/task/export.dart';
+import 'package:dayline/presentation/components/task/core_widgets.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
 
 /// The Inbox tab: unscheduled, active tasks that have not been planned yet.
 class InboxPage extends StatelessWidget {

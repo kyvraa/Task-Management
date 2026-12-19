@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:task_management/presentation/components/grouped_card/grouped_card.dart';
-import 'package:task_management/presentation/components/radio/radio.dart';
-import 'package:task_management/presentation/components/snackbar/snackbar.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/domain/entities/account/account_session.dart';
-import 'package:task_management/presentation/components/start/start_widgets.dart';
-import 'package:task_management/domain/repositories/account/account_session_service.dart';
-import 'package:task_management/l10n/app_locale.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:dayline/presentation/components/grouped_card/grouped_card.dart';
+import 'package:dayline/presentation/components/radio/radio.dart';
+import 'package:dayline/presentation/components/snackbar/snackbar.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/domain/entities/account/account_session.dart';
+import 'package:dayline/presentation/components/start/start_widgets.dart';
+import 'package:dayline/domain/repositories/account/account_session_service.dart';
+import 'package:dayline/l10n/app_locale.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
 
 class _LanguageOption {
   const _LanguageOption({

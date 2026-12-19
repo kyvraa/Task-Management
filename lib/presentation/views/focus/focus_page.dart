@@ -1,20 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task_management/presentation/components/components.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/tokens/tokens.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/focus.dart';
-import 'package:task_management/domain/entities/task/task_checklist.dart';
-import 'package:task_management/domain/entities/task/task_lifecycle.dart';
-import 'package:task_management/domain/entities/task/task_schedule.dart';
-import 'package:task_management/presentation/components/sheets/task_sheet_actions.dart';
-import 'package:task_management/presentation/viewmodel/task/export.dart';
-import 'package:task_management/presentation/components/task/core_widgets.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
-import 'package:task_management/l10n/labels.dart';
+import 'package:dayline/presentation/components/components.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/tokens/tokens.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/focus.dart';
+import 'package:dayline/domain/entities/task/task_checklist.dart';
+import 'package:dayline/domain/entities/task/task_lifecycle.dart';
+import 'package:dayline/domain/entities/task/task_schedule.dart';
+import 'package:dayline/presentation/components/sheets/task_sheet_actions.dart';
+import 'package:dayline/presentation/viewmodel/task/export.dart';
+import 'package:dayline/presentation/components/task/core_widgets.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
+import 'package:dayline/l10n/labels.dart';
 
 /// A small, ordered set of work that needs attention now.
 ///

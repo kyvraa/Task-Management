@@ -5,7 +5,7 @@
 | Path | Role |
 |---|---|
 | `README.md` | Repository-level project entry documentation |
-| the repository root | Flutter package root (`name: task_management`) |
+| the repository root | Flutter package root (`name: dayline`) |
 | `pubspec.yaml` | SDK range, dependencies, assets, and font declaration |
 | `lib/main.dart` | App entry point |
 | `lib/core/di/injection.dart` | Injectable entry point for generated GetIt registrations |

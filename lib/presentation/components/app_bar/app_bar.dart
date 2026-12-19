@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
 
 /// Dayline app bar with leading/title/actions and no logo.
 class DaylineAppBar extends StatelessWidget implements PreferredSizeWidget {

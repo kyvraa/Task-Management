@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:injectable/injectable.dart';
-import 'package:task_management/data/datasources/local/session.dart';
-import 'package:task_management/domain/entities/task/reminder_types.dart';
-import 'package:task_management/domain/repositories/reminders/reminder_preferences_repository.dart';
+import 'package:dayline/data/datasources/local/session.dart';
+import 'package:dayline/domain/entities/task/reminder_types.dart';
+import 'package:dayline/domain/repositories/reminders/reminder_preferences_repository.dart';
 
 /// Loads and saves opt-in reminder preferences on the current device.
 ///

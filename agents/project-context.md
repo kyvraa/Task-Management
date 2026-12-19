@@ -1,6 +1,6 @@
 # Project context
 
-Task-Management is a public Flutter task application with Firebase Firestore real-time synchronization. The actual Flutter package is the repository root, and its Dart package name is `task_management`.
+Dayline is a public Flutter task application with Firebase Firestore real-time synchronization. The actual Flutter package is the repository root, and its Dart package name is `dayline`.
 
 ## Stack
 

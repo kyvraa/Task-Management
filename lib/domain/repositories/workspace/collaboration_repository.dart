@@ -1,9 +1,9 @@
-import 'package:task_management/domain/entities/workspace/collaboration_snapshot.dart';
-import 'package:task_management/domain/entities/workspace/shared_project.dart';
-import 'package:task_management/domain/entities/workspace/task_comment.dart';
-import 'package:task_management/domain/entities/workspace/workspace.dart';
-import 'package:task_management/domain/entities/workspace/workspace_history.dart';
-import 'package:task_management/domain/entities/workspace/workspace_invite.dart';
+import 'package:dayline/domain/entities/workspace/collaboration_snapshot.dart';
+import 'package:dayline/domain/entities/workspace/shared_project.dart';
+import 'package:dayline/domain/entities/workspace/task_comment.dart';
+import 'package:dayline/domain/entities/workspace/workspace.dart';
+import 'package:dayline/domain/entities/workspace/workspace_history.dart';
+import 'package:dayline/domain/entities/workspace/workspace_invite.dart';
 
 /// Storage boundary for workspace collaboration records.
 abstract interface class CollaborationRepository {

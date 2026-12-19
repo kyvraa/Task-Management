@@ -1,16 +1,16 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/workspace/dependency.dart';
-import 'package:task_management/domain/entities/workspace/milestone.dart';
-import 'package:task_management/domain/entities/workspace/planning_snapshot.dart';
-import 'package:task_management/domain/entities/workspace/shared_project.dart';
-import 'package:task_management/domain/entities/workspace/workspace.dart';
-import 'package:task_management/domain/usecases/planning/create_milestone_usecase.dart';
-import 'package:task_management/domain/usecases/planning/task_dependency_usecase.dart';
-import 'package:task_management/domain/usecases/planning/transition_milestone_usecase.dart';
-import 'package:task_management/domain/repositories/planning/planning_repository.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/workspace/dependency.dart';
+import 'package:dayline/domain/entities/workspace/milestone.dart';
+import 'package:dayline/domain/entities/workspace/planning_snapshot.dart';
+import 'package:dayline/domain/entities/workspace/shared_project.dart';
+import 'package:dayline/domain/entities/workspace/workspace.dart';
+import 'package:dayline/domain/usecases/planning/create_milestone_usecase.dart';
+import 'package:dayline/domain/usecases/planning/task_dependency_usecase.dart';
+import 'package:dayline/domain/usecases/planning/transition_milestone_usecase.dart';
+import 'package:dayline/domain/repositories/planning/planning_repository.dart';
 
 /// Live planning snapshot and write feedback.
 typedef PlanningState = ({

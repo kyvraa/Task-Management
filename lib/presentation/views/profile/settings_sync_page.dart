@@ -2,21 +2,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task_management/presentation/components/components.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/domain/entities/account/account_session.dart';
-import 'package:task_management/presentation/viewmodel/account/controller.dart';
-import 'package:task_management/presentation/utils/export_tasks.dart';
-import 'package:task_management/presentation/viewmodel/task/export.dart';
-import 'package:task_management/presentation/viewmodel/profile/settings_preferences.dart';
-import 'package:task_management/presentation/views/profile/settings_scaffold.dart';
-import 'package:task_management/presentation/components/sheets/account_overlays.dart';
-import 'package:task_management/presentation/components/sheets/workspace_sheets.dart';
-import 'package:task_management/presentation/components/task/core_widgets.dart';
-import 'package:task_management/domain/repositories/account/account_session_service.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
-import 'package:task_management/l10n/labels.dart';
+import 'package:dayline/presentation/components/components.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/domain/entities/account/account_session.dart';
+import 'package:dayline/presentation/viewmodel/account/controller.dart';
+import 'package:dayline/presentation/utils/export_tasks.dart';
+import 'package:dayline/presentation/viewmodel/task/export.dart';
+import 'package:dayline/presentation/viewmodel/profile/settings_preferences.dart';
+import 'package:dayline/presentation/views/profile/settings_scaffold.dart';
+import 'package:dayline/presentation/components/sheets/account_overlays.dart';
+import 'package:dayline/presentation/components/sheets/workspace_sheets.dart';
+import 'package:dayline/presentation/components/task/core_widgets.dart';
+import 'package:dayline/domain/repositories/account/account_session_service.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
+import 'package:dayline/l10n/labels.dart';
 
 /// Sync status, network preferences and data import/export settings.
 class SettingsSyncPage extends StatelessWidget {

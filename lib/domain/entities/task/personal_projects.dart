@@ -1,11 +1,11 @@
 import 'package:equatable/equatable.dart';
-import 'package:task_management/domain/entities/activity/activity.dart';
-import 'package:task_management/domain/entities/analytics/task_progress.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/task_checklist.dart';
-import 'package:task_management/domain/entities/task/task_lifecycle.dart';
-import 'package:task_management/domain/entities/task/task_schedule.dart';
-import 'package:task_management/domain/entities/task/task_templates.dart';
+import 'package:dayline/domain/entities/activity/activity.dart';
+import 'package:dayline/domain/entities/analytics/task_progress.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_checklist.dart';
+import 'package:dayline/domain/entities/task/task_lifecycle.dart';
+import 'package:dayline/domain/entities/task/task_schedule.dart';
+import 'package:dayline/domain/entities/task/task_templates.dart';
 
 /// A personal project registry entry.
 ///

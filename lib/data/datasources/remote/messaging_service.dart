@@ -1,12 +1,12 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:task_management/data/datasources/local/session.dart';
+import 'package:dayline/data/datasources/local/session.dart';
 import 'dart:async';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
-import 'package:task_management/firebase_options.dart';
-import 'package:task_management/data/datasources/remote/notifications.dart';
-import 'package:task_management/data/datasources/remote/push_payload.dart';
+import 'package:dayline/firebase_options.dart';
+import 'package:dayline/data/datasources/remote/notifications.dart';
+import 'package:dayline/data/datasources/remote/push_payload.dart';
 
 /// Whether this platform supports the app's mobile messaging flow.
 bool get mobileMessaging =>

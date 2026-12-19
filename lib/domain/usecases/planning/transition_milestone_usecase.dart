@@ -1,8 +1,8 @@
 import 'package:injectable/injectable.dart';
-import 'package:task_management/core/utils/usecase.dart';
-import 'package:task_management/domain/entities/workspace/milestone.dart';
-import 'package:task_management/domain/entities/workspace/workspace.dart';
-import 'package:task_management/domain/repositories/planning/planning_repository.dart';
+import 'package:dayline/core/utils/usecase.dart';
+import 'package:dayline/domain/entities/workspace/milestone.dart';
+import 'package:dayline/domain/entities/workspace/workspace.dart';
+import 'package:dayline/domain/repositories/planning/planning_repository.dart';
 
 /// Milestone lifecycle actions with access rules.
 enum MilestoneAction { complete, reopen, archive, restore }

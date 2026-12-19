@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/presentation/themes/tokens/tokens.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/presentation/themes/tokens/tokens.dart';
 
 /// Bottom sheet header with a centered handle and no close button.
 class DaylineBottomSheetHeader extends StatelessWidget {

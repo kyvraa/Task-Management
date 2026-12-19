@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:task_management/l10n/app_locale.dart';
-import 'package:task_management/l10n/app_localizations.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:dayline/l10n/app_locale.dart';
+import 'package:dayline/l10n/app_localizations.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
 
 void main() {
   // In the app, GlobalMaterialLocalizations (via MaterialApp delegates)

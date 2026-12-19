@@ -1,7 +1,7 @@
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/task_checklist.dart';
-import 'package:task_management/domain/entities/task/task_lifecycle.dart';
-import 'package:task_management/domain/entities/task/task_recurrence.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_checklist.dart';
+import 'package:dayline/domain/entities/task/task_lifecycle.dart';
+import 'package:dayline/domain/entities/task/task_recurrence.dart';
 
 /// Returns the task with the requested completion status.
 ///

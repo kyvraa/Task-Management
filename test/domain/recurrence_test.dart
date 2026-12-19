@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_management/domain/entities/task/recurrence.dart';
+import 'package:dayline/domain/entities/task/recurrence.dart';
 
 /// Tests recurrence behavior.
 void main() {

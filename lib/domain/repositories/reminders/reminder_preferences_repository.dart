@@ -1,4 +1,4 @@
-import 'package:task_management/domain/entities/task/reminder_types.dart';
+import 'package:dayline/domain/entities/task/reminder_types.dart';
 
 /// Presentation-facing access to opt-in reminder preferences.
 ///

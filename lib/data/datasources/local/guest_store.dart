@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
-import 'package:task_management/data/datasources/local/guest_database.dart';
+import 'package:dayline/data/datasources/local/guest_database.dart';
 
 /// SQLite-backed guest storage: tasks, activity and derived cache.
 ///

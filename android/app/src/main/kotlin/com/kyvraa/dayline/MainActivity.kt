@@ -1,4 +1,4 @@
-package com.kyvraa.taskmanagement
+package com.kyvraa.dayline
 
 import io.flutter.embedding.android.FlutterActivity
 

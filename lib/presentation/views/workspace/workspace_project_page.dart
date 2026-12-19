@@ -1,22 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task_management/presentation/components/components.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/task_lifecycle.dart';
-import 'package:task_management/domain/entities/workspace/workspace.dart';
-import 'package:task_management/domain/entities/workspace/shared_project.dart';
-import 'package:task_management/domain/entities/workspace/workspace_history.dart';
-import 'package:task_management/domain/entities/workspace/milestone.dart';
-import 'package:task_management/presentation/viewmodel/task/export.dart';
-import 'package:task_management/presentation/components/task/core_widgets.dart';
-import 'package:task_management/presentation/viewmodel/workspace/controller.dart';
-import 'package:task_management/domain/repositories/account/account_session_service.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
-import 'package:task_management/l10n/labels.dart';
-import 'package:task_management/domain/entities/task/task_schedule.dart';
+import 'package:dayline/presentation/components/components.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_lifecycle.dart';
+import 'package:dayline/domain/entities/workspace/workspace.dart';
+import 'package:dayline/domain/entities/workspace/shared_project.dart';
+import 'package:dayline/domain/entities/workspace/workspace_history.dart';
+import 'package:dayline/domain/entities/workspace/milestone.dart';
+import 'package:dayline/presentation/viewmodel/task/export.dart';
+import 'package:dayline/presentation/components/task/core_widgets.dart';
+import 'package:dayline/presentation/viewmodel/workspace/controller.dart';
+import 'package:dayline/domain/repositories/account/account_session_service.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
+import 'package:dayline/l10n/labels.dart';
+import 'package:dayline/domain/entities/task/task_schedule.dart';
 
 /// Shared workspace project with its accessible task list and activity.
 class WorkspaceProjectPage extends StatefulWidget {

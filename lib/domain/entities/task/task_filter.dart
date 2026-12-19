@@ -1,5 +1,5 @@
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/calendar/task_calendar.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/calendar/task_calendar.dart';
 
 /// Selects tasks by completion status.
 enum TaskFilterStatus { all, pending, completed }

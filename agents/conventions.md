@@ -1,6 +1,6 @@
 # Conventions
 
-- Use package:task_management/... for local imports and exports. Document public classes and functions with ///.
+- Use package:dayline/... for local imports and exports. Document public classes and functions with ///.
 - Follow the existing Dart formatting and `analysis_options.yaml` lint configuration.
 - Use null-safe Dart compatible with the package SDK range (`>=3.4.0 <4.0.0`).
 - Keep UI and state orchestration in presentation, business rules/contracts in domain, and Firebase/data mapping in data.

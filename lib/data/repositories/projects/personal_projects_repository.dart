@@ -1,9 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:injectable/injectable.dart';
-import 'package:task_management/data/repositories/journal/journal.dart';
-import 'package:task_management/data/datasources/local/guest_store.dart';
-import 'package:task_management/domain/entities/task/personal_projects.dart';
-import 'package:task_management/domain/repositories/projects/personal_project_repository.dart';
+import 'package:dayline/data/repositories/journal/journal.dart';
+import 'package:dayline/data/datasources/local/guest_store.dart';
+import 'package:dayline/domain/entities/task/personal_projects.dart';
+import 'package:dayline/domain/repositories/projects/personal_project_repository.dart';
 
 /// Firestore mapping for personal projects.
 ///

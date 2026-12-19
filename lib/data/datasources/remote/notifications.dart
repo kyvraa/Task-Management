@@ -4,11 +4,11 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:flutter/widgets.dart';
-import 'package:task_management/data/datasources/local/session.dart';
-import 'package:task_management/data/datasources/remote/push_payload.dart';
-import 'package:task_management/domain/services/reminder_service.dart';
-import 'package:task_management/l10n/app_locale.dart';
-import 'package:task_management/l10n/app_localizations.dart';
+import 'package:dayline/data/datasources/local/session.dart';
+import 'package:dayline/data/datasources/remote/push_payload.dart';
+import 'package:dayline/domain/services/reminder_service.dart';
+import 'package:dayline/l10n/app_locale.dart';
+import 'package:dayline/l10n/app_localizations.dart';
 
 /// Manages scheduled reminders and local message notifications.
 @singleton

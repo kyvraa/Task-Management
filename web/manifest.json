@@ -1,6 +1,6 @@
 {
-    "name": "Task Management",
-    "short_name": "Task Management",
+    "name": "Dayline",
+    "short_name": "Dayline",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

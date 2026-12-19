@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
-import 'package:task_management/domain/entities/calendar/task_calendar.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/task_lifecycle.dart';
-import 'package:task_management/domain/entities/task/task_schedule.dart';
+import 'package:dayline/domain/entities/calendar/task_calendar.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_lifecycle.dart';
+import 'package:dayline/domain/entities/task/task_schedule.dart';
 
 /// One local day in the recorded-completion chart.
 class CompletionBucket extends Equatable {

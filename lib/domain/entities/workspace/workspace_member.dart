@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:task_management/domain/entities/task/task_lifecycle.dart';
+import 'package:dayline/domain/entities/task/task_lifecycle.dart';
 
 /// Roles available inside a workspace.
 ///

@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/domain/repositories/account/account_session_service.dart';
 
 /// Brand splash without a language selector, centered lockup.
 class SplashPage extends StatefulWidget {

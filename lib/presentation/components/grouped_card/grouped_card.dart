@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:task_management/presentation/components/icon/icon.dart';
-import 'package:task_management/presentation/components/icon_box/icon_box.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/presentation/themes/tokens/tokens.dart';
+import 'package:dayline/presentation/components/icon/icon.dart';
+import 'package:dayline/presentation/components/icon_box/icon_box.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/presentation/themes/tokens/tokens.dart';
 
 /// Grouped card shell with radius 11 and inset dividers.
 class DaylineGroupedCard extends StatelessWidget {

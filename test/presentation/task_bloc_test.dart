@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
 import 'dart:async';
-import 'package:task_management/core/error/datastate.dart';
-import 'package:task_management/domain/repositories/task/tasks_repository.dart';
-import 'package:task_management/domain/usecases/task/add_usecase.dart';
-import 'package:task_management/domain/usecases/task/update_usecase.dart';
-import 'package:task_management/domain/usecases/task/delete_usecase.dart';
-import 'package:task_management/domain/usecases/task/get_usecase.dart';
-import 'package:task_management/presentation/viewmodel/task/task_bloc.dart';
-import 'package:task_management/presentation/viewmodel/task/task_event.dart';
-import 'package:task_management/presentation/viewmodel/task/task_state.dart';
+import 'package:dayline/core/error/datastate.dart';
+import 'package:dayline/domain/repositories/task/tasks_repository.dart';
+import 'package:dayline/domain/usecases/task/add_usecase.dart';
+import 'package:dayline/domain/usecases/task/update_usecase.dart';
+import 'package:dayline/domain/usecases/task/delete_usecase.dart';
+import 'package:dayline/domain/usecases/task/get_usecase.dart';
+import 'package:dayline/presentation/viewmodel/task/task_bloc.dart';
+import 'package:dayline/presentation/viewmodel/task/task_event.dart';
+import 'package:dayline/presentation/viewmodel/task/task_state.dart';
 
 /// Supplies controlled task updates for BLoC tests.
 class FakeRepository implements TaskRepository {

@@ -1,26 +1,26 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:task_management/presentation/components/add/add.dart';
-import 'package:task_management/presentation/components/components.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/recurrence.dart';
-import 'package:task_management/domain/entities/task/reminder_types.dart';
-import 'package:task_management/domain/entities/task/task_lifecycle.dart';
-import 'package:task_management/domain/entities/task/task_recurrence.dart';
-import 'package:task_management/domain/entities/task/task_schedule.dart';
-import 'package:task_management/presentation/components/sheets/date_time_sheets.dart';
-import 'package:task_management/presentation/components/sheets/task_sheet_actions.dart';
-import 'package:task_management/presentation/components/sheets/workspace_sheets.dart';
-import 'package:task_management/presentation/views/account/guest.dart';
-import 'package:task_management/presentation/viewmodel/task/export.dart';
-import 'package:task_management/presentation/components/task/core_widgets.dart';
-import 'package:task_management/presentation/viewmodel/planning/controller.dart';
-import 'package:task_management/presentation/viewmodel/workspace/controller.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
-import 'package:task_management/l10n/labels.dart';
-import 'package:task_management/domain/entities/workspace/workspace_member.dart';
+import 'package:dayline/presentation/components/add/add.dart';
+import 'package:dayline/presentation/components/components.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/recurrence.dart';
+import 'package:dayline/domain/entities/task/reminder_types.dart';
+import 'package:dayline/domain/entities/task/task_lifecycle.dart';
+import 'package:dayline/domain/entities/task/task_recurrence.dart';
+import 'package:dayline/domain/entities/task/task_schedule.dart';
+import 'package:dayline/presentation/components/sheets/date_time_sheets.dart';
+import 'package:dayline/presentation/components/sheets/task_sheet_actions.dart';
+import 'package:dayline/presentation/components/sheets/workspace_sheets.dart';
+import 'package:dayline/presentation/views/account/guest.dart';
+import 'package:dayline/presentation/viewmodel/task/export.dart';
+import 'package:dayline/presentation/components/task/core_widgets.dart';
+import 'package:dayline/presentation/viewmodel/planning/controller.dart';
+import 'package:dayline/presentation/viewmodel/workspace/controller.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
+import 'package:dayline/l10n/labels.dart';
+import 'package:dayline/domain/entities/workspace/workspace_member.dart';
 
 /// Task detail with lifecycle, recurrence and reminder controls.
 ///

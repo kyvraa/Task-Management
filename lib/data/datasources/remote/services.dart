@@ -1,12 +1,12 @@
-import 'package:task_management/data/datasources/local/guest_store.dart';
-import 'package:task_management/data/datasources/local/session.dart';
+import 'package:dayline/data/datasources/local/guest_store.dart';
+import 'package:dayline/data/datasources/local/session.dart';
 import 'package:injectable/injectable.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:task_management/data/models/task_models.dart';
-import 'package:task_management/domain/entities/task/task_recurrence.dart';
-import 'package:task_management/domain/entities/task/task_sync.dart';
-import 'package:task_management/domain/entities/task/transitions.dart';
+import 'package:dayline/data/models/task_models.dart';
+import 'package:dayline/domain/entities/task/task_recurrence.dart';
+import 'package:dayline/domain/entities/task/task_sync.dart';
+import 'package:dayline/domain/entities/task/transitions.dart';
 
 /// Reads and writes task documents in Firestore.
 @singleton

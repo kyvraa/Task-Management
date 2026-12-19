@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/presentation/components/task/core_widgets.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/presentation/components/task/core_widgets.dart';
 
 /// Shared settings detail scaffold with a back control, avatar menu and title.
 class SettingsPageScaffold extends StatelessWidget {

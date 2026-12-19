@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/tokens/tokens.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/tokens/tokens.dart';
 
 /// Base shimmer block with a left-to-right sweep that respects reduced motion.
 class DaylineShimmerBox extends StatefulWidget {

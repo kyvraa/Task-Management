@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_management/domain/entities/analytics/task_analytics.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/focus.dart';
-import 'package:task_management/domain/entities/task/personal_projects.dart';
-import 'package:task_management/domain/entities/task/task_checklist.dart';
-import 'package:task_management/domain/entities/task/task_lifecycle.dart';
-import 'package:task_management/domain/entities/task/task_metadata.dart';
-import 'package:task_management/domain/entities/task/task_templates.dart';
-import 'package:task_management/domain/entities/task/task_schedule.dart';
+import 'package:dayline/domain/entities/analytics/task_analytics.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/focus.dart';
+import 'package:dayline/domain/entities/task/personal_projects.dart';
+import 'package:dayline/domain/entities/task/task_checklist.dart';
+import 'package:dayline/domain/entities/task/task_lifecycle.dart';
+import 'package:dayline/domain/entities/task/task_metadata.dart';
+import 'package:dayline/domain/entities/task/task_templates.dart';
+import 'package:dayline/domain/entities/task/task_schedule.dart';
 
 TaskEntities buildTask(
   String id, {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_management/data/datasources/remote/push_payload.dart';
+import 'package:dayline/data/datasources/remote/push_payload.dart';
 /// Tests push payload behavior.
 void main() {
   test('rejects invalid IDs', () {

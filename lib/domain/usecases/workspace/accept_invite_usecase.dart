@@ -1,10 +1,10 @@
 import 'package:injectable/injectable.dart';
-import 'package:task_management/core/utils/usecase.dart';
-import 'package:task_management/domain/entities/workspace/shared_project.dart';
-import 'package:task_management/domain/entities/workspace/workspace.dart';
-import 'package:task_management/domain/entities/workspace/workspace_history.dart';
-import 'package:task_management/domain/entities/workspace/workspace_invite.dart';
-import 'package:task_management/domain/repositories/workspace/collaboration_repository.dart';
+import 'package:dayline/core/utils/usecase.dart';
+import 'package:dayline/domain/entities/workspace/shared_project.dart';
+import 'package:dayline/domain/entities/workspace/workspace.dart';
+import 'package:dayline/domain/entities/workspace/workspace_history.dart';
+import 'package:dayline/domain/entities/workspace/workspace_invite.dart';
+import 'package:dayline/domain/repositories/workspace/collaboration_repository.dart';
 
 /// Parameters for accepting a workspace invite.
 typedef AcceptInviteParams = ({

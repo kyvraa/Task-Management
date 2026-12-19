@@ -1,4 +1,4 @@
-import 'package:task_management/domain/entities/account/account_session.dart';
+import 'package:dayline/domain/entities/account/account_session.dart';
 
 /// Session lifecycle operations used by bootstrap and presentation.
 abstract interface class AccountSessionService {

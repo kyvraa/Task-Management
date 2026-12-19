@@ -1,5 +1,5 @@
-import 'package:task_management/core/error/datastate.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:dayline/core/error/datastate.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
 
 /// Provides task writes and a live view of stored tasks.
 abstract class TaskRepository {

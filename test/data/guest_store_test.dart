@@ -1,7 +1,7 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_management/data/datasources/local/guest_store.dart';
-import 'package:task_management/domain/entities/analytics/task_analytics.dart';
+import 'package:dayline/data/datasources/local/guest_store.dart';
+import 'package:dayline/domain/entities/analytics/task_analytics.dart';
 
 Map<String, dynamic> taskDocument(String id, {bool trashed = false}) => {
   'id': id,

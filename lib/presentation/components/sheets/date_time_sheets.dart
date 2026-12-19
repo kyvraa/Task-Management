@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:task_management/presentation/components/components.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
-import 'package:task_management/l10n/app_localizations.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:dayline/presentation/components/components.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/presentation/components/sheets/sheet_frame.dart';
+import 'package:dayline/l10n/app_localizations.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
 
 DateTime _dayOnly(DateTime value) {
   final local = value.toLocal();

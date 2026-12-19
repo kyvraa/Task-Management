@@ -2,17 +2,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task_management/presentation/components/components.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/presentation/utils/export_tasks.dart';
-import 'package:task_management/presentation/viewmodel/task/export.dart';
-import 'package:task_management/presentation/views/profile/settings_scaffold.dart';
-import 'package:task_management/presentation/components/sheets/account_overlays.dart';
-import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
-import 'package:task_management/presentation/components/task/core_widgets.dart';
-import 'package:task_management/domain/repositories/account/account_session_service.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:dayline/presentation/components/components.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/presentation/utils/export_tasks.dart';
+import 'package:dayline/presentation/viewmodel/task/export.dart';
+import 'package:dayline/presentation/views/profile/settings_scaffold.dart';
+import 'package:dayline/presentation/components/sheets/account_overlays.dart';
+import 'package:dayline/presentation/components/sheets/sheet_frame.dart';
+import 'package:dayline/presentation/components/task/core_widgets.dart';
+import 'package:dayline/domain/repositories/account/account_session_service.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
 
 /// Privacy, data-download, device access and local-data controls.
 class SettingsPrivacyPage extends StatelessWidget {
