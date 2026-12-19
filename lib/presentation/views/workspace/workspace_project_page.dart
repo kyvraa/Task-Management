@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_management/presentation/components/components.dart';
@@ -38,7 +38,7 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
     final workspaceId = session.space.workspace;
     final appBar = CoreAppBar(
       title: context.l10n.workspaceProject,
-      actions: [CoreAccountButton()],
+      actions: const [CoreAccountButton()],
     );
     if (uid == null || workspaceId == null) {
       return Scaffold(
@@ -208,7 +208,7 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
                               description:
                                   context.l10n.changesToThisProjectWillAppear,
                               icon: DaylineIcons.clock,
-                              padding: EdgeInsets.symmetric(vertical: 16),
+                              padding: const EdgeInsets.symmetric(vertical: 16),
                             )
                           : DaylineGroupedCard(
                               children: [
@@ -258,7 +258,7 @@ class _WorkspaceProjectPageState extends State<WorkspaceProjectPage> {
                         description:
                             context.l10n.tasksUsingThisProjectWillAppear,
                         icon: DaylineIcons.folder,
-                        padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
+                        padding: const EdgeInsets.fromLTRB(0, 8, 0, 24),
                       ),
                   ],
                 ],

@@ -203,7 +203,7 @@ void main() {
         completedAt: DateTime(2026, 1, 5),
         projectId: 'p',
         checklist: [
-          ChecklistItem(id: 'r', title: 'Step', required: true, done: true),
+          const ChecklistItem(id: 'r', title: 'Step', required: true, done: true),
         ],
       );
       final template = TaskTemplate.fromTask('tpl', source);
@@ -216,7 +216,7 @@ void main() {
     });
 
     test('template JSON round-trips and keeps no lifecycle fields', () {
-      final template = TaskTemplate(
+      const template = TaskTemplate(
         id: 'tpl',
         title: 'Weekly review',
         priority: Priority.high,
@@ -224,7 +224,7 @@ void main() {
           ChecklistItem(id: 'r', title: 'Review', required: true, done: true),
         ],
         projectId: 'p',
-        tagIds: const ['tag'],
+        tagIds: ['tag'],
       );
       final json = template.toJson();
       expect(json.containsKey('history'), isFalse);
@@ -235,7 +235,7 @@ void main() {
     test('a stored template round-trips through the journal payload', () {
       final stored = StoredTemplate(
         DateTime(2026, 1, 1),
-        TaskTemplate(id: 'tpl', title: 'Reusable'),
+        const TaskTemplate(id: 'tpl', title: 'Reusable'),
       );
       expect(StoredTemplate.fromJson(stored.date, stored.toJson()), stored);
     });
@@ -243,7 +243,7 @@ void main() {
     test('instantiating with a default project keeps checklist open', () {
       final stored = StoredTemplate(
         DateTime(2026, 1, 1),
-        TaskTemplate(
+        const TaskTemplate(
           id: 'tpl',
           title: 'Reusable',
           checklist: [

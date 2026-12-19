@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
 import 'package:task_management/presentation/themes/tokens/tokens.dart';
@@ -122,7 +122,7 @@ ThemeData themeData() {
         side: BorderSide(color: DaylineColors.heading, width: 1.5),
       ),
     ),
-    bottomSheetTheme: BottomSheetThemeData(
+    bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: DaylineColors.surface,
       modalBackgroundColor: DaylineColors.surface,
       modalBarrierColor: DaylineColors.scrim,
@@ -130,7 +130,7 @@ ThemeData themeData() {
       elevation: 0,
       modalElevation: 8,
       showDragHandle: false,
-      shape: const RoundedRectangleBorder(borderRadius: DaylineRadius.sheetTop),
+      shape: RoundedRectangleBorder(borderRadius: DaylineRadius.sheetTop),
     ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: DaylineColors.text,

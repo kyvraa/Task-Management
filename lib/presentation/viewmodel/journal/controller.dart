@@ -23,8 +23,9 @@ class JournalCubit<T extends Entry> extends Cubit<JournalState<T>> {
     try {
       await operation;
     } catch (_) {
-      if (!isClosed)
+      if (!isClosed) {
         emit((items: state.items, error: 'Could not save activity'));
+      }
     }
   }
 

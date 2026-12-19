@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
@@ -81,7 +81,7 @@ class _TrashPageState extends State<TrashPage> {
                         description:
                             context.l10n.trashedTasksAppearHereAndStay,
                         icon: DaylineIcons.trash2,
-                        padding: EdgeInsets.symmetric(vertical: 24),
+                        padding: const EdgeInsets.symmetric(vertical: 24),
                       )
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,

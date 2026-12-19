@@ -40,7 +40,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
           description:
               context.l10n.createTasksToSetUpMilestones,
           icon: DaylineIcons.gitBranch,
-          padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
+          padding: const EdgeInsets.fromLTRB(0, 8, 0, 24),
         ),
       ];
     }
@@ -70,7 +70,8 @@ extension _PlanningDependenciesSection on _PlanningPageState {
       CorePanel(
         padding: const EdgeInsets.all(12),
         child: DropdownButtonFormField<String>(
-          value: current.id,
+          key: ValueKey(current.id),
+          initialValue: current.id,
           isExpanded: true,
           decoration: InputDecoration(labelText: context.l10n.task),
           items: [
@@ -201,7 +202,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
                 title: context.l10n.noPrerequisitesYet,
                 description: context.l10n.thisTaskIsnTWaitingOn,
                 icon: DaylineIcons.list,
-                padding: EdgeInsets.symmetric(vertical: 16),
+                padding: const EdgeInsets.symmetric(vertical: 16),
               )
             else
               DaylineGroupedCard(
@@ -251,7 +252,7 @@ extension _PlanningDependenciesSection on _PlanningPageState {
                 description:
                     context.l10n.thisTaskIsnTPrerequisiteFor,
                 icon: DaylineIcons.gitBranch,
-                padding: EdgeInsets.symmetric(vertical: 16),
+                padding: const EdgeInsets.symmetric(vertical: 16),
               )
             else
               DaylineGroupedCard(
@@ -312,7 +313,8 @@ extension _PlanningDependenciesSection on _PlanningPageState {
             mainAxisSize: MainAxisSize.min,
             children: [
               DropdownButtonFormField<String>(
-                value: selectedId,
+                key: ValueKey(selectedId),
+                initialValue: selectedId,
                 isExpanded: true,
                 decoration: InputDecoration(labelText: context.l10n.task),
                 items: [

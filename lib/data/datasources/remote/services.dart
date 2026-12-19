@@ -103,8 +103,9 @@ class DataServices {
       final reference = _firestore.doc(id);
       await FirebaseFirestore.instance.runTransaction((transaction) async {
         final doc = await transaction.get(reference);
-        if (!doc.exists || doc.data()!['trashed'] == true)
+        if (!doc.exists || doc.data()!['trashed'] == true) {
           throw StateError('Unavailable');
+        }
         final previous = TaskModels.fromDoc(doc).toEntity();
         final after = change(previous);
         _checkRevision(
@@ -174,8 +175,9 @@ class DataServices {
           fromCache: meta.isFromCache,
         ).label,
       );
-      if (session.space.workspace != null && meta.isFromCache)
+      if (session.space.workspace != null && meta.isFromCache) {
         return <TaskModels>[];
+      }
       return [
         for (final doc in snapshot.docs)
           if (session.space.accepts(doc.data()) &&

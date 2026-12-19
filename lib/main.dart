@@ -13,7 +13,7 @@ import 'package:task_management/domain/entities/task/reminder_types.dart';
 import 'package:task_management/domain/repositories/task/tasks_repository.dart';
 import 'dart:async';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/presentation/themes/theme/theme.dart';
 import 'package:task_management/firebase_options.dart';
@@ -35,8 +35,9 @@ void main(List<String> args) async {
   Bloc.observer = MyBlocObserver();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  if (mobileMessaging)
+  if (mobileMessaging) {
     FirebaseMessaging.onBackgroundMessage(messagingBackgroundHandler);
+  }
   final sessionService = FirebaseAccountSessionService();
   AccountSessionScope.service = sessionService;
   await sessionService.open();
@@ -89,10 +90,11 @@ class _MyAppState extends State<MyApp> {
     );
     DaylineSettingsPreferences.instance.taskReminders
         .addListener(_onTaskRemindersChanged);
-    if (mobileMessaging)
+    if (mobileMessaging) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _initializeMessaging();
       });
+    }
   }
 
   void _onTaskRemindersChanged() {
@@ -130,8 +132,9 @@ class _MyAppState extends State<MyApp> {
     // Also remove schedules retained across a previous process launch.
     final pending = await _reminders.plugin.pendingNotificationRequests();
     for (final request in pending) {
-      if (request.payload != null && !ids.contains(request.payload))
+      if (request.payload != null && !ids.contains(request.payload)) {
         await _reminders.cancel(request.payload!);
+      }
     }
     for (final entry in plan.entries) {
       if (!mounted) return;
@@ -171,8 +174,9 @@ class _MyAppState extends State<MyApp> {
         .removeListener(_onTaskRemindersChanged);
     _preferenceChanges?.cancel();
     _tasks?.cancel();
-    if (mobileMessaging)
+    if (mobileMessaging) {
       _reminders.plugin.cancelAll().catchError((Object _) {});
+    }
     ls.reset();
     _messaging?.dispose();
     _router.dispose();

@@ -21,8 +21,9 @@ Future<void> messagingBackgroundHandler(RemoteMessage message) async {
   final uid = FirebaseAuth.instance.currentUser?.uid;
   if (uid == null ||
       message.data['ownerId'] != uid ||
-      message.data['workspaceId'] != null)
+      message.data['workspaceId'] != null) {
     return;
+  }
   if (message.notification == null) {
     final service = LocalReminderService();
     await service.initialize();

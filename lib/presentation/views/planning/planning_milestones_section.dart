@@ -52,7 +52,7 @@ extension _PlanningMilestonesSection on _PlanningPageState {
           description:
               context.l10n.createMilestonesToGroupTasksAround,
           icon: DaylineIcons.flag,
-          padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
+          padding: const EdgeInsets.fromLTRB(0, 8, 0, 24),
         )
       else
         for (final summary in summaries)
@@ -239,7 +239,8 @@ extension _PlanningMilestonesSection on _PlanningPageState {
                   ),
                 ),
                 DropdownButtonFormField<String>(
-                  value: projectId ?? '',
+                  key: ValueKey(projectId ?? ''),
+                  initialValue: projectId ?? '',
                   isExpanded: true,
                   decoration: InputDecoration(labelText: context.l10n.project),
                   items: [

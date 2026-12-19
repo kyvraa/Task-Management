@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
@@ -387,6 +387,12 @@ Future<void> showAboutDaylineDialog(
       return DaylineDialogContent(
         title: context.l10n.aboutDayline,
         description: context.l10n.version100ClearPlans,
+        actions: [
+          DaylinePrimaryButton(
+            label: context.l10n.close2,
+            onPressed: () => Navigator.of(dialogContext).pop(),
+          ),
+        ],
         children: [
           _AboutRow(
             title: context.l10n.language,
@@ -403,12 +409,6 @@ Future<void> showAboutDaylineDialog(
             title: context.l10n.licenses,
             subtitle: context.l10n.openSource,
             onTap: () => closeAnd(onOpenLicense),
-          ),
-        ],
-        actions: [
-          DaylinePrimaryButton(
-            label: context.l10n.close2,
-            onPressed: () => Navigator.of(dialogContext).pop(),
           ),
         ],
       );

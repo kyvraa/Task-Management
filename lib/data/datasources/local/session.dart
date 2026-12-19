@@ -226,9 +226,11 @@ class AccountSession implements AccountSessionView {
   }
 
   /// Ends the current authenticated session.
+  @override
   Future<void> logout() => _auth.signOut();
 
   /// Removes the login. Cloud records require administrative cleanup.
+  @override
   Future<void> deleteLogin() => _auth.currentUser!.delete();
 
   /// Returns the scoped cloud path.
@@ -240,6 +242,7 @@ class AccountSession implements AccountSessionView {
   }
 
   /// Lists only workspaces with confirmed membership.
+  @override
   Future<Map<String, bool>> teams() async {
     final result = await _db
         .collection('workspaces')
@@ -251,6 +254,7 @@ class AccountSession implements AccountSessionView {
   }
 
   /// Removes only membership, or deletes the workspace access record.
+  @override
   Future<void> remove(String team, bool delete) async {
     final ref = _db.collection('workspaces').doc(team);
     if (delete) {
@@ -264,6 +268,7 @@ class AccountSession implements AccountSessionView {
   }
 
   /// Copies each device task once even after a partial retry.
+  @override
   Future<int> importGuest() async {
     var imported = 0;
     for (final row in (await GuestStore.instance.readTasks()).entries) {
@@ -285,6 +290,7 @@ class AccountSession implements AccountSessionView {
   }
 
   /// Atomically moves the latest personal record to a new team identity.
+  @override
   Future<void> move(String id, String team) async {
     if (space.workspace != null) throw StateError('Personal tasks only');
     final source = collection('tasks').doc(id);
@@ -295,8 +301,9 @@ class AccountSession implements AccountSessionView {
         .doc();
     await _db.runTransaction((tx) async {
       final data = (await tx.get(source)).data()!;
-      if (!space.accepts(data) || data['trashed'] == true)
+      if (!space.accepts(data) || data['trashed'] == true) {
         throw StateError('Unavailable');
+      }
       tx.set(target, {...data, ...TaskSpace(space.uid, team).fields});
       tx.delete(source);
     });

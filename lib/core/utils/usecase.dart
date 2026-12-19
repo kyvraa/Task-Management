@@ -1,11 +1,11 @@
 /// Asynchronous operation with a single result.
-abstract class Usecase<Type, Params> {
+abstract class Usecase<Result, Params> {
   /// Executes the operation with the supplied parameters.
-  Future<Type> call({Params params});
+  Future<Result> call({Params params});
 }
 
 /// Asynchronous operation with a stream of results.
-abstract class Usecase2<Type, Params> {
+abstract class Usecase2<Result, Params> {
   /// Executes the operation with the supplied parameters.
-  Stream<Type> call({Params params});
+  Stream<Result> call({Params params});
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
@@ -93,7 +93,7 @@ class _SearchPageState extends State<SearchPage> {
       backgroundColor: DaylineColors.canvas,
       appBar: CoreAppBar(
         title: context.l10n.searchTasks,
-        actions: [CoreMenuButton()],
+        actions: const [CoreMenuButton()],
       ),
       body: BlocBuilder<TaskBloc, TaskState>(
         builder: (context, state) {
@@ -207,7 +207,7 @@ class _SearchPageState extends State<SearchPage> {
                         title: context.l10n.taskNotFound,
                         description: context.l10n.tryAnotherKeywordOrChangeFilters,
                         icon: DaylineIcons.search,
-                        padding: EdgeInsets.symmetric(vertical: 24),
+                        padding: const EdgeInsets.symmetric(vertical: 24),
                       )
                     : CoreTaskRows(tasks: matches, now: now),
               ),

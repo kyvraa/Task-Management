@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management/presentation/components/add/add.dart';
 import 'package:task_management/presentation/components/components.dart';
@@ -77,8 +77,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
             if (state is TaskFailed) {
               return CoreErrorState(
                 title: context.l10n.couldnTLoadTasks,
-                onRetry: () =>
-                    context.read<TaskBloc>().add(GetTasksEvents()),
+                onRetry: () => context.read<TaskBloc>().add(GetTasksEvents()),
               );
             }
             if (state is! TaskSuccess) {
@@ -89,8 +88,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
             if (matches.isEmpty) {
               return CoreEmptyState(
                 title: context.l10n.taskNotFound,
-                description:
-                    context.l10n.taskMayHaveBeenMovedOr,
+                description: context.l10n.taskMayHaveBeenMovedOr,
                 icon: DaylineIcons.search,
               );
             }
@@ -115,9 +113,8 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
   ) {
     final planning = context.read<PlanningCubit>();
     planning.requestDependencyImpact(task, allTasks);
-    final dependencyImpact = planning.state.impactTaskId == task.id
-        ? planning.state.impact
-        : null;
+    final dependencyImpact =
+        planning.state.impactTaskId == task.id ? planning.state.impact : null;
     final checklistDone =
         task.metadata.checklist.where((item) => item.done).length;
     final checklistTotal = task.metadata.checklist.length;
@@ -126,7 +123,14 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     final statusMeta = task.metadata.cancelled
         ? (task.metadata.cancelReason ?? context.l10n.cancelled)
         : task.metadata.completedAt != null
-            ? context.l10n.done3((formatDayDate(context.l10n, task.metadata.completedAt!.toLocal())).toString(), (task.metadata.completedBy == null ? '' : ' · ${task.metadata.completedBy}').toString())
+            ? context.l10n.done3(
+                (formatDayDate(
+                        context.l10n, task.metadata.completedAt!.toLocal()))
+                    .toString(),
+                (task.metadata.completedBy == null
+                        ? ''
+                        : ' · ${task.metadata.completedBy}')
+                    .toString())
             : statusLabel(context.l10n, task.status);
 
     return ListView(
@@ -219,7 +223,8 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                   DaylineGroupedRow(
                     icon: DaylineIcons.user,
                     title: context.l10n.assignee,
-                    subtitle: task.metadata.assigneeId ?? context.l10n.unassigned,
+                    subtitle:
+                        task.metadata.assigneeId ?? context.l10n.unassigned,
                     onTap: () => _pickAssignee(context, task),
                   ),
                   DaylineGroupedRow(
@@ -239,13 +244,14 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
             child: DaylineBanner(
               type: DaylineBannerType.error,
               message: context.l10n.dependencyImpact2(
-                    localizedDependencyWarning(
-                        context.l10n, dependencyImpact!.warning!)),
+                  localizedDependencyWarning(
+                      context.l10n, dependencyImpact!.warning!)),
             ),
           ),
         if (task.metadata.checklist.isNotEmpty)
           CoreSection(
-            title: context.l10n.checklistOf((checklistDone).toString(), (checklistTotal).toString()),
+            title: context.l10n.checklistOf(
+                (checklistDone).toString(), (checklistTotal).toString()),
             child: DaylineGroupedCard(
               children: [
                 for (final item in task.metadata.checklist)
@@ -255,7 +261,9 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                         ? (item.done
                             ? context.l10n.requiredDone
                             : context.l10n.requiredBeforeTaskCanBeCompleted)
-                        : (item.done ? context.l10n.done : context.l10n.optional),
+                        : (item.done
+                            ? context.l10n.done
+                            : context.l10n.optional),
                     completed: item.done,
                     showCheckbox: true,
                     onToggle: (_) async {
@@ -268,13 +276,13 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
               ],
             ),
           ),
-        if (task.task.recurrence != null)
-          _recurrenceSection(context, task),
+        if (task.task.recurrence != null) _recurrenceSection(context, task),
         _reminderSection(context, task),
         if (task.id != null) SpaceActions(task.id!),
         const SizedBox(height: 8),
         DaylineButton(
-          label: task.complete ? context.l10n.reopenTask : context.l10n.markDone,
+          label:
+              task.complete ? context.l10n.reopenTask : context.l10n.markDone,
           expand: true,
           onPressed: () => _changeCompletion(context, task, allTasks),
         ),
@@ -303,7 +311,8 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              context.l10n.occurrenceOf((settings.occurrenceNumber).toString(), (settings.count ?? '∞').toString()),
+              context.l10n.occurrenceOf((settings.occurrenceNumber).toString(),
+                  (settings.count ?? '∞').toString()),
               style: DaylineTypography.body.copyWith(
                 color: DaylineColors.text,
               ),
@@ -356,7 +365,9 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                   child: Text(
                     settings.endsOn == null
                         ? context.l10n.setEndDate
-                        : context.l10n.ends((formatShortDate(context.l10n, settings.endsOn!.toLocal())).toString()),
+                        : context.l10n.ends((formatShortDate(
+                                context.l10n, settings.endsOn!.toLocal()))
+                            .toString()),
                   ),
                 ),
                 TextButton(
@@ -400,7 +411,8 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                         await context.read<TaskBloc>().skipOccurrence(task);
                     if (!context.mounted) return;
                     if (skipped == null) {
-                      _snack(context, context.l10n.thisSeriesHasNoNextOccurrence);
+                      _snack(
+                          context, context.l10n.thisSeriesHasNoNextOccurrence);
                       return;
                     }
                     _dispatch(context, skipped);
@@ -470,14 +482,14 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
               const SizedBox(height: 8),
               DaylineGroupedRow(
                 icon: DaylineIcons.clock,
-                title: context.l10n.snoozedUntil((_formatSchedule(snooze, false)).toString()),
+                title: context.l10n
+                    .snoozedUntil((_formatSchedule(snooze, false)).toString()),
                 subtitle: context.l10n.deadlineDoesnTChange,
                 showChevron: false,
                 trailing: TextButton(
-                  onPressed: () =>
-                      context
-                          .read<TaskBloc>()
-                          .add(ClearReminderSnoozeEvent(task)),
+                  onPressed: () => context
+                      .read<TaskBloc>()
+                      .add(ClearReminderSnoozeEvent(task)),
                   child: Text(context.l10n.delete),
                 ),
               ),
@@ -534,7 +546,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
       firstDate: now.subtract(const Duration(days: 1)),
       lastDate: DateTime(now.year + 10),
     );
-    if (date == null || !mounted) return;
+    if (date == null || !context.mounted) return;
     _saveScoped(
       context,
       task,
@@ -573,7 +585,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
       ),
     );
     controller.dispose();
-    if (value == null || !mounted) return;
+    if (value == null || !context.mounted) return;
     final count = int.tryParse(value);
     _saveScoped(
       context,
@@ -598,7 +610,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
       allowClear: false,
     );
     final date = picked?.date;
-    if (date == null || !mounted) return;
+    if (date == null || !context.mounted) return;
     _dispatch(
       context,
       task.copyWith(
@@ -678,11 +690,10 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
       );
       if (confirmed != true || !context.mounted) return;
     }
-    final result =
-        await context.read<TaskBloc>().transitionTask(task, next);
+    final result = await context.read<TaskBloc>().transitionTask(task, next);
     if (!context.mounted) return;
     if (!result.isSuccess) {
-      if (context.mounted) _snack(context, localizedErrorMessage(context.l10n, result.error!));
+      _snack(context, localizedErrorMessage(context.l10n, result.error!));
       return;
     }
     final bloc = context.read<TaskBloc>();
@@ -718,7 +729,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     List<TaskEntities> allTasks,
   ) async {
     final action = await showTaskActionMenu(context);
-    if (action == null || !mounted) return;
+    if (action == null || !context.mounted) return;
     switch (action) {
       case DaylineTaskAction.edit:
         await showTaskFormSheet(
@@ -734,7 +745,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
           projects: projects,
           selectedId: task.metadata.projectId,
         );
-        if (picked != null && mounted) {
+        if (picked != null && context.mounted) {
           _dispatch(
             context,
             task.copyWith(
@@ -754,7 +765,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
         break;
       case DaylineTaskAction.delete:
         final confirmed = await showTrashConfirmDialog(context);
-        if (confirmed && mounted && task.id != null) {
+        if (confirmed && context.mounted && task.id != null) {
           context.read<TaskBloc>().add(DeleteTasksEvents(id: task.id!));
           if (Navigator.of(context).canPop()) Navigator.of(context).pop();
         }
@@ -781,10 +792,10 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     List<TaskEntities> allTasks,
     bool isDeadline,
   ) async {
-    final current =
-        isDeadline ? task.effectiveDeadline : task.effectivePlanned;
-    final dateOnly =
-        isDeadline ? task.metadata.deadlineDateOnly : task.metadata.plannedDateOnly;
+    final current = isDeadline ? task.effectiveDeadline : task.effectivePlanned;
+    final dateOnly = isDeadline
+        ? task.metadata.deadlineDateOnly
+        : task.metadata.plannedDateOnly;
     final hasTime = current != null &&
         !dateOnly &&
         (current.hour != 0 || current.minute != 0);
@@ -795,11 +806,11 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
       hasTime: hasTime,
       allowClear: true,
     );
-    if (picked == null || !mounted) return;
+    if (picked == null || !context.mounted) return;
     final nextDate = picked.cleared ? null : picked.date;
     final impact =
         await context.read<PlanningCubit>().dependencyImpact(task, allTasks);
-    if (!mounted) return;
+    if (!context.mounted) return;
     DaylineScheduleImpactChoice? choice = DaylineScheduleImpactChoice.single;
     if (nextDate != null && impact.dependents.isNotEmpty) {
       final affected = [
@@ -807,28 +818,31 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
           for (final item in allTasks)
             if (item.id == id) item.task.title,
       ];
-      final fromLabel = current == null ? 'sebelumnya' : _formatSchedule(current, dateOnly);
+      final fromLabel =
+          current == null ? 'sebelumnya' : _formatSchedule(current, dateOnly);
       final toLabel = picked.hasTime
           ? '${formatDayDate(context.l10n, nextDate)} · ${formatTime(context.l10n, nextDate)}'
           : formatDayDate(context.l10n, nextDate);
       choice = await showScheduleImpactSheet(
         context,
-        description:
-            context.l10n.willBeMovedFromTo((task.task.title).toString(), (fromLabel).toString(), (toLabel).toString()),
+        description: context.l10n.willBeMovedFromTo(
+            (task.task.title).toString(),
+            (fromLabel).toString(),
+            (toLabel).toString()),
         affectedTitles: affected,
       );
-      if (choice == null || !mounted) return;
+      if (choice == null || !context.mounted) return;
     }
     final planned = isDeadline ? task.effectivePlanned : nextDate;
     final deadline = isDeadline ? nextDate : task.effectiveDeadline;
     final updated = task.copyWith(
       metadata: task.metadata.copyWith(
         plannedAt: planned,
-        plannedDateOnly:
-            planned != null && (isDeadline ? task.metadata.plannedDateOnly : !picked.hasTime),
+        plannedDateOnly: planned != null &&
+            (isDeadline ? task.metadata.plannedDateOnly : !picked.hasTime),
         deadline: deadline,
-        deadlineDateOnly:
-            deadline != null && (isDeadline ? !picked.hasTime : task.metadata.deadlineDateOnly),
+        deadlineDateOnly: deadline != null &&
+            (isDeadline ? !picked.hasTime : task.metadata.deadlineDateOnly),
         dateless: planned == null && deadline == null,
       ),
     );
@@ -863,7 +877,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
       recurrence: task.task.recurrence,
       timing: task.metadata.recurrenceTiming,
     );
-    if (result == null || !mounted) return;
+    if (result == null || !context.mounted) return;
     final updated = task.copyWith(
       task: task.task.copyWith(
         recurrence: result.recurrence,
@@ -906,7 +920,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
       members: members,
       selectedId: task.metadata.assigneeId,
     );
-    if (picked == null || !mounted) return;
+    if (picked == null || !context.mounted) return;
     _dispatch(
       context,
       task.copyWith(
@@ -922,7 +936,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
           ? task.metadata.reminderAt
           : null,
     );
-    if (result == null || !mounted) return;
+    if (result == null || !context.mounted) return;
     final meta = result.remindAt == null
         ? task.metadata.copyWith(snoozedUntil: null)
         : task.metadata.copyWith(

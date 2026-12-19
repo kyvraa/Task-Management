@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_management/presentation/components/components.dart';
@@ -37,7 +37,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
         backgroundColor: DaylineColors.canvas,
         appBar: CoreAppBar(
           title: context.l10n.insights,
-          actions: [CoreMenuButton()],
+          actions: const [CoreMenuButton()],
         ),
         body: BlocBuilder<TaskBloc, TaskState>(
           builder: (context, state) {
@@ -57,7 +57,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
               return ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
-                  CoreSyncBanner(),
+                  const CoreSyncBanner(),
                   CoreEmptyState(
                     title: context.l10n.noInsightsDataYet,
                     description:
@@ -323,7 +323,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
             title: context.l10n.noTasksYet,
             description: context.l10n.groupTasksIntoProjectsToSee,
             icon: DaylineIcons.folder,
-            padding: EdgeInsets.symmetric(vertical: 16),
+            padding: const EdgeInsets.symmetric(vertical: 16),
           );
         }
         return DaylineGroupedCard(

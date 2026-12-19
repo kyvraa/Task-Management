@@ -13,7 +13,7 @@ import 'package:task_management/domain/entities/task/task_templates.dart';
 /// the active personal list or the signed-in member's private productivity
 /// space. There is no shared project membership and no member ranking; the
 /// registry only groups the viewer's own tasks.
-class PersonalProject extends Entry with EquatableMixin {
+class PersonalProject extends Entry with Equatable {
   /// The project identity stored on each task.
   final String id;
 
@@ -63,7 +63,7 @@ class PersonalProject extends Entry with EquatableMixin {
 }
 
 /// A persisted task template together with its creation time.
-class StoredTemplate extends Entry with EquatableMixin {
+class StoredTemplate extends Entry with Equatable {
   /// The reusable recipe.
   final TaskTemplate template;
 

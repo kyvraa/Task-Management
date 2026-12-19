@@ -41,7 +41,7 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
                 title: context.l10n.noMembersYet,
                 description: context.l10n.inviteMembersToSeeWorkload,
                 icon: DaylineIcons.users,
-                padding: EdgeInsets.symmetric(vertical: 16),
+                padding: const EdgeInsets.symmetric(vertical: 16),
               )
             : DaylineGroupedCard(
                 children: [
@@ -93,7 +93,7 @@ extension _PlanningWorkloadReportsSection on _PlanningPageState {
               title: context.l10n.noTasksYet,
               description: context.l10n.noTasksAssignedToThisMember,
               icon: DaylineIcons.user,
-              padding: EdgeInsets.symmetric(vertical: 16),
+              padding: const EdgeInsets.symmetric(vertical: 16),
             )
           else
             DaylineGroupedCard(

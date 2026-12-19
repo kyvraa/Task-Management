@@ -317,9 +317,9 @@ void main() {
 
   group('dependencies and metadata', () {
     test('milestone and dependency metadata round-trips additively', () {
-      final metadata = TaskMetadata(
+      const metadata = TaskMetadata(
         milestoneId: 'm',
-        dependsOnTaskIds: const ['a', 'b'],
+        dependsOnTaskIds: ['a', 'b'],
       );
       final decoded = TaskMetadata.fromJson(metadata.toJson());
       expect(decoded.milestoneId, 'm');
