@@ -1,10 +1,10 @@
 import 'package:equatable/equatable.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/task_lifecycle.dart';
-import 'package:task_management/domain/entities/task/task_schedule.dart';
-import 'package:task_management/domain/entities/workspace/workspace_member.dart';
-import 'package:task_management/domain/entities/workspace/workspace.dart';
-import 'package:task_management/domain/entities/workspace/shared_project.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_lifecycle.dart';
+import 'package:dayline/domain/entities/task/task_schedule.dart';
+import 'package:dayline/domain/entities/workspace/workspace_member.dart';
+import 'package:dayline/domain/entities/workspace/workspace.dart';
+import 'package:dayline/domain/entities/workspace/shared_project.dart';
 
 /// Workspace planning permissions that extend [WorkspaceRoleRules].
 extension WorkspaceRolePlanning on WorkspaceRole {

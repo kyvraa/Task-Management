@@ -1,5 +1,5 @@
-import 'package:task_management/domain/entities/workspace/milestone.dart';
-import 'package:task_management/domain/entities/workspace/planning_snapshot.dart';
+import 'package:dayline/domain/entities/workspace/milestone.dart';
+import 'package:dayline/domain/entities/workspace/planning_snapshot.dart';
 
 /// Storage boundary for workspace planning records.
 abstract interface class PlanningRepository {

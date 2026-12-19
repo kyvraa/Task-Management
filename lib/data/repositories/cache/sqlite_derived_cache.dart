@@ -1,6 +1,6 @@
 import 'package:injectable/injectable.dart';
-import 'package:task_management/data/datasources/local/guest_store.dart';
-import 'package:task_management/domain/repositories/cache/derived_cache_repository.dart';
+import 'package:dayline/data/datasources/local/guest_store.dart';
+import 'package:dayline/domain/repositories/cache/derived_cache_repository.dart';
 
 /// SQLite-backed derived cache in the guest database cache table.
 ///

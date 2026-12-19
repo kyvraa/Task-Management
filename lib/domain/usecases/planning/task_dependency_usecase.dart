@@ -1,7 +1,7 @@
 import 'package:injectable/injectable.dart';
-import 'package:task_management/core/utils/usecase.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/workspace/dependency.dart';
+import 'package:dayline/core/utils/usecase.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/workspace/dependency.dart';
 
 /// Parameters for adding or removing a task dependency.
 typedef TaskDependencyParams = ({

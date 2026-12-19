@@ -1,8 +1,8 @@
 import 'package:injectable/injectable.dart';
-import 'package:task_management/core/utils/usecase.dart';
-import 'package:task_management/domain/entities/task/task_actions.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/task_lifecycle.dart';
+import 'package:dayline/core/utils/usecase.dart';
+import 'package:dayline/domain/entities/task/task_actions.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_lifecycle.dart';
 
 /// Parameters for a task lifecycle transition.
 typedef TransitionTaskParams = ({

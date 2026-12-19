@@ -1,7 +1,7 @@
 import 'package:injectable/injectable.dart';
-import 'package:task_management/core/utils/usecase.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/task_recurrence.dart';
+import 'package:dayline/core/utils/usecase.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_recurrence.dart';
 
 /// Parameters for skipping one recurrence occurrence.
 typedef SkipOccurrenceParams = ({TaskEntities task, DateTime? at});

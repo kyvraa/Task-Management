@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:task_management/presentation/components/components.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/presentation/viewmodel/task/export.dart';
-import 'package:task_management/presentation/components/task/core_widgets.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:dayline/presentation/components/components.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/presentation/viewmodel/task/export.dart';
+import 'package:dayline/presentation/components/task/core_widgets.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
 
 /// Trash view listing tasks marked as trashed with a restore action.
 class TrashPage extends StatefulWidget {

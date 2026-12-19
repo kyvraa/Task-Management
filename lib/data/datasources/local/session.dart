@@ -4,10 +4,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:task_management/data/datasources/local/guest_store.dart';
-import 'package:task_management/domain/entities/account/account_session.dart';
-import 'package:task_management/domain/entities/task/ownership.dart';
-import 'package:task_management/domain/repositories/account/account_session_service.dart';
+import 'package:dayline/data/datasources/local/guest_store.dart';
+import 'package:dayline/domain/entities/account/account_session.dart';
+import 'package:dayline/domain/entities/task/ownership.dart';
+import 'package:dayline/domain/repositories/account/account_session_service.dart';
 
 /// Device-only preference documents in Hive.
 ///

@@ -1,4 +1,4 @@
-import 'package:task_management/domain/entities/activity/activity.dart';
+import 'package:dayline/domain/entities/activity/activity.dart';
 
 /// Live storage for one kind of activity.
 abstract interface class ActivityRepository<T extends Entry> {

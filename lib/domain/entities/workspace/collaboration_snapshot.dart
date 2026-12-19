@@ -1,9 +1,9 @@
 import 'package:equatable/equatable.dart';
-import 'package:task_management/domain/entities/workspace/workspace.dart';
-import 'package:task_management/domain/entities/workspace/workspace_invite.dart';
-import 'package:task_management/domain/entities/workspace/shared_project.dart';
-import 'package:task_management/domain/entities/workspace/task_comment.dart';
-import 'package:task_management/domain/entities/workspace/workspace_history.dart';
+import 'package:dayline/domain/entities/workspace/workspace.dart';
+import 'package:dayline/domain/entities/workspace/workspace_invite.dart';
+import 'package:dayline/domain/entities/workspace/shared_project.dart';
+import 'package:dayline/domain/entities/workspace/task_comment.dart';
+import 'package:dayline/domain/entities/workspace/workspace_history.dart';
 
 /// One consistent collaboration snapshot for the active workspace.
 class CollaborationSnapshot extends Equatable {

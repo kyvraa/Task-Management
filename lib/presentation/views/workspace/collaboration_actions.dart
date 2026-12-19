@@ -190,7 +190,7 @@ extension _CollaborationActions on _CollaborationPageState {
         builder: (context) => AlertDialog(
           title: Text(context.l10n.projectLink),
           content: Text(
-            'task_management://workspace/${workspace.id}/projects/'
+            'dayline://workspace/${workspace.id}/projects/'
             '${context.l10n.linkLinkOnlyIdentifiesProjectIt((project.id).toString(), (link.token).toString())}',
           ),
           actions: [

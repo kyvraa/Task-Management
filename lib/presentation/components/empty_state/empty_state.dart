@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:task_management/presentation/components/icon_box/icon_box.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
+import 'package:dayline/presentation/components/icon_box/icon_box.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
 
 /// Centered empty-state block with an optional icon, copy, and action.
 class DaylineEmptyState extends StatelessWidget {

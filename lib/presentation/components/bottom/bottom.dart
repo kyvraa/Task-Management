@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task_management/presentation/components/add/add.dart';
-import 'package:task_management/presentation/components/icon/icon.dart';
-import 'package:task_management/presentation/components/tab_bar/tab_bar.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/task_views.dart';
-import 'package:task_management/presentation/viewmodel/task/export.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:dayline/presentation/components/add/add.dart';
+import 'package:dayline/presentation/components/icon/icon.dart';
+import 'package:dayline/presentation/components/tab_bar/tab_bar.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_views.dart';
+import 'package:dayline/presentation/viewmodel/task/export.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
 
 /// Five-tab Dayline shell with a shared pink Quick Add FAB.
 class BottomNav extends StatelessWidget {

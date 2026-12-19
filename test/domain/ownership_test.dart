@@ -1,4 +1,4 @@
-import 'package:task_management/domain/entities/task/ownership.dart';
+import 'package:dayline/domain/entities/task/ownership.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

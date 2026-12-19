@@ -1,6 +1,6 @@
 import 'package:injectable/injectable.dart';
-import 'package:task_management/core/utils/usecase.dart';
-import 'package:task_management/domain/entities/account/account_session.dart';
+import 'package:dayline/core/utils/usecase.dart';
+import 'package:dayline/domain/entities/account/account_session.dart';
 
 /// Copies device-only guest tasks into the personal account.
 ///

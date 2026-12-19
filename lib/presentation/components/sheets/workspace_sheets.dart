@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:task_management/presentation/components/components.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/domain/entities/workspace/workspace_member.dart';
-import 'package:task_management/domain/entities/workspace/workspace_invite.dart';
-import 'package:task_management/presentation/components/sheets/date_time_sheets.dart';
-import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
-import 'package:task_management/l10n/app_localizations.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
-import 'package:task_management/l10n/labels.dart';
+import 'package:dayline/presentation/components/components.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/domain/entities/workspace/workspace_member.dart';
+import 'package:dayline/domain/entities/workspace/workspace_invite.dart';
+import 'package:dayline/presentation/components/sheets/date_time_sheets.dart';
+import 'package:dayline/presentation/components/sheets/sheet_frame.dart';
+import 'package:dayline/l10n/app_localizations.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
+import 'package:dayline/l10n/labels.dart';
 
 class DaylineCalendarSource {
   const DaylineCalendarSource({

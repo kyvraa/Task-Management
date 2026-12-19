@@ -1,6 +1,6 @@
-# Task Management
+# Dayline
 
-Public Flutter task app with Firebase Firestore real-time sync. The Flutter package lives in the repository root and is named `task_management`.
+Public Flutter task app with Firebase Firestore real-time sync. The Flutter package lives in the repository root and is named `dayline`.
 
 ## Stack and architecture
 

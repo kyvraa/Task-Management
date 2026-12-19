@@ -1,23 +1,23 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:injectable/injectable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:task_management/core/error/datastate.dart';
-import 'package:task_management/domain/entities/task/task_actions.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/task_lifecycle.dart';
-import 'package:task_management/domain/entities/task/recurrence.dart';
-import 'package:task_management/domain/entities/task/reminder_types.dart';
-import 'package:task_management/domain/entities/task/task_recurrence.dart';
-import 'package:task_management/domain/services/reminder_service.dart';
-import 'package:task_management/domain/usecases/task/skip_recurrence_occurrence_usecase.dart';
-import 'package:task_management/domain/usecases/task/toggle_checklist_usecase.dart';
-import 'package:task_management/domain/usecases/task/transition_task_usecase.dart';
-import 'package:task_management/domain/usecases/task/add_usecase.dart';
-import 'package:task_management/domain/usecases/task/delete_usecase.dart';
-import 'package:task_management/domain/usecases/task/get_usecase.dart';
-import 'package:task_management/domain/usecases/task/update_usecase.dart';
-import 'package:task_management/presentation/viewmodel/task/export.dart';
-import 'package:task_management/domain/entities/task/task_schedule.dart';
+import 'package:dayline/core/error/datastate.dart';
+import 'package:dayline/domain/entities/task/task_actions.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_lifecycle.dart';
+import 'package:dayline/domain/entities/task/recurrence.dart';
+import 'package:dayline/domain/entities/task/reminder_types.dart';
+import 'package:dayline/domain/entities/task/task_recurrence.dart';
+import 'package:dayline/domain/services/reminder_service.dart';
+import 'package:dayline/domain/usecases/task/skip_recurrence_occurrence_usecase.dart';
+import 'package:dayline/domain/usecases/task/toggle_checklist_usecase.dart';
+import 'package:dayline/domain/usecases/task/transition_task_usecase.dart';
+import 'package:dayline/domain/usecases/task/add_usecase.dart';
+import 'package:dayline/domain/usecases/task/delete_usecase.dart';
+import 'package:dayline/domain/usecases/task/get_usecase.dart';
+import 'package:dayline/domain/usecases/task/update_usecase.dart';
+import 'package:dayline/presentation/viewmodel/task/export.dart';
+import 'package:dayline/domain/entities/task/task_schedule.dart';
 
 /// Coordinates task writes and forwards live repository snapshots.
 @injectable

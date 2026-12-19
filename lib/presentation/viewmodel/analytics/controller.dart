@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:task_management/domain/entities/analytics/task_analytics.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/repositories/cache/derived_cache_repository.dart';
-import 'package:task_management/domain/usecases/analytics/calculate_analytics_usecase.dart';
+import 'package:dayline/domain/entities/analytics/task_analytics.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/repositories/cache/derived_cache_repository.dart';
+import 'package:dayline/domain/usecases/analytics/calculate_analytics_usecase.dart';
 
 /// Analytics report window published to the insights view.
 typedef AnalyticsState = ({TaskAnalyticsReport? report, int days});

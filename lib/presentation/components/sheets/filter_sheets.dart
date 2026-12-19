@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:task_management/presentation/components/components.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/task_filter.dart';
-import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
-import 'package:task_management/presentation/components/sheets/task_sheet_actions.dart';
-import 'package:task_management/l10n/app_localizations.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:dayline/presentation/components/components.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_filter.dart';
+import 'package:dayline/presentation/components/sheets/sheet_frame.dart';
+import 'package:dayline/presentation/components/sheets/task_sheet_actions.dart';
+import 'package:dayline/l10n/app_localizations.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
 
 String daylineStatusLabel(AppLocalizations l10n, TaskFilterStatus status) => switch (status) {
       TaskFilterStatus.all => l10n.all,

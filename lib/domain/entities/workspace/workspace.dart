@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:task_management/domain/entities/workspace/workspace_member.dart';
+import 'package:dayline/domain/entities/workspace/workspace_member.dart';
 
 /// A workspace identity, owner and current member directory.
 class Workspace extends Equatable {

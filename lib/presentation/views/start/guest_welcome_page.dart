@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task_management/presentation/components/button/button.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/presentation/components/start/start_widgets.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:dayline/presentation/components/button/button.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/presentation/components/start/start_widgets.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
 
 /// Guest welcome with account creation, sign-in, and guest continuation.
 class GuestWelcomePage extends StatelessWidget {

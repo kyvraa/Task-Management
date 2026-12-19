@@ -1,23 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task_management/presentation/components/add/add.dart';
-import 'package:task_management/presentation/components/components.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/domain/entities/analytics/task_progress.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/personal_projects.dart';
-import 'package:task_management/domain/entities/task/task_lifecycle.dart';
-import 'package:task_management/domain/entities/task/task_schedule.dart';
-import 'package:task_management/domain/entities/task/task_templates.dart';
-import 'package:task_management/presentation/viewmodel/journal/controller.dart';
-import 'package:task_management/presentation/components/sheets/workspace_sheets.dart';
-import 'package:task_management/presentation/viewmodel/projects/controller.dart';
-import 'package:task_management/presentation/viewmodel/task/export.dart';
-import 'package:task_management/presentation/components/task/core_widgets.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
-import 'package:task_management/l10n/labels.dart';
+import 'package:dayline/presentation/components/add/add.dart';
+import 'package:dayline/presentation/components/components.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/domain/entities/analytics/task_progress.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/personal_projects.dart';
+import 'package:dayline/domain/entities/task/task_lifecycle.dart';
+import 'package:dayline/domain/entities/task/task_schedule.dart';
+import 'package:dayline/domain/entities/task/task_templates.dart';
+import 'package:dayline/presentation/viewmodel/journal/controller.dart';
+import 'package:dayline/presentation/components/sheets/workspace_sheets.dart';
+import 'package:dayline/presentation/viewmodel/projects/controller.dart';
+import 'package:dayline/presentation/viewmodel/task/export.dart';
+import 'package:dayline/presentation/components/task/core_widgets.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
+import 'package:dayline/l10n/labels.dart';
 
 /// Personal projects and reusable task templates.
 ///

@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:task_management/domain/entities/workspace/milestone.dart';
+import 'package:dayline/domain/entities/workspace/milestone.dart';
 
 /// One consistent planning snapshot for the active workspace.
 class PlanningSnapshot extends Equatable {

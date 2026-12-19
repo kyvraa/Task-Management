@@ -1,6 +1,6 @@
-# Task Management
+# Dayline
 
-Flutter task app using Firestore and BLoC. The task_management package lives at the repository root.
+Flutter task app using Firestore and BLoC. The dayline package lives at the repository root.
 CRUD handlers and real-time observation exist; offline/device behavior needs
 validation. Recurring tasks, reminder sources/snooze, Focus View and offline
 conflict explanations are implemented; mobile notification delivery still needs
@@ -8,7 +8,7 @@ device validation. Messaging is not initialized at startup.
 
 ## Setup and run
 
-Clone this repository and enter Task-Management. Install Flutter and
+Clone this repository and enter Dayline. Install Flutter and
 your target host tools. CI selects Flutter 3.19.6 as an unverified baseline.
 The manifest requires Dart >=3.4.0 <4.0.0. Retain the committed lockfile.
 
@@ -44,3 +44,13 @@ device smoke checks remain separate verification work.
 
 Flutter SDK is unavailable on the task VM. Dependency resolution, analysis,
 tests and builds were not run here. No passing CI result is claimed.
+
+## Package rename note (Dayline)
+
+The Dart package is `dayline`, Android applicationId/namespace and iOS bundle
+id are `com.kyvraa.dayline`, and the app label is Dayline. Before releasing a
+build with the new identifiers, register the new package in Firebase and
+replace `google-services.json` / `GoogleService-Info.plist` (FCM included),
+and update Supabase Auth redirect URLs / deep link scheme (`dayline://`).
+Existing installs under `com.kyvraa.taskmanagement` are a different app to the
+stores and will not upgrade in place.

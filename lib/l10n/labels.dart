@@ -1,12 +1,12 @@
-import 'package:task_management/domain/entities/task/recurrence.dart';
-import 'package:task_management/domain/entities/task/reminder_types.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/task_lifecycle.dart';
-import 'package:task_management/domain/entities/workspace/milestone.dart';
-import 'package:task_management/domain/entities/workspace/workspace_history.dart';
-import 'package:task_management/domain/entities/workspace/workspace_invite.dart';
-import 'package:task_management/domain/entities/workspace/workspace_member.dart';
-import 'package:task_management/l10n/app_localizations.dart';
+import 'package:dayline/domain/entities/task/recurrence.dart';
+import 'package:dayline/domain/entities/task/reminder_types.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_lifecycle.dart';
+import 'package:dayline/domain/entities/workspace/milestone.dart';
+import 'package:dayline/domain/entities/workspace/workspace_history.dart';
+import 'package:dayline/domain/entities/workspace/workspace_invite.dart';
+import 'package:dayline/domain/entities/workspace/workspace_member.dart';
+import 'package:dayline/l10n/app_localizations.dart';
 
 /// Localized display labels for domain enums.
 ///

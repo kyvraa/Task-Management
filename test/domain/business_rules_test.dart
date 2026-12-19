@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/transitions.dart';
-import 'package:task_management/domain/entities/task/recurrence.dart';
-import 'package:task_management/domain/services/reminder_service.dart';
-import 'package:task_management/domain/entities/analytics/task_analytics.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/transitions.dart';
+import 'package:dayline/domain/entities/task/recurrence.dart';
+import 'package:dayline/domain/services/reminder_service.dart';
+import 'package:dayline/domain/entities/analytics/task_analytics.dart';
 
 /// Tests business rules behavior.
 void main() {

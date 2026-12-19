@@ -1,4 +1,4 @@
-import 'package:task_management/domain/entities/task/ownership.dart';
+import 'package:dayline/domain/entities/task/ownership.dart';
 
 /// Account identity and writable scope exposed to presentation.
 abstract interface class AccountSessionView {

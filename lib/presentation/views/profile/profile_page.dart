@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task_management/presentation/components/components.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/presentation/viewmodel/profile/settings_preferences.dart';
-import 'package:task_management/presentation/views/profile/settings_scaffold.dart';
-import 'package:task_management/presentation/components/task/core_widgets.dart';
-import 'package:task_management/domain/repositories/account/account_session_service.dart';
-import 'package:task_management/l10n/app_localizations.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:dayline/presentation/components/components.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/presentation/viewmodel/profile/settings_preferences.dart';
+import 'package:dayline/presentation/views/profile/settings_scaffold.dart';
+import 'package:dayline/presentation/components/task/core_widgets.dart';
+import 'package:dayline/domain/repositories/account/account_session_service.dart';
+import 'package:dayline/l10n/app_localizations.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
 
 /// Dayline settings root with grouped preference links.
 class ProfilePage extends StatelessWidget {

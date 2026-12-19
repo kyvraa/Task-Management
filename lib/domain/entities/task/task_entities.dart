@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:task_management/domain/entities/task/recurrence.dart';
-import 'package:task_management/domain/entities/task/task_metadata.dart';
+import 'package:dayline/domain/entities/task/recurrence.dart';
+import 'package:dayline/domain/entities/task/task_metadata.dart';
 
 part 'task_entities.freezed.dart';
 part 'task_entities.g.dart';

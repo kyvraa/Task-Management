@@ -1,5 +1,5 @@
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/task/task_schedule.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_schedule.dart';
 
 /// Returns local midnight for the day containing [value].
 DateTime calendarDay(DateTime value) => taskDay(value);

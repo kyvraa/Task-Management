@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task_management/presentation/components/banner/banner.dart';
-import 'package:task_management/presentation/components/button/button.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/domain/entities/account/account_session.dart';
-import 'package:task_management/presentation/components/start/start_widgets.dart';
-import 'package:task_management/domain/repositories/account/account_session_service.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:dayline/presentation/components/banner/banner.dart';
+import 'package:dayline/presentation/components/button/button.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
+import 'package:dayline/domain/entities/account/account_session.dart';
+import 'package:dayline/presentation/components/start/start_widgets.dart';
+import 'package:dayline/domain/repositories/account/account_session_service.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
 
 /// Email and password sign-in with loading, disabled, and error states.
 class LoginPage extends StatefulWidget {

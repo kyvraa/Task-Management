@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
-import 'package:task_management/l10n/app_localizations.dart';
+import 'package:dayline/l10n/app_localizations.dart';
 
 /// Convenience access to [AppLocalizations] from any [BuildContext].
 extension L10nExtension on BuildContext {

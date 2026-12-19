@@ -91,13 +91,13 @@ intended single composition point.
 
 The following greps returned no results:
 
-- `presentation/` importing `package:task_management/data/` or Firebase/Hive.
+- `presentation/` importing `package:dayline/data/` or Firebase/Hive.
 - `common/` importing `presentation/` or `data/`.
 - `domain/` importing Firebase, Firestore, Hive, Flutter UI or `data/`.
 - `data/` importing `presentation/`.
 - `core/` importing any application layer.
 
-All local imports/exports continue to use `package:task_management/...`, and new
+All local imports/exports continue to use `package:dayline/...`, and new
 public types and members carry `///` documentation.
 
 ## Verification limits

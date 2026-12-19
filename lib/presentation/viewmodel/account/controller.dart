@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:task_management/domain/entities/account/account_session.dart';
-import 'package:task_management/domain/usecases/account/import_guest_usecase.dart';
+import 'package:dayline/domain/entities/account/account_session.dart';
+import 'package:dayline/domain/usecases/account/import_guest_usecase.dart';
 
 /// Guest import outcome published to account views.
 typedef AccountState = ({

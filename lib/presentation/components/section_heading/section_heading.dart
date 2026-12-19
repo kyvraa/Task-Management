@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
 
 /// Dayline section heading with an optional trailing action.
 class DaylineSectionHeading extends StatelessWidget {

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
 
 /// Builds a JSON export of [tasks] for clipboard/file sharing.
 String buildTasksJson(List<TaskEntities> tasks) {

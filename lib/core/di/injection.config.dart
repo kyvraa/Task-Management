@@ -10,53 +10,53 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
-import 'package:task_management/data/datasources/remote/notifications.dart' as _i911;
-import 'package:task_management/data/datasources/remote/services.dart' as _i74;
-import 'package:task_management/data/repositories/reminders/reminder_preferences_store.dart' as _i912;
-import 'package:task_management/data/repositories/collaboration/collaboration_repository.dart' as _i1201;
-import 'package:task_management/data/repositories/planning/planning_repository.dart' as _i1301;
-import 'package:task_management/data/repositories/projects/personal_projects_repository.dart' as _i920;
-import 'package:task_management/data/repositories/templates/task_templates_repository.dart' as _i921;
-import 'package:task_management/data/repositories/task/tasks_repo_impl.dart' as _i505;
-import 'package:task_management/domain/repositories/task/tasks_repository.dart'
+import 'package:dayline/data/datasources/remote/notifications.dart' as _i911;
+import 'package:dayline/data/datasources/remote/services.dart' as _i74;
+import 'package:dayline/data/repositories/reminders/reminder_preferences_store.dart' as _i912;
+import 'package:dayline/data/repositories/collaboration/collaboration_repository.dart' as _i1201;
+import 'package:dayline/data/repositories/planning/planning_repository.dart' as _i1301;
+import 'package:dayline/data/repositories/projects/personal_projects_repository.dart' as _i920;
+import 'package:dayline/data/repositories/templates/task_templates_repository.dart' as _i921;
+import 'package:dayline/data/repositories/task/tasks_repo_impl.dart' as _i505;
+import 'package:dayline/domain/repositories/task/tasks_repository.dart'
     as _i95;
-import 'package:task_management/domain/repositories/reminders/reminder_preferences_repository.dart'
+import 'package:dayline/domain/repositories/reminders/reminder_preferences_repository.dart'
     as _i913;
-import 'package:task_management/domain/repositories/projects/personal_project_repository.dart' as _i922;
-import 'package:task_management/domain/repositories/templates/task_template_repository.dart' as _i924;
-import 'package:task_management/domain/repositories/workspace/collaboration_repository.dart' as _i1202;
-import 'package:task_management/domain/repositories/planning/planning_repository.dart' as _i1302;
-import 'package:task_management/domain/usecases/task/add_usecase.dart' as _i20;
-import 'package:task_management/domain/usecases/task/delete_usecase.dart' as _i529;
-import 'package:task_management/domain/usecases/task/get_usecase.dart' as _i368;
-import 'package:task_management/domain/usecases/task/update_usecase.dart' as _i1001;
-import 'package:task_management/domain/usecases/workspace/accept_invite_usecase.dart' as _i2101;
-import 'package:task_management/domain/usecases/workspace/add_comment_usecase.dart' as _i2102;
-import 'package:task_management/domain/usecases/workspace/apply_handover_usecase.dart' as _i2103;
-import 'package:task_management/domain/usecases/workspace/assign_task_usecase.dart' as _i2104;
-import 'package:task_management/domain/usecases/workspace/manage_task_watcher_usecase.dart' as _i2105;
-import 'package:task_management/domain/usecases/workspace/plan_handover_usecase.dart' as _i2106;
-import 'package:task_management/domain/usecases/workspace/revoke_invite_usecase.dart' as _i2107;
-import 'package:task_management/domain/usecases/planning/create_milestone_usecase.dart' as _i2108;
-import 'package:task_management/domain/usecases/planning/task_dependency_usecase.dart' as _i2109;
-import 'package:task_management/domain/usecases/planning/transition_milestone_usecase.dart' as _i2110;
-import 'package:task_management/domain/usecases/task/apply_template_usecase.dart' as _i2111;
-import 'package:task_management/domain/usecases/task/skip_recurrence_occurrence_usecase.dart' as _i2112;
-import 'package:task_management/domain/usecases/task/toggle_checklist_usecase.dart' as _i2113;
-import 'package:task_management/domain/usecases/task/transition_task_usecase.dart' as _i2114;
-import 'package:task_management/domain/usecases/account/import_guest_usecase.dart' as _i2115;
-import 'package:task_management/domain/usecases/analytics/calculate_analytics_usecase.dart' as _i2116;
-import 'package:task_management/presentation/viewmodel/projects/controller.dart' as _i923;
-import 'package:task_management/presentation/viewmodel/workspace/controller.dart' as _i1203;
-import 'package:task_management/presentation/viewmodel/planning/controller.dart' as _i1303;
-import 'package:task_management/presentation/viewmodel/task/task_bloc.dart' as _i870;
-import 'package:task_management/presentation/viewmodel/analytics/controller.dart'
+import 'package:dayline/domain/repositories/projects/personal_project_repository.dart' as _i922;
+import 'package:dayline/domain/repositories/templates/task_template_repository.dart' as _i924;
+import 'package:dayline/domain/repositories/workspace/collaboration_repository.dart' as _i1202;
+import 'package:dayline/domain/repositories/planning/planning_repository.dart' as _i1302;
+import 'package:dayline/domain/usecases/task/add_usecase.dart' as _i20;
+import 'package:dayline/domain/usecases/task/delete_usecase.dart' as _i529;
+import 'package:dayline/domain/usecases/task/get_usecase.dart' as _i368;
+import 'package:dayline/domain/usecases/task/update_usecase.dart' as _i1001;
+import 'package:dayline/domain/usecases/workspace/accept_invite_usecase.dart' as _i2101;
+import 'package:dayline/domain/usecases/workspace/add_comment_usecase.dart' as _i2102;
+import 'package:dayline/domain/usecases/workspace/apply_handover_usecase.dart' as _i2103;
+import 'package:dayline/domain/usecases/workspace/assign_task_usecase.dart' as _i2104;
+import 'package:dayline/domain/usecases/workspace/manage_task_watcher_usecase.dart' as _i2105;
+import 'package:dayline/domain/usecases/workspace/plan_handover_usecase.dart' as _i2106;
+import 'package:dayline/domain/usecases/workspace/revoke_invite_usecase.dart' as _i2107;
+import 'package:dayline/domain/usecases/planning/create_milestone_usecase.dart' as _i2108;
+import 'package:dayline/domain/usecases/planning/task_dependency_usecase.dart' as _i2109;
+import 'package:dayline/domain/usecases/planning/transition_milestone_usecase.dart' as _i2110;
+import 'package:dayline/domain/usecases/task/apply_template_usecase.dart' as _i2111;
+import 'package:dayline/domain/usecases/task/skip_recurrence_occurrence_usecase.dart' as _i2112;
+import 'package:dayline/domain/usecases/task/toggle_checklist_usecase.dart' as _i2113;
+import 'package:dayline/domain/usecases/task/transition_task_usecase.dart' as _i2114;
+import 'package:dayline/domain/usecases/account/import_guest_usecase.dart' as _i2115;
+import 'package:dayline/domain/usecases/analytics/calculate_analytics_usecase.dart' as _i2116;
+import 'package:dayline/presentation/viewmodel/projects/controller.dart' as _i923;
+import 'package:dayline/presentation/viewmodel/workspace/controller.dart' as _i1203;
+import 'package:dayline/presentation/viewmodel/planning/controller.dart' as _i1303;
+import 'package:dayline/presentation/viewmodel/task/task_bloc.dart' as _i870;
+import 'package:dayline/presentation/viewmodel/analytics/controller.dart'
     as _i2201;
-import 'package:task_management/presentation/viewmodel/account/controller.dart'
+import 'package:dayline/presentation/viewmodel/account/controller.dart'
     as _i2202;
-import 'package:task_management/data/repositories/cache/sqlite_derived_cache.dart'
+import 'package:dayline/data/repositories/cache/sqlite_derived_cache.dart'
     as _i2203;
-import 'package:task_management/domain/repositories/cache/derived_cache_repository.dart'
+import 'package:dayline/domain/repositories/cache/derived_cache_repository.dart'
     as _i2204;
 
 extension GetItInjectableX on _i174.GetIt {

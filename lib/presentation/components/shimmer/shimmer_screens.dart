@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:task_management/presentation/components/shimmer/shimmer.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/tokens/tokens.dart';
-import 'package:task_management/l10n/l10n_extension.dart';
+import 'package:dayline/presentation/components/shimmer/shimmer.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/tokens/tokens.dart';
+import 'package:dayline/l10n/l10n_extension.dart';
 
 /// Named loading skeletons from the Dayline Shimmer page.
 enum DaylineShimmerKind {

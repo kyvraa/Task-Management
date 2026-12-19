@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:task_management/presentation/components/avatar/avatar.dart';
-import 'package:task_management/presentation/components/icon/icon.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/presentation/themes/font/font.dart';
+import 'package:dayline/presentation/components/avatar/avatar.dart';
+import 'package:dayline/presentation/components/icon/icon.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/font/font.dart';
 
 /// Member list row with a circular avatar, name, role/value and optional action.
 class DaylineMemberRow extends StatelessWidget {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:task_management/domain/services/reminder_service.dart';
+import 'package:dayline/domain/services/reminder_service.dart';
 
 /// Tests reminder behavior.
 void main() {

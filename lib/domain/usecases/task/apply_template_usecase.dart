@@ -1,7 +1,7 @@
 import 'package:injectable/injectable.dart';
-import 'package:task_management/core/utils/usecase.dart';
-import 'package:task_management/domain/entities/task/personal_projects.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:dayline/core/utils/usecase.dart';
+import 'package:dayline/domain/entities/task/personal_projects.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
 
 /// Parameters for applying a saved template.
 typedef ApplyTemplateParams = ({

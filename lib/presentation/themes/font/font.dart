@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:task_management/presentation/themes/colors/colors.dart';
+import 'package:dayline/presentation/themes/colors/colors.dart';
 
 /// Dayline typography styles in Space Grotesk.
 class DaylineTypography {

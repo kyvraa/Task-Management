@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
 
 /// Base event accepted by the task BLoC.
 abstract class TaskEvent extends Equatable {

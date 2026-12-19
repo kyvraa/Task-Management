@@ -1,23 +1,23 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:task_management/domain/entities/task/task_entities.dart';
-import 'package:task_management/domain/entities/workspace/assignment.dart';
-import 'package:task_management/domain/entities/workspace/workspace.dart';
-import 'package:task_management/domain/entities/workspace/workspace_invite.dart';
-import 'package:task_management/domain/entities/workspace/shared_project.dart';
-import 'package:task_management/domain/entities/workspace/task_comment.dart';
-import 'package:task_management/domain/entities/workspace/workspace_history.dart';
-import 'package:task_management/domain/entities/workspace/collaboration_snapshot.dart';
-import 'package:task_management/domain/usecases/workspace/accept_invite_usecase.dart';
-import 'package:task_management/domain/usecases/workspace/add_comment_usecase.dart';
-import 'package:task_management/domain/usecases/workspace/apply_handover_usecase.dart';
-import 'package:task_management/domain/usecases/workspace/assign_task_usecase.dart';
-import 'package:task_management/domain/usecases/workspace/manage_task_watcher_usecase.dart';
-import 'package:task_management/domain/usecases/workspace/plan_handover_usecase.dart';
-import 'package:task_management/domain/usecases/workspace/revoke_invite_usecase.dart';
-import 'package:task_management/domain/repositories/workspace/collaboration_repository.dart';
-import 'package:task_management/domain/entities/workspace/workspace_member.dart';
+import 'package:dayline/domain/entities/task/task_entities.dart';
+import 'package:dayline/domain/entities/workspace/assignment.dart';
+import 'package:dayline/domain/entities/workspace/workspace.dart';
+import 'package:dayline/domain/entities/workspace/workspace_invite.dart';
+import 'package:dayline/domain/entities/workspace/shared_project.dart';
+import 'package:dayline/domain/entities/workspace/task_comment.dart';
+import 'package:dayline/domain/entities/workspace/workspace_history.dart';
+import 'package:dayline/domain/entities/workspace/collaboration_snapshot.dart';
+import 'package:dayline/domain/usecases/workspace/accept_invite_usecase.dart';
+import 'package:dayline/domain/usecases/workspace/add_comment_usecase.dart';
+import 'package:dayline/domain/usecases/workspace/apply_handover_usecase.dart';
+import 'package:dayline/domain/usecases/workspace/assign_task_usecase.dart';
+import 'package:dayline/domain/usecases/workspace/manage_task_watcher_usecase.dart';
+import 'package:dayline/domain/usecases/workspace/plan_handover_usecase.dart';
+import 'package:dayline/domain/usecases/workspace/revoke_invite_usecase.dart';
+import 'package:dayline/domain/repositories/workspace/collaboration_repository.dart';
+import 'package:dayline/domain/entities/workspace/workspace_member.dart';
 
 /// Live collaboration snapshot and write feedback.
 typedef CollaborationState = ({

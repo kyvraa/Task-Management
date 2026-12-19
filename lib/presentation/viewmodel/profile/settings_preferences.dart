@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:task_management/data/datasources/local/session.dart';
+import 'package:dayline/data/datasources/local/session.dart';
 
 /// Device-local Dayline settings, persisted in Hive via [DeviceStore].
 ///
