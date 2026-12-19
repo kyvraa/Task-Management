@@ -6,8 +6,8 @@ part of 'task_entities.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$TaskEntitiesImpl _$$TaskEntitiesImplFromJson(Map<String, dynamic> json) =>
-    _$TaskEntitiesImpl(
+_TaskEntities _$TaskEntitiesFromJson(Map<String, dynamic> json) =>
+    _TaskEntities(
       doing: json['doing'] as bool? ?? false,
       quadrant: $enumDecodeNullable(_$QuadrantEnumMap, json['quadrant']) ??
           Quadrant.neither,
@@ -17,11 +17,10 @@ _$TaskEntitiesImpl _$$TaskEntitiesImplFromJson(Map<String, dynamic> json) =>
       task: TaskData.fromJson(json['task'] as Map<String, dynamic>),
       metadata: json['metadata'] == null
           ? const TaskMetadata()
-          : TaskMetadata.fromJson(
-              (json['metadata'] as Map).cast<String, dynamic>()),
+          : TaskMetadata.fromJson(json['metadata'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$$TaskEntitiesImplToJson(_$TaskEntitiesImpl instance) =>
+Map<String, dynamic> _$TaskEntitiesToJson(_TaskEntities instance) =>
     <String, dynamic>{
       'doing': instance.doing,
       'quadrant': _$QuadrantEnumMap[instance.quadrant]!,
@@ -45,16 +44,14 @@ const _$PriorityEnumMap = {
   Priority.high: 'high',
 };
 
-_$TaskDataImpl _$$TaskDataImplFromJson(Map<String, dynamic> json) =>
-    _$TaskDataImpl(
+_TaskData _$TaskDataFromJson(Map<String, dynamic> json) => _TaskData(
       recurrence: $enumDecodeNullable(_$RecurrenceEnumMap, json['recurrence']),
       monthlyDay: (json['monthlyDay'] as num?)?.toInt(),
       title: json['title'] as String,
       dateTime: DateTime.parse(json['dateTime'] as String),
     );
 
-Map<String, dynamic> _$$TaskDataImplToJson(_$TaskDataImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$TaskDataToJson(_TaskData instance) => <String, dynamic>{
       'recurrence': _$RecurrenceEnumMap[instance.recurrence],
       'monthlyDay': instance.monthlyDay,
       'title': instance.title,

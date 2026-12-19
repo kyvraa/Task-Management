@@ -17,6 +17,7 @@ import 'package:task_management/domain/usecases/task/delete_usecase.dart';
 import 'package:task_management/domain/usecases/task/get_usecase.dart';
 import 'package:task_management/domain/usecases/task/update_usecase.dart';
 import 'package:task_management/presentation/viewmodel/task/export.dart';
+import 'package:task_management/domain/entities/task/task_schedule.dart';
 
 /// Coordinates task writes and forwards live repository snapshots.
 @injectable

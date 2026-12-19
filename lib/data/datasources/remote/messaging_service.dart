@@ -36,9 +36,9 @@ class MessagingService {
   bool _matches(RemoteMessage message) =>
       _session != null &&
       _session == AccountSession.active.value &&
-      _session!.space.uid != null &&
-      message.data['ownerId'] == _session!.space.uid &&
-      message.data['workspaceId'] == _session!.space.workspace;
+      _session.space.uid != null &&
+      message.data['ownerId'] == _session.space.uid &&
+      message.data['workspaceId'] == _session.space.workspace;
   final LocalReminderService reminders;
   final void Function(String) open;
   final List<StreamSubscription<dynamic>> subscriptions = [];

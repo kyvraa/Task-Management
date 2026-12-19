@@ -55,20 +55,20 @@ class ProjectsPage extends StatelessWidget {
                       );
                     }
                     if (taskState is! TaskSuccess) {
-                      return const CoreLoadingList(kind: DaylineShimmerKind.projects);
+                      return const CoreLoadingList(
+                          kind: DaylineShimmerKind.projects);
                     }
                     final tasks = taskState.task!;
                     return BlocBuilder<ProjectsCubit,
                         JournalState<PersonalProject>>(
-                      builder: (context, projectState) =>
-                          BlocBuilder<TemplatesCubit,
-                              JournalState<StoredTemplate>>(
+                      builder: (context, projectState) => BlocBuilder<
+                          TemplatesCubit, JournalState<StoredTemplate>>(
                         builder: (context, templateState) {
-                          final projects = projectState.items?.values.toList(
-                                  growable: false) ??
+                          final projects = projectState.items?.values
+                                  .toList(growable: false) ??
                               const <PersonalProject>[];
-                          final templates = templateState.items?.values.toList(
-                                  growable: false) ??
+                          final templates = templateState.items?.values
+                                  .toList(growable: false) ??
                               const <StoredTemplate>[];
                           final now = DateTime.now();
                           final summaries = summarizeProjects(
@@ -92,7 +92,8 @@ class ProjectsPage extends StatelessWidget {
                                   padding: const EdgeInsets.only(bottom: 12),
                                   child: DaylineBanner(
                                     type: DaylineBannerType.error,
-                                    message: localizedErrorMessage(context.l10n, projectState.error!),
+                                    message: localizedErrorMessage(
+                                        context.l10n, projectState.error!),
                                   ),
                                 ),
                               if (templateState.error != null)
@@ -100,11 +101,12 @@ class ProjectsPage extends StatelessWidget {
                                   padding: const EdgeInsets.only(bottom: 12),
                                   child: DaylineBanner(
                                     type: DaylineBannerType.error,
-                                    message: localizedErrorMessage(context.l10n, templateState.error!),
+                                    message: localizedErrorMessage(
+                                        context.l10n, templateState.error!),
                                   ),
                                 ),
                               if (active.isNotEmpty) ...[
-                                _movingStrip(active),
+                                _movingStrip(context, active),
                                 const SizedBox(height: 12),
                               ],
                               Wrap(
@@ -135,8 +137,8 @@ class ProjectsPage extends StatelessWidget {
                                 child: active.isEmpty
                                     ? DaylineEmptyState(
                                         title: context.l10n.noProjectsYet,
-                                        description:
-                                            context.l10n.createProjectToGroupYourPersonal,
+                                        description: context.l10n
+                                            .createProjectToGroupYourPersonal,
                                         icon: DaylineIcons.folder,
                                         padding: EdgeInsets.symmetric(
                                           vertical: 16,
@@ -154,8 +156,8 @@ class ProjectsPage extends StatelessWidget {
                                 child: templates.isEmpty
                                     ? DaylineEmptyState(
                                         title: context.l10n.noTemplatesYet,
-                                        description:
-                                            context.l10n.saveFrequentlyUsedTasksToRecreate,
+                                        description: context.l10n
+                                            .saveFrequentlyUsedTasksToRecreate,
                                         icon: DaylineIcons.stickyNote,
                                         padding: EdgeInsets.symmetric(
                                           vertical: 16,
@@ -191,16 +193,18 @@ class ProjectsPage extends StatelessWidget {
         ),
       );
 
-  Widget _movingStrip(List<ProjectSummary> active) {
-    final ranked = [...active]
-      ..sort(
+  Widget _movingStrip(
+    BuildContext context,
+    List<ProjectSummary> active,
+  ) {
+    final ranked = [...active]..sort(
         (a, b) => b.progress.ratio.compareTo(a.progress.ratio),
       );
     final top = ranked.take(3).toList(growable: false);
     final summary = top
         .map(
           (item) => '${item.project.name} '
-              context.l10n.formatPercent(item.progress.ratio),
+              '${context.l10n.formatPercent(item.progress.ratio)}',
         )
         .join(' · ');
     return CorePanel(
@@ -239,7 +243,8 @@ class ProjectsPage extends StatelessWidget {
       title: summary.project.name,
       subtitle: archived
           ? context.l10n.tasksCanBeRestored((summary.tasks.length))
-          : context.l10n.activeDone((progress.open).toString(), (progress.done).toString()),
+          : context.l10n.activeDone(
+              (progress.open).toString(), (progress.done).toString()),
       onTap: archived
           ? null
           : () => context.push(
@@ -259,7 +264,13 @@ class ProjectsPage extends StatelessWidget {
     return DaylineGroupedRow(
       icon: DaylineIcons.stickyNote,
       title: template.title,
-      subtitle: context.l10n.checklistItems((priorityLabel(context.l10n, template.priority)).toString(), context.l10n.formatNumber(template.checklist.length), (template.recurrence == null ? '' : ' · ${recurrenceLabel(context.l10n, template.recurrence)}').toString()),
+      subtitle: context.l10n.checklistItems(
+          (priorityLabel(context.l10n, template.priority)).toString(),
+          context.l10n.formatNumber(template.checklist.length),
+          (template.recurrence == null
+                  ? ''
+                  : ' · ${recurrenceLabel(context.l10n, template.recurrence)}')
+              .toString()),
       showChevron: false,
       trailing: TextButton(
         onPressed: () => _useTemplate(context, stored),
@@ -305,11 +316,11 @@ class ProjectsPage extends StatelessWidget {
     await context.read<ProjectsCubit>().save(project);
     if (!context.mounted) return;
     final fresh = await context.read<TemplatesCubit>().applyTemplate(
-      stored,
-      projectId: project.id,
-      plannedAt: result.startDate,
-      dateless: false,
-    );
+          stored,
+          projectId: project.id,
+          plannedAt: result.startDate,
+          dateless: false,
+        );
     if (!context.mounted) return;
     final task = fresh.copyWith(
       metadata: fresh.metadata.copyWith(
@@ -345,9 +356,8 @@ class ProjectsPage extends StatelessWidget {
   Future<void> _saveTemplateFromDialog(BuildContext context) async {
     final state = context.read<TaskBloc>().state;
     if (state is! TaskSuccess) return;
-    final candidates = state.task!
-        .where((task) => task.id != null)
-        .toList(growable: false);
+    final candidates =
+        state.task!.where((task) => task.id != null).toList(growable: false);
     if (candidates.isEmpty) {
       DaylineSnackbar.show(
         context,
@@ -417,8 +427,7 @@ class ProjectsPage extends StatelessWidget {
             value: selected,
             decoration: InputDecoration(
               labelText: context.l10n.sourceTask,
-              helperText:
-                  context.l10n.historyCompletionAndArchiveStatusAren,
+              helperText: context.l10n.historyCompletionAndArchiveStatusAren,
             ),
             items: [
               for (final task in tasks)
@@ -457,21 +466,20 @@ class ProjectDetailPage extends StatelessWidget {
       backgroundColor: DaylineColors.canvas,
       appBar: const CoreAppBar(actions: [CoreMenuButton()]),
       floatingActionButton: AddButton(
-        onCreate: (task) => context
-            .read<TaskBloc>()
-            .add(AddTasksEvents(task: task)),
+        onCreate: (task) =>
+            context.read<TaskBloc>().add(AddTasksEvents(task: task)),
       ),
       body: BlocBuilder<TaskBloc, TaskState>(
         builder: (context, taskState) {
           if (taskState is TaskFailed) {
             return CoreErrorState(
               title: context.l10n.couldnTLoadProjects,
-              onRetry: () =>
-                  context.read<TaskBloc>().add(GetTasksEvents()),
+              onRetry: () => context.read<TaskBloc>().add(GetTasksEvents()),
             );
           }
           if (taskState is! TaskSuccess) {
-            return const CoreLoadingList(kind: DaylineShimmerKind.projectDetail);
+            return const CoreLoadingList(
+                kind: DaylineShimmerKind.projectDetail);
           }
           return BlocBuilder<ProjectsCubit, JournalState<PersonalProject>>(
             builder: (context, projectState) {
@@ -485,7 +493,8 @@ class ProjectDetailPage extends StatelessWidget {
                   break;
                 }
               }
-              final name = registeredName ?? prettifyProject(context.l10n, projectId);
+              final name =
+                  registeredName ?? prettifyProject(context.l10n, projectId);
               final now = DateTime.now();
               final tasks = taskState.task!;
               final scoped = tasks
@@ -542,7 +551,8 @@ class ProjectDetailPage extends StatelessWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          context.l10n.ofTasksDone((progress.done).toString(), (progress.denominator).toString()),
+                          context.l10n.ofTasksDone((progress.done).toString(),
+                              (progress.denominator).toString()),
                           style: DaylineTypography.body.copyWith(
                             color: DaylineColors.muted,
                           ),
@@ -563,8 +573,7 @@ class ProjectDetailPage extends StatelessWidget {
                   if (scoped.isEmpty)
                     CoreEmptyState(
                       title: context.l10n.noTasksInThisProjectYet,
-                      description:
-                          context.l10n.addTasksAndPickThisProject,
+                      description: context.l10n.addTasksAndPickThisProject,
                       icon: DaylineIcons.folder,
                       padding: EdgeInsets.fromLTRB(0, 8, 0, 24),
                     ),

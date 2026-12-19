@@ -33,8 +33,8 @@ Future<T?> showDaylineSheet<T>(
 }
 
 Future<T?> showDaylineDialog<T>(
-  BuildContext context,
-  WidgetBuilder builder, {
+  BuildContext context, {
+  required WidgetBuilder builder,
   bool barrierDismissible = true,
   double radius = 24,
 }) {
@@ -451,7 +451,7 @@ class DaylineInfoCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (icon != null) ...[
-            DaylineIcon(icon, size: 18, color: DaylineColors.muted),
+            DaylineIcon(icon!, size: 18, color: DaylineColors.muted),
             const SizedBox(width: 8),
           ],
           Expanded(

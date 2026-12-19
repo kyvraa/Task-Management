@@ -273,7 +273,7 @@ class AccountSession implements AccountSessionView {
       final added = await _db.runTransaction<bool>((tx) async {
         if ((await tx.get(receipt)).exists) return false;
         tx.set(target, <String, dynamic>{
-          ...row.value as Map<String, dynamic>,
+          ...row.value,
           ...space.fields,
         });
         tx.set(receipt, {'target': target.id});

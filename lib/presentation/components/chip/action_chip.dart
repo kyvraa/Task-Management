@@ -54,7 +54,7 @@ class DaylineActionChip extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (icon != null) ...[
-                        DaylineIcon(icon, size: 16, color: foreground),
+                        DaylineIcon(icon!, size: 16, color: foreground),
                         const SizedBox(width: 6),
                       ],
                       Text(

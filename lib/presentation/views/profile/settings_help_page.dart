@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/presentation/views/profile/settings_scaffold.dart';
 import 'package:task_management/presentation/components/sheets/account_overlays.dart';
 import 'package:task_management/presentation/components/sheets/sheet_frame.dart';
@@ -17,7 +16,7 @@ import 'package:task_management/l10n/l10n_extension.dart';
 class SettingsHelpPage extends StatelessWidget {
   const SettingsHelpPage({super.key});
 
-  String _languageLabel(String code) => switch (code) {
+  String _languageLabel(BuildContext context, String code) => switch (code) {
         'en' => 'English',
         'ms' => 'Bahasa Melayu',
         _ => context.l10n.indonesia,
@@ -111,7 +110,7 @@ class SettingsHelpPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final session = AccountSessionScope.instance.current;
     final languageCode = session?.languageCode ?? 'id';
-    final languageLabel = _languageLabel(languageCode);
+    final languageLabel = _languageLabel(context, languageCode);
     return SettingsPageScaffold(
       title: context.l10n.help,
       subtitle: context.l10n.guideAndSupport,

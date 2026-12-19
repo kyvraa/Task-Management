@@ -1,7 +1,6 @@
 import 'package:injectable/injectable.dart';
 import 'package:task_management/core/utils/usecase.dart';
 import 'package:task_management/domain/entities/workspace/milestone.dart';
-import 'package:task_management/domain/entities/workspace/planning_snapshot.dart';
 import 'package:task_management/domain/entities/workspace/shared_project.dart';
 import 'package:task_management/domain/entities/workspace/workspace.dart';
 import 'package:task_management/domain/repositories/planning/planning_repository.dart';

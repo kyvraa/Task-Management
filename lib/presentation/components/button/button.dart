@@ -78,7 +78,7 @@ class DaylineButton extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                   ] else if (icon != null) ...[
-                    DaylineIcon(icon, size: 18, color: foreground),
+                    DaylineIcon(icon!, size: 18, color: foreground),
                     const SizedBox(width: 8),
                   ],
                   Text(

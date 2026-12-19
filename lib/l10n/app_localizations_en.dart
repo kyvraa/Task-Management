@@ -1,10 +1,10 @@
+// ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
 
-/// The translations for en.
+/// The translations for English (`en`).
 class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
@@ -13,17 +13,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String acceptedBy(String value) {
-    return 'Accepted by ${value}';
+    return 'Accepted by $value';
   }
 
   @override
   String get access => 'Access';
 
   @override
-  String get accessAppliesOnceInviteIsAccepted => 'Access applies once the invite is accepted';
+  String get accessAppliesOnceInviteIsAccepted =>
+      'Access applies once the invite is accepted';
 
   @override
-  String get accessibleWorkspaceTasksWillAppearHere => 'Accessible workspace tasks will appear here for assignment.';
+  String get accessibleWorkspaceTasksWillAppearHere =>
+      'Accessible workspace tasks will appear here for assignment.';
 
   @override
   String get account => 'Account';
@@ -92,24 +94,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activateWorkspace => 'Activate workspace';
 
   @override
-  String get activateWorkspaceOnMembersPageTo => 'Activate the workspace on the members page to open projects.';
+  String get activateWorkspaceOnMembersPageTo =>
+      'Activate the workspace on the members page to open projects.';
 
   @override
   String get active => 'Active';
 
   @override
-  String activeBlockedOverdueDone(String value, String value2, String value3, String value4, String value5) {
-    return '${value} · ${value2} active · ${value3} blocked · ${value4} overdue · ${value5} done';
+  String activeBlockedOverdueDone(String value, String value2, String value3,
+      String value4, String value5) {
+    return '$value · $value2 active · $value3 blocked · $value4 overdue · $value5 done';
   }
 
   @override
   String activeDone(String value, String value2) {
-    return '${value} active · ${value2} done';
+    return '$value active · $value2 done';
   }
 
   @override
-  String activeInProgressBlockedOverdueDone(String value, String value2, String value3, String value4, String value5, String value6, String value7) {
-    return '${value} · ${value2} active · ${value3} in progress · ${value4} blocked · ${value5} overdue · ${value6} done · ${value7} cancelled';
+  String activeInProgressBlockedOverdueDone(
+      String value,
+      String value2,
+      String value3,
+      String value4,
+      String value5,
+      String value6,
+      String value7) {
+    return '$value · $value2 active · $value3 in progress · $value4 blocked · $value5 overdue · $value6 done · $value7 cancelled';
   }
 
   @override
@@ -123,7 +134,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String activeUntil(String date) {
-    return 'Active until ${date}';
+    return 'Active until $date';
   }
 
   @override
@@ -136,7 +147,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get add => 'Add';
 
   @override
-  String get addNewTaskOrPlanOne => 'Add a new task or plan one from Inbox. Just write the title; set the date later.';
+  String get addNewTaskOrPlanOne =>
+      'Add a new task or plan one from Inbox. Just write the title; set the date later.';
 
   @override
   String get addPrerequisite => 'Add prerequisite';
@@ -148,10 +160,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addTaskForToday => 'Add a task for today';
 
   @override
-  String get addTasksAndPickThisProject => 'Add tasks and pick this project to get started.';
+  String get addTasksAndPickThisProject =>
+      'Add tasks and pick this project to get started.';
 
   @override
-  String get addTasksToSeeCompletionAnd => 'Add tasks to see completion and streak summaries.';
+  String get addTasksToSeeCompletionAnd =>
+      'Add tasks to see completion and streak summaries.';
 
   @override
   String get addWorkspaceComment => 'Add a workspace comment';
@@ -170,7 +184,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String allTasks(String count) {
-    return 'All tasks · ${count}';
+    return 'All tasks · $count';
   }
 
   @override
@@ -198,12 +212,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assignTo => 'Assign to';
 
   @override
-  String assignedActiveUnassignedWorkspaceDirectoryOrder(String value, String value2, String value3) {
-    return '${value} assigned · ${value2} active · ${value3} unassigned. Workspace directory order, not a ranking.';
+  String assignedActiveUnassignedWorkspaceDirectoryOrder(
+      String value, String value2, String value3) {
+    return '$value assigned · $value2 active · $value3 unassigned. Workspace directory order, not a ranking.';
   }
 
   @override
-  String get assignedTasksAndWatchedItemsWill => 'Assigned tasks and watched items will be handed over to a remaining member.';
+  String get assignedTasksAndWatchedItemsWill =>
+      'Assigned tasks and watched items will be handed over to a remaining member.';
 
   @override
   String get assignee => 'Assignee';
@@ -212,11 +228,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assignmentAndWatchers => 'Assignment & watchers';
 
   @override
-  String get assignmentIsAvailableInWorkspace => 'Assignment is available in a workspace.';
+  String get assignmentIsAvailableInWorkspace =>
+      'Assignment is available in a workspace.';
 
   @override
   String at(String value) {
-    return 'At ${value}';
+    return 'At $value';
   }
 
   @override
@@ -287,7 +304,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String cancelled2(String value, String title) {
-    return '${value} cancelled ${title}';
+    return '$value cancelled $title';
   }
 
   @override
@@ -304,7 +321,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String changeRole2(String name) {
-    return 'Change role ${name}';
+    return 'Change role $name';
   }
 
   @override
@@ -312,7 +329,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String changesApplyToProject(String name) {
-    return 'Changes apply to project ${name}';
+    return 'Changes apply to project $name';
   }
 
   @override
@@ -322,10 +339,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changesPending => 'Changes pending';
 
   @override
-  String get changesToThisProjectWillAppear => 'Changes to this project will appear here.';
+  String get changesToThisProjectWillAppear =>
+      'Changes to this project will appear here.';
 
   @override
-  String get checkOffFinishedWorkAndSchedule => 'Check off finished work and schedule reminders for things that need follow-up';
+  String get checkOffFinishedWorkAndSchedule =>
+      'Check off finished work and schedule reminders for things that need follow-up';
 
   @override
   String get checkYourEmail => 'Check your email';
@@ -335,25 +354,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String checklistItems(String value, String count, String name) {
-    return '${value} · ${count} checklist items${name}';
+    return '$value · $count checklist items$name';
   }
 
   @override
   String checklistOf(String value, String value2) {
-    return 'Checklist · ${value} of ${value2}';
+    return 'Checklist · $value of $value2';
   }
 
   @override
   String get choiceSavedOnThisDevice => 'Choice saved on this device.';
 
   @override
-  String get chooseAppLanguageNamesAreShown => 'Choose the app language. Names are shown in their native language.';
+  String get chooseAppLanguageNamesAreShown =>
+      'Choose the app language. Names are shown in their native language.';
 
   @override
-  String get chooseNewOwnerOwnedProjectsAnd => 'Choose the new owner. Owned projects and assigned tasks will be handed over.';
+  String get chooseNewOwnerOwnedProjectsAnd =>
+      'Choose the new owner. Owned projects and assigned tasks will be handed over.';
 
   @override
-  String get chooseYourDataDownloadFormat => 'Choose your data download format.';
+  String get chooseYourDataDownloadFormat =>
+      'Choose your data download format.';
 
   @override
   String get clearDate => 'Clear date';
@@ -374,7 +396,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collaborationIsWorkspaceOnly => 'Collaboration is workspace-only';
 
   @override
-  String get collaborationRolesAndInvites => 'Collaboration, roles, and invites';
+  String get collaborationRolesAndInvites =>
+      'Collaboration, roles, and invites';
 
   @override
   String get comfortable => 'Comfortable';
@@ -384,7 +407,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String commentOn(String title) {
-    return 'Comment on ${title}';
+    return 'Comment on $title';
   }
 
   @override
@@ -394,11 +417,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commentsAndAttachments => 'Comments & attachments';
 
   @override
-  String get commentsAndAttachmentsFollowWorkspaceAnd => 'Comments and attachments follow workspace and project access.';
+  String get commentsAndAttachmentsFollowWorkspaceAnd =>
+      'Comments and attachments follow workspace and project access.';
 
   @override
   String commentsOn(String title) {
-    return 'Comments on ${title}';
+    return 'Comments on $title';
   }
 
   @override
@@ -406,7 +430,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String complete(String title) {
-    return 'Complete ${title}';
+    return 'Complete $title';
   }
 
   @override
@@ -414,11 +438,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String completed(String value, String title) {
-    return '${value} completed ${title}';
+    return '$value completed $title';
   }
 
   @override
-  String get completingThisTaskWillWarnAbout => 'Completing this task will warn about unfinished dependent tasks. Circular dependencies are rejected.';
+  String get completingThisTaskWillWarnAbout =>
+      'Completing this task will warn about unfinished dependent tasks. Circular dependencies are rejected.';
 
   @override
   String get completionAndStreakSummary => 'Completion and streak summary';
@@ -427,7 +452,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get completionRate => 'Completion rate';
 
   @override
-  String get completionUsesRecordedCompletionTimeNot => 'Completion uses the recorded completion time, not the planned day. Older tasks without a completion time count as undated and don\'t enter the chart or streak. A streak is consecutive local days with at least one recorded completion and can end today or yesterday. These are personal totals; there is no member ranking.';
+  String get completionUsesRecordedCompletionTimeNot =>
+      'Completion uses the recorded completion time, not the planned day. Older tasks without a completion time count as undated and don\'t enter the chart or streak. A streak is consecutive local days with at least one recorded completion and can end today or yesterday. These are personal totals; there is no member ranking.';
 
   @override
   String get connectedDevices => 'Connected devices';
@@ -436,10 +462,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connectionLost => 'Connection lost';
 
   @override
-  String get connectionLostUnsyncedTasksStaySaved => 'Connection lost. Unsynced tasks stay saved on this device.';
+  String get connectionLostUnsyncedTasksStaySaved =>
+      'Connection lost. Unsynced tasks stay saved on this device.';
 
   @override
-  String get consecutiveLocalDaysWithAtLeast => 'Consecutive local days with at least one recorded completion. Older undated completions don\'t extend the streak.';
+  String get consecutiveLocalDaysWithAtLeast =>
+      'Consecutive local days with at least one recorded completion. Older undated completions don\'t extend the streak.';
 
   @override
   String get contactSupport => 'Contact support';
@@ -457,7 +485,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get copySummary => 'Copy summary';
 
   @override
-  String get copyThisSummaryAndSendIt => 'Copy this summary and send it to support with a screenshot. Replies in 1–2 business days.';
+  String get copyThisSummaryAndSendIt =>
+      'Copy this summary and send it to support with a screenshot. Replies in 1–2 business days.';
 
   @override
   String get couldNotAcceptInvite => 'Could not accept invite';
@@ -478,37 +507,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get couldNotSaveActivity => 'Could not save activity';
 
   @override
-  String get couldNotSaveCollaborationChanges => 'Could not save collaboration changes';
+  String get couldNotSaveCollaborationChanges =>
+      'Could not save collaboration changes';
 
   @override
   String get couldNotSavePlanningChanges => 'Could not save planning changes';
 
   @override
-  String get couldNotSyncTasksCheckYour => 'Could not sync tasks. Check your connection and try again.';
+  String get couldNotSyncTasksCheckYour =>
+      'Could not sync tasks. Check your connection and try again.';
 
   @override
   String get couldnTChangeTaskStatus => 'Couldn\'t change the task status.';
 
   @override
-  String get couldnTCheckEmailStatusTry => 'Couldn\'t check email status. Try again.';
+  String get couldnTCheckEmailStatusTry =>
+      'Couldn\'t check email status. Try again.';
 
   @override
   String get couldnTCompleteTask => 'Couldn\'t complete the task.';
 
   @override
-  String get couldnTCreateAccountTryAgain => 'Couldn\'t create the account. Try again.';
+  String get couldnTCreateAccountTryAgain =>
+      'Couldn\'t create the account. Try again.';
 
   @override
-  String get couldnTDeleteAccountTryAgain => 'Couldn\'t delete the account. Try again.';
+  String get couldnTDeleteAccountTryAgain =>
+      'Couldn\'t delete the account. Try again.';
 
   @override
-  String get couldnTDeleteLocalDataTry => 'Couldn\'t delete local data. Try again.';
+  String get couldnTDeleteLocalDataTry =>
+      'Couldn\'t delete local data. Try again.';
 
   @override
-  String get couldnTFinishCheckYourConnection => 'Couldn\'t finish. Check your connection and account access, then try again.';
+  String get couldnTFinishCheckYourConnection =>
+      'Couldn\'t finish. Check your connection and account access, then try again.';
 
   @override
-  String get couldnTImportCheckYourConnection => 'Couldn\'t import. Check your connection and account access, then try again.';
+  String get couldnTImportCheckYourConnection =>
+      'Couldn\'t import. Check your connection and account access, then try again.';
 
   @override
   String get couldnTLoadFocus => 'Couldn\'t load Focus';
@@ -538,13 +575,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get couldnTMoveTaskToTrash => 'Couldn\'t move the task to Trash';
 
   @override
-  String get couldnTProcessRequestTryAgain => 'Couldn\'t process the request. Try again.';
+  String get couldnTProcessRequestTryAgain =>
+      'Couldn\'t process the request. Try again.';
 
   @override
-  String get couldnTResendLinkTryAgain => 'Couldn\'t resend the link. Try again.';
+  String get couldnTResendLinkTryAgain =>
+      'Couldn\'t resend the link. Try again.';
 
   @override
-  String get couldnTResendVerificationEmailTry => 'Couldn\'t resend the verification email. Try again.';
+  String get couldnTResendVerificationEmailTry =>
+      'Couldn\'t resend the verification email. Try again.';
 
   @override
   String get couldnTSaveLanguageChoice => 'Couldn\'t save the language choice.';
@@ -553,7 +593,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get couldnTSaveNameTryAgain => 'Couldn\'t save the name. Try again.';
 
   @override
-  String get couldnTSendResetLinkTry => 'Couldn\'t send the reset link. Try again.';
+  String get couldnTSendResetLinkTry =>
+      'Couldn\'t send the reset link. Try again.';
 
   @override
   String get couldnTSignOutTryAgain => 'Couldn\'t sign out. Try again.';
@@ -568,13 +609,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createAccount => 'Create account';
 
   @override
-  String get createAccountToSyncAsGuest => 'Create an account to sync. As a guest, tasks stay on this device and can be imported after you sign in.';
+  String get createAccountToSyncAsGuest =>
+      'Create an account to sync. As a guest, tasks stay on this device and can be imported after you sign in.';
 
   @override
   String get createFromTemplate => 'Create from template';
 
   @override
-  String get createMilestonesToGroupTasksAround => 'Create milestones to group tasks around target dates.';
+  String get createMilestonesToGroupTasksAround =>
+      'Create milestones to group tasks around target dates.';
 
   @override
   String get createPassword => 'Create a password';
@@ -583,20 +626,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createProject => 'Create project';
 
   @override
-  String get createProjectToGroupYourPersonal => 'Create a project to group your personal tasks.';
+  String get createProjectToGroupYourPersonal =>
+      'Create a project to group your personal tasks.';
 
   @override
-  String get createTaskFirstBeforeSavingTemplate => 'Create a task first before saving a template.';
+  String get createTaskFirstBeforeSavingTemplate =>
+      'Create a task first before saving a template.';
 
   @override
-  String get createTasksToSetUpMilestones => 'Create tasks to set up milestones and dependencies.';
+  String get createTasksToSetUpMilestones =>
+      'Create tasks to set up milestones and dependencies.';
 
   @override
   String get created => 'Created';
 
   @override
   String currentRole(String value) {
-    return 'Current role ${value}';
+    return 'Current role $value';
   }
 
   @override
@@ -615,27 +661,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get data => 'Data';
 
   @override
-  String get dateChangesOnBlockingTasksAre => 'Date changes on blocking tasks are reviewed before other schedules move.';
+  String get dateChangesOnBlockingTasksAre =>
+      'Date changes on blocking tasks are reviewed before other schedules move.';
 
   @override
-  String get dateOnlyRemindersUseFixedUtc => 'Date-only reminders use a fixed UTC offset.';
+  String get dateOnlyRemindersUseFixedUtc =>
+      'Date-only reminders use a fixed UTC offset.';
 
   @override
-  String get dateOnlyRemindersUseThisDevice => 'Date-only reminders use this device\'s time zone.';
+  String get dateOnlyRemindersUseThisDevice =>
+      'Date-only reminders use this device\'s time zone.';
 
   @override
-  String get datesFollowStartDateProgressAnd => 'Dates follow the start date. Progress and history start fresh.';
+  String get datesFollowStartDateProgressAnd =>
+      'Dates follow the start date. Progress and history start fresh.';
 
   @override
   String dayline100PlatformTopic(String name, String title) {
-    return 'Dayline 1.0.0\nPlatform: ${name}\nTopic: ${title}\nDescribe the problem and steps to reproduce it here.';
+    return 'Dayline 1.0.0\nPlatform: $name\nTopic: $title\nDescribe the problem and steps to reproduce it here.';
   }
 
   @override
-  String get daylineCanRemindYouBeforePlan => 'Dayline can remind you before a plan, before a deadline, or at a specific time. Quiet hours can be set later.';
+  String get daylineCanRemindYouBeforePlan =>
+      'Dayline can remind you before a plan, before a deadline, or at a specific time. Quiet hours can be set later.';
 
   @override
-  String get daylineClearPlansLighterDays => 'Dayline · Clear plans, lighter days.';
+  String get daylineClearPlansLighterDays =>
+      'Dayline · Clear plans, lighter days.';
 
   @override
   String get daylineReminders => 'Dayline reminders';
@@ -645,12 +697,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String daysInRow(int value) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       value,
-      one: '1 day in a row',
-      other: '${value} days in a row',
       locale: localeName,
+      other: '$value days in a row',
+      one: '1 day in a row',
     );
+    return '$_temp0';
   }
 
   @override
@@ -658,7 +711,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deadline2(String date) {
-    return 'Deadline · ${date}';
+    return 'Deadline · $date';
   }
 
   @override
@@ -675,7 +728,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deleteAllMembersLoseAccessData(String value) {
-    return 'Delete ${value}? All members lose access. Data stays stored for administrative cleanup. Personal tasks stay safe.';
+    return 'Delete $value? All members lose access. Data stays stored for administrative cleanup. Personal tasks stay safe.';
   }
 
   @override
@@ -685,17 +738,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteLocalData2 => 'Delete local data?';
 
   @override
-  String get dependenciesWorkloadAndTeamReports => 'Dependencies, workload, and team reports';
+  String get dependenciesWorkloadAndTeamReports =>
+      'Dependencies, workload, and team reports';
 
   @override
-  String get dependenciesWorkloadAndTeamReports2 => 'Dependencies, workload, and team reports';
+  String get dependenciesWorkloadAndTeamReports2 =>
+      'Dependencies, workload, and team reports';
 
   @override
   String get dependency => 'Dependency';
 
   @override
   String dependencyAffects(String count, String names) {
-    return 'Changing this task affects ${count} dependent task(s): ${names}.';
+    return 'Changing this task affects $count dependent task(s): $names.';
   }
 
   @override
@@ -703,12 +758,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String dependencyImpact2(String value) {
-    return 'Dependency impact: ${value}';
+    return 'Dependency impact: $value';
   }
 
   @override
   String dependencyWaiting(String count, String names) {
-    return 'Waiting on ${count} incomplete prerequisite(s): ${names}.';
+    return 'Waiting on $count incomplete prerequisite(s): $names.';
   }
 
   @override
@@ -727,13 +782,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deviceCalendar => 'Device calendar';
 
   @override
-  String get deviceEventsAreShownInCalendar => 'Device events are shown in the Calendar agenda';
+  String get deviceEventsAreShownInCalendar =>
+      'Device events are shown in the Calendar agenda';
 
   @override
   String get deviceSession => 'Device session';
 
   @override
-  String get displayAndNotificationChoicesFollowThis => 'Display and notification choices follow this device.';
+  String get displayAndNotificationChoicesFollowThis =>
+      'Display and notification choices follow this device.';
 
   @override
   String get displayName => 'Display name';
@@ -752,17 +809,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String done2(String date) {
-    return 'Done ${date}';
+    return 'Done $date';
   }
 
   @override
   String done3(String date, String value) {
-    return 'Done ${date}${value}';
+    return 'Done $date$value';
   }
 
   @override
-  String doneActiveOverdueCancelled(String value, String value2, String value3, String value4, String value5) {
-    return '${value}/${value2} done · ${value3} active · ${value4} overdue · ${value5} cancelled';
+  String doneActiveOverdueCancelled(String value, String value2, String value3,
+      String value4, String value5) {
+    return '$value/$value2 done · $value3 active · $value4 overdue · $value5 cancelled';
   }
 
   @override
@@ -776,17 +834,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String due(String date) {
-    return 'Due ${date}';
+    return 'Due $date';
   }
 
   @override
   String due2(String date, String date2) {
-    return 'Due ${date} · ${date2}';
+    return 'Due $date · $date2';
   }
 
   @override
   String due3(String value, String date, String value2) {
-    return '${value} · Due ${date}${value2}';
+    return '$value · Due $date$value2';
   }
 
   @override
@@ -818,7 +876,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String ends(String date) {
-    return 'Ends ${date}';
+    return 'Ends $date';
   }
 
   @override
@@ -828,13 +886,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterValidEmail => 'Enter a valid email';
 
   @override
-  String get enterYourAccountEmailToRequest => 'Enter your account email to request a reset link';
+  String get enterYourAccountEmailToRequest =>
+      'Enter your account email to request a reset link';
 
   @override
   String get enterYourPassword => 'Enter your password';
 
   @override
-  String get errorRequiredChecklist => 'Required checklist items are incomplete';
+  String get errorRequiredChecklist =>
+      'Required checklist items are incomplete';
 
   @override
   String get eventsFromThisDevice => 'Events from this device';
@@ -844,7 +904,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String everyDay2(String value) {
-    return '${value} every day';
+    return '$value every day';
   }
 
   @override
@@ -857,18 +917,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expired => 'Expired';
 
   @override
-  String get explicitMemberUidsCommaSeparated => 'Explicit member uids (comma separated)';
+  String get explicitMemberUidsCommaSeparated =>
+      'Explicit member uids (comma separated)';
 
   @override
   String get exportData => 'Export data';
 
   @override
   String exportedTasksCopiedToClipboard(String value, String count) {
-    return 'Exported ${value} ${count} tasks copied to clipboard';
+    return 'Exported $value $count tasks copied to clipboard';
   }
 
   @override
-  String get fillInProjectOrTaskFor => 'Fill in a project or task for limited access.';
+  String get fillInProjectOrTaskFor =>
+      'Fill in a project or task for limited access.';
 
   @override
   String get filterAndSort => 'Filter & sort';
@@ -911,7 +973,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String followUpSavedFor(String value) {
-    return 'Follow-up saved for ${value}';
+    return 'Follow-up saved for $value';
   }
 
   @override
@@ -933,10 +995,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get getStarted => 'Get started';
 
   @override
-  String get googleSignInIsWaitingOn => 'Google sign-in is waiting on OAuth configuration.';
+  String get googleSignInIsWaitingOn =>
+      'Google sign-in is waiting on OAuth configuration.';
 
   @override
-  String get groupTasksIntoProjectsToSee => 'Group tasks into projects to see the details.';
+  String get groupTasksIntoProjectsToSee =>
+      'Group tasks into projects to see the details.';
 
   @override
   String get guest => 'Guest';
@@ -945,16 +1009,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guestDeviceOnly => 'Guest · device only';
 
   @override
-  String get guestModeKeepsTasksOnThis => 'Guest mode keeps tasks on this device only.';
+  String get guestModeKeepsTasksOnThis =>
+      'Guest mode keeps tasks on this device only.';
 
   @override
-  String get guestModeKeepsTasksOnThis2 => 'Guest mode keeps tasks on this device. Sign in for sync and workspaces.';
+  String get guestModeKeepsTasksOnThis2 =>
+      'Guest mode keeps tasks on this device. Sign in for sync and workspaces.';
 
   @override
   String get guestTasksOnThisDevice => 'Guest tasks on this device';
 
   @override
-  String get guestTasksOnThisDeviceWill => 'Guest tasks on this device will be deleted. Account and workspace tasks are not deleted.';
+  String get guestTasksOnThisDeviceWill =>
+      'Guest tasks on this device will be deleted. Account and workspace tasks are not deleted.';
 
   @override
   String get guide => 'Guide';
@@ -978,21 +1045,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get history => 'History';
 
   @override
-  String get historyCompletionAndArchiveStatusAren => 'History, completion, and archive status aren\'t copied.';
+  String get historyCompletionAndArchiveStatusAren =>
+      'History, completion, and archive status aren\'t copied.';
 
   @override
-  String get historyIsAppendOnlyPrivateProject => 'History is append-only. Private project activity is only visible to members with access.';
+  String get historyIsAppendOnlyPrivateProject =>
+      'History is append-only. Private project activity is only visible to members with access.';
 
   @override
   String get identity => 'Identity';
 
   @override
   String identity2(String value) {
-    return 'Identity ${value}';
+    return 'Identity $value';
   }
 
   @override
-  String get ifThatEmailIsRegisteredReset => 'If that email is registered, a reset link will be sent. Check your inbox or spam folder.';
+  String get ifThatEmailIsRegisteredReset =>
+      'If that email is registered, a reset link will be sent. Check your inbox or spam folder.';
 
   @override
   String get importComplete => 'Import complete';
@@ -1017,7 +1087,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String inTrash(String value) {
-    return '${value} · In trash';
+    return '$value · In trash';
   }
 
   @override
@@ -1027,7 +1097,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inbox => 'Inbox';
 
   @override
-  String get inboxHoldsTasksWithoutDatesPlan => 'Inbox holds tasks without dates. Plan tasks with a date or deadline, then follow progress in Today and Insights.';
+  String get inboxHoldsTasksWithoutDatesPlan =>
+      'Inbox holds tasks without dates. Plan tasks with a date or deadline, then follow progress in Today and Insights.';
 
   @override
   String get inboxIsEmpty => 'Inbox is empty';
@@ -1043,7 +1114,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String initials(String value) {
-    return 'Initials ${value}';
+    return 'Initials $value';
   }
 
   @override
@@ -1059,17 +1130,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inviteMembersToSeeWorkload => 'Invite members to see workload.';
 
   @override
-  String get inviteMembersToStartCollaborating => 'Invite members to start collaborating.';
+  String get inviteMembersToStartCollaborating =>
+      'Invite members to start collaborating.';
 
   @override
   String get inviteSent => 'Invite sent';
 
   @override
-  String get invitesCanBeScopedToWorkspace => 'Invites can be scoped to a workspace, one project, or one task and can be revoked before use.';
+  String get invitesCanBeScopedToWorkspace =>
+      'Invites can be scoped to a workspace, one project, or one task and can be revoked before use.';
 
   @override
   String isBusiest(String name) {
-    return '${name} is the busiest';
+    return '$name is the busiest';
   }
 
   @override
@@ -1095,7 +1168,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String leadMembers(String value, String name, String count) {
-    return '${value} · Lead ${name} · ${count} members';
+    return '$value · Lead $name · $count members';
   }
 
   @override
@@ -1112,7 +1185,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String leaveYouLoseAccessTasksStay(String value) {
-    return 'Leave ${value}? You lose access. Tasks stay for other members. Personal tasks stay safe.';
+    return 'Leave $value? You lose access. Tasks stay for other members. Personal tasks stay safe.';
   }
 
   @override
@@ -1123,7 +1196,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String linkLinkOnlyIdentifiesProjectIt(String value, String value2) {
-    return '${value}?link=${value2}\n\nThe link only identifies the project. It never grants access to a private project; recipients still need workspace membership or an explicit project grant.';
+    return '$value?link=$value2\n\nThe link only identifies the project. It never grants access to a private project; recipients still need workspace membership or an explicit project grant.';
   }
 
   @override
@@ -1149,12 +1222,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String markItDoneAnyway(String value) {
-    return '${value}\n\nMark it done anyway?';
+    return '$value\n\nMark it done anyway?';
   }
 
   @override
   String markedBlocked(String value, String title) {
-    return '${value} marked ${title} blocked';
+    return '$value marked $title blocked';
   }
 
   @override
@@ -1164,26 +1237,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get member => 'Member';
 
   @override
-  String get memberProjectAndInviteChangesAppear => 'Member, project, and invite changes appear here.';
+  String get memberProjectAndInviteChangesAppear =>
+      'Member, project, and invite changes appear here.';
 
   @override
-  String membersActiveTasksSharedProjects(String value, String count, String value2, String count2) {
-    return '${value} · ${count} members · ${value2} active tasks · ${count2} shared projects';
+  String membersActiveTasksSharedProjects(
+      String value, String count, String value2, String count2) {
+    return '$value · $count members · $value2 active tasks · $count2 shared projects';
   }
 
   @override
   String get membersAndAccess => 'Members & access';
 
   @override
-  String get mentionMemberUidsCommaSeparated => 'Mention member uids (comma separated)';
+  String get mentionMemberUidsCommaSeparated =>
+      'Mention member uids (comma separated)';
 
   @override
   String mentions(String name) {
-    return 'Mentions: ${name}';
+    return 'Mentions: $name';
   }
 
   @override
-  String get mentionsAreFilteredToUsersWith => 'Mentions are filtered to users with access.';
+  String get mentionsAreFilteredToUsersWith =>
+      'Mentions are filtered to users with access.';
 
   @override
   String get menu => 'Menu';
@@ -1201,14 +1278,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get milestonesAndPlanning => 'Milestones & planning';
 
   @override
-  String get milestonesAreSharedInThisWorkspace => 'Milestones are shared in this workspace and follow project access.';
+  String get milestonesAreSharedInThisWorkspace =>
+      'Milestones are shared in this workspace and follow project access.';
 
   @override
-  String get milestonesDependenciesWorkloadAndTeamReports => 'Milestones, dependencies, workload, and team reports live in a workspace. Personal tasks stay personal.';
+  String get milestonesDependenciesWorkloadAndTeamReports =>
+      'Milestones, dependencies, workload, and team reports live in a workspace. Personal tasks stay personal.';
 
   @override
   String minute(String value) {
-    return 'Minute ${value}';
+    return 'Minute $value';
   }
 
   @override
@@ -1225,7 +1304,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String moveFromPersonalToAllCurrent(String value) {
-    return 'Move from Personal to ${value}? All current and future members can read, edit, and trash this task. It leaves your personal list.';
+    return 'Move from Personal to $value? All current and future members can read, edit, and trash this task. It leaves your personal list.';
   }
 
   @override
@@ -1266,7 +1345,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String newLabel(String value, String count) {
-    return '${value}, ${count} new';
+    return '$value, $count new';
   }
 
   @override
@@ -1301,7 +1380,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String nextWeek(String date) {
-    return 'Next week · ${date}';
+    return 'Next week · $date';
   }
 
   @override
@@ -1317,7 +1396,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noDate => 'No date';
 
   @override
-  String get noDependencyImpactOnThisTask => 'No dependency impact on this task.';
+  String get noDependencyImpactOnThisTask =>
+      'No dependency impact on this task.';
 
   @override
   String get noHistoryYet => 'No history yet';
@@ -1374,7 +1454,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noSync => 'No sync';
 
   @override
-  String get noTasksAssignedToThisMember => 'No tasks assigned to this member yet.';
+  String get noTasksAssignedToThisMember =>
+      'No tasks assigned to this member yet.';
 
   @override
   String get noTasksForTodayYet => 'No tasks for today yet';
@@ -1450,34 +1531,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String occurrenceOf(String value, String count) {
-    return 'Occurrence ${value} of ${count}';
+    return 'Occurrence $value of $count';
   }
 
   @override
   String ofDone(String value, String value2) {
-    return '${value} of ${value2} done';
+    return '$value of $value2 done';
   }
 
   @override
   String ofLabel(String value, String count, String value2) {
-    return '${value} of ${count} · ${value2}';
+    return '$value of $count · $value2';
   }
 
   @override
   String ofTasks(String value, String value2) {
-    return '${value} of ${value2} tasks';
+    return '$value of $value2 tasks';
   }
 
   @override
   String ofTasksDone(String value, String value2) {
-    return '${value} of ${value2} tasks done';
+    return '$value of $value2 tasks done';
   }
 
   @override
   String get offline => 'Offline';
 
   @override
-  String get offlineChangesSavedOnThisDevice => 'Offline · changes saved on this device';
+  String get offlineChangesSavedOnThisDevice =>
+      'Offline · changes saved on this device';
 
   @override
   String get olderCompletionDateUnknown => 'Older completion · date unknown';
@@ -1486,7 +1568,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onlyOneActiveTask => 'Only one active task';
 
   @override
-  String get onlyOwnerAdminsLeadAndListed => 'Only owner, admins, lead and listed members can open it.';
+  String get onlyOwnerAdminsLeadAndListed =>
+      'Only owner, admins, lead and listed members can open it.';
 
   @override
   String get open => 'Open';
@@ -1501,7 +1584,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openInbox => 'Open Inbox';
 
   @override
-  String get openLinkWeSentToActivate => 'Open the link we sent to activate your account';
+  String get openLinkWeSentToActivate =>
+      'Open the link we sent to activate your account';
 
   @override
   String get openMenu => 'Open menu';
@@ -1516,7 +1600,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openTaskDetails => 'Open task details';
 
   @override
-  String get openVerificationLinkInYourEmail => 'Open the verification link in your email, then come back here.';
+  String get openVerificationLinkInYourEmail =>
+      'Open the verification link in your email, then come back here.';
 
   @override
   String get openWorkspace => 'Open workspace';
@@ -1531,7 +1616,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get order => 'Order';
 
   @override
-  String get otherAccountsDataAndRemindersStay => 'Other accounts\' data & reminders stay separate';
+  String get otherAccountsDataAndRemindersStay =>
+      'Other accounts\' data & reminders stay separate';
 
   @override
   String get overdue => 'Overdue';
@@ -1555,7 +1641,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordMustBeAtLeast6 => 'Password must be at least 6 characters';
 
   @override
-  String get pasteLinkOrTitleFromBrowser => 'Paste a link or title from the browser';
+  String get pasteLinkOrTitleFromBrowser =>
+      'Paste a link or title from the browser';
 
   @override
   String get pending => 'Pending';
@@ -1564,14 +1651,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pendingInvites => 'Pending invites';
 
   @override
-  String get pendingSyncChangesSavedOnThis => 'Pending sync · changes saved on this device';
+  String get pendingSyncChangesSavedOnThis =>
+      'Pending sync · changes saved on this device';
 
   @override
   String get perProjectAccess => 'Per project access';
 
   @override
   String percentDone(String percent) {
-    return '${percent} done';
+    return '$percent done';
   }
 
   @override
@@ -1582,14 +1670,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String personalAccount(String value) {
-    return 'Personal account · ${value}';
+    return 'Personal account · $value';
   }
 
   @override
   String get personalData => 'Personal data';
 
   @override
-  String get personalOnlyNotSharedWithWorkspace => 'Personal only. Not shared with workspace members.';
+  String get personalOnlyNotSharedWithWorkspace =>
+      'Personal only. Not shared with workspace members.';
 
   @override
   String get personalProjects => 'Personal projects';
@@ -1598,17 +1687,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get personalTasks => 'Personal tasks';
 
   @override
-  String get personalTasksAndActivityHistoryAre => 'Personal tasks and activity history are deleted. This can\'t be undone.';
+  String get personalTasksAndActivityHistoryAre =>
+      'Personal tasks and activity history are deleted. This can\'t be undone.';
 
   @override
   String get personalTasksOnDevice => 'Personal tasks on device';
 
   @override
-  String get personalTasksStayPersonalAndAre => 'Personal tasks stay personal and are never shared. Sign in and pick a workspace to manage members.';
+  String get personalTasksStayPersonalAndAre =>
+      'Personal tasks stay personal and are never shared. Sign in and pick a workspace to manage members.';
 
   @override
   String pick(String name) {
-    return 'Pick ${name}';
+    return 'Pick $name';
   }
 
   @override
@@ -1673,14 +1764,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String plan2(String date) {
-    return 'Plan · ${date}';
+    return 'Plan · $date';
   }
 
   @override
   String get planAndDeadline => 'Plan and deadline';
 
   @override
-  String get planAndDeadlineUsePlannedAnd => 'Plan and deadline use the planned and due days inside the range. Done uses the recorded completion time; older undated completions still count as undated. Reports are aggregates only and never rank members.';
+  String get planAndDeadlineUsePlannedAnd =>
+      'Plan and deadline use the planned and due days inside the range. Done uses the recorded completion time; older undated completions still count as undated. Reports are aggregates only and never rank members.';
 
   @override
   String get planOrStartTasksToSee => 'Plan or start tasks to see them here.';
@@ -1693,12 +1785,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String planned2(String date) {
-    return 'Planned ${date}';
+    return 'Planned $date';
   }
 
   @override
   String planned3(String date, String date2) {
-    return 'Planned ${date} · ${date2}';
+    return 'Planned $date · $date2';
   }
 
   @override
@@ -1706,7 +1798,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String plannedDueDotsMarkDaysWith(String count, String count2) {
-    return '${count} planned · ${count2} due · dots mark days with tasks';
+    return '$count planned · $count2 due · dots mark days with tasks';
   }
 
   @override
@@ -1741,7 +1833,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String priority2(String value) {
-    return 'Priority · ${value}';
+    return 'Priority · $value';
   }
 
   @override
@@ -1757,13 +1849,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privateProject => 'Private project';
 
   @override
-  String get privateProjectLinkOnlyIdentifiesProject => 'A private project link only identifies the project. Access still needs workspace membership or a project grant.';
+  String get privateProjectLinkOnlyIdentifiesProject =>
+      'A private project link only identifies the project. Access still needs workspace membership or a project grant.';
 
   @override
-  String get privateProjectsAreOnlyVisibleTo => 'Private projects are only visible to the owner, admins, project leads, and allowed members.';
+  String get privateProjectsAreOnlyVisibleTo =>
+      'Private projects are only visible to the owner, admins, project leads, and allowed members.';
 
   @override
-  String get privateProjectsStayHiddenUnlessYou => 'Private projects stay hidden unless you\'re the owner, an admin, a project lead, or an invited member.';
+  String get privateProjectsStayHiddenUnlessYou =>
+      'Private projects stay hidden unless you\'re the owner, an admin, a project lead, or an invited member.';
 
   @override
   String get privateSignInRequired => 'PRIVATE · SIGN-IN REQUIRED';
@@ -1799,7 +1894,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectLead => 'Project lead';
 
   @override
-  String get projectLeadAndUpNotRanking => 'Project Lead and up · not a ranking';
+  String get projectLeadAndUpNotRanking =>
+      'Project Lead and up · not a ranking';
 
   @override
   String get projectLink => 'Project link';
@@ -1854,7 +1950,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reminder(String name) {
-    return 'Reminder ${name}';
+    return 'Reminder $name';
   }
 
   @override
@@ -1879,10 +1975,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remindersAndQuietHours => 'Reminders and quiet hours';
 
   @override
-  String get remindersAreHeldDuringTheseHours => 'Reminders are held during these hours.';
+  String get remindersAreHeldDuringTheseHours =>
+      'Reminders are held during these hours.';
 
   @override
-  String get remindersTimeZoneRestoreTasks => 'Reminders, time zone, restore tasks';
+  String get remindersTimeZoneRestoreTasks =>
+      'Reminders, time zone, restore tasks';
 
   @override
   String get removeFromWorkspace => 'Remove from workspace';
@@ -1895,7 +1993,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reopen2(String title) {
-    return 'Reopen ${title}';
+    return 'Reopen $title';
   }
 
   @override
@@ -1903,7 +2001,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reopened(String value, String title) {
-    return '${value} reopened ${title}';
+    return '$value reopened $title';
   }
 
   @override
@@ -1911,7 +2009,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String repeats(String name) {
-    return 'Repeats ${name}';
+    return 'Repeats $name';
   }
 
   @override
@@ -1924,7 +2022,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reports => 'Reports';
 
   @override
-  String get requiredBeforeTaskCanBeCompleted => 'Required before the task can be completed';
+  String get requiredBeforeTaskCanBeCompleted =>
+      'Required before the task can be completed';
 
   @override
   String get requiredDone => 'Required · done';
@@ -1954,26 +2053,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreDeletedTasks => 'Restore deleted tasks';
 
   @override
-  String get restoreTaskToItsOriginalProject => 'Restore the task to its original project or pick a new destination if the project was deleted';
+  String get restoreTaskToItsOriginalProject =>
+      'Restore the task to its original project or pick a new destination if the project was deleted';
 
   @override
   String restoreTasks(int count) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       count,
-      one: 'Restore 1 task',
-      other: 'Restore ${count} tasks',
       locale: localeName,
+      other: 'Restore $count tasks',
+      one: 'Restore 1 task',
     );
+    return '$_temp0';
   }
 
   @override
   String results(int count) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       count,
-      one: '1 result',
-      other: '${count} results',
       locale: localeName,
+      other: '$count results',
+      one: '1 result',
     );
+    return '$_temp0';
   }
 
   @override
@@ -1998,7 +2100,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roleViewer => 'Viewer';
 
   @override
-  String get rolesInvitesAndSharedProjects => 'Roles, invites, and shared projects';
+  String get rolesInvitesAndSharedProjects =>
+      'Roles, invites, and shared projects';
 
   @override
   String get roomierLineSpacing => 'Roomier line spacing';
@@ -2022,7 +2125,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveFollowUp => 'Save follow-up';
 
   @override
-  String get saveFrequentlyUsedTasksToRecreate => 'Save frequently used tasks to recreate them without their history.';
+  String get saveFrequentlyUsedTasksToRecreate =>
+      'Save frequently used tasks to recreate them without their history.';
 
   @override
   String get saveFromShare => 'Save from share';
@@ -2049,7 +2153,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savedFilters => 'Saved filters';
 
   @override
-  String get scheduleChangesApplyToThisTask => 'Schedule changes apply to this task only.';
+  String get scheduleChangesApplyToThisTask =>
+      'Schedule changes apply to this task only.';
 
   @override
   String get searchMembers => 'Search members';
@@ -2100,7 +2205,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setViaReminders => 'Set via reminders';
 
   @override
-  String get setWhenTaskShouldBeWorked => 'Set when a task should be worked on and when it must be done. The two dates can differ.';
+  String get setWhenTaskShouldBeWorked =>
+      'Set when a task should be worked on and when it must be done. The two dates can differ.';
 
   @override
   String get settings => 'Settings';
@@ -2130,7 +2236,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signIn => 'Sign in';
 
   @override
-  String get signInAndPickWorkspaceTo => 'Sign in and pick a workspace to open shared projects.';
+  String get signInAndPickWorkspaceTo =>
+      'Sign in and pick a workspace to open shared projects.';
 
   @override
   String get signInFailedTryAgain => 'Sign-in failed. Try again.';
@@ -2148,7 +2255,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInWithGoogle => 'Sign in with Google';
 
   @override
-  String get signInWorkspacesAndGuestTask => 'Sign-in, workspaces, and guest task import';
+  String get signInWorkspacesAndGuestTask =>
+      'Sign-in, workspaces, and guest task import';
 
   @override
   String get signOut => 'Sign out';
@@ -2188,11 +2296,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String snoozedUntil(String value) {
-    return 'Snoozed until ${value}';
+    return 'Snoozed until $value';
   }
 
   @override
-  String get snoozingOnlyMovesReminderDeadlineStays => 'Snoozing only moves the reminder. The deadline stays put. Cancelled, completed, archived, and trashed tasks stop reminding.';
+  String get snoozingOnlyMovesReminderDeadlineStays =>
+      'Snoozing only moves the reminder. The deadline stays put. Cancelled, completed, archived, and trashed tasks stop reminding.';
 
   @override
   String get sort => 'Sort';
@@ -2201,7 +2310,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sourceTask => 'Source task';
 
   @override
-  String get spaceGroteskSilOpenFontLicense => 'Space Grotesk · SIL Open Font License. Lucide icons · ISC License.';
+  String get spaceGroteskSilOpenFontLicense =>
+      'Space Grotesk · SIL Open Font License. Lucide icons · ISC License.';
 
   @override
   String get specificProject => 'A specific project';
@@ -2223,7 +2333,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String started(String value, String title) {
-    return '${value} started ${title}';
+    return '$value started $title';
   }
 
   @override
@@ -2240,7 +2350,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stopWatching2(String name) {
-    return 'Stop watching ${name}';
+    return 'Stop watching $name';
   }
 
   @override
@@ -2250,7 +2360,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get summary => 'Summary';
 
   @override
-  String get summaryAndReminderPreferences => 'Summary and reminder preferences';
+  String get summaryAndReminderPreferences =>
+      'Summary and reminder preferences';
 
   @override
   String get summaryCopied => 'Summary copied';
@@ -2274,16 +2385,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncOfflineCached => 'Offline · cached tasks';
 
   @override
-  String get syncOfflineExplanation => 'Showing the last cached snapshot. Reconnect to refresh and to send any queued changes.';
+  String get syncOfflineExplanation =>
+      'Showing the last cached snapshot. Reconnect to refresh and to send any queued changes.';
 
   @override
   String get syncPending => 'Pending sync · saved on this device';
 
   @override
-  String get syncPendingExplanation => 'Changes are queued locally and upload automatically when the connection returns. Other devices may not see them yet.';
+  String get syncPendingExplanation =>
+      'Changes are queued locally and upload automatically when the connection returns. Other devices may not see them yet.';
 
   @override
-  String get syncPersonalTasksAndOpenWorkspaces => 'Sync personal tasks and open workspaces. Guest tasks don\'t move until you choose to import them.';
+  String get syncPersonalTasksAndOpenWorkspaces =>
+      'Sync personal tasks and open workspaces. Guest tasks don\'t move until you choose to import them.';
 
   @override
   String get syncSynced => 'Synced';
@@ -2304,7 +2418,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskChangeHistory => 'Task change history';
 
   @override
-  String get taskConflictMessage => 'This task changed on another device. Reload the task before saving so newer work is not overwritten.';
+  String get taskConflictMessage =>
+      'This task changed on another device. Reload the task before saving so newer work is not overwritten.';
 
   @override
   String get taskDeleted => 'Task deleted';
@@ -2322,13 +2437,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskHandoverOptional => 'Task handover (optional)';
 
   @override
-  String get taskKeepsItsOriginalDeadlineThis => 'The task keeps its original deadline. This reminder is only for follow-up.';
+  String get taskKeepsItsOriginalDeadlineThis =>
+      'The task keeps its original deadline. This reminder is only for follow-up.';
 
   @override
   String get taskManagement => 'Task Management';
 
   @override
-  String get taskMayHaveBeenMovedOr => 'The task may have been moved or is no longer available.';
+  String get taskMayHaveBeenMovedOr =>
+      'The task may have been moved or is no longer available.';
 
   @override
   String get taskMovedToTrash => 'Task moved to Trash';
@@ -2349,7 +2466,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskStatusChangeHistory => 'Task status change history';
 
   @override
-  String get taskStatusChangesWillAppearHere => 'Task status changes will appear here.';
+  String get taskStatusChangesWillAppearHere =>
+      'Task status changes will appear here.';
 
   @override
   String get taskTitle => 'Task title';
@@ -2361,35 +2479,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskUpdated => 'Task updated';
 
   @override
-  String get taskWillBeHiddenFromActive => 'The task will be hidden from active lists. You can restore it from Trash.';
+  String get taskWillBeHiddenFromActive =>
+      'The task will be hidden from active lists. You can restore it from Trash.';
 
   @override
   String tasks(int count) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       count,
-      one: '1 task',
-      other: '${count} tasks',
       locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
     );
+    return '$_temp0';
   }
 
   @override
-  String get tasksAndProjectsHandedOverTo => 'Tasks and projects handed over to another member';
+  String get tasksAndProjectsHandedOverTo =>
+      'Tasks and projects handed over to another member';
 
   @override
-  String get tasksAreAvailableInYourPersonal => 'Tasks are available in your personal account';
+  String get tasksAreAvailableInYourPersonal =>
+      'Tasks are available in your personal account';
 
   @override
   String get tasksAreSavedOnThisDevice => 'Tasks are saved on this device only';
 
   @override
   String tasksCanBeRestored(int count) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       count,
-      one: '1 task · can be restored',
-      other: '${count} tasks · can be restored',
       locale: localeName,
+      other: '$count tasks · can be restored',
+      one: '1 task · can be restored',
     );
+    return '$_temp0';
   }
 
   @override
@@ -2397,22 +2520,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tasksImported2(int count) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       count,
-      one: '1 task imported',
-      other: '${count} tasks imported',
       locale: localeName,
+      other: '$count tasks imported',
+      one: '1 task imported',
     );
+    return '$_temp0';
   }
 
   @override
   String tasksNeedReview(int count) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       count,
-      one: '1 task needs review',
-      other: '${count} tasks need review',
       locale: localeName,
+      other: '$count tasks need review',
+      one: '1 task needs review',
     );
+    return '$_temp0';
   }
 
   @override
@@ -2420,22 +2545,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tasksRestored(int value) {
-    return intl.Intl.plural(
+    String _temp0 = intl.Intl.pluralLogic(
       value,
-      one: '1 task restored.',
-      other: '${value} tasks restored.',
       locale: localeName,
+      other: '$value tasks restored.',
+      one: '1 task restored.',
     );
+    return '$_temp0';
   }
 
   @override
-  String get tasksScheduledAfterTodayWillAppear => 'Tasks scheduled after today will appear here.';
+  String get tasksScheduledAfterTodayWillAppear =>
+      'Tasks scheduled after today will appear here.';
 
   @override
-  String get tasksUsingThisProjectWillAppear => 'Tasks using this project will appear here.';
+  String get tasksUsingThisProjectWillAppear =>
+      'Tasks using this project will appear here.';
 
   @override
-  String get tasksWithoutPlanOrDeadlineAppear => 'Tasks without a plan or deadline appear here. Just write the title; set the date later.';
+  String get tasksWithoutPlanOrDeadlineAppear =>
+      'Tasks without a plan or deadline appear here. Just write the title; set the date later.';
 
   @override
   String get teamReports => 'Team reports';
@@ -2447,7 +2576,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teamWorkloadAndMilestones => 'Team workload & milestones';
 
   @override
-  String get templateCopiedToInboxWithoutIts => 'Template copied to Inbox without its history.';
+  String get templateCopiedToInboxWithoutIts =>
+      'Template copied to Inbox without its history.';
 
   @override
   String get templates => 'Templates';
@@ -2457,14 +2587,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String text3Languages(String name) {
-    return '${name} · 3 languages';
+    return '$name · 3 languages';
   }
 
   @override
   String get textSize => 'Text size';
 
   @override
-  String get thatEmailIsAlreadyRegisteredTry => 'That email is already registered. Try signing in.';
+  String get thatEmailIsAlreadyRegisteredTry =>
+      'That email is already registered. Try signing in.';
 
   @override
   String get theme => 'Theme';
@@ -2474,18 +2605,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String themeAndTextSize2(String name) {
-    return 'Theme and text size · ${name}';
+    return 'Theme and text size · $name';
   }
 
   @override
-  String get themeAppliesImmediatelyOnThisDevice => 'Theme applies immediately on this device.';
+  String get themeAppliesImmediatelyOnThisDevice =>
+      'Theme applies immediately on this device.';
 
   @override
-  String get themeChoiceAppliesOnThisDevice => 'Theme choice applies on this device.';
+  String get themeChoiceAppliesOnThisDevice =>
+      'Theme choice applies on this device.';
 
   @override
   String themeSelected(String name) {
-    return 'Theme ${name} selected';
+    return 'Theme $name selected';
   }
 
   @override
@@ -2502,7 +2635,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String thisIsBusiest(String name) {
-    return 'This ${name} is the busiest';
+    return 'This $name is the busiest';
   }
 
   @override
@@ -2512,16 +2645,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get thisOne => 'this';
 
   @override
-  String get thisSeriesHasNoNextOccurrence => 'This series has no next occurrence.';
+  String get thisSeriesHasNoNextOccurrence =>
+      'This series has no next occurrence.';
 
   @override
   String get thisTaskCanTBeCompleted => 'This task can\'t be completed yet.';
 
   @override
-  String get thisTaskIsnTPrerequisiteFor => 'This task isn\'t a prerequisite for any other task.';
+  String get thisTaskIsnTPrerequisiteFor =>
+      'This task isn\'t a prerequisite for any other task.';
 
   @override
-  String get thisTaskIsnTWaitingOn => 'This task isn\'t waiting on any other task.';
+  String get thisTaskIsnTWaitingOn =>
+      'This task isn\'t waiting on any other task.';
 
   @override
   String get thisWeek => 'This week';
@@ -2546,15 +2682,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tomorrow2(String date) {
-    return 'Tomorrow · ${date}';
+    return 'Tomorrow · $date';
   }
 
   @override
-  String get tooManyAttemptsTryAgainLater => 'Too many attempts. Try again later.';
+  String get tooManyAttemptsTryAgainLater =>
+      'Too many attempts. Try again later.';
 
   @override
   String total(String count) {
-    return 'Total ${count}';
+    return 'Total $count';
   }
 
   @override
@@ -2564,7 +2701,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get totalTasks => 'Total tasks';
 
   @override
-  String get totalVisibleWorkspacesPlannedDueAnd => 'Total visible workspaces. Planned, due, and done are counted separately without member ranking.';
+  String get totalVisibleWorkspacesPlannedDueAnd =>
+      'Total visible workspaces. Planned, due, and done are counted separately without member ranking.';
 
   @override
   String get trash => 'Trash';
@@ -2576,13 +2714,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trashedTasks => 'Trashed tasks';
 
   @override
-  String get trashedTasksAppearHereAndStay => 'Trashed tasks appear here and stay stored until restored.';
+  String get trashedTasksAppearHereAndStay =>
+      'Trashed tasks appear here and stay stored until restored.';
 
   @override
   String get tryAgain => 'Try again';
 
   @override
-  String get tryAnotherKeywordOrChangeFilters => 'Try another keyword or change the filters.';
+  String get tryAnotherKeywordOrChangeFilters =>
+      'Try another keyword or change the filters.';
 
   @override
   String get turnOn => 'Turn on';
@@ -2603,17 +2743,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get use => 'Use';
 
   @override
-  String get useAddButtonForQuickAdd => 'Use the add button for Quick Add, the search button to find tasks, and the menu to open productivity tools.';
+  String get useAddButtonForQuickAdd =>
+      'Use the add button for Quick Add, the search button to find tasks, and the menu to open productivity tools.';
 
   @override
-  String get useEmailToSaveTasksAnd => 'Use email to save tasks and access them from other devices';
+  String get useEmailToSaveTasksAnd =>
+      'Use email to save tasks and access them from other devices';
 
   @override
   String get useNewOwnerFirstEligible => 'Use new owner / first eligible';
 
   @override
   String utc(String value) {
-    return 'UTC${value}';
+    return 'UTC$value';
   }
 
   @override
@@ -2626,7 +2768,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get version100 => 'Version 1.0.0';
 
   @override
-  String get version100ClearPlans => 'Version 1.0.0 · Clear plans, lighter days.';
+  String get version100ClearPlans =>
+      'Version 1.0.0 · Clear plans, lighter days.';
 
   @override
   String get waitingForReplyFrom => 'Waiting for a reply from';
@@ -2636,7 +2779,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String watch(String name) {
-    return 'Watch ${name}';
+    return 'Watch $name';
   }
 
   @override
@@ -2656,11 +2799,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String willBeMovedFromTo(String title, String value, String value2) {
-    return '${title} will be moved from ${value} to ${value2}';
+    return '$title will be moved from $value to $value2';
   }
 
   @override
-  String get workOnSingleMostUrgentTask => 'Work on the single most urgent task';
+  String get workOnSingleMostUrgentTask =>
+      'Work on the single most urgent task';
 
   @override
   String get workload => 'Workload';
@@ -2670,7 +2814,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String workspace2(String value, String value2) {
-    return 'Workspace ${value} · ${value2}';
+    return 'Workspace $value · $value2';
   }
 
   @override
@@ -2683,16 +2827,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workspaceComment => 'Workspace comment';
 
   @override
-  String get workspaceDirectoryOrderNotRankingTeam => 'Workspace directory order, not a ranking. Team reports separate planned, due, and done.';
+  String get workspaceDirectoryOrderNotRankingTeam =>
+      'Workspace directory order, not a ranking. Team reports separate planned, due, and done.';
 
   @override
   String workspaceHasNoCollaborationProfileYet(String value) {
-    return 'Workspace ${value} has no collaboration profile yet. Activate it to start inviting members.';
+    return 'Workspace $value has no collaboration profile yet. Activate it to start inviting members.';
   }
 
   @override
   String workspaceHasNoPlanningProfileYet(String value) {
-    return 'Workspace ${value} has no planning profile yet. Open the members page to activate collaboration.';
+    return 'Workspace $value has no planning profile yet. Open the members page to activate collaboration.';
   }
 
   @override
@@ -2705,13 +2850,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workspaceProject => 'Workspace project';
 
   @override
-  String get workspaceTasksStayInWorkspace => 'Workspace tasks stay in the workspace';
+  String get workspaceTasksStayInWorkspace =>
+      'Workspace tasks stay in the workspace';
 
   @override
-  String get workspaceTasksStayInWorkspaceGuest => 'Workspace tasks stay in the workspace. Guest tasks stay on this device.';
+  String get workspaceTasksStayInWorkspaceGuest =>
+      'Workspace tasks stay in the workspace. Guest tasks stay on this device.';
 
   @override
-  String get workspaceTasksStayInWorkspaceGuest2 => 'Workspace tasks stay in the workspace. Guest tasks stay on this device until imported.';
+  String get workspaceTasksStayInWorkspaceGuest2 =>
+      'Workspace tasks stay in the workspace. Guest tasks stay on this device until imported.';
 
   @override
   String get workspaces => 'Workspaces';
@@ -2723,7 +2871,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get writeTaskTitle => 'Write a task title';
 
   @override
-  String get writeTitleAndSaveItTo => 'Write the title and save it to Inbox. Project, date, and priority can be added later.';
+  String get writeTitleAndSaveItTo =>
+      'Write the title and save it to Inbox. Project, date, and priority can be added later.';
 
   @override
   String get yesterday => 'Yesterday';
@@ -2742,5 +2891,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yourTaskChanges => 'Your task changes';
-
 }

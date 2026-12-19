@@ -46,13 +46,19 @@ extension L10nFormatExtension on AppLocalizations {
   String formatMonth(DateTime value) =>
       DateFormat('MMMM', localeName).format(value.toLocal());
 
-  /// Clock time in the locale pattern (`21.00` id/ms, `9:00 PM` en).
-  String formatTime(DateTime value) =>
-      DateFormat.Hm(localeName).format(value.toLocal());
+  /// Clock time in the locale pattern (`21.05` id, `21:05` ms, `9:05 PM`
+  /// en). `Hm` is always 24-hour, so English uses `jm` for its 12-hour
+  /// pattern; id/ms keep the 24-hour `Hm` pattern.
+  DateFormat get _timeFormat => localeName.startsWith('en')
+      ? DateFormat.jm(localeName)
+      : DateFormat.Hm(localeName);
+
+  /// Clock time in the locale pattern; see [_timeFormat].
+  String formatTime(DateTime value) => _timeFormat.format(value.toLocal());
 
   /// Clock time for an hour/minute pair in the locale pattern.
-  String formatHourMinute(int hour, int minute) => DateFormat.Hm(localeName)
-      .format(DateTime(2000, 1, 1, hour, minute));
+  String formatHourMinute(int hour, int minute) =>
+      _timeFormat.format(DateTime(2000, 1, 1, hour, minute));
 
   /// Hour range such as quiet hours, e.g. `22.00 – 07.00`.
   String formatHourRange(int startHour, int endHour) =>

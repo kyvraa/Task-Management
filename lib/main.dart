@@ -1,5 +1,4 @@
 import 'package:task_management/data/datasources/local/session.dart';
-import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/presentation/viewmodel/projects/controller.dart';
 import 'package:task_management/presentation/viewmodel/workspace/controller.dart';
 import 'package:task_management/presentation/viewmodel/planning/controller.dart';
@@ -201,49 +200,50 @@ class _MyAppState extends State<MyApp> {
       child: ValueListenableBuilder<Locale>(
         valueListenable: DaylineLocale.current,
         builder: (context, locale, _) => MaterialApp.router(
-        locale: locale,
-        supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        onGenerateTitle: (context) => context.l10n.taskManagement,
-        theme: themeData(),
-        debugShowCheckedModeBanner: false,
-        routerConfig: _router,
-        builder: (context, child) => ListenableBuilder(
-          listenable: Listenable.merge([
-            DaylineSettingsPreferences.instance.textSizeIndex,
-            DaylineSettingsPreferences.instance.reduceMotion,
-          ]),
-          builder: (context, _) {
-            final settings = DaylineSettingsPreferences.instance;
-            final media = MediaQuery.of(context);
-            return MediaQuery(
-              data: media.copyWith(
-                textScaler: TextScaler.linear(settings.textScale),
-                disableAnimations: settings.reduceMotion.value,
-              ),
-              child: ReminderPreferencesScope(
-          repository: _preferences,
-          child: BlocListener<TaskBloc, TaskState>(
-            listenWhen: (_, state) => state is TaskFailed,
-            listener: (context, state) {
-              final error = state is TaskFailed ? state.err : null;
-              final conflict = error != null &&
-                  error.contains('changed on another device');
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    conflict
-                        ? context.l10n.taskConflictMessage
-                        : context.l10n.couldNotSyncTasksCheckYour,
+          locale: locale,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          onGenerateTitle: (context) => context.l10n.taskManagement,
+          theme: themeData(),
+          debugShowCheckedModeBanner: false,
+          routerConfig: _router,
+          builder: (context, child) => ListenableBuilder(
+            listenable: Listenable.merge([
+              DaylineSettingsPreferences.instance.textSizeIndex,
+              DaylineSettingsPreferences.instance.reduceMotion,
+            ]),
+            builder: (context, _) {
+              final settings = DaylineSettingsPreferences.instance;
+              final media = MediaQuery.of(context);
+              return MediaQuery(
+                data: media.copyWith(
+                  textScaler: TextScaler.linear(settings.textScale),
+                  disableAnimations: settings.reduceMotion.value,
+                ),
+                child: ReminderPreferencesScope(
+                  repository: _preferences,
+                  child: BlocListener<TaskBloc, TaskState>(
+                    listenWhen: (_, state) => state is TaskFailed,
+                    listener: (context, state) {
+                      final error = state is TaskFailed ? state.err : null;
+                      final conflict = error != null &&
+                          error.contains('changed on another device');
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            conflict
+                                ? context.l10n.taskConflictMessage
+                                : context.l10n.couldNotSyncTasksCheckYour,
+                          ),
+                        ),
+                      );
+                    },
+                    child: child!,
                   ),
                 ),
               );
             },
-                child: child!,
-              ),
-            );
-          },
-        ),
+          ),
         ),
       ),
     );

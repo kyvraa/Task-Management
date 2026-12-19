@@ -10,7 +10,7 @@ enum Priority { low, medium, high }
 
 /// A task with its identity, priority and completion status.
 @freezed
-class TaskEntities with _$TaskEntities {
+abstract class TaskEntities with _$TaskEntities {
   const TaskEntities._();
   const factory TaskEntities({
     @Default(false) bool doing,
@@ -29,7 +29,7 @@ class TaskEntities with _$TaskEntities {
 
 /// Title, due time and recurrence settings for a task.
 @freezed
-class TaskData with _$TaskData {
+abstract class TaskData with _$TaskData {
   const TaskData._();
   const factory TaskData({
     Recurrence? recurrence,

@@ -4,14 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:task_management/presentation/components/components.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/domain/entities/task/task_entities.dart';
 import 'package:task_management/domain/entities/task/task_lifecycle.dart';
 import 'package:task_management/domain/entities/workspace/workspace_member.dart';
 import 'package:task_management/domain/entities/workspace/workspace.dart';
 import 'package:task_management/domain/entities/workspace/workspace_invite.dart';
 import 'package:task_management/domain/entities/workspace/shared_project.dart';
-import 'package:task_management/domain/entities/workspace/assignment.dart';
 import 'package:task_management/domain/entities/workspace/task_comment.dart';
 import 'package:task_management/domain/entities/workspace/workspace_history.dart';
 import 'package:task_management/domain/entities/workspace/collaboration_snapshot.dart';
@@ -23,6 +21,7 @@ import 'package:task_management/presentation/viewmodel/workspace/controller.dart
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
 import 'package:task_management/l10n/l10n_extension.dart';
 import 'package:task_management/l10n/labels.dart';
+import 'package:task_management/domain/entities/task/task_schedule.dart';
 
 part 'collaboration_members_section.dart';
 part 'collaboration_sections.dart';

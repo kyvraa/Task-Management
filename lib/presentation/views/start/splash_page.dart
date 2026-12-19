@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
-import 'package:task_management/domain/entities/account/account_session.dart';
 import 'package:task_management/domain/repositories/account/account_session_service.dart';
 
 /// Brand splash without a language selector, centered lockup.

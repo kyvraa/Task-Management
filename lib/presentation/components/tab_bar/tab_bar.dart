@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:task_management/presentation/components/icon/icon.dart';
 import 'package:task_management/presentation/themes/colors/colors.dart';
 import 'package:task_management/presentation/themes/font/font.dart';
-import 'package:task_management/presentation/themes/tokens/tokens.dart';
 import 'package:task_management/l10n/l10n_extension.dart';
 
 /// One destination in [DaylineTabBar].

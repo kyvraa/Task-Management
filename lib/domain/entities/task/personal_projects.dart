@@ -129,7 +129,8 @@ class ProjectSummary extends Equatable {
 ///
 /// Archived projects are omitted unless [includeArchived] is true. Archived and
 /// trashed tasks never enter a project's progress or task list, and cancelled
-/// tasks stay in [TaskProgress.cancelled] but out of the completion denominator.
+/// tasks stay in [TaskProgress.cancelled] but out of the completion denominator
+/// and out of the visible task list.
 List<ProjectSummary> summarizeProjects(
   Iterable<TaskEntities> tasks, {
   required Iterable<PersonalProject> projects,
@@ -160,7 +161,12 @@ List<ProjectSummary> summarizeProjects(
           now: now,
           projectId: project.id,
         ),
-        tasks: scoped,
+        // Progress counts cancelled tasks separately; the visible list
+        // only carries open and done work.
+        tasks: [
+          for (final task in scoped)
+            if (task.status != TaskStatus.cancelled) task,
+        ],
       ),
     );
   }
